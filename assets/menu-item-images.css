@@ -17,3 +17,8 @@
   .restaurant-page .menu-image-presentation{font-size:.59rem;padding:4px 6px}
   .restaurant-page .menu-image-disclaimer{font-size:.62rem;line-height:1.35}
 }
+
+.restaurant-page .premium-menu-card .menu-item-media:has([data-shabha-cutout]),
+.restaurant-page .premium-menu-card .menu-item-media img[data-shabha-cutout] {
+  background: transparent;
+}

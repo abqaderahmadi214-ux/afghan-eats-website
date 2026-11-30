@@ -3485,7 +3485,224 @@
     {
       "id": "dee417e2-7c95-4b4a-8683-0034cec2dccc",
       "name": "Shabha-ye Tehran Restaurant",
-      "items": []
+      "items": [
+        {
+          "id": "ede378e0-52ec-4149-bba2-adb6dd620594",
+          "name": "Zereshk Polo with Chicken",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "9a515162-40d5-4fc3-91b7-26661e067ebf",
+          "name": "Saffron Chicken Kebab with Rice",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "9789c336-7f17-40f9-9884-0a40bbc05aeb",
+          "name": "Special Koobideh Kebab with Rice",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "96192a31-5830-42e9-a0c1-06585406ec62",
+          "name": "Special Ghormeh Sabzi with Rice",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "e72dc83c-2024-4ced-9385-e2b1c6496f55",
+          "name": "Gheimeh Bademjan with Rice",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "5a033422-24e5-429c-9d3a-0e400db3149a",
+          "name": "Mirza Ghasemi",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "99dfc543-2561-4c65-8d82-d340222caa93",
+          "name": "Restaurant Special Pizza — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "7f1ecd84-12dd-4401-962f-9fe137642945",
+          "name": "Restaurant Special Pizza — Big",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "b9d87790-cf1b-4677-b42e-a09a87c006bb",
+          "name": "Chicken & Meat Pizza — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "810ca151-2d86-4067-8f77-0cca4cca5d2c",
+          "name": "Chicken & Meat Pizza — Big",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "7c6b3964-3f81-41ef-a2d1-5ed539a1f296",
+          "name": "Mixed Pizza — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "1feaa675-bae1-4e01-bcb7-cd3405213a1a",
+          "name": "Mixed Pizza — Big",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "b51b8626-51a9-468f-b869-0938bf274a7c",
+          "name": "White Rice",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "42be77bb-db20-49cb-8267-3b99c257049c",
+          "name": "Cheeseburger",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "459ac359-195c-4e02-9b8d-58ed1c58158b",
+          "name": "Mushroom Burger",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d7b43152-3b09-455c-b392-603bcce64d12",
+          "name": "Special French Fries",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "bccd7eed-8bad-44fb-99ed-c9443f4823ff",
+          "name": "Iranian Breakfast",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "408ad465-d7fc-45e3-9554-1c436a6d2a28",
+          "name": "English Breakfast",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "38d2ee14-c5c0-48bc-b497-ae572a22fbc7",
+          "name": "Omelette",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "ca21b98c-09fd-4005-95f7-ec2678a8939d",
+          "name": "Fried Eggs",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "1979a740-99a8-4405-a5a1-81c08ab2f963",
+          "name": "Single Qabuli",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "4cf73e26-6d2a-4be0-bdec-ff18218eebdc",
+          "name": "Double Qabuli",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "9ef4e62b-a2de-4923-9226-98657adaf8c2",
+          "name": "Qabuli with Chicken",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "e18ebba5-618d-4937-ae29-fe131398d527",
+          "name": "Qabuli with Gheimeh",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "0fd87f31-c13e-4f83-a822-7c9d686ca503",
+          "name": "Plain Qabuli",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "500a30ff-b35c-4a62-8409-f5c67e01917f",
+          "name": "Economy Zereshk Polo with Chicken Mahicheh",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "c9791a02-8bc2-4663-a353-b0c4e9d91f87",
+          "name": "Economy Koobideh with Rice — One Skewer",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "c31917cb-3794-4fca-890e-e06ee90a8a59",
+          "name": "Economy Chicken Kebab with Rice — One Skewer",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "408ededa-09e5-43a5-87cc-4c853f6a08a4",
+          "name": "Economy Gheimeh with Rice",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d74203a4-7a60-4eb9-aa99-734131635e0c",
+          "name": "Economy Ghormeh Sabzi with Rice",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d09a981e-6479-45d0-8562-40ceb2208fb6",
+          "name": "Special Burger — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "a2819752-775f-47a6-9fed-992134c63e7d",
+          "name": "Special Burger — Large",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "21fd0279-57a1-48c6-8f74-d6072e23cada",
+          "name": "Chicken Pasta — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "42f032e4-3d82-45dd-88a0-f3807b244740",
+          "name": "Chicken Pasta — Large",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "9ebd8970-355d-4b9b-b872-31e9b96ba63b",
+          "name": "Meat Pasta — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "e7027e60-ac7c-4ea6-b318-39e570d24866",
+          "name": "Meat Pasta — Large",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        }
+      ]
     },
     {
       "id": "shah-restaurant-herat",

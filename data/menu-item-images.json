@@ -4552,7 +4552,332 @@
     },
     "dee417e2-7c95-4b4a-8683-0034cec2dccc": {
       "name": "Shabha-ye Tehran Restaurant",
-      "items": {}
+      "items": {
+        "ede378e0-52ec-4149-bba2-adb6dd620594": {
+          "item_name": "Zereshk Polo with Chicken",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-zereshk-polo-with-chicken.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/b7ed0029-3746-444d-949d-f75103b3be13",
+          "expected_image_fingerprint": "e2d610ec1bf9b1f8"
+        },
+        "9a515162-40d5-4fc3-91b7-26661e067ebf": {
+          "item_name": "Saffron Chicken Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-saffron-chicken-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/174d0a4c-3ac4-4c70-8e43-c87129f2b38a",
+          "expected_image_fingerprint": "68679c3c7c950608"
+        },
+        "9789c336-7f17-40f9-9884-0a40bbc05aeb": {
+          "item_name": "Special Koobideh Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-special-koobideh-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/bb713b03-f4b9-4209-853e-a6c4616d7ddf",
+          "expected_image_fingerprint": "c1d66c421b372dc6"
+        },
+        "96192a31-5830-42e9-a0c1-06585406ec62": {
+          "item_name": "Special Ghormeh Sabzi with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-special-ghormeh-sabzi-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/9d85dba5-3df3-42a0-8c65-2aca18d55956",
+          "expected_image_fingerprint": "33303c2eb5d1918a"
+        },
+        "e72dc83c-2024-4ced-9385-e2b1c6496f55": {
+          "item_name": "Gheimeh Bademjan with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-gheimeh-bademjan-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/4d462d6b-5bb5-4279-af61-134d2585e51e",
+          "expected_image_fingerprint": "d1e25d2dcb020d19"
+        },
+        "5a033422-24e5-429c-9d3a-0e400db3149a": {
+          "item_name": "Mirza Ghasemi",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-mirza-ghasemi.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/a0425d09-af73-46d6-8639-1f61968e3579",
+          "expected_image_fingerprint": "a5838b676d01ac5b"
+        },
+        "99dfc543-2561-4c65-8d82-d340222caa93": {
+          "item_name": "Restaurant Special Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-restaurant-special-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/34d6133d-eafc-402e-8939-b6463bbde588",
+          "expected_image_fingerprint": "d9f9e69713c6ada3"
+        },
+        "7f1ecd84-12dd-4401-962f-9fe137642945": {
+          "item_name": "Restaurant Special Pizza — Big",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-restaurant-special-pizza-big.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/2511842e-5eb8-4999-98b6-a8dc880c5c65",
+          "expected_image_fingerprint": "020923e111a78295"
+        },
+        "b9d87790-cf1b-4677-b42e-a09a87c006bb": {
+          "item_name": "Chicken & Meat Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-chicken-meat-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/a39c445a-e633-4c66-80d7-1ce875cb42ec",
+          "expected_image_fingerprint": "366a9ccc7b87a130"
+        },
+        "810ca151-2d86-4067-8f77-0cca4cca5d2c": {
+          "item_name": "Chicken & Meat Pizza — Big",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-chicken-meat-pizza-big.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/88941f29-738a-45f6-a7d3-748b489fa747",
+          "expected_image_fingerprint": "1984455209cac886"
+        },
+        "7c6b3964-3f81-41ef-a2d1-5ed539a1f296": {
+          "item_name": "Mixed Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-mixed-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/2449d286-57a6-413a-ad4d-b05ae584cf0c",
+          "expected_image_fingerprint": "859d967fcdaca6cb"
+        },
+        "1feaa675-bae1-4e01-bcb7-cd3405213a1a": {
+          "item_name": "Mixed Pizza — Big",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-mixed-pizza-big.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/75d88c22-b0da-4643-b56b-a6367db38b92",
+          "expected_image_fingerprint": "08ba365022ff74ec"
+        },
+        "b51b8626-51a9-468f-b869-0938bf274a7c": {
+          "item_name": "White Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-white-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/d7b4d9f6-d501-4cdf-821c-6bea029e4154",
+          "expected_image_fingerprint": "350c4eecc162fd90"
+        },
+        "42be77bb-db20-49cb-8267-3b99c257049c": {
+          "item_name": "Cheeseburger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-cheeseburger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/35b5c2e5-6c1a-4617-be50-8d3590cf4f43",
+          "expected_image_fingerprint": "066a065580bf1239"
+        },
+        "459ac359-195c-4e02-9b8d-58ed1c58158b": {
+          "item_name": "Mushroom Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-mushroom-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/844dcacb-5214-44d2-a5b7-0e3ff7241292",
+          "expected_image_fingerprint": "734a8a4c47b7e6b8"
+        },
+        "d7b43152-3b09-455c-b392-603bcce64d12": {
+          "item_name": "Special French Fries",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-special-french-fries.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/0a09d3a8-b111-4bd8-9c55-acd1378d7b9b",
+          "expected_image_fingerprint": "996649cfb223ee13"
+        },
+        "bccd7eed-8bad-44fb-99ed-c9443f4823ff": {
+          "item_name": "Iranian Breakfast",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-iranian-breakfast.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/bf10fe35-439e-4dde-a3a1-dc3b1d095536",
+          "expected_image_fingerprint": "7335c6b8a786ab5c"
+        },
+        "408ad465-d7fc-45e3-9554-1c436a6d2a28": {
+          "item_name": "English Breakfast",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-english-breakfast.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/9956c40e-515b-4a9e-9574-07550186749f",
+          "expected_image_fingerprint": "c7cf567f83a5ae4b"
+        },
+        "38d2ee14-c5c0-48bc-b497-ae572a22fbc7": {
+          "item_name": "Omelette",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-omelette.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/8ff14767-c1ba-4304-8951-dd1a6edb3841",
+          "expected_image_fingerprint": "1ab122ec905557e0"
+        },
+        "ca21b98c-09fd-4005-95f7-ec2678a8939d": {
+          "item_name": "Fried Eggs",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-fried-eggs.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/eed9a1a8-e39a-4a13-8af4-6d189f28346a",
+          "expected_image_fingerprint": "bd087529eebd163d"
+        },
+        "1979a740-99a8-4405-a5a1-81c08ab2f963": {
+          "item_name": "Single Qabuli",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-single-qabuli.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/b678c2a7-d0ab-4f39-9d2f-8d46a7d71806",
+          "expected_image_fingerprint": "09349e53e5af8e1f"
+        },
+        "4cf73e26-6d2a-4be0-bdec-ff18218eebdc": {
+          "item_name": "Double Qabuli",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-double-qabuli.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/badaa5f4-a44c-4721-bc8a-d4e55c7e1afc",
+          "expected_image_fingerprint": "74d614b42166a820"
+        },
+        "9ef4e62b-a2de-4923-9226-98657adaf8c2": {
+          "item_name": "Qabuli with Chicken",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-qabuli-with-chicken.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/95ecf35a-c6b8-4e25-993d-dedd3e55187a",
+          "expected_image_fingerprint": "03d955ca7e3269ce"
+        },
+        "e18ebba5-618d-4937-ae29-fe131398d527": {
+          "item_name": "Qabuli with Gheimeh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-qabuli-with-gheimeh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/e8acf8a7-5059-4d94-a30b-64f010ad2f6c",
+          "expected_image_fingerprint": "b687871fecac6d93"
+        },
+        "0fd87f31-c13e-4f83-a822-7c9d686ca503": {
+          "item_name": "Plain Qabuli",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-plain-qabuli.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/593fb5d2-358b-45f3-add4-cc8f6b778fc0",
+          "expected_image_fingerprint": "24c53c1bcecae5ef"
+        },
+        "500a30ff-b35c-4a62-8409-f5c67e01917f": {
+          "item_name": "Economy Zereshk Polo with Chicken Mahicheh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-economy-zereshk-polo-with-chicken-mahicheh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/19b0c35b-90ca-450c-a704-1ef6aa6638aa",
+          "expected_image_fingerprint": "0aaff6485e865d7c"
+        },
+        "c9791a02-8bc2-4663-a353-b0c4e9d91f87": {
+          "item_name": "Economy Koobideh with Rice — One Skewer",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-economy-koobideh-with-rice-one-skewer.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/1521a54b-4125-4cc5-80c8-52b922acca47",
+          "expected_image_fingerprint": "ba54c7f71a2c3abb"
+        },
+        "c31917cb-3794-4fca-890e-e06ee90a8a59": {
+          "item_name": "Economy Chicken Kebab with Rice — One Skewer",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-economy-chicken-kebab-with-rice-one-skewer.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/ede33914-f1b5-4c4b-90a1-4e74ff199d02",
+          "expected_image_fingerprint": "0a7030c259c1b7e6"
+        },
+        "408ededa-09e5-43a5-87cc-4c853f6a08a4": {
+          "item_name": "Economy Gheimeh with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-economy-gheimeh-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/38d6fde3-0898-4d9e-a542-ab2ecaa0dd0d",
+          "expected_image_fingerprint": "ba41c990d8fffd24"
+        },
+        "d74203a4-7a60-4eb9-aa99-734131635e0c": {
+          "item_name": "Economy Ghormeh Sabzi with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-economy-ghormeh-sabzi-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/ca859f45-3243-4030-9081-44c9933a7795",
+          "expected_image_fingerprint": "275f597f85e62b4b"
+        },
+        "d09a981e-6479-45d0-8562-40ceb2208fb6": {
+          "item_name": "Special Burger — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-special-burger-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/5ef95f16-c7e3-44cd-b304-8ab7d298de76",
+          "expected_image_fingerprint": "f851d72f14b5044b"
+        },
+        "a2819752-775f-47a6-9fed-992134c63e7d": {
+          "item_name": "Special Burger — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-special-burger-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/2f4cd0b2-0c13-48b8-8a8a-92e442731d2c",
+          "expected_image_fingerprint": "beffbdc59aaca981"
+        },
+        "21fd0279-57a1-48c6-8f74-d6072e23cada": {
+          "item_name": "Chicken Pasta — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-chicken-pasta-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/23e8adb4-e671-4830-8c57-bba8736e3b7e",
+          "expected_image_fingerprint": "353df346c9beb982"
+        },
+        "42f032e4-3d82-45dd-88a0-f3807b244740": {
+          "item_name": "Chicken Pasta — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-chicken-pasta-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/4f68ffd1-5c3c-4d7f-ad7f-87c49e738b9e",
+          "expected_image_fingerprint": "23af73836b995fc7"
+        },
+        "9ebd8970-355d-4b9b-b872-31e9b96ba63b": {
+          "item_name": "Meat Pasta — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-meat-pasta-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/3237d0e8-c9d7-4f41-9610-c4a1e7f3e4f4",
+          "expected_image_fingerprint": "89eaceae3d0d35ea"
+        },
+        "e7027e60-ac7c-4ea6-b318-39e570d24866": {
+          "item_name": "Meat Pasta — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/shabha-meat-pasta-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/9aaa71ee-8ae3-4e45-a5f3-7a372b483146",
+          "expected_image_fingerprint": "9d6f56fd764c38f1"
+        }
+      }
     },
     "shah-restaurant-herat": {
       "name": "Shah Restaurant Herat",
