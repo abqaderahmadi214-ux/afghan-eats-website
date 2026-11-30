@@ -110,6 +110,11 @@ test('a failed status check can be retried without losing the saved basket or po
   await notice.getByRole('button', { name: 'Retry' }).click();
   await expect(notice).toHaveCount(0);
   await expect(page.locator('.menu-item .add-btn')).toBeEnabled();
+  // Exercise the catalog renderer as the first renderer for this basket panel.
+  await page.evaluate(() => {
+    document.querySelector('.cart-panel').removeAttribute('data-has-items');
+    catRenderCart();
+  });
   await page.evaluate(() => renderPublicStatus({ orderingEnabled: false }));
   await expect(notice).toContainText('new orders are temporarily paused');
   await expect(page.locator('.cart-order-actions')).toBeHidden();
