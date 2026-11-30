@@ -83,7 +83,8 @@
         "description": "A cold drink made with coffee, milk and ice cream.",
         "price": 90,
         "image_url": "https://mizbanapp.com/images/dish/Coffee-Glass-Dessert-medx5qb3ys7bh9-1-small.webp",
-        "sort_order": 1
+        "sort_order": 1,
+        "name_dari": "دسر گیلاسی قهوه"
       },
       {
         "id": "fifty-pineapple-glass-dessert",
@@ -92,7 +93,8 @@
         "description": "A cold, refreshing pineapple drink.",
         "price": 90,
         "image_url": "https://mizbanapp.com/images/dish/Pineapple-Glass-Dessert-medxp5rytikj7m-1-small.webp",
-        "sort_order": 2
+        "sort_order": 2,
+        "name_dari": "دسر گیلاسی آناناس"
       },
       {
         "id": "fifty-chocolate-glass-dessert",
@@ -101,7 +103,8 @@
         "description": "A cold, creamy chocolate drink.",
         "price": 90,
         "image_url": "https://mizbanapp.com/images/dish/Chocolate-Glass-Dessert-medxrgdx1mlpmj-1-small.webp",
-        "sort_order": 3
+        "sort_order": 3,
+        "name_dari": "دسر گیلاسی چاکلیت"
       },
       {
         "id": "fifty-banana-glass-dessert",
@@ -110,7 +113,8 @@
         "description": "A cold, creamy banana drink.",
         "price": 90,
         "image_url": "https://mizbanapp.com/images/dish/Banana-Glass-Dessert-medxud8bdwap1j-1-small.webp",
-        "sort_order": 4
+        "sort_order": 4,
+        "name_dari": "دسر گیلاسی کیله"
       },
       {
         "id": "fifty-mango-glass-dessert",
@@ -119,7 +123,8 @@
         "description": "A cold, sweet mango drink.",
         "price": 90,
         "image_url": "https://mizbanapp.com/images/dish/Mango-Glass-Dessert-medxx34b625wjq-1-small.webp",
-        "sort_order": 5
+        "sort_order": 5,
+        "name_dari": "دسر گیلاسی انبه"
       },
       {
         "id": "fifty-orange-glass-dessert",
@@ -127,7 +132,8 @@
         "name": "Orange Glass Dessert",
         "description": "Fresh orange juice, cold and naturally refreshing.",
         "price": 90,
-        "sort_order": 6
+        "sort_order": 6,
+        "name_dari": "دسر گیلاسی مالته"
       },
       {
         "id": "fifty-chefs-special-pizza",
@@ -135,7 +141,8 @@
         "name": "Chef’s Special Pizza",
         "description": "Chicken breast, minced meat, cheese, bell pepper, tomato and olive.",
         "price": 200,
-        "sort_order": 1
+        "sort_order": 1,
+        "name_dari": "پیتزای مخصوص سرآشپز"
       },
       {
         "id": "fifty-special-pizza",
@@ -143,7 +150,8 @@
         "name": "Special Pizza",
         "description": "Chicken breast and sausage, cheese, bell pepper, tomato and olive.",
         "price": 180,
-        "sort_order": 2
+        "sort_order": 2,
+        "name_dari": "پیتزای مخصوص"
       },
       {
         "id": "fifty-chicken-pizza",
@@ -151,7 +159,8 @@
         "name": "Chicken Pizza",
         "description": "Chicken breast, cheese, bell pepper, tomato and olive.",
         "price": 180,
-        "sort_order": 3
+        "sort_order": 3,
+        "name_dari": "پیتزای مرغ"
       },
       {
         "id": "fifty-meat-pizza",
@@ -159,7 +168,8 @@
         "name": "Meat Pizza",
         "description": "Beef, cheese, bell pepper, tomato and olive.",
         "price": 200,
-        "sort_order": 4
+        "sort_order": 4,
+        "name_dari": "پیتزای گوشت"
       },
       {
         "id": "fifty-tuna-pizza",
@@ -167,7 +177,8 @@
         "name": "Tuna Pizza",
         "description": "Tuna, cheese, bell pepper, tomato and olive.",
         "price": 180,
-        "sort_order": 5
+        "sort_order": 5,
+        "name_dari": "پیتزای ماهی تُن"
       },
       {
         "id": "fifty-vegetable-pizza",
@@ -175,7 +186,8 @@
         "name": "Vegetable Pizza",
         "description": "Vegetables, cheese, bell pepper, tomato and olive.",
         "price": 150,
-        "sort_order": 6
+        "sort_order": 6,
+        "name_dari": "پیتزای سبزیجات"
       },
       {
         "id": "fifty-hawaiian-pizza",
@@ -183,7 +195,8 @@
         "name": "Hawaiian Pizza",
         "description": "Chicken breast, pineapple, cheese, bell pepper, tomato and olive.",
         "price": 200,
-        "sort_order": 7
+        "sort_order": 7,
+        "name_dari": "پیتزای هاوایی"
       },
       {
         "id": "fifty-four-seasons-pizza",
@@ -191,7 +204,8 @@
         "name": "Four Seasons Pizza",
         "description": "Chicken breast, beef, vegetables and sausage.",
         "price": 200,
-        "sort_order": 8
+        "sort_order": 8,
+        "name_dari": "پیتزای چهار فصل"
       },
       {
         "id": "fifty-pepperoni-pizza",
@@ -199,7 +213,8 @@
         "name": "Pepperoni Pizza",
         "description": "Special sauce, pepperoni and cheese.",
         "price": 150,
-        "sort_order": 9
+        "sort_order": 9,
+        "name_dari": "پیتزای پپرونی"
       },
       {
         "id": "fifty-baalbaki-pizza",
@@ -207,7 +222,8 @@
         "name": "Baalbaki Pizza",
         "description": "Chicken shawarma, bell pepper, cheese and sesame.",
         "price": 250,
-        "sort_order": 10
+        "sort_order": 10,
+        "name_dari": "پیتزای بعلبکی"
       },
       {
         "id": "fifty-alfredo-pizza",
@@ -215,7 +231,8 @@
         "name": "Alfredo Pizza",
         "description": "Chicken fillet, basil, Alfredo sauce and parmesan cheese.",
         "price": 200,
-        "sort_order": 11
+        "sort_order": 11,
+        "name_dari": "پیتزای آلفردو"
       },
       {
         "id": "fifty-chicken-roll-pizza",
@@ -223,7 +240,8 @@
         "name": "Chicken Roll Pizza",
         "description": "Chicken breast, cheese, egg yolk and sesame.",
         "price": 200,
-        "sort_order": 12
+        "sort_order": 12,
+        "name_dari": "پیتزای رول مرغ"
       },
       {
         "id": "fifty-margherita-pizza",
@@ -231,7 +249,8 @@
         "name": "Margherita Pizza",
         "description": "Special sauce, tomato and cheese.",
         "price": 150,
-        "sort_order": 13
+        "sort_order": 13,
+        "name_dari": "پیتزای مارگاریتا"
       },
       {
         "id": "fifty-supreme-pizza",
@@ -239,7 +258,8 @@
         "name": "Supreme Pizza",
         "description": "Minced meat, roast beef, chicken breast and bell pepper.",
         "price": 200,
-        "sort_order": 14
+        "sort_order": 14,
+        "name_dari": "پیتزای سوپریم"
       },
       {
         "id": "fifty-royal-sandwich",
@@ -247,7 +267,8 @@
         "name": "Royal Sandwich",
         "description": "Round bread, handmade meat burger, special sauce, lettuce, pickles and tomato.",
         "price": 150,
-        "sort_order": 1
+        "sort_order": 1,
+        "name_dari": "ساندویچ رویال"
       },
       {
         "id": "fifty-mixed-sandwich",
@@ -255,7 +276,8 @@
         "name": "Mixed Sandwich",
         "description": "Burger, chicken breast, sausage, pickles, lettuce and tomato.",
         "price": 70,
-        "sort_order": 2
+        "sort_order": 2,
+        "name_dari": "ساندویچ مخلوط"
       },
       {
         "id": "fifty-hot-dog-sandwich",
@@ -263,7 +285,8 @@
         "name": "Hot Dog Sandwich",
         "description": "Hot dog sausage, special sauce, lettuce, tomato and pickles.",
         "price": 70,
-        "sort_order": 3
+        "sort_order": 3,
+        "name_dari": "ساندویچ هات‌داگ"
       },
       {
         "id": "fifty-popcorn-chicken-sandwich",
@@ -271,7 +294,8 @@
         "name": "Popcorn Chicken Sandwich",
         "description": "Chicken breast, ketchup, saffron, pickles, lettuce and tomato.",
         "price": 80,
-        "sort_order": 4
+        "sort_order": 4,
+        "name_dari": "ساندویچ پاپ‌کورن مرغ"
       },
       {
         "id": "fifty-yang-sandwich",
@@ -279,7 +303,8 @@
         "name": "Yang Sandwich",
         "description": "Burger, sausage, cheese, tomato and lettuce.",
         "price": 80,
-        "sort_order": 5
+        "sort_order": 5,
+        "name_dari": "ساندویچ یانگ"
       },
       {
         "id": "fifty-cheesy-chicken-sandwich",
@@ -287,7 +312,8 @@
         "name": "Cheesy Chicken Sandwich",
         "description": "Chicken breast, cheese, tomato, lettuce and pickles.",
         "price": 100,
-        "sort_order": 6
+        "sort_order": 6,
+        "name_dari": "ساندویچ مرغ و پنیر"
       },
       {
         "id": "fifty-special-chicken-sandwich",
@@ -295,7 +321,8 @@
         "name": "Special Chicken Sandwich",
         "description": "Chicken breast, special sauce, tomato, lettuce and pickles.",
         "price": 80,
-        "sort_order": 7
+        "sort_order": 7,
+        "name_dari": "ساندویچ مخصوص مرغ"
       },
       {
         "id": "fifty-bs-burger",
@@ -303,7 +330,8 @@
         "name": "BS Burger",
         "description": "Beef, cheese, ketchup, tomato and pickles.",
         "price": 80,
-        "sort_order": 8
+        "sort_order": 8,
+        "name_dari": "برگر بی‌اس"
       },
       {
         "id": "fifty-cs-burger",
@@ -311,7 +339,8 @@
         "name": "CS Burger",
         "description": "Chicken breast, cheese, ketchup, tomato and pickles.",
         "price": 80,
-        "sort_order": 9
+        "sort_order": 9,
+        "name_dari": "برگر سی‌اس"
       },
       {
         "id": "fifty-double-burger-sandwich",
@@ -319,7 +348,8 @@
         "name": "Double Burger Sandwich",
         "description": "Double burger, cheese, mushrooms, pepper, ketchup, lettuce, pickles and tomato.",
         "price": 100,
-        "sort_order": 10
+        "sort_order": 10,
+        "name_dari": "ساندویچ دبل برگر"
       },
       {
         "id": "fifty-beef-shawarma",
@@ -327,7 +357,8 @@
         "name": "Beef Shawarma",
         "description": "Beef, marinated mix, tomato, lettuce and pickles.",
         "price": 100,
-        "sort_order": 11
+        "sort_order": 11,
+        "name_dari": "شاورمای گوشت گاو"
       },
       {
         "id": "fifty-chicken-shawarma",
@@ -335,7 +366,8 @@
         "name": "Chicken Shawarma",
         "description": "Chicken breast, marinated mix, tomato, lettuce and pickles.",
         "price": 100,
-        "sort_order": 12
+        "sort_order": 12,
+        "name_dari": "شاورمای مرغ"
       },
       {
         "id": "fifty-roast-beef-sandwich",
@@ -343,7 +375,8 @@
         "name": "Roast Beef Sandwich",
         "description": "Roast beef, mushroom sauce, tomato, lettuce and pickles.",
         "price": 100,
-        "sort_order": 13
+        "sort_order": 13,
+        "name_dari": "ساندویچ روست‌بیف"
       },
       {
         "id": "fifty-chicken-mushroom-sandwich",
@@ -351,7 +384,8 @@
         "name": "Chicken Mushroom Sandwich",
         "description": "Chicken breast, mushroom sauce, tomato, lettuce and pickles.",
         "price": 100,
-        "sort_order": 14
+        "sort_order": 14,
+        "name_dari": "ساندویچ مرغ و قارچ"
       },
       {
         "id": "fifty-fifty-sandwich",
@@ -359,7 +393,8 @@
         "name": "Fifty Sandwich",
         "description": "Chicken fillet, Fifty special sauce, tomato, lettuce and pickles.",
         "price": 100,
-        "sort_order": 15
+        "sort_order": 15,
+        "name_dari": "ساندویچ فیفتی"
       }
     ]
   },
