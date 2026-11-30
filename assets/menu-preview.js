@@ -275,6 +275,11 @@
           notice.textContent = lang === 'fa'
             ? 'پیش‌نمایش منو · فقط برای مرور. تحویل و ثبت سفارش آنلاین در دسترس نیست.'
             : 'Menu preview · browse only. Delivery and online ordering are unavailable.';
+          if (detail.querySelector('.shabha-image-brand')) {
+            notice.textContent += lang === 'fa'
+              ? ' تصاویر این منو با هوش مصنوعی ساخته شده‌اند.'
+              : ' This menu uses AI-generated dish images.';
+          }
           detail.prepend(notice);
         }
       }

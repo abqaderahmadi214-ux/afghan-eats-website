@@ -245,8 +245,13 @@
   function decorateMarkup(markup, item) {
     const presentation = item?._menuImagePresentation;
     if (!presentation) return markup;
+    const branded = presentation.kind === 'illustration'
+      && presentation.src.startsWith(ASSET_PREFIX + 'shabha-');
+    const badge = branded
+      ? '<span class="shabha-image-brand" data-menu-image-label aria-hidden="true"></span>'
+      : imageLabelMarkup(presentation);
     return markup.replace('<img ', '<img data-menu-image-src="true" ')
-      .replace('</div><div class="menu-item-copy">', `${imageLabelMarkup(presentation)}</div><div class="menu-item-copy">`);
+      .replace('</div><div class="menu-item-copy">', `${badge}</div><div class="menu-item-copy">`);
   }
 
   function itemForImageRender(item) {
