@@ -251,7 +251,7 @@
   function decorateMarkup(markup, item) {
     const presentation = item?._menuImagePresentation;
     if (!presentation || presentation.pendingReview) return markup;
-    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'parmis-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
+    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const image = markup.replace('<img ', branded ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
     if (branded && presentation.kind === 'illustration') return image;
     return image

@@ -5669,6 +5669,296 @@
           "expected_image_path": ""
         }
       }
+    },
+    "50-50-restaurant": {
+      "name": "50-50 Restaurant",
+      "items": {
+        "fifty-coffee-glass-dessert": {
+          "item_name": "Coffee Glass Dessert",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-coffee-glass-dessert-studio.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Coffee-Glass-Dessert-medx5qb3ys7bh9-1-small.webp",
+          "expected_image_fingerprint": "b0c1f1b2a53c21be"
+        },
+        "fifty-pineapple-glass-dessert": {
+          "item_name": "Pineapple Glass Dessert",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-pineapple-glass-dessert-studio.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Pineapple-Glass-Dessert-medxp5rytikj7m-1-small.webp",
+          "expected_image_fingerprint": "94aef9d52e777cb9"
+        },
+        "fifty-chocolate-glass-dessert": {
+          "item_name": "Chocolate Glass Dessert",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-chocolate-glass-dessert-studio.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Chocolate-Glass-Dessert-medxrgdx1mlpmj-1-small.webp",
+          "expected_image_fingerprint": "798449db5f5e9397"
+        },
+        "fifty-banana-glass-dessert": {
+          "item_name": "Banana Glass Dessert",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-banana-glass-dessert-studio.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Banana-Glass-Dessert-medxud8bdwap1j-1-small.webp",
+          "expected_image_fingerprint": "d860f902cf17e9fe"
+        },
+        "fifty-mango-glass-dessert": {
+          "item_name": "Mango Glass Dessert",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-mango-glass-dessert-studio.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Mango-Glass-Dessert-medxx34b625wjq-1-small.webp",
+          "expected_image_fingerprint": "bac4eaffff395b0b"
+        },
+        "fifty-orange-glass-dessert": {
+          "item_name": "Orange Glass Dessert",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-orange-glass-dessert-studio.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-chefs-special-pizza": {
+          "item_name": "Chef’s Special Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-chefs-special-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-special-pizza": {
+          "item_name": "Special Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-special-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-chicken-pizza": {
+          "item_name": "Chicken Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-chicken-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-meat-pizza": {
+          "item_name": "Meat Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-meat-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-tuna-pizza": {
+          "item_name": "Tuna Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-tuna-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-vegetable-pizza": {
+          "item_name": "Vegetable Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-vegetable-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-hawaiian-pizza": {
+          "item_name": "Hawaiian Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-hawaiian-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-four-seasons-pizza": {
+          "item_name": "Four Seasons Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-four-seasons-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-pepperoni-pizza": {
+          "item_name": "Pepperoni Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-pepperoni-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-baalbaki-pizza": {
+          "item_name": "Baalbaki Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-baalbaki-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-alfredo-pizza": {
+          "item_name": "Alfredo Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-alfredo-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-chicken-roll-pizza": {
+          "item_name": "Chicken Roll Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-chicken-roll-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-margherita-pizza": {
+          "item_name": "Margherita Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-margherita-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-supreme-pizza": {
+          "item_name": "Supreme Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-supreme-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-royal-sandwich": {
+          "item_name": "Royal Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-royal-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-mixed-sandwich": {
+          "item_name": "Mixed Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-mixed-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-hot-dog-sandwich": {
+          "item_name": "Hot Dog Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-hot-dog-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-popcorn-chicken-sandwich": {
+          "item_name": "Popcorn Chicken Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-popcorn-chicken-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-yang-sandwich": {
+          "item_name": "Yang Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-yang-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-cheesy-chicken-sandwich": {
+          "item_name": "Cheesy Chicken Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-cheesy-chicken-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-special-chicken-sandwich": {
+          "item_name": "Special Chicken Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-special-chicken-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-bs-burger": {
+          "item_name": "BS Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-bs-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-cs-burger": {
+          "item_name": "CS Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-cs-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-double-burger-sandwich": {
+          "item_name": "Double Burger Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-double-burger-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-beef-shawarma": {
+          "item_name": "Beef Shawarma",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-beef-shawarma.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-chicken-shawarma": {
+          "item_name": "Chicken Shawarma",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-chicken-shawarma.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-roast-beef-sandwich": {
+          "item_name": "Roast Beef Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-roast-beef-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-chicken-mushroom-sandwich": {
+          "item_name": "Chicken Mushroom Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-chicken-mushroom-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "fifty-fifty-sandwich": {
+          "item_name": "Fifty Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fifty-fifty-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        }
+      }
     }
   }
 }
