@@ -275,13 +275,23 @@
           notice.textContent = lang === 'fa'
             ? 'پیش‌نمایش منو · فقط برای مرور. تحویل و ثبت سفارش آنلاین در دسترس نیست.'
             : 'Menu preview · browse only. Delivery and online ordering are unavailable.';
-          if (detail.querySelector('[data-shabha-cutout]')) {
+          if (detail.querySelector('[data-branded-cutout]')) {
             notice.textContent += lang === 'fa'
               ? ' تصاویر این منو با هوش مصنوعی ساخته شده‌اند.'
               : ' This menu uses AI-generated dish images.';
           }
           detail.prepend(notice);
         }
+      }
+      const menuContent = document.querySelector('#menuContent');
+      if (!window.currentRestaurant?._browse_menu_preview && menuContent?.querySelector('[data-branded-cutout]') && !menuContent.querySelector('.menu-image-note')) {
+        const note = document.createElement('p');
+        note.className = 'menu-image-note';
+        note.textContent = lang === 'fa'
+          ? 'تصاویر این منو با هوش مصنوعی ساخته شده‌اند.'
+          : 'This menu uses AI-generated dish images.';
+        const menu = menuContent.querySelector('.directory-menu-browser') || menuContent;
+        menu.prepend(note);
       }
       return result;
     } finally {
