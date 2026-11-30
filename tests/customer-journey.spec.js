@@ -893,6 +893,25 @@ test('restaurant discovery shows only quoted delivery facts and keeps public men
   await expect(page.locator('.add-btn:not([disabled])')).toHaveCount(0);
 });
 
+test('desktop restaurant results start beside the filters in English and Dari', async ({page}) => {
+  await clearPublicRestaurantFallbacks(page);
+  await mockApi(page, {restaurants: [restaurant]});
+  await page.setViewportSize({width: 1440, height: 1000});
+  for (const language of ['en', 'fa']) {
+    await page.goto('/restaurants');
+    await page.evaluate(value => localStorage.setItem('ae_lang', value), language);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    const rail = page.locator('#restaurantFilterRail');
+    const content = page.locator('.restaurant-discovery-content');
+    await expect(rail).toBeVisible();
+    await expect(content.locator('.restaurant-card').first()).toBeVisible();
+    const [filters, results] = await Promise.all([rail.boundingBox(), content.boundingBox()]);
+    expect(Math.abs(filters.y - results.y)).toBeLessThanOrEqual(2);
+    expect(filters.x + filters.width).toBeLessThanOrEqual(results.x + 1);
+  }
+});
+
 test('mobile filters stage before applying and manual address quotes preserve the filtered public list', async ({page})=>{
   const noRatings={...restaurant,rating:null,total_reviews:0};
   await clearPublicRestaurantFallbacks(page);

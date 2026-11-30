@@ -614,6 +614,12 @@ html[dir="rtl"] .ae-department-heading { text-align: start; }
 .ae-mobile-filter-mount .restaurant-filter-note { margin-bottom: 0; }
 .restaurant-filter-rail-placeholder { display: none; }
 
+/* The RTL rail precedes the results in the DOM but occupies the second grid column. */
+@media (min-width: 1101px) {
+  .restaurant-layout-review > .restaurant-filter-rail,
+  .restaurant-layout-review > .restaurant-discovery-content { grid-row: 1; }
+}
+
 html[dir="rtl"] .restaurant-layout-review { grid-template-columns: minmax(0,1fr) minmax(238px,270px); }
 html[dir="rtl"] .restaurant-filter-rail { grid-column: 2; }
 html[dir="rtl"] .restaurant-discovery-content { grid-column: 1; }
