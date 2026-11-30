@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261130-parmis';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261130-fifty';
   const FETCH_TIMEOUT_MS = 3500;
   const ASSET_PREFIX = '/assets/menu-item-images/';
   const ILLUSTRATION_LABEL = 'AI-generated illustration; not an actual restaurant photo';
@@ -245,7 +245,7 @@
   function decorateMarkup(markup, item) {
     const presentation = item?._menuImagePresentation;
     if (!presentation) return markup;
-    const branded = ['shabha-', 'mawlana-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
+    const branded = ['shabha-', 'mawlana-', 'fifty-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const parmisCutout = presentation.kind === 'illustration' && presentation.src.startsWith(ASSET_PREFIX + 'parmis-');
     const image = markup.replace('<img ', branded || parmisCutout ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
     if (branded && presentation.kind === 'illustration') return image;

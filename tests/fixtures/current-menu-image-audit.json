@@ -4212,6 +4212,222 @@
           "presentation_kind": "illustration"
         }
       ]
+    },
+    {
+      "id": "50-50-restaurant",
+      "name": "50-50 Restaurant",
+      "items": [
+        {
+          "id": "fifty-coffee-glass-dessert",
+          "name": "Coffee Glass Dessert",
+          "image_state": "branded-source-photo",
+          "presentation_kind": "original"
+        },
+        {
+          "id": "fifty-pineapple-glass-dessert",
+          "name": "Pineapple Glass Dessert",
+          "image_state": "branded-source-photo",
+          "presentation_kind": "original"
+        },
+        {
+          "id": "fifty-chocolate-glass-dessert",
+          "name": "Chocolate Glass Dessert",
+          "image_state": "branded-source-photo",
+          "presentation_kind": "original"
+        },
+        {
+          "id": "fifty-banana-glass-dessert",
+          "name": "Banana Glass Dessert",
+          "image_state": "branded-source-photo",
+          "presentation_kind": "original"
+        },
+        {
+          "id": "fifty-mango-glass-dessert",
+          "name": "Mango Glass Dessert",
+          "image_state": "branded-source-photo",
+          "presentation_kind": "original"
+        },
+        {
+          "id": "fifty-orange-glass-dessert",
+          "name": "Orange Glass Dessert",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-chefs-special-pizza",
+          "name": "Chef’s Special Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-special-pizza",
+          "name": "Special Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-chicken-pizza",
+          "name": "Chicken Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-meat-pizza",
+          "name": "Meat Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-tuna-pizza",
+          "name": "Tuna Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-vegetable-pizza",
+          "name": "Vegetable Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-hawaiian-pizza",
+          "name": "Hawaiian Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-four-seasons-pizza",
+          "name": "Four Seasons Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-pepperoni-pizza",
+          "name": "Pepperoni Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-baalbaki-pizza",
+          "name": "Baalbaki Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-alfredo-pizza",
+          "name": "Alfredo Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-chicken-roll-pizza",
+          "name": "Chicken Roll Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-margherita-pizza",
+          "name": "Margherita Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-supreme-pizza",
+          "name": "Supreme Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-royal-sandwich",
+          "name": "Royal Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-mixed-sandwich",
+          "name": "Mixed Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-hot-dog-sandwich",
+          "name": "Hot Dog Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-popcorn-chicken-sandwich",
+          "name": "Popcorn Chicken Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-yang-sandwich",
+          "name": "Yang Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-cheesy-chicken-sandwich",
+          "name": "Cheesy Chicken Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-special-chicken-sandwich",
+          "name": "Special Chicken Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-bs-burger",
+          "name": "BS Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-cs-burger",
+          "name": "CS Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-double-burger-sandwich",
+          "name": "Double Burger Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-beef-shawarma",
+          "name": "Beef Shawarma",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-chicken-shawarma",
+          "name": "Chicken Shawarma",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-roast-beef-sandwich",
+          "name": "Roast Beef Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-chicken-mushroom-sandwich",
+          "name": "Chicken Mushroom Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fifty-fifty-sandwich",
+          "name": "Fifty Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        }
+      ]
     }
   ]
 }
