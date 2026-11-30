@@ -22,3 +22,15 @@
 .restaurant-page .premium-menu-card .menu-item-media img[data-branded-cutout] {
   background: transparent;
 }
+
+@media (max-width: 620px) {
+  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/parmis-"]) {
+    width: 100% !important;
+    height: 150px !important;
+  }
+  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/parmis-"] {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
