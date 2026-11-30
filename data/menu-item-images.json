@@ -3830,7 +3830,7 @@
         "878400ef-625c-450a-99f4-5094e59c8f13": {
           "item_name": "Royal Burger (Simple)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-royal-burger-simple.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3838,7 +3838,7 @@
         "3ee2cf53-526c-451c-926d-1dedd57c490e": {
           "item_name": "Koobideh Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/koobideh-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-koobideh-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3846,7 +3846,7 @@
         "7ccf0a03-3082-4809-85b6-685dae0b9daa": {
           "item_name": "Chicken Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-chicken-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3854,7 +3854,7 @@
         "cbd44dbd-c5f7-4afe-983a-e63f065bcb9f": {
           "item_name": "Turkish Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-turkish-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3862,7 +3862,7 @@
         "597e0a40-e23c-471e-952f-f20d3a3de192": {
           "item_name": "Chelo Meat",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-meat.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3870,7 +3870,7 @@
         "2aec439c-be28-41fa-b2d6-99d9f6806f57": {
           "item_name": "Meat Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-meat-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3878,7 +3878,7 @@
         "c99de2af-c605-41d4-8941-23bb1aee85b2": {
           "item_name": "Chicken Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-chicken-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3886,7 +3886,7 @@
         "2cc98239-9865-4af1-a28d-9fdf0eceb506": {
           "item_name": "Special Gardan",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-stew.webp",
+          "src": "/assets/menu-item-images/parmis-special-gardan.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3894,7 +3894,7 @@
         "ba4c7fb2-04b9-494a-bef2-b23ed5f46665": {
           "item_name": "Parmis Special Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-parmis-special-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3902,7 +3902,7 @@
         "f314e101-9886-4e64-a0e3-540a6de5208d": {
           "item_name": "Turkish Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-turkish-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3910,7 +3910,7 @@
         "0ca662a1-0ded-4581-bf6d-77caf5d13f38": {
           "item_name": "Special Mahicha",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/lamb-shank.webp",
+          "src": "/assets/menu-item-images/parmis-special-mahicha.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3918,7 +3918,7 @@
         "caa599ff-1e06-442a-ac12-e24af29849c4": {
           "item_name": "Turkish Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-turkish-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3926,7 +3926,7 @@
         "3da4aaa3-e145-4923-85ec-82e6bf288a85": {
           "item_name": "Poshti Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-poshti-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3934,7 +3934,7 @@
         "cb157148-bcb5-45e4-934c-00e450e25ae4": {
           "item_name": "Toronto Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-toronto-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3942,7 +3942,7 @@
         "a240bcc2-fc78-4a5e-a7ad-d6b75eb0d51f": {
           "item_name": "Sabzi Pulao with Mahicha",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/parmis-sabzi-pulao-with-mahicha.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3950,7 +3950,7 @@
         "99ff263c-9876-47b6-b9b9-16aae80eabc4": {
           "item_name": "Tikka Meat",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-stew.webp",
+          "src": "/assets/menu-item-images/parmis-tikka-meat.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3958,7 +3958,7 @@
         "ac6ec2d3-a7bf-4062-95a5-f7f602a1cce3": {
           "item_name": "Toronto Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-toronto-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3966,7 +3966,7 @@
         "111dfdbc-22a3-4052-a87d-e0d56d28d05b": {
           "item_name": "Toronto Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-toronto-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3974,7 +3974,7 @@
         "78ad8d10-ddb9-4438-bc8e-3258a2867ff5": {
           "item_name": "Landi Meat",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-stew.webp",
+          "src": "/assets/menu-item-images/parmis-landi-meat.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3982,7 +3982,7 @@
         "ea5743ed-25e0-406b-8865-01bd4acdd2db": {
           "item_name": "Meat Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-meat-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3990,7 +3990,7 @@
         "183a3342-e43f-4e49-9800-b2586fe43f8f": {
           "item_name": "Meat Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-meat-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3998,7 +3998,7 @@
         "fb09a961-8917-4eab-b7ae-6f1dd3474de3": {
           "item_name": "Chelo Chicken Roll",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-chicken-roll.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4006,7 +4006,7 @@
         "530b6368-552d-4688-9864-82009cccaebe": {
           "item_name": "Chicken Roll",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-leg.webp",
+          "src": "/assets/menu-item-images/parmis-chicken-roll.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4014,7 +4014,7 @@
         "a6513727-5f93-4125-a187-ed53465cc169": {
           "item_name": "Chicken Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-chicken-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4022,7 +4022,7 @@
         "ca03d149-7057-448b-ae80-83349f9aeae2": {
           "item_name": "Chelo Loqma Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-loqma-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4030,7 +4030,7 @@
         "eff982e2-b41c-46c3-8ea3-a506084bd4b8": {
           "item_name": "Loqma Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-loqma-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4038,7 +4038,7 @@
         "e32768b0-03b1-40b4-a4c6-84b9a3f03c92": {
           "item_name": "Zereshki Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-zereshki-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4046,7 +4046,7 @@
         "80a694a6-6570-4c71-b490-6586408ade0d": {
           "item_name": "Four Seasons Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-four-seasons-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4054,7 +4054,7 @@
         "fe6a57d6-c207-4748-b9ab-f561bad2db07": {
           "item_name": "Four Seasons Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-four-seasons-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4062,7 +4062,7 @@
         "75ce7d7e-d54b-4f6e-a10a-a939beeadb95": {
           "item_name": "Chelo Pachin",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-pachin.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4070,7 +4070,7 @@
         "218c440f-0ec9-40c2-915b-ae64067a5c89": {
           "item_name": "Chicken Pachin",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-leg.webp",
+          "src": "/assets/menu-item-images/parmis-chicken-pachin.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4078,7 +4078,7 @@
         "dd405988-e1f6-4e47-be83-208545b003ce": {
           "item_name": "Four Seasons Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-four-seasons-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4086,7 +4086,7 @@
         "60a9d22b-282e-4333-b32f-b4eebe5b2cd4": {
           "item_name": "Tuna & Cheese Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-tuna-and-cheese-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4094,7 +4094,7 @@
         "8ca81e23-1c15-4c01-8e72-3a3b1a9dc6ba": {
           "item_name": "Chelo Yogurt Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-yogurt-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4102,7 +4102,7 @@
         "485b433d-d02b-47ca-ad78-bc6aa68c4522": {
           "item_name": "Yogurt Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-yogurt-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4110,7 +4110,7 @@
         "82218a11-a09a-477a-9168-58ffc1cc57c9": {
           "item_name": "Tuna & Cheese Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-tuna-and-cheese-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4118,7 +4118,7 @@
         "a61f5275-509c-47b7-a698-672e5c7f7373": {
           "item_name": "Tuna & Cheese Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-tuna-and-cheese-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4126,7 +4126,7 @@
         "a413e244-d6db-4d05-81f3-68ed17f03229": {
           "item_name": "Chicken & Mushroom Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-chicken-and-mushroom-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4134,7 +4134,7 @@
         "43223d03-56a5-491e-8fc6-b592c46eb1de": {
           "item_name": "Chelo Koobideh Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-koobideh-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4142,7 +4142,7 @@
         "ebdfa9f3-ac0d-460b-8d56-d5abaad71642": {
           "item_name": "Chicken & Mushroom Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-chicken-and-mushroom-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4150,7 +4150,7 @@
         "1661a87b-e465-4232-af73-01c625e4963a": {
           "item_name": "Chicken & Mushroom Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-chicken-and-mushroom-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4158,7 +4158,7 @@
         "a12e2eab-5abb-4361-a852-d87f202b90fa": {
           "item_name": "Meat & Mushroom Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-meat-and-mushroom-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4166,7 +4166,7 @@
         "3ebac4c6-aba1-4d26-9ee4-9ec3608732b2": {
           "item_name": "Chelo Special Koobideh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-special-koobideh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4174,7 +4174,7 @@
         "2fdd0952-2230-409c-b429-956dcd8608a3": {
           "item_name": "Special Koobideh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/koobideh-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-special-koobideh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4182,7 +4182,7 @@
         "2b5a3580-413f-4e58-abb5-3895d37bb685": {
           "item_name": "Meat & Mushroom Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-meat-and-mushroom-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4190,7 +4190,7 @@
         "7435513d-38a0-4ef8-90ff-182ad3195dd6": {
           "item_name": "Chelo Sour Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-sour-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4198,7 +4198,7 @@
         "990a089d-d52c-4b0b-9c56-499b6f3d56b2": {
           "item_name": "Meat & Mushroom Pizza (Big)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/parmis-meat-and-mushroom-pizza-big.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4206,7 +4206,7 @@
         "29292be2-3e7c-432c-936b-4f3da5129a12": {
           "item_name": "Sour Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-sour-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4214,7 +4214,7 @@
         "35043e7e-35fa-45c2-a46a-efd41934e44f": {
           "item_name": "Chelo Spiral Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-spiral-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4222,7 +4222,7 @@
         "e98a42b9-32c2-4864-bcf2-84258ee73ada": {
           "item_name": "Spiral Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-spiral-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4230,7 +4230,7 @@
         "778cdb35-c5ff-4b1a-b868-b1732edbe942": {
           "item_name": "Chelo Akbar Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/parmis-chelo-akbar-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4238,7 +4238,7 @@
         "bf6c9726-c138-42f3-888c-fdf9fb02d07c": {
           "item_name": "Akbar Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-akbar-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4246,7 +4246,7 @@
         "db45d8d5-2e53-4958-b097-aad5a1ef64c8": {
           "item_name": "Rosh Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/parmis-rosh-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4254,7 +4254,7 @@
         "a144e6c6-57f2-4a30-b1ef-09c65782ee78": {
           "item_name": "Special Kateh Gardan Meal",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/parmis-special-kateh-gardan-meal.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4262,7 +4262,7 @@
         "49e49dcf-ee8e-412b-915d-199418170752": {
           "item_name": "Special Kateh Mahicha Meal",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/parmis-special-kateh-mahicha-meal.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4270,7 +4270,7 @@
         "5438b18a-5335-4bce-8776-70a5598c83a1": {
           "item_name": "Kateh Koobideh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/parmis-kateh-koobideh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4278,7 +4278,7 @@
         "092c58bf-f17d-4aaf-bcb8-f94849be4cc1": {
           "item_name": "Special Kateh Koobideh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/parmis-special-kateh-koobideh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4286,7 +4286,7 @@
         "534bc959-ac08-416a-aa7d-e04977cff2c0": {
           "item_name": "Kateh Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/parmis-kateh-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4294,7 +4294,7 @@
         "212afd66-1f6a-45b4-aa89-3d305af10f83": {
           "item_name": "Kateh Yogurt Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/parmis-kateh-yogurt-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4302,7 +4302,7 @@
         "648fb666-c0c1-4a09-8a26-933d11a61a4c": {
           "item_name": "Kateh Sour Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/parmis-kateh-sour-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4310,7 +4310,7 @@
         "084b42b1-d554-4e51-ad75-e8abfc18d4ba": {
           "item_name": "Kateh Spiral Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/parmis-kateh-spiral-joojeh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4318,7 +4318,7 @@
         "ba21034d-b003-4c6f-832a-4c72a41e5819": {
           "item_name": "BS Tandoori Sandwich",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-bs-tandoori-sandwich.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4326,7 +4326,7 @@
         "f07f7980-2154-445d-956e-6e479ecae070": {
           "item_name": "Special Sandwich",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-special-sandwich.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4334,7 +4334,7 @@
         "58614a9b-a725-4f9b-b872-81d4fe240069": {
           "item_name": "Kark Sandwich",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-kark-sandwich.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4342,7 +4342,7 @@
         "69629b58-c86c-4de5-b60c-f831487c28e6": {
           "item_name": "Special Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-special-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4350,7 +4350,7 @@
         "e58b3251-fc9d-4b22-951c-e6f0f92b3e0e": {
           "item_name": "Double Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/double-burger.webp",
+          "src": "/assets/menu-item-images/parmis-double-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4358,7 +4358,7 @@
         "7d612a29-b76f-430d-aa68-a84d3b560515": {
           "item_name": "Zinger Burger (Simple)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/zinger-chicken-burger.webp",
+          "src": "/assets/menu-item-images/parmis-zinger-burger-simple.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4366,7 +4366,7 @@
         "159401a4-bf48-45c6-91db-a5d2fca0077d": {
           "item_name": "Zinger Burger (Special)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/zinger-chicken-burger.webp",
+          "src": "/assets/menu-item-images/parmis-zinger-burger-special.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4382,7 +4382,7 @@
         "36dd7652-151b-46b6-b42b-42d79d90e913": {
           "item_name": "Mushroom Burger (Simple)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-mushroom-burger-simple.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4390,7 +4390,7 @@
         "ab16d6d6-31d0-4edc-af89-3f0f36cb49ff": {
           "item_name": "Mushroom Burger (Special)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-mushroom-burger-special.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4398,7 +4398,7 @@
         "29791e57-d5a4-4c2f-8b8a-a494644c0a2a": {
           "item_name": "Alpino Burger (Simple)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-alpino-burger-simple.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4406,7 +4406,7 @@
         "470858c1-59a2-47bf-93c9-92c5b3f0c98d": {
           "item_name": "Alpino Burger (Special)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-alpino-burger-special.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4414,7 +4414,7 @@
         "dee566ba-4ee2-4599-8e39-288c3cbc7366": {
           "item_name": "Fried Fillet",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-fried-fillet.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4422,7 +4422,7 @@
         "a7b86790-9bed-4328-be6e-a0bcfe9da10a": {
           "item_name": "Popcorn",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-popcorn.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4430,7 +4430,7 @@
         "b9b7b0e6-c40a-4c9d-aa75-348328a7150b": {
           "item_name": "Fried Mushrooms",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-fried-mushrooms.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4438,7 +4438,7 @@
         "8702856e-2e6d-440a-8d19-b0bcb29e044a": {
           "item_name": "Fried Chips",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/parmis-fried-chips.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4454,7 +4454,7 @@
         "476e558a-505e-47f7-a3e2-aa574e6eb4b5": {
           "item_name": "Qabeli Meling",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/parmis-qabeli-meling.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4478,7 +4478,7 @@
         "33a7d568-18a0-4fff-bfb4-f432250181c7": {
           "item_name": "Kichiri with Landi Meat",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/parmis-kichiri-with-landi-meat.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4486,7 +4486,7 @@
         "4658e822-17fa-4ac5-914d-f5a56b0e606b": {
           "item_name": "Kichiri with Mahicha",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/parmis-kichiri-with-mahicha.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4494,7 +4494,7 @@
         "368faaf8-3624-4b81-859d-6672389f66c1": {
           "item_name": "Kichiri with Meat",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/parmis-kichiri-with-meat.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4502,7 +4502,7 @@
         "f78ee809-1415-45e6-b54b-633c93e6307b": {
           "item_name": "Special Salad",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/salad.webp",
+          "src": "/assets/menu-item-images/parmis-special-salad.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4510,7 +4510,7 @@
         "09f463f9-aac9-4bcb-9648-0d7d14f15133": {
           "item_name": "Caesar Salad",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/salad.webp",
+          "src": "/assets/menu-item-images/parmis-caesar-salad.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -4518,7 +4518,7 @@
         "d0101f97-1404-4169-96fb-67445a098078": {
           "item_name": "Seasonal Salad",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/salad.webp",
+          "src": "/assets/menu-item-images/parmis-seasonal-salad.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -5479,6 +5479,75 @@
     "f0c6fbb1-7e3c-4989-b745-feefa717cc2b": {
       "name": "Uranus Restaurant",
       "items": {}
+    },
+    "parmis-restaurant": {
+      "name": "Parmis Restaurant",
+      "items": {
+        "parmis-lamb-shank-rice": {
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/parmis-special-lamb-shank-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "item_name": "Special Lamb Shank with Rice"
+        },
+        "parmis-chicken-kebab": {
+          "item_name": "Chicken Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/parmis-chicken-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "parmis-koobideh": {
+          "item_name": "Koobideh Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/parmis-koobideh-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "parmis-qabeli-lamb": {
+          "item_name": "Qabeli with Lamb Shank",
+          "kind": "original",
+          "src": "/assets/menu-item-images/parmis-restaurant-qabeli-with-mahicha-00ba0a76.jpg",
+          "source_url": "https://www.facebook.com/Parmisresturant/posts/2980165855530358/",
+          "source_label": "Official Facebook post",
+          "expected_image_path": ""
+        },
+        "parmis-qabeli-simple": {
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/parmis-simple-qabeli.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "item_name": "Simple Qabeli"
+        },
+        "parmis-special-pizza": {
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/parmis-special-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "item_name": "Special Pizza"
+        },
+        "parmis-meat-pizza": {
+          "item_name": "Meat Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/parmis-meat-pizza-medium.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "parmis-royal-burger": {
+          "item_name": "Royal Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/parmis-royal-burger-simple.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        }
+      }
     }
   }
 }

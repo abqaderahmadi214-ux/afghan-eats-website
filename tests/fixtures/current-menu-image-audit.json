@@ -4158,6 +4158,60 @@
       "id": "f0c6fbb1-7e3c-4989-b745-feefa717cc2b",
       "name": "Uranus Restaurant",
       "items": []
+    },
+    {
+      "id": "parmis-restaurant",
+      "name": "Parmis Restaurant (bundled menu)",
+      "items": [
+        {
+          "id": "parmis-lamb-shank-rice",
+          "name": "Special Lamb Shank with Rice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "parmis-chicken-kebab",
+          "name": "Chicken Kebab",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "parmis-koobideh",
+          "name": "Koobideh Kebab",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "parmis-qabeli-lamb",
+          "name": "Qabeli with Lamb Shank",
+          "image_state": "missing",
+          "presentation_kind": "original"
+        },
+        {
+          "id": "parmis-qabeli-simple",
+          "name": "Simple Qabeli",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "parmis-special-pizza",
+          "name": "Special Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "parmis-meat-pizza",
+          "name": "Meat Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "parmis-royal-burger",
+          "name": "Royal Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        }
+      ]
     }
   ]
 }
