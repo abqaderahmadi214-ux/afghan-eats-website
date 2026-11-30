@@ -893,6 +893,25 @@ test('restaurant discovery shows only quoted delivery facts and keeps public men
   await expect(page.locator('.add-btn:not([disabled])')).toHaveCount(0);
 });
 
+test('desktop restaurant results start beside the filters in English and Dari', async ({page}) => {
+  await clearPublicRestaurantFallbacks(page);
+  await mockApi(page, {restaurants: [restaurant]});
+  await page.setViewportSize({width: 1440, height: 1000});
+  for (const language of ['en', 'fa']) {
+    await page.goto('/restaurants');
+    await page.evaluate(value => localStorage.setItem('ae_lang', value), language);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    const rail = page.locator('#restaurantFilterRail');
+    const content = page.locator('.restaurant-discovery-content');
+    await expect(rail).toBeVisible();
+    await expect(content.locator('.restaurant-card').first()).toBeVisible();
+    const [filters, results] = await Promise.all([rail.boundingBox(), content.boundingBox()]);
+    expect(Math.abs(filters.y - results.y)).toBeLessThanOrEqual(2);
+    expect(filters.x + filters.width).toBeLessThanOrEqual(results.x + 1);
+  }
+});
+
 test('mobile filters stage before applying and manual address quotes preserve the filtered public list', async ({page})=>{
   const noRatings={...restaurant,rating:null,total_reviews:0};
   await clearPublicRestaurantFallbacks(page);
@@ -947,15 +966,15 @@ test('homepage presents premium top-level departments while restaurant cuisines 
   await expect(departments.locator('[data-department]')).toHaveCount(7);
   await expect(departments.locator('[data-department="alcohol"]')).toHaveCount(0);
   const departmentKeys=await departments.locator('[data-department]').evaluateAll(nodes=>nodes.map(node=>node.dataset.department));
-  expect(departmentKeys).toEqual(['restaurants','groceries','health-beauty','convenience','pet-supplies','electronics','gifts']);
+  expect(departmentKeys).toEqual(['restaurants','groceries','health-beauty','convenience','gifts','electronics','pet-supplies']);
   await expect(page.locator('.ae-cuisine-section')).toHaveCount(0);
   await expect(page.locator('.dish-category-row')).toHaveCount(0);
   await expect(departments.locator('a')).toHaveCount(7);
   const restaurantsTile=departments.locator('[data-department="restaurants"]');
   await expect(restaurantsTile).toHaveAttribute('href','/restaurants');
-  await expect(restaurantsTile).toContainText('Browse restaurants');
-  const restaurantPhoto=departments.locator('img.emblem');
-  await expect(restaurantPhoto).toHaveAttribute('src','/assets/market-orbit/emblem.webp');
+  await expect(restaurantsTile).toContainText('Browse menus');
+  const restaurantPhoto=restaurantsTile.locator('img');
+  await expect(restaurantPhoto).toHaveAttribute('src','/assets/images/afghan-feast-small.webp');
   await restaurantPhoto.scrollIntoViewIfNeeded();
   await expect.poll(()=>restaurantPhoto.evaluate(image=>image.naturalWidth)).toBeGreaterThan(0);
   const futureDepartments=[
@@ -967,27 +986,26 @@ test('homepage presents premium top-level departments while restaurant cuisines 
     const tile=departments.locator(`[data-department="${key}"]`);
     await expect(tile).toHaveAttribute('href',`/${key}`);
     await expect(tile).toContainText(label);
-    await expect(tile.locator('..')).toContainText('Coming soon');
-    const photo=tile.locator('..').locator('img');
+    await expect(tile).toContainText('Coming soon');
+    const photo=tile.locator('img');
     await expect(photo).toHaveAttribute('src',`/assets/market-orbit/${key}.webp`);
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(()=>photo.evaluate(image=>image.naturalWidth)).toBeGreaterThan(0);
   }
   await page.setViewportSize({width:390,height:844});
   const mobileDepartmentLayout=await page.evaluate(()=>{
-    const row=document.querySelector('ae-market-orbit').shadowRoot.querySelector('ul');
+    const row=document.querySelector('.ae-department-row');
     return{viewport:window.innerWidth,pageWidth:document.documentElement.scrollWidth,rowClientWidth:row.clientWidth,rowScrollWidth:row.scrollWidth,snap:getComputedStyle(row).scrollSnapType};
   });
   expect(mobileDepartmentLayout.pageWidth).toBeLessThanOrEqual(mobileDepartmentLayout.viewport+1);
-  expect(mobileDepartmentLayout.rowScrollWidth).toBeGreaterThan(mobileDepartmentLayout.rowClientWidth);
-  expect(mobileDepartmentLayout.snap).toContain('x');
+  expect(mobileDepartmentLayout.rowScrollWidth).toBeLessThanOrEqual(mobileDepartmentLayout.rowClientWidth + 1);
   await page.evaluate(()=>localStorage.setItem('ae_lang','fa'));
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
   const departmentsFa=page.getByRole('navigation',{name:'بخش‌های فروشگاه'});
   await expect(departmentsFa).toBeVisible();
   await expect(departmentsFa.locator('[data-department="restaurants"]')).toContainText('رستورانت‌ها');
-  await expect(departmentsFa.locator('[data-department="restaurants"]')).toContainText('دیدن رستورانت‌ها');
+  await expect(departmentsFa.locator('[data-department="restaurants"]')).toContainText('دیدن منوها');
   const futureLabelsFa=[
     ['groceries','مواد خوراکی'],['health-beauty','صحت و زیبایی'],
     ['convenience','ضروریات روزانه'],['gifts','هدایا'],['electronics','لوازم الکترونیکی'],['pet-supplies','لوازم حیوانات خانگی']
@@ -996,10 +1014,10 @@ test('homepage presents premium top-level departments while restaurant cuisines 
     const tile=departmentsFa.locator(`[data-department="${key}"]`);
     await expect(tile).toHaveAttribute('href',`/${key}`);
     await expect(tile).toContainText(label);
-    await expect(tile.locator('..')).toContainText('به‌زودی');
+    await expect(tile).toContainText('به‌زودی');
   }
   await page.goto('/restaurants');
-  await expect(page.locator('ae-market-orbit')).toHaveCount(0);
+  await expect(page.locator('#departments')).toHaveCount(0);
   await expect(page.locator('#aeMarketplaceTabs [data-department]')).toHaveCount(0);
   await expect(page.locator('.dish-category-row')).toBeVisible();
   await expect(page.locator('.dish-category-chip[data-dish-category="kebab"]')).toContainText('کباب');

@@ -185,14 +185,14 @@ body.premium-home #homeRestaurants .restaurant-card-link {
   gap: clamp(12px,1.5vw,24px);
   align-items: center;
   padding-block: 16px;
-  padding-inline-end: 34px;
+  padding-inline-end: 48px;
 }
 body.premium-home #homeRestaurants .restaurant-image {
   width: 100%; height: clamp(76px,7vw,102px) !important;
   border-radius: 6px; overflow: hidden;
 }
 body.premium-home #homeRestaurants .restaurant-body { padding: 0 !important; min-width: 0; }
-body.premium-home #homeRestaurants .restaurant-card .fav { inset-block-start: 18px; inset-inline-end: 0; width: 34px; box-shadow: none; }
+body.premium-home #homeRestaurants .restaurant-card .fav { inset-block-start: 18px; inset-inline-end: 0; width: 44px; min-height: 44px; box-shadow: none; }
 body.premium-home #homeRestaurants .restaurant-image .status-pill { position: static; }
 body.premium-home #homeRestaurants .browse-card-meta:empty { display: none; }
 body.premium-home #homeRestaurants { column-gap: 34px; row-gap: 0; }
@@ -212,27 +212,39 @@ body.premium-home #homeRestaurants .restaurant-placeholder-mark {
   background: transparent; box-shadow: none; border: 0;
 }
 
-/* Decorative restaurant photography moves independently of the search interface. */
-body.premium-home .ae-hero { position: relative; isolation: isolate; overflow: hidden; }
-.ae-food-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.ae-food-backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; animation: ae-food-drift 18s ease-in-out infinite alternate; }
-.ae-food-backdrop img + img { opacity: 0; animation: ae-food-drift 18s ease-in-out infinite alternate-reverse, ae-food-dissolve 20s ease-in-out infinite; }
-.ae-food-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,rgba(5,32,24,.87),rgba(8,40,29,.72) 45%,rgba(8,40,29,.48)); }
-html[dir="rtl"] .ae-food-backdrop::after { transform: scaleX(-1); }
-@keyframes ae-food-drift { from { transform: scale(1.02) translateX(-.6%); } to { transform: scale(1.10) translateX(.6%); } }
-@keyframes ae-food-dissolve { 0%,30%,100% { opacity: 0; } 50%,80% { opacity: 1; } }
-.ae-photo-toggle { position: absolute; z-index: 2; inset-block-end: 6px; inset-inline-end: 12px; display: grid; place-items: center; width: 44px; height: 44px; color: white; cursor: pointer; }
-.ae-photo-toggle input,.ae-photo-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-.ae-photo-symbol { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #102e23cc; border: 1px solid #fff9; }
-.ae-photo-symbol::before { content: ""; width: 5px; height: 10px; border-inline: 2px solid currentColor; box-sizing: content-box; }
-.ae-photo-toggle input:checked + .ae-photo-symbol::before { width: 0; height: 0; border: 0; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
-.ae-photo-toggle:focus-within .ae-photo-symbol { outline: 2px solid white; outline-offset: 3px; }
-.ae-hero:has(.ae-photo-toggle input:checked) .ae-food-backdrop img { animation-play-state: paused; }
-@media(max-width:760px) {
-  body.premium-home .ae-hero { padding-block-end: 42px; }
-  .ae-food-backdrop::after { background: linear-gradient(90deg,rgba(5,32,24,.85),rgba(5,32,24,.62)); }
+/* Herat homepage */
+body.premium-home .ae-hero {
+  background: linear-gradient(105deg,#fbf8f0,#f0e7d6);
+  color: #193b30;
+  padding-block: clamp(24px,3vw,48px);
 }
-@media(prefers-reduced-motion:reduce) {
-  .ae-food-backdrop img { animation: none !important; }
-  .ae-food-backdrop img + img,.ae-photo-toggle { display: none; }
+body.premium-home .ae-hero-grid { grid-template-columns: minmax(0,.87fr) minmax(0,1.13fr); gap: 4%; }
+body.premium-home .ae-hero-copy h1 { color:#172c23; margin: .25em 0; }
+.ae-hero-copy h1 em { font-style:normal; color:#115240; }
+.hero-kicker { font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:#80562e; }
+[dir=rtl] .hero-kicker { letter-spacing:normal; }
+.hero-intro { margin:0 0 1rem; color:#495e53; }
+.herat-team { margin:0; min-width:0; align-self:end; background:radial-gradient(ellipse at 52% 70%,#e7d1aa,transparent 68%); }
+.herat-team img { display:block; width:100%; height:auto; }
+body.premium-home .ae-home-area-control input,
+body.premium-home .ae-home-area-control input::placeholder,
+body.premium-home .ae-home-area-control button,
+body.premium-home .ae-home-area-pin,
+body.premium-home #homeOrderingStatus .ae-ordering-paused-context { color:#385445; }
+body.premium-home .ae-home-search-control { background:white; border:1px solid #dedbcf; border-radius:12px; }
+body.premium-home .ae-home-area-form { margin:0 0 8px; }
+body.premium-home .ae-restaurants { background:#fffdfa; }
+body.premium-home #homeRestaurants { grid-template-columns: repeat(2,minmax(0,1fr)); gap:16px; }
+body.premium-home #homeRestaurants .restaurant-card { background:white !important; border:1px solid #dfddd3 !important; border-radius:16px !important; }
+body.premium-home #homeRestaurants .restaurant-card-link { grid-template-columns:minmax(80px,35%) minmax(0,1fr); padding:12px; padding-inline-end:44px; }
+body.premium-home #homeRestaurants .restaurant-image { height:clamp(100px,11vw,170px) !important; border-radius:10px; }
+body.premium-home #homeRestaurants .restaurant-photo-placeholder { background:#154a3b !important; }
+body.premium-home #homeRestaurants .restaurant-placeholder-mark { color:#fff2d1; border:1px solid #b5a576; border-radius:50%; display:grid; place-items:center; width:3.6rem; height:3.6rem; }
+body.premium-home .ae-departments-head h2,body.premium-home .ae-restaurants h2 { font:500 clamp(1.65rem,3vw,2.5rem)/1.2 Georgia,serif; }
+body.premium-home .ae-home-business-card { background:#154a3b; color:white; }
+body.premium-home .ae-home-business-card h2 { color:white; }
+#departments { scroll-margin-top:85px; }
+@media(max-width:760px) {
+  body.premium-home .ae-hero-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .herat-team { width:min(100%,340px); justify-self:center; }
 }
