@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261130-fifty';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261130-fifty-desserts';
   const FETCH_TIMEOUT_MS = 3500;
   const ASSET_PREFIX = '/assets/menu-item-images/';
   const ILLUSTRATION_LABEL = 'AI-generated illustration; not an actual restaurant photo';

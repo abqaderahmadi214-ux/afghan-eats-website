@@ -236,7 +236,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
   assert.equal(auditItems.length, 715);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 505, 'branded-source-photo': 5, 'preserved-live-photo': 23, 'replaced-reference': 146, 'replaced-menu-image': 36});
+  assert.deepEqual(states, {missing: 505, 'replaced-directory-photo': 5, 'preserved-live-photo': 23, 'replaced-reference': 146, 'replaced-menu-image': 36});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,7 +305,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 18, illustration: 674});
+  assert.deepEqual(kinds, {original: 13, illustration: 679});
   assert.equal(testedMissingImages, 505);
   assert.equal(checkedAssets.size, 377);
   assert.doesNotMatch(serialized, /[?&]token=/i);

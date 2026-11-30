@@ -4220,32 +4220,32 @@
         {
           "id": "fifty-coffee-glass-dessert",
           "name": "Coffee Glass Dessert",
-          "image_state": "branded-source-photo",
-          "presentation_kind": "original"
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
         },
         {
           "id": "fifty-pineapple-glass-dessert",
           "name": "Pineapple Glass Dessert",
-          "image_state": "branded-source-photo",
-          "presentation_kind": "original"
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
         },
         {
           "id": "fifty-chocolate-glass-dessert",
           "name": "Chocolate Glass Dessert",
-          "image_state": "branded-source-photo",
-          "presentation_kind": "original"
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
         },
         {
           "id": "fifty-banana-glass-dessert",
           "name": "Banana Glass Dessert",
-          "image_state": "branded-source-photo",
-          "presentation_kind": "original"
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
         },
         {
           "id": "fifty-mango-glass-dessert",
           "name": "Mango Glass Dessert",
-          "image_state": "branded-source-photo",
-          "presentation_kind": "original"
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
         },
         {
           "id": "fifty-orange-glass-dessert",
