@@ -18,13 +18,7 @@
   .restaurant-page .menu-image-disclaimer{font-size:.62rem;line-height:1.35}
 }
 
-.restaurant-page .shabha-image-brand {
-  position: absolute;
-  inset-block-start: 6px;
-  inset-inline-end: 6px;
-  z-index: 2;
-  width: clamp(19px, 2.1vw, 28px);
-  aspect-ratio: 1;
-  background: url("/assets/icons/afghan-eats-storefront.svg") center / contain no-repeat;
-  pointer-events: none;
+.restaurant-page .premium-menu-card .menu-item-media:has([data-shabha-cutout]),
+.restaurant-page .premium-menu-card .menu-item-media img[data-shabha-cutout] {
+  background: transparent;
 }
