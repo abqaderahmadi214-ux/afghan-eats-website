@@ -347,7 +347,7 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
   }
 });
 
-test('Parmis has dish-specific images and keeps illustrations disclosed on cutout cards', async () => {
+test('Parmis has dish-specific images and uses a menu-level disclosure for branded cutouts', async () => {
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const id = '8213b74f-3680-44c8-871a-783302bffbf5';
   const entries = Object.entries(manifest.restaurants[id].items);
@@ -364,9 +364,9 @@ test('Parmis has dish-specific images and keeps illustrations disclosed on cutou
   const result = await ctx.getMenu({id});
   assert.equal(result.items[0].image_url, sample.src);
   assert.match(ctx.publicMenuItemMarkup(result.items[0]), /data-branded-cutout/);
-  assert.match(ctx.publicMenuItemMarkup(result.items[0]), />Illustration</);
+  assert.doesNotMatch(ctx.publicMenuItemMarkup(result.items[0]), />Illustration</);
   ctx.lang = 'fa';
-  assert.match(ctx.publicMenuItemMarkup(result.items[0]), />تصویر نمونه</);
+  assert.doesNotMatch(ctx.publicMenuItemMarkup(result.items[0]), />تصویر نمونه</);
 });
 
 test('Shah keeps exact 74-item baseline, verified photo attribution, and bilingual illustration labels', async () => {
@@ -441,5 +441,19 @@ test('all known obsolete poster-image notes are removed only from image presenta
     assert.equal(stripLegacyImageProvenance('1 kg (یک کیلو) ' + note), '1 kg (یک کیلو)');
     assert.equal(stripLegacyImageProvenance('Owner-provided menu. ' + note + ' Dish details remain.'),
       'Owner-provided menu. Dish details remain.');
+  }
+});
+
+test('Parmis tries a reviewed fallback only for the exact owner image and item name', () => {
+  const original = 'https://example.com/owner.webp?v=1';
+  const fallback = {item_name: 'Chelo Gardan', src: photo, expected_image_path: '/owner.webp', expected_image_fingerprint: imageFingerprint(original)};
+  const data = {version: 1, restaurants: {parmis: {items: {}, owner_image_fallbacks: {dish: fallback}}}};
+  const row = {id: 'dish', name: 'Chelo Gardan', image_url: original};
+  const item = applyMenuItemImages({items: [row]}, 'parmis', data).items[0];
+  assert.equal(item.image_url, original);
+  assert.equal(item._menuImagePresentation.src, photo);
+  for (const changed of [{...row, image_url: original + '2'}, {...row, name: 'Updated name'}]) {
+    const menu = {items: [changed]};
+    assert.strictEqual(applyMenuItemImages(menu, 'parmis', data), menu);
   }
 });

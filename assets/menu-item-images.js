@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261130-parmis';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261130-parmis-brand';
   const FETCH_TIMEOUT_MS = 3500;
   const ASSET_PREFIX = '/assets/menu-item-images/';
   const ILLUSTRATION_LABEL = 'AI-generated illustration; not an actual restaurant photo';
@@ -67,6 +67,11 @@
     let changed = false;
     const items = menu.items.map((item) => {
       if (!item || typeof item !== 'object' || item.id == null || item.name == null) return item;
+      const fallback = restaurant.owner_image_fallbacks?.[String(item.id)];
+      if (item.image_url && fallback?.item_name === item.name && validImageSrc(fallback.src) && matchesImageBaseline(item, fallback)) {
+        changed = true;
+        return { ...item, _menuImagePresentation: { kind: 'illustration', src: fallback.src, ownerFallback: true } };
+      }
       const mapping = restaurant.items[String(item.id)];
       if (!mapping || typeof mapping !== 'object' || mapping.item_name !== item.name
         || !['original', 'illustration'].includes(mapping.kind) || !validImageSrc(mapping.src)
@@ -78,6 +83,7 @@
         _menuImagePresentation: {
           kind: mapping.kind,
           src: mapping.src,
+          pendingReview: mapping.pending_recipe_review === true,
           source_url: typeof mapping.source_url === 'string' && /^https:\/\//i.test(mapping.source_url) ? mapping.source_url : '',
           source_label: typeof mapping.source_label === 'string' ? mapping.source_label : '',
         },
@@ -244,10 +250,9 @@
 
   function decorateMarkup(markup, item) {
     const presentation = item?._menuImagePresentation;
-    if (!presentation) return markup;
-    const branded = ['shabha-', 'mawlana-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
-    const parmisCutout = presentation.kind === 'illustration' && presentation.src.startsWith(ASSET_PREFIX + 'parmis-');
-    const image = markup.replace('<img ', branded || parmisCutout ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
+    if (!presentation || presentation.pendingReview) return markup;
+    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'parmis-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
+    const image = markup.replace('<img ', branded ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
     if (branded && presentation.kind === 'illustration') return image;
     return image
       .replace('</div><div class="menu-item-copy">', `${imageLabelMarkup(presentation)}</div><div class="menu-item-copy">`);
@@ -257,6 +262,8 @@
     if (!item?._menuImagePresentation && !item?._menuSourceImageSuppressed) return item;
     return {
       ...item,
+      image_url: item._menuImagePresentation?.pendingReview ? ''
+        : item._menuImagePresentation?.ownerFallback ? [item.image_url, item._menuImagePresentation.src] : item.image_url,
       description: stripLegacyImageProvenance(item.description),
       description_dari: stripLegacyImageProvenance(item.description_dari),
     };

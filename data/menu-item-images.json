@@ -3929,7 +3929,8 @@
           "src": "/assets/menu-item-images/parmis-poshti-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "cb157148-bcb5-45e4-934c-00e450e25ae4": {
           "item_name": "Toronto Pizza (Small)",
@@ -4249,7 +4250,8 @@
           "src": "/assets/menu-item-images/parmis-rosh-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "a144e6c6-57f2-4a30-b1ef-09c65782ee78": {
           "item_name": "Special Kateh Gardan Meal",
@@ -4321,7 +4323,8 @@
           "src": "/assets/menu-item-images/parmis-bs-tandoori-sandwich.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "f07f7980-2154-445d-956e-6e479ecae070": {
           "item_name": "Special Sandwich",
@@ -4457,12 +4460,13 @@
           "src": "/assets/menu-item-images/parmis-qabeli-meling.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "0378a73c-490a-4347-8d73-18fdbf570661": {
           "item_name": "Qabeli with Mahicha",
           "kind": "original",
-          "src": "/assets/menu-item-images/parmis-restaurant-qabeli-with-mahicha-00ba0a76.jpg",
+          "src": "/assets/menu-item-images/parmis-qabeli-with-mahicha-photo.webp",
           "source_url": "https://www.facebook.com/Parmisresturant/posts/2980165855530358/",
           "source_label": "Official Facebook post",
           "expected_image_path": ""
@@ -4470,7 +4474,7 @@
         "e2e01ed5-9530-4a95-a01d-ad6811f8fd7e": {
           "item_name": "Qabeli with Meat",
           "kind": "original",
-          "src": "/assets/menu-item-images/parmis-restaurant-qabeli-with-meat-b9f7f0a1.jpg",
+          "src": "/assets/menu-item-images/parmis-qabeli-with-meat-photo.webp",
           "source_url": "https://www.facebook.com/Parmisresturant/posts/2980165855530358/",
           "source_label": "Official Facebook post",
           "expected_image_path": ""
@@ -4522,6 +4526,122 @@
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
+        }
+      },
+      "owner_image_fallbacks": {
+        "f58a8939-cda6-401c-987a-b4f8e4286d17": {
+          "item_name": "Shishlik Kebab",
+          "src": "/assets/menu-item-images/parmis-shishlik-kebab-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F4a5cde0f-8f0a-4d07-848d-5a7f3908545d.webp",
+          "expected_image_fingerprint": "a35f40a965c429c5"
+        },
+        "4ae825c6-da25-4f90-a821-bddc9943a8e9": {
+          "item_name": "Special Pizza (Small)",
+          "src": "/assets/menu-item-images/parmis-special-pizza-small-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F6f082aa4-c14a-4f7d-86e8-dec7e0eadf5c.webp",
+          "expected_image_fingerprint": "09c9dee82a0cb034"
+        },
+        "5d0961fc-40ef-4974-9673-82af244dcd68": {
+          "item_name": "CS Tandoori Sandwich",
+          "src": "/assets/menu-item-images/parmis-cs-tandoori-sandwich-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F636be442-8a60-4403-ab38-1208c57aa80c.webp",
+          "expected_image_fingerprint": "fcdf92d07ee11174"
+        },
+        "6ccc5808-f78a-4bb8-a1d2-b10a5672811f": {
+          "item_name": "Parmis Special Pizza (Small)",
+          "src": "/assets/menu-item-images/parmis-parmis-special-pizza-small-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F92f0ccd3-ca6e-4739-b4b5-4dfb57e729f8.webp",
+          "expected_image_fingerprint": "4438bf1657fc089a"
+        },
+        "458e0382-67d4-4259-bda0-cd5c62674226": {
+          "item_name": "Chicken Pizza (Medium)",
+          "src": "/assets/menu-item-images/parmis-chicken-pizza-medium-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F8a3efda7-cc24-4bc1-92d0-d731f686c405.webp",
+          "expected_image_fingerprint": "523dd50f13da5b7b"
+        },
+        "f56ed0ba-1f5d-4762-bde0-c610ddf03e46": {
+          "item_name": "Chelo Zereshki Joojeh",
+          "src": "/assets/menu-item-images/parmis-chelo-zereshki-joojeh-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F9295ec98-fc4d-4089-938b-856aec0b348b.webp",
+          "expected_image_fingerprint": "62dcfa243beffaa0"
+        },
+        "78043894-496c-49ae-a447-675865235540": {
+          "item_name": "Chelo Joojeh Kebab",
+          "src": "/assets/menu-item-images/parmis-chelo-joojeh-kebab-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F5eb9e59b-1126-4c08-8b6b-abacf22e9a43.webp",
+          "expected_image_fingerprint": "3425b5e7e1b03fd3"
+        },
+        "9945d5ab-4be3-48b4-84f7-458380abcaf4": {
+          "item_name": "Chelo Special Mahicha",
+          "src": "/assets/menu-item-images/parmis-chelo-special-mahicha-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2Fbbe8b9a3-9434-4bf5-a16e-0ddcc8f1a24e.webp",
+          "expected_image_fingerprint": "c58a6049d1e67abd"
+        },
+        "e33d2c21-686f-49ee-9ad9-6efc499697db": {
+          "item_name": "Chelo Shishlik",
+          "src": "/assets/menu-item-images/parmis-chelo-shishlik-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F3ec451e5-8c12-4f10-8749-847f491596b6.webp",
+          "expected_image_fingerprint": "e7a71ba2ae7448b6"
+        },
+        "bdecd8bf-4bcb-4535-8543-3a1cf7a90ba3": {
+          "item_name": "Special Pizza (Big)",
+          "src": "/assets/menu-item-images/parmis-special-pizza-big-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2Fcd52ffa5-e058-409e-8e4d-dbf51f0e4968.webp",
+          "expected_image_fingerprint": "85c54e0cc4438d48"
+        },
+        "afc46740-b525-4020-894b-273c2ed3d067": {
+          "item_name": "Kichiri Gardan",
+          "src": "/assets/menu-item-images/parmis-kichiri-gardan-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F62492223-348c-4a80-8e4a-68f3fcc2f557.webp",
+          "expected_image_fingerprint": "4105fb9f9f1614b3"
+        },
+        "a01e7327-aab9-4c8e-a1f9-c784c3bcb432": {
+          "item_name": "Qabeli with Neck Meat",
+          "src": "/assets/menu-item-images/parmis-qabeli-with-neck-meat-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2Faa143db2-7c81-4638-bdab-a3327e5eefa9.webp",
+          "expected_image_fingerprint": "6ddf036cae7e6700"
+        },
+        "537c6049-465f-4434-a836-686c12832c2c": {
+          "item_name": "Special Pizza (Medium)",
+          "src": "/assets/menu-item-images/parmis-special-pizza-medium-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F1e3ebd14-7fc5-4ed6-b99d-8153c1caac0a.webp",
+          "expected_image_fingerprint": "8becad2bca67664f"
+        },
+        "d4702b69-8c44-47e4-bfad-79a08ad59751": {
+          "item_name": "Cheeseburger",
+          "src": "/assets/menu-item-images/parmis-cheeseburger-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F491e0a5a-a4a0-45ff-912a-ba0075dec7e4.webp",
+          "expected_image_fingerprint": "ddf2cfb6cbfab67a"
+        },
+        "c0e246cb-90cd-4a37-8464-49ae2fa028ed": {
+          "item_name": "Sabzi Pulao with Gardan",
+          "src": "/assets/menu-item-images/parmis-sabzi-pulao-with-gardan-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2Fa9ccb73a-cb31-43c7-bdb6-ffb08182f7fb.webp",
+          "expected_image_fingerprint": "77c8977fb621498b"
+        },
+        "b7f64129-7d9b-4939-9823-c7d89a2d849d": {
+          "item_name": "Special Platter (4 People)",
+          "src": "/assets/menu-item-images/parmis-special-platter-4-people-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F58220d62-abe5-45b5-815b-5ec23fa485ab.webp",
+          "expected_image_fingerprint": "cb6d473eb2c764ca"
+        },
+        "c8045b0b-6801-4645-a4ca-a906bc719a5a": {
+          "item_name": "Chelo Gardan",
+          "src": "/assets/menu-item-images/parmis-chelo-gardan-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F2cb21b2b-d122-4348-b260-fad87c1fe865.webp",
+          "expected_image_fingerprint": "432998a84ec70cdc"
+        },
+        "34411e15-8868-4a79-a474-667219b7135e": {
+          "item_name": "Calzone Pizza",
+          "src": "/assets/menu-item-images/parmis-calzone-pizza-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2Ffc394dca-350b-4ac3-bf20-dfec788264b8.webp",
+          "expected_image_fingerprint": "8e0a5aee5783eada"
+        },
+        "8d2436af-88a7-46f9-90a3-bcdd8c4efff8": {
+          "item_name": "Special Platter (3 People)",
+          "src": "/assets/menu-item-images/parmis-special-platter-3-people-fallback.webp",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2Fa8b7a858-72c5-42c8-a3b9-fa5da3a2171f.webp",
+          "expected_image_fingerprint": "507037a4c9d60b00"
         }
       }
     },
@@ -5510,7 +5630,7 @@
         "parmis-qabeli-lamb": {
           "item_name": "Qabeli with Lamb Shank",
           "kind": "original",
-          "src": "/assets/menu-item-images/parmis-restaurant-qabeli-with-mahicha-00ba0a76.jpg",
+          "src": "/assets/menu-item-images/parmis-qabeli-with-mahicha-photo.webp",
           "source_url": "https://www.facebook.com/Parmisresturant/posts/2980165855530358/",
           "source_label": "Official Facebook post",
           "expected_image_path": ""
@@ -5529,7 +5649,8 @@
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "",
-          "item_name": "Special Pizza"
+          "item_name": "Special Pizza",
+          "pending_recipe_review": true
         },
         "parmis-meat-pizza": {
           "item_name": "Meat Pizza",
