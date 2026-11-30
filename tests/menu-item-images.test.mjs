@@ -231,12 +231,12 @@ test('published manifest and sanitized audit cover all current restaurants and e
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const audit = JSON.parse(readFileSync('tests/fixtures/current-menu-image-audit.json', 'utf8'));
   const serialized = JSON.stringify(manifest);
-  assert.equal(Object.keys(manifest.restaurants).length, 22);
-  assert.equal(audit.restaurants.length, 22);
+  assert.equal(Object.keys(manifest.restaurants).length, 23);
+  assert.equal(audit.restaurants.length, 23);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 672);
+  assert.equal(auditItems.length, 680);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 467, 'preserved-live-photo': 23, 'replaced-reference': 146, 'replaced-menu-image': 36});
+  assert.deepEqual(states, {missing: 475, 'preserved-live-photo': 23, 'replaced-reference': 146, 'replaced-menu-image': 36});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 637});
-  assert.equal(testedMissingImages, 467);
-  assert.equal(checkedAssets.size, 256);
+  assert.deepEqual(kinds, {original: 13, illustration: 644});
+  assert.equal(testedMissingImages, 475);
+  assert.equal(checkedAssets.size, 342);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -320,7 +320,7 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
     ['Food Box Restaurant', 'Food Box Special Pizza (Large)', 'generic-pizza.webp'],
     ['Food Box Restaurant', 'Kabuli Biryani', 'biryani-rice.webp'],
     ['Food Box Restaurant', 'Arabic Tray for Two', 'afghan-sharing-platter.webp'],
-    ['Parmis Restaurant', 'Parmis Special Pizza (Big)', 'generic-pizza.webp'],
+    ['Parmis Restaurant', 'Parmis Special Pizza (Big)', 'parmis-parmis-special-pizza-big.webp'],
   ];
   const removedPosterFiles = [
     'food-box-restaurant-food-box-special-pizza-small-1e301dbd.jpg',
@@ -345,6 +345,28 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
     assert.equal(existsSync(`assets/menu-item-images/${filename}`), false);
     assert.equal(JSON.stringify(manifest).includes(filename), false);
   }
+});
+
+test('Parmis has dish-specific images and keeps illustrations disclosed on cutout cards', async () => {
+  const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
+  const id = '8213b74f-3680-44c8-871a-783302bffbf5';
+  const entries = Object.entries(manifest.restaurants[id].items);
+  const generated = entries.filter(([, entry]) => entry.kind === 'illustration');
+  assert.equal(generated.length, 83);
+  assert.equal(new Set(generated.map(([, entry]) => entry.src)).size, generated.length);
+  for (const [, entry] of generated) {
+    assert.match(entry.src, /^\/assets\/menu-item-images\/parmis-.*\.webp$/);
+  }
+
+  const [itemId, sample] = generated[0];
+  const menu = {items: [{id: itemId, name: sample.item_name, image_url: null}]};
+  const ctx = rendererContext({menu, fetchImpl: async () => ({ok: true, json: async () => manifest})});
+  const result = await ctx.getMenu({id});
+  assert.equal(result.items[0].image_url, sample.src);
+  assert.match(ctx.publicMenuItemMarkup(result.items[0]), /data-branded-cutout/);
+  assert.match(ctx.publicMenuItemMarkup(result.items[0]), />Illustration</);
+  ctx.lang = 'fa';
+  assert.match(ctx.publicMenuItemMarkup(result.items[0]), />تصویر نمونه</);
 });
 
 test('Shah keeps exact 74-item baseline, verified photo attribution, and bilingual illustration labels', async () => {
