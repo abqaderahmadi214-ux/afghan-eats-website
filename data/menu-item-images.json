@@ -927,16 +927,16 @@
       "items": {
         "2c10b164-4d0a-4eca-a8d6-52b3656737a2": {
           "item_name": "Et Pizza (Meat Pizza)",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "kind": "original",
+          "src": "/assets/menu-item-images/istanbul-et-pizza-meat-pizza.webp",
+          "source_url": "https://mizbanapp.com/images/dish/dish-img-1754305320730-694341436-1-large.webp",
+          "source_label": "Istanbul Doner & Pizza House menu photo via Mizban",
           "expected_image_path": ""
         },
         "cd6ac12e-1137-469a-b709-4d2d4af3154b": {
           "item_name": "Iskender Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/istanbul-iskender-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -944,7 +944,7 @@
         "da4bca56-594f-4d20-b663-c6a75ec56810": {
           "item_name": "Simple Chicken Doner with Lavash",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/turkish-doner.webp",
+          "src": "/assets/menu-item-images/istanbul-simple-chicken-doner-with-lavash.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -952,23 +952,23 @@
         "fb586dda-bc7a-4c30-b0d1-fc7483aedc6e": {
           "item_name": "Double Meat Doner with Lavash",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/turkish-doner.webp",
+          "src": "/assets/menu-item-images/istanbul-double-meat-doner-with-lavash.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "cd2a88c8-b464-495c-b39b-45cee1c4207d": {
           "item_name": "Chef Special Pizza",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "kind": "original",
+          "src": "/assets/menu-item-images/istanbul-chef-special-pizza.webp",
+          "source_url": "https://mizbanapp.com/images/dish/dish-img-1754306145143-943003778-1-large.webp",
+          "source_label": "Istanbul Doner & Pizza House menu photo via Mizban",
           "expected_image_path": ""
         },
         "7101bbc4-62d4-41a1-972e-4c79b17db929": {
           "item_name": "Adana Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/istanbul-adana-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -976,23 +976,23 @@
         "5165c723-da13-47fc-bbd2-62541e18f074": {
           "item_name": "Shish Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/tandoori-ribs.webp",
+          "src": "/assets/menu-item-images/istanbul-shish-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "dad74a17-b40c-44b8-874e-3cef39daeda0": {
           "item_name": "Mixed Family Pizza",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "kind": "original",
+          "src": "/assets/menu-item-images/istanbul-mixed-family-pizza.webp",
+          "source_url": "https://mizbanapp.com/images/dish/dish-img-1754307736120-49522928-1-large.webp",
+          "source_label": "Istanbul Doner & Pizza House menu photo via Mizban",
           "expected_image_path": ""
         },
         "42faba3a-53a2-4d9a-aab5-aa3ba381410a": {
           "item_name": "Special Doner Box",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/turkish-doner.webp",
+          "src": "/assets/menu-item-images/istanbul-special-doner-box.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -1000,7 +1000,7 @@
         "dd6201df-fbf7-48d9-9e79-f99319229e8a": {
           "item_name": "Kosh Bashla Pideh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/istanbul-kosh-bashla-pideh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""

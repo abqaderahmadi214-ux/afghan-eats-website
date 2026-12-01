@@ -732,7 +732,7 @@
           "id": "2c10b164-4d0a-4eca-a8d6-52b3656737a2",
           "name": "Et Pizza (Meat Pizza)",
           "image_state": "missing",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "cd6ac12e-1137-469a-b709-4d2d4af3154b",
@@ -756,7 +756,7 @@
           "id": "cd2a88c8-b464-495c-b39b-45cee1c4207d",
           "name": "Chef Special Pizza",
           "image_state": "missing",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "7101bbc4-62d4-41a1-972e-4c79b17db929",
@@ -774,7 +774,7 @@
           "id": "dad74a17-b40c-44b8-874e-3cef39daeda0",
           "name": "Mixed Family Pizza",
           "image_state": "missing",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "42faba3a-53a2-4d9a-aab5-aa3ba381410a",
