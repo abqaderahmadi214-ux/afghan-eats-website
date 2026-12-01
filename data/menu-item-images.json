@@ -122,50 +122,28 @@
     "d6003f47-34b0-4b36-9aa9-d7b684da3fd1": {
       "name": "Darbar Herat Restaurant",
       "items": {
+        "5da53ac4-ad9a-49a2-bda9-3328fe355e63": {
+          "item_name": "Negin Dar Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/darbar-herat-negin-dar-kebab-5da53ac4.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd6003f47-34b0-4b36-9aa9-d7b684da3fd1%2Fmenu_item%2Ffeb90132-0ec0-45e6-a20a-6b6a5915d9a0.webp",
+          "expected_image_fingerprint": "c304bf60cd75b174"
+        },
+        "bfea3332-f145-4f54-a15e-e624ea3d239d": {
+          "item_name": "Three-Person Tray",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/darbar-herat-three-person-tray-bfea3332.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/media/restaurant/41f6c8cf-c74a-445b-8ec9-fb7ffdc19e92",
+          "expected_image_fingerprint": "d16edf2fc7225cbb"
+        },
         "267a4375-9293-41bb-8d7a-851ea1f6229e": {
           "item_name": "Afghan Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "7dd699a6-b09e-41c7-bf19-52a8b6946e11": {
-          "item_name": "Qabeli Palaw",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "da22364d-a74b-4d97-8c94-72c66724475b": {
-          "item_name": "Special Gardan",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "1e9de247-f9ac-4110-a985-b4c2e1b6a6e7": {
-          "item_name": "Shishlik Kebab",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/tandoori-ribs.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "b5523a4c-3839-42d8-88ba-bf4cde10ea39": {
-          "item_name": "Pushti Kebab",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "10fa3ba2-6639-479b-bec7-4688a8311443": {
-          "item_name": "Mahicha Kebab",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-afghan-kebab-267a4375.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -173,7 +151,7 @@
         "5c2198b0-16df-4da7-bf56-7afa544797b4": {
           "item_name": "Gosht Land",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-gosht-land-5c2198b0.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -181,7 +159,7 @@
         "f83d798e-283c-46dd-b28a-04dafe56a4ef": {
           "item_name": "Special Koobideh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/koobideh-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-special-koobideh-f83d798e.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -189,7 +167,7 @@
         "cad739eb-2b9f-48b6-995a-b98e12f14934": {
           "item_name": "Luqma Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-luqma-kebab-cad739eb.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -197,7 +175,7 @@
         "dfd0cc0e-7147-46aa-b612-2255dc6328d4": {
           "item_name": "Spiral Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-spiral-joojeh-dfd0cc0e.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -205,7 +183,7 @@
         "fbd679e8-54ea-4e5a-8b19-49186685a4f6": {
           "item_name": "Joojeh Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-joojeh-kebab-fbd679e8.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -221,7 +199,7 @@
         "b788fe91-2d51-4b77-9b39-4ec875d43b3a": {
           "item_name": "Kichri Gosht Land",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/kichiri-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-kichri-gosht-land-b788fe91.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -229,7 +207,7 @@
         "2e14f50f-2b90-4d14-9657-a6114fcc49bc": {
           "item_name": "Kichri Gardan",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/kichiri-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-kichri-gardan-2e14f50f.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -237,7 +215,7 @@
         "e7c7fa60-972a-4825-ace5-b84e1921e3cc": {
           "item_name": "Kichri Mahicha",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/kichiri-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-kichri-mahicha-e7c7fa60.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -245,7 +223,7 @@
         "c22b73cf-7e7a-415f-a837-1f26f8eec0b1": {
           "item_name": "Kichri Gosht",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/kichiri-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-kichri-gosht-c22b73cf.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -253,7 +231,7 @@
         "de12bc13-580d-4aa0-8938-96edacc016ff": {
           "item_name": "Qabili Gardan",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-qabili-gardan-de12bc13.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -261,7 +239,7 @@
         "ccbc155b-6232-41db-9ebe-0eab7371b888": {
           "item_name": "Qabili Mahicha",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-qabili-mahicha-ccbc155b.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -277,7 +255,7 @@
         "0b6239dd-dcbc-4149-9f13-0d050f494415": {
           "item_name": "Plain Qabili",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-plain-qabili-0b6239dd.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -285,15 +263,7 @@
         "ca52cfa4-6e26-4f6f-993e-ac91624397d6": {
           "item_name": "Plain Kichri",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/kichiri-rice.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "8fd12406-4b06-43c4-990e-28d4cefadeea": {
-          "item_name": "Special Chalo Mahicha",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-plain-kichri-ca52cfa4.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -301,7 +271,7 @@
         "fdb7cd55-b1fa-426c-b943-b3574ccb44fa": {
           "item_name": "Chalo Pushti Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-chalo-pushti-kebab-fdb7cd55.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -309,7 +279,7 @@
         "48365426-38c8-4d68-a948-77e1e166cfe0": {
           "item_name": "Chalo Shishlik",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-chalo-shishlik-48365426.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -317,7 +287,7 @@
         "298efa8a-2a00-4222-80e6-d4e11128fa3d": {
           "item_name": "Chalo Gosht",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-chalo-gosht-298efa8a.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -325,7 +295,7 @@
         "460db0cb-804d-43fd-9a82-38e9faa9d8e3": {
           "item_name": "Chalo Spiral Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-chalo-spiral-joojeh-460db0cb.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -333,7 +303,7 @@
         "bdab1293-f3f4-40fc-a6bd-b596b7b6b985": {
           "item_name": "Chalo Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-chalo-joojeh-bdab1293.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -341,15 +311,7 @@
         "5eb064df-54b1-4248-abc9-2bf8841e3efb": {
           "item_name": "Special Chalo Luqma",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "8b365e11-ae5f-4acf-85ae-8381031148c8": {
-          "item_name": "Chalo Koobideh",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-special-chalo-luqma-5eb064df.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -357,7 +319,7 @@
         "c2b903df-7be6-443b-8e31-a7fef41daeff": {
           "item_name": "Akbar Joojeh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-akbar-joojeh-c2b903df.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -365,7 +327,7 @@
         "054f2360-9bbe-4a48-87bb-abeb36f1527c": {
           "item_name": "Plain Chalo",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-plain-chalo-054f2360.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -373,7 +335,7 @@
         "9666ce45-a8ef-4f60-a368-3f4d566320d9": {
           "item_name": "Special Kateh Gardan Service",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-special-kateh-gardan-service-9666ce45.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -381,7 +343,7 @@
         "a2847bc8-128d-4f0e-81ea-2581ad5a5a1e": {
           "item_name": "Special Kateh Mahicha Service",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-special-kateh-mahicha-service-a2847bc8.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -389,7 +351,7 @@
         "078f3ab6-82f4-47c6-9c2f-611f5304eb00": {
           "item_name": "Special Kateh Koobideh Service",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-special-kateh-koobideh-service-078f3ab6.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -397,7 +359,7 @@
         "7f3bc33e-1c38-4fa4-ba6e-d90e6a76f5b2": {
           "item_name": "Special Kateh Joojeh Service",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/plain-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-special-kateh-joojeh-service-7f3bc33e.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -405,7 +367,7 @@
         "1429f2c6-1b57-48d7-ac1a-5e3b10459564": {
           "item_name": "Special Four-Person Tray",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-special-four-person-tray-1429f2c6.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -413,31 +375,25 @@
         "80e8b030-ad68-4a37-a126-200a9b35abcd": {
           "item_name": "Two-Person Tray",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-two-person-tray-80e8b030.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "288ed8d7-32a4-4e71-8f00-9fd715cc9c3d": {
-          "item_name": "Darbar Special Five-Person Tray",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "/media/restaurant/37268a8f-bb1c-4d84-ac65-dad58a7d2444",
+          "expected_image_fingerprint": "de8cb1df29ed87ab"
         },
         "a7915646-58f9-4ecc-a289-087f63062b95": {
           "item_name": "Darbar Special Four-Person Tray",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-darbar-special-four-person-tray-a7915646.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "/media/restaurant/fe6e4c03-ae0d-4569-bd8c-7e91e3a62571",
+          "expected_image_fingerprint": "d373e4f462254430"
         },
         "61acd725-a7b4-49a7-a501-b03752c8e431": {
           "item_name": "Darbar Special Two-Person Tray",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-darbar-special-two-person-tray-61acd725.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -445,7 +401,7 @@
         "387e8873-8b51-43e0-8d95-2b1b4e9c37b9": {
           "item_name": "Darbar Special Mixed Platter",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-darbar-special-mixed-platter-387e8873.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -456,7 +412,8 @@
           "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "1397aab6-8281-4919-a070-13aa90d96f68": {
           "item_name": "Darbar Mixed Platter — 12 People",
@@ -464,12 +421,13 @@
           "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "98b30758-1ddf-4da5-bf0a-f1ec98aecf6d": {
           "item_name": "First-Grade Qori",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-first-grade-qori-98b30758.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -477,7 +435,7 @@
         "c93bafcb-b7dc-4781-97e1-80b7244f486a": {
           "item_name": "Second-Grade Qori",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/darbar-herat-second-grade-qori-c93bafcb.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -485,7 +443,7 @@
         "c54fd643-6e56-4ec6-ada5-fe6f710b1ab2": {
           "item_name": "Third-Grade Qori",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/darbar-herat-third-grade-qori-c54fd643.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -493,23 +451,7 @@
         "947ed68b-7cbf-421c-b2b7-0720976e0845": {
           "item_name": "Darbar Special Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "cd766a34-3e41-4ed8-9ed3-70a0b3501890": {
-          "item_name": "Cheeseburger",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "6a5d52b5-7fca-4b31-abe8-17f4504ff54d": {
-          "item_name": "Zinger Burger",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/zinger-chicken-burger.webp",
+          "src": "/assets/menu-item-images/darbar-herat-darbar-special-burger-947ed68b.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -517,7 +459,7 @@
         "92b339a8-fec5-440e-9d19-a799cdc976b4": {
           "item_name": "Darbar Special Sandwich",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/sandwich.webp",
+          "src": "/assets/menu-item-images/darbar-herat-darbar-special-sandwich-92b339a8.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -525,7 +467,7 @@
         "75abb483-15d1-4a38-98cd-c3842e0b960c": {
           "item_name": "Corn Chicken Sandwich",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-leg.webp",
+          "src": "/assets/menu-item-images/darbar-herat-corn-chicken-sandwich-75abb483.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -533,7 +475,7 @@
         "ba4f75e8-2928-43b5-8928-0f48f440e666": {
           "item_name": "Corn Beef Sandwich",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/sandwich.webp",
+          "src": "/assets/menu-item-images/darbar-herat-corn-beef-sandwich-ba4f75e8.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -541,7 +483,7 @@
         "a275e383-74c3-421f-90d6-52538ef498da": {
           "item_name": "Shawarma Sandwich",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/turkish-doner.webp",
+          "src": "/assets/menu-item-images/darbar-herat-shawarma-sandwich-a275e383.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -552,12 +494,13 @@
           "src": "/assets/menu-item-images/chicken-leg.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "7b3db754-b1ce-4aec-8a03-57de895bcbe4": {
           "item_name": "Chicken Sandwich",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-leg.webp",
+          "src": "/assets/menu-item-images/darbar-herat-chicken-sandwich-7b3db754.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -568,7 +511,8 @@
           "src": "/assets/menu-item-images/generic-stew.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "141e064b-b2a2-4683-bc21-4a8c10c53be1": {
           "item_name": "Italian Dish — 2 People",
@@ -576,12 +520,13 @@
           "src": "/assets/menu-item-images/generic-stew.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "0f2cf531-fb54-489b-a612-031342f2ee17": {
           "item_name": "Turkish Kebab — 2 People",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-turkish-kebab-2-people-0f2cf531.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -589,23 +534,7 @@
         "4281b450-f5ed-4603-89c9-139e32d2b7b5": {
           "item_name": "Istanbuli",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-stew.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "80aabd08-48f5-4759-a9a1-bb786f62fa8b": {
-          "item_name": "Roulette",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-stew.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "41c0af55-3621-428a-85ef-0e256f85b84a": {
-          "item_name": "Turkish Lahmacun",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/pide.webp",
+          "src": "/assets/menu-item-images/darbar-herat-istanbuli-4281b450.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -613,7 +542,7 @@
         "a04176b8-68ba-440c-8a86-937ba7301dd9": {
           "item_name": "Arabic Kentucky Chicken",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-leg.webp",
+          "src": "/assets/menu-item-images/darbar-herat-arabic-kentucky-chicken-a04176b8.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -621,15 +550,7 @@
         "1b358ff1-282e-40ac-8b2f-e46d5acb38c6": {
           "item_name": "Fried Fillet",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-fillet.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "eed3f155-89fd-473a-b31c-54fd2a9547bf": {
-          "item_name": "Chicken Fly",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-leg.webp",
+          "src": "/assets/menu-item-images/darbar-herat-fried-fillet-1b358ff1.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -637,7 +558,7 @@
         "d97afce4-e9bd-4bfc-9449-87c19c830710": {
           "item_name": "Popcorn",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-stew.webp",
+          "src": "/assets/menu-item-images/darbar-herat-popcorn-d97afce4.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -645,7 +566,7 @@
         "a9ee5016-7d5c-4222-be7d-83f9430673af": {
           "item_name": "Fried Chips",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/fries.webp",
+          "src": "/assets/menu-item-images/darbar-herat-fried-chips-a9ee5016.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -656,12 +577,13 @@
           "src": "/assets/menu-item-images/pasta.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "cdd17cc7-458c-4a40-91ac-af9335454141": {
           "item_name": "Meat Pasta",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/pasta.webp",
+          "src": "/assets/menu-item-images/darbar-herat-meat-pasta-cdd17cc7.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -669,7 +591,7 @@
         "e0ea0642-511d-42e9-88ef-e947f9fce725": {
           "item_name": "Chicken Pasta",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-leg.webp",
+          "src": "/assets/menu-item-images/darbar-herat-chicken-pasta-e0ea0642.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -680,20 +602,13 @@
           "src": "/assets/menu-item-images/pasta.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
-        },
-        "b03e2ea3-a31d-460c-a860-ae6a8f013bef": {
-          "item_name": "Cheese Pasta",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/pasta.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "26bcb368-5f36-421f-bba9-ad08d9a6f6ea": {
           "item_name": "Darbar Herat Special Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-darbar-herat-special-kebab-26bcb368.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -701,7 +616,7 @@
         "c8913976-7d83-4728-b293-ca459a2dbed5": {
           "item_name": "Degi Sardast Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-degi-sardast-kebab-c8913976.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -709,7 +624,7 @@
         "65c07234-ba95-43e9-b5b4-2d5743ecb41e": {
           "item_name": "Degi Mutton Mahicha Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-degi-mutton-mahicha-kebab-65c07234.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -717,7 +632,7 @@
         "75993196-af33-4c6b-b6bc-8f8fdc81a1d5": {
           "item_name": "Degi Mutton Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-degi-mutton-kebab-75993196.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -725,7 +640,7 @@
         "63144e52-627a-4560-8d9b-30080bee89ed": {
           "item_name": "Rosh Mutton Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/darbar-herat-rosh-mutton-kebab-63144e52.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -736,7 +651,8 @@
           "src": "/assets/menu-item-images/karahi.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         }
       }
     },

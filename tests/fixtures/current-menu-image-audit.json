@@ -102,20 +102,20 @@
         {
           "id": "5da53ac4-ad9a-49a2-bda9-3328fe355e63",
           "name": "Negin Dar Kebab",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "bfea3332-f145-4f54-a15e-e624ea3d239d",
+          "name": "Three-Person Tray",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
         },
         {
           "id": "267a4375-9293-41bb-8d7a-851ea1f6229e",
           "name": "Afghan Kebab",
           "image_state": "missing",
           "presentation_kind": "illustration"
-        },
-        {
-          "id": "bfea3332-f145-4f54-a15e-e624ea3d239d",
-          "name": "Three-Person Tray",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
         },
         {
           "id": "f43a3d3b-593e-4290-9bb8-dac98e5a5459",
@@ -126,32 +126,32 @@
         {
           "id": "7dd699a6-b09e-41c7-bf19-52a8b6946e11",
           "name": "Qabeli Palaw",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "da22364d-a74b-4d97-8c94-72c66724475b",
           "name": "Special Gardan",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "1e9de247-f9ac-4110-a985-b4c2e1b6a6e7",
           "name": "Shishlik Kebab",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "b5523a4c-3839-42d8-88ba-bf4cde10ea39",
           "name": "Pushti Kebab",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "10fa3ba2-6639-479b-bec7-4688a8311443",
           "name": "Mahicha Kebab",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "5c2198b0-16df-4da7-bf56-7afa544797b4",
@@ -246,8 +246,8 @@
         {
           "id": "8fd12406-4b06-43c4-990e-28d4cefadeea",
           "name": "Special Chalo Mahicha",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "fdb7cd55-b1fa-426c-b943-b3574ccb44fa",
@@ -288,8 +288,8 @@
         {
           "id": "8b365e11-ae5f-4acf-85ae-8381031148c8",
           "name": "Chalo Koobideh",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "c2b903df-7be6-443b-8e31-a7fef41daeff",
@@ -336,19 +336,19 @@
         {
           "id": "80e8b030-ad68-4a37-a126-200a9b35abcd",
           "name": "Two-Person Tray",
-          "image_state": "missing",
+          "image_state": "replaced-menu-image",
           "presentation_kind": "illustration"
         },
         {
           "id": "288ed8d7-32a4-4e71-8f00-9fd715cc9c3d",
           "name": "Darbar Special Five-Person Tray",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "a7915646-58f9-4ecc-a289-087f63062b95",
           "name": "Darbar Special Four-Person Tray",
-          "image_state": "missing",
+          "image_state": "replaced-menu-image",
           "presentation_kind": "illustration"
         },
         {
@@ -402,14 +402,14 @@
         {
           "id": "cd766a34-3e41-4ed8-9ed3-70a0b3501890",
           "name": "Cheeseburger",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "6a5d52b5-7fca-4b31-abe8-17f4504ff54d",
           "name": "Zinger Burger",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "92b339a8-fec5-440e-9d19-a799cdc976b4",
@@ -474,14 +474,14 @@
         {
           "id": "80aabd08-48f5-4759-a9a1-bb786f62fa8b",
           "name": "Roulette",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "41c0af55-3621-428a-85ef-0e256f85b84a",
           "name": "Turkish Lahmacun",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "a04176b8-68ba-440c-8a86-937ba7301dd9",
@@ -498,8 +498,8 @@
         {
           "id": "eed3f155-89fd-473a-b31c-54fd2a9547bf",
           "name": "Chicken Fly",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "d97afce4-e9bd-4bfc-9449-87c19c830710",
@@ -540,8 +540,8 @@
         {
           "id": "b03e2ea3-a31d-460c-a860-ae6a8f013bef",
           "name": "Cheese Pasta",
-          "image_state": "missing",
-          "presentation_kind": "illustration"
+          "image_state": "preserved-live-photo",
+          "presentation_kind": "live"
         },
         {
           "id": "26bcb368-5f36-421f-bba9-ad08d9a6f6ea",
