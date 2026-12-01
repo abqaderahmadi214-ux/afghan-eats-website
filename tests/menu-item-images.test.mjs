@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 13, illustration: 679});
+  assert.deepEqual(kinds, {original: 16, illustration: 676});
   assert.equal(testedMissingImages, 505);
-  assert.equal(checkedAssets.size, 377);
+  assert.equal(checkedAssets.size, 386);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
