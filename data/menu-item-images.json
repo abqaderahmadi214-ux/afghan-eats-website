@@ -750,7 +750,7 @@
         "cffe81ce-87e4-4a8a-804d-1992cd7bbe72": {
           "item_name": "Food Box Special Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-food-box-special-pizza-small.png",
+          "src": "/assets/menu-item-images/food-box-food-box-special-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -758,7 +758,7 @@
         "f9a7aa71-4901-4937-99dc-06411343d180": {
           "item_name": "Kabuli Biryani",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-kabuli-biryani.png",
+          "src": "/assets/menu-item-images/food-box-kabuli-biryani.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -766,7 +766,7 @@
         "b5766be7-30f1-44fc-8769-da011c696f4d": {
           "item_name": "Fried Chicken (2 pieces)",
           "kind": "original",
-          "src": "/assets/menu-item-images/food-box-fried-chicken-2-pieces.png",
+          "src": "/assets/menu-item-images/food-box-fried-chicken-2-pieces.webp",
           "source_url": "https://www.facebook.com/foodboxresturant/posts/132214539177086/",
           "source_label": "Official Facebook post",
           "expected_image_path": ""
@@ -774,7 +774,7 @@
         "23606de6-0502-4987-9a6c-38cd65ac0514": {
           "item_name": "Special Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-special-burger.png",
+          "src": "/assets/menu-item-images/food-box-special-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -782,7 +782,7 @@
         "d6b325a0-d929-4e6a-a9a2-9aa4a1490acb": {
           "item_name": "Chicken Doner with Lavash",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-chicken-doner-with-lavash.png",
+          "src": "/assets/menu-item-images/food-box-chicken-doner-with-lavash.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -790,7 +790,7 @@
         "1dfc8257-ada0-4416-b6dd-b436b1380576": {
           "item_name": "Arabic Tray for Two",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-arabic-tray-for-two.png",
+          "src": "/assets/menu-item-images/food-box-arabic-tray-for-two.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -798,7 +798,7 @@
         "1b0f441e-3392-4ffa-aea5-84c44701e64f": {
           "item_name": "Food Box Special Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-food-box-special-pizza-medium.png",
+          "src": "/assets/menu-item-images/food-box-food-box-special-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -806,7 +806,7 @@
         "493e5f72-c1e5-4767-a88e-5498b70089f9": {
           "item_name": "Chicken Biryani",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-chicken-biryani.png",
+          "src": "/assets/menu-item-images/food-box-chicken-biryani.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -814,7 +814,7 @@
         "7352826f-af33-4345-872a-a6f05797217a": {
           "item_name": "Arabic Tray for Three",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-arabic-tray-for-three.png",
+          "src": "/assets/menu-item-images/food-box-arabic-tray-for-three.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -822,7 +822,7 @@
         "91b6ecf3-10ad-4b5d-aaff-1a5241515643": {
           "item_name": "Fried Chicken (4 pieces)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-fried-chicken-4-pieces.png",
+          "src": "/assets/menu-item-images/food-box-fried-chicken-4-pieces.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -830,7 +830,7 @@
         "9786a3c4-edbb-4361-94ce-3e2e685e1971": {
           "item_name": "Meat Doner with Lavash",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-meat-doner-with-lavash.png",
+          "src": "/assets/menu-item-images/food-box-meat-doner-with-lavash.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -838,7 +838,7 @@
         "e40eaf1c-075a-4fe8-a0a6-df04aef8ef37": {
           "item_name": "Chicken Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-chicken-burger.png",
+          "src": "/assets/menu-item-images/food-box-chicken-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -846,7 +846,7 @@
         "2425090f-ac9c-4fae-ae56-afd5eb48e9fd": {
           "item_name": "Arabic Tray for Four",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-arabic-tray-for-four.png",
+          "src": "/assets/menu-item-images/food-box-arabic-tray-for-four.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -854,7 +854,7 @@
         "8cc25217-1c2d-41f4-b7d3-6202f2c0fc83": {
           "item_name": "Food Box Special Pizza (Large)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-food-box-special-pizza-large.png",
+          "src": "/assets/menu-item-images/food-box-food-box-special-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -862,7 +862,7 @@
         "22f9a164-bc71-4e2e-9fd5-9b7cc513577c": {
           "item_name": "Meat Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-meat-pizza-small.png",
+          "src": "/assets/menu-item-images/food-box-meat-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -870,7 +870,7 @@
         "bef6c3b3-dc29-4500-bcd6-17cf5fe0be8d": {
           "item_name": "Meat Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-meat-pizza-medium.png",
+          "src": "/assets/menu-item-images/food-box-meat-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -878,7 +878,7 @@
         "fcdd7195-a462-40c7-b4aa-062a555aa81e": {
           "item_name": "Meat Pizza (Large)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-meat-pizza-large.png",
+          "src": "/assets/menu-item-images/food-box-meat-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -886,7 +886,7 @@
         "64fbd988-4b8e-4feb-94ca-84cd4b7a958b": {
           "item_name": "Chicken Pizza (Large)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-chicken-pizza-large.png",
+          "src": "/assets/menu-item-images/food-box-chicken-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -894,7 +894,7 @@
         "dcbb9d6e-7770-4dd6-9df6-a9d5b1d3a02d": {
           "item_name": "Chef's Special Pizza (Large)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-chef-s-special-pizza-large.png",
+          "src": "/assets/menu-item-images/food-box-chef-s-special-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -902,7 +902,7 @@
         "a38a4f47-fa20-4e88-a4f3-92222798025d": {
           "item_name": "Mini Chicken Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/food-box-mini-chicken-pizza.png",
+          "src": "/assets/menu-item-images/food-box-mini-chicken-pizza.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
