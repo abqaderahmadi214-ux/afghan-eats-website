@@ -281,6 +281,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
         if (entry.src.endsWith('.webp')) {
           assert.equal(bytes.subarray(0, 4).toString(), 'RIFF');
           assert.equal(bytes.subarray(8, 12).toString(), 'WEBP');
+        } else if (entry.src.endsWith('.png')) {
+          assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+          assert.equal(bytes[25], 6, `Expected RGBA PNG: ${entry.src}`);
         } else {
           assert.deepEqual([...bytes.subarray(0, 2)], [0xff, 0xd8], `Expected JPEG: ${entry.src}`);
         }
@@ -305,9 +308,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 13, illustration: 679});
+  assert.deepEqual(kinds, {original: 12, illustration: 680});
   assert.equal(testedMissingImages, 505);
-  assert.equal(checkedAssets.size, 377);
+  assert.equal(checkedAssets.size, 396);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -315,11 +318,11 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const audit = JSON.parse(readFileSync('tests/fixtures/current-menu-image-audit.json', 'utf8'));
   const replacements = [
-    ['Food Box Restaurant', 'Food Box Special Pizza (Small)', 'generic-pizza.webp'],
-    ['Food Box Restaurant', 'Food Box Special Pizza (Medium)', 'generic-pizza.webp'],
-    ['Food Box Restaurant', 'Food Box Special Pizza (Large)', 'generic-pizza.webp'],
-    ['Food Box Restaurant', 'Kabuli Biryani', 'biryani-rice.webp'],
-    ['Food Box Restaurant', 'Arabic Tray for Two', 'afghan-sharing-platter.webp'],
+    ['Food Box Restaurant', 'Food Box Special Pizza (Small)', 'food-box-food-box-special-pizza-small.png'],
+    ['Food Box Restaurant', 'Food Box Special Pizza (Medium)', 'food-box-food-box-special-pizza-medium.png'],
+    ['Food Box Restaurant', 'Food Box Special Pizza (Large)', 'food-box-food-box-special-pizza-large.png'],
+    ['Food Box Restaurant', 'Kabuli Biryani', 'food-box-kabuli-biryani.png'],
+    ['Food Box Restaurant', 'Arabic Tray for Two', 'food-box-arabic-tray-for-two.png'],
     ['Parmis Restaurant', 'Parmis Special Pizza (Big)', 'parmis-parmis-special-pizza-big.webp'],
   ];
   const removedPosterFiles = [
