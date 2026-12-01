@@ -34,3 +34,15 @@
     object-fit: contain;
   }
 }
+
+@media (max-width: 620px) {
+  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/food-box-"]) {
+    width: 100% !important;
+    height: clamp(145px, 42vw, 190px) !important;
+  }
+  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/food-box-"] {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}

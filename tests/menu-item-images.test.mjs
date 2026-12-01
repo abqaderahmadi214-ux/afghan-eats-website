@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 16, illustration: 676});
+  assert.deepEqual(kinds, {original: 15, illustration: 677});
   assert.equal(testedMissingImages, 505);
-  assert.equal(checkedAssets.size, 386);
+  assert.equal(checkedAssets.size, 405);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -315,11 +315,11 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const audit = JSON.parse(readFileSync('tests/fixtures/current-menu-image-audit.json', 'utf8'));
   const replacements = [
-    ['Food Box Restaurant', 'Food Box Special Pizza (Small)', 'generic-pizza.webp'],
-    ['Food Box Restaurant', 'Food Box Special Pizza (Medium)', 'generic-pizza.webp'],
-    ['Food Box Restaurant', 'Food Box Special Pizza (Large)', 'generic-pizza.webp'],
-    ['Food Box Restaurant', 'Kabuli Biryani', 'biryani-rice.webp'],
-    ['Food Box Restaurant', 'Arabic Tray for Two', 'afghan-sharing-platter.webp'],
+    ['Food Box Restaurant', 'Food Box Special Pizza (Small)', 'food-box-food-box-special-pizza-small.webp'],
+    ['Food Box Restaurant', 'Food Box Special Pizza (Medium)', 'food-box-food-box-special-pizza-medium.webp'],
+    ['Food Box Restaurant', 'Food Box Special Pizza (Large)', 'food-box-food-box-special-pizza-large.webp'],
+    ['Food Box Restaurant', 'Kabuli Biryani', 'food-box-kabuli-biryani.webp'],
+    ['Food Box Restaurant', 'Arabic Tray for Two', 'food-box-arabic-tray-for-two.webp'],
     ['Parmis Restaurant', 'Parmis Special Pizza (Big)', 'parmis-parmis-special-pizza-big.webp'],
   ];
   const removedPosterFiles = [
