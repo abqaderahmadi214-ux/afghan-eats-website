@@ -4668,7 +4668,1817 @@
     },
     "d3008f38-f9a4-4b1c-b8d5-e39be529fb5f": {
       "name": "Sar Ashpaz",
-      "items": {}
+      "items": {
+        "5292e686-3be3-4627-8e67-23239c045bc9": {
+          "item_name": "Five-Person Tray",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-five-person-tray.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F57fa6b37-67b7-4bb7-85c5-d8039613d270.jpg",
+          "expected_image_fingerprint": "47973203e44e95d7"
+        },
+        "d24016a4-f711-4a57-9fce-04b6f758ef91": {
+          "item_name": "Four-Person Tray",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-four-person-tray.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F57fa6b37-67b7-4bb7-85c5-d8039613d270.jpg",
+          "expected_image_fingerprint": "47973203e44e95d7"
+        },
+        "949c40ba-cf87-43b9-86d5-35a61de601ba": {
+          "item_name": "Three-Person Tray",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-three-person-tray.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F57fa6b37-67b7-4bb7-85c5-d8039613d270.jpg",
+          "expected_image_fingerprint": "47973203e44e95d7"
+        },
+        "54ec58fe-4fc5-447b-bff9-b51a04313176": {
+          "item_name": "Two-Person Tray",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-two-person-tray.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F57fa6b37-67b7-4bb7-85c5-d8039613d270.jpg",
+          "expected_image_fingerprint": "47973203e44e95d7"
+        },
+        "cda98612-2dcf-440d-9dd3-3f3581e2d928": {
+          "item_name": "Royal Platter (9 People)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-royal-platter-9-people.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F57fa6b37-67b7-4bb7-85c5-d8039613d270.jpg",
+          "expected_image_fingerprint": "47973203e44e95d7"
+        },
+        "5983cc5b-137a-4850-9185-ce7f161fd3ca": {
+          "item_name": "Shinwari Platter (4 People)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-shinwari-platter-4-people.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F57fa6b37-67b7-4bb7-85c5-d8039613d270.jpg",
+          "expected_image_fingerprint": "47973203e44e95d7"
+        },
+        "71dd03e7-6b31-4f2b-a8d4-60a4a82dfbb6": {
+          "item_name": "Mixed Platter",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mixed-platter.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F57fa6b37-67b7-4bb7-85c5-d8039613d270.jpg",
+          "expected_image_fingerprint": "47973203e44e95d7"
+        },
+        "5bbfecac-65c5-4fcf-a71f-9f0a09a62961": {
+          "item_name": "Local Tray (4 People)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-local-tray-4-people.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F57fa6b37-67b7-4bb7-85c5-d8039613d270.jpg",
+          "expected_image_fingerprint": "47973203e44e95d7"
+        },
+        "af2c83a2-7fdd-416e-836d-3f85db8c4e22": {
+          "item_name": "Whole Sheep with Full Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-whole-sheep-with-full-service.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "7e99eda0-c08e-4b89-ac37-d4f07501819e": {
+          "item_name": "Whole Sheep without Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-whole-sheep-without-service.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "6e822c19-1241-477c-9500-a135da29c6a3": {
+          "item_name": "VIP Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-vip-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "1e352b90-bd14-44d7-bc61-f9cf1e100b40": {
+          "item_name": "Chef’s Special Shoulder",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-shoulder.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "7c7abda8-0c66-43e8-ba37-5a2344da5d14": {
+          "item_name": "Tandoori Shoulder",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-shoulder.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "9877731e-64ac-455b-9af1-96d0f596321c": {
+          "item_name": "Kichiri Molang",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-kichiri-molang.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "0c2e0e27-917d-4bff-898c-a2b938c78109": {
+          "item_name": "Special Veal Tail with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-veal-tail-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "33dbc939-9ee0-4052-ae8a-3475c8f8bf39": {
+          "item_name": "Chef’s Malang Qabuli (2 People)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-malang-qabuli-2-people.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "1ff995dc-66ca-40fe-a06d-1bc9110560a4": {
+          "item_name": "Chef’s VIP Malang Qabuli",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-vip-malang-qabuli.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "fa2be2d1-5365-4afe-a2be-a6ea4532bbc2": {
+          "item_name": "Chef’s Special Shishlik Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-shishlik-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "2266a7c6-88b6-47f9-ad4e-647cd67b3f2b": {
+          "item_name": "Lamb Karahi (1 kg)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-lamb-karahi-1-kg.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "d92502b9-6989-40d1-bba7-f05377e75656": {
+          "item_name": "Tandoori Chicken Karahi (1 kg)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-chicken-karahi-1-kg.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "ff640bc4-1a95-4331-850a-5e672328737b": {
+          "item_name": "Chef’s Special Steak",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-steak.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "4284a12d-1ddb-4d97-b6c2-286e5ac36350": {
+          "item_name": "Special Shank Qabuli",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-shank-qabuli.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "0a417b15-2721-4f14-9f66-b09720b0e65e": {
+          "item_name": "Negini Metre Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-negini-metre-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "eb3625a1-07bd-40a3-9f5c-bafca4b8d2dc": {
+          "item_name": "Lebanese Metre Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-lebanese-metre-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "352a0f59-d958-44bd-b976-6a694ca942b7": {
+          "item_name": "Indian Metre Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-indian-metre-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "232653d9-ee22-4b0d-8a3f-0963d5a7b9d9": {
+          "item_name": "Mixed Metre Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mixed-metre-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "383ffb12-d6ca-4c11-885e-4312fed6dce1": {
+          "item_name": "Shinwari Pot Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-shinwari-pot-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "dc4b28cd-1300-49f1-8d18-041992c76afe": {
+          "item_name": "Crispy Fried Chicken",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-crispy-fried-chicken.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "571348cf-2d80-4dce-97f3-09bd4e9329e2": {
+          "item_name": "Tandoori Chicken",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-chicken.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "efafac66-9788-48c5-bb80-6ae1edfe8a9f": {
+          "item_name": "Akbar Joojeh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-akbar-joojeh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "e7b35471-d202-4702-b6ac-d910bbe69e41": {
+          "item_name": "Neck Kichiri",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-neck-kichiri.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "6b8dda6f-1920-4b08-b27e-484323fb8588": {
+          "item_name": "Shank Kichiri",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-shank-kichiri.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "ba885990-7a24-47d5-ac1a-5a5ccfd7b85c": {
+          "item_name": "Tail Kichiri",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tail-kichiri.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "7ca27708-2927-41b3-89a6-7d499f8d841b": {
+          "item_name": "Dried-Meat Kichiri",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-dried-meat-kichiri.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "b55e6896-76e1-4be3-a8d0-ce036da6a7fb": {
+          "item_name": "Special Neck with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-neck-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "3d86b1de-37b9-4db9-b35c-6ef4d2c2016d": {
+          "item_name": "Special Shank with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-shank-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "74c7d17c-5f05-4791-ac43-1d5a6094f3b1": {
+          "item_name": "Neck with Rice (350 g)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-neck-with-rice-350-g.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "762b9ecf-ac73-417b-bc5c-b26f4030d278": {
+          "item_name": "Meat with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-meat-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "9f387286-aaa4-42fe-8e14-a706212f96fe": {
+          "item_name": "Chef’s Special Mantu",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-mantu.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "781dcd1c-fa93-4a84-9953-107d0f68d98d": {
+          "item_name": "Ashak",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-ashak.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F84bd1685-8907-4f05-85d6-2baa8883c1d3.jpg",
+          "expected_image_fingerprint": "e8a0bf9058f56f6c"
+        },
+        "d0b63782-7b31-4864-8eb1-caba2df07ca6": {
+          "item_name": "Lamb Tray Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-lamb-tray-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "f728986a-38f6-4c0a-bbf7-5acc798b61ec": {
+          "item_name": "Veal Tray Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-veal-tray-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "4b04e1ca-f249-4d77-8b3f-9ec40a1fa183": {
+          "item_name": "Tandoori Chicken Breast",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-chicken-breast.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "7fba385f-f8ae-41ff-9934-f3ddde5d2385": {
+          "item_name": "Tandoori Chicken Breast with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-chicken-breast-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "adddef91-c37a-4712-bcd3-8cdf6cea0200": {
+          "item_name": "Bakhtiari Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-bakhtiari-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "3cd15f6d-8238-40de-950a-16568757bb1b": {
+          "item_name": "Barg Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-barg-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "a47f8dcf-bcee-4bf9-970d-4afb7b1bb51c": {
+          "item_name": "Poshti Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-poshti-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "5e5e352f-f789-49ee-bdd5-e8f616885157": {
+          "item_name": "Soltani Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-soltani-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "0a317e19-d14b-4a13-98a9-98004dca5528": {
+          "item_name": "Special Chicken Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-chicken-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "1edaf429-10b5-4707-b710-2f7976000be3": {
+          "item_name": "Plain Chicken Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-plain-chicken-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "908efffb-72c0-4a25-a68b-73c49f1b1db4": {
+          "item_name": "Vaziri Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-vaziri-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "3d74744d-7285-4c30-8f99-2b6efe7e2590": {
+          "item_name": "Negini Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-negini-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "63c287ad-edad-4c80-879d-3cae79e19aa7": {
+          "item_name": "Special Koobideh Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-koobideh-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "66c5bdcb-88d5-4f40-a1be-90a82fe49a58": {
+          "item_name": "Chopan Fish",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chopan-fish.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "730addc0-ee80-415e-b67f-1660b266e162": {
+          "item_name": "Chicken Winglets Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-winglets-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "d99b430a-543d-44d4-9f5a-76ce027a946e": {
+          "item_name": "Special Chicken Wings Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-chicken-wings-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "c5a55450-b183-49c4-8153-7906eb5e9b47": {
+          "item_name": "Shami Kebab with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-shami-kebab-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "f255fa30-ee95-4153-ad0f-2a3f6705db86": {
+          "item_name": "Qabuli with Meat",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-qabuli-with-meat.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "c7195805-7e85-4285-86dd-5415c82206d3": {
+          "item_name": "Zereshk Polo with Chicken",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-zereshk-polo-with-chicken.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "81a472e9-bd1d-4004-bdf8-bc87b95e3a33": {
+          "item_name": "Takeaway Ghormeh Sabzi with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-takeaway-ghormeh-sabzi-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "d04f55c9-3973-40b0-bf47-53cefc3e3bf6": {
+          "item_name": "Takeaway Gheimeh with Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-takeaway-gheimeh-with-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "89d7b93e-381c-43b2-8225-c4ba3b95e992": {
+          "item_name": "Extra Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-extra-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "31cdd47c-248b-4c61-bdf8-880d1398e392": {
+          "item_name": "Mutton Tikka Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mutton-tikka-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "fb70489e-e3cb-45a5-977a-b8ed74cc91b1": {
+          "item_name": "Fish Tikka Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fish-tikka-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "5a8cb01d-46b1-4a47-b74d-b5d9d3477aa3": {
+          "item_name": "Indian Mutton Achar",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-indian-mutton-achar.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "3475bd19-bc30-4dcd-a53a-3d55e9bea887": {
+          "item_name": "Fried Fish",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fried-fish.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "16873fdd-9b1f-41fd-8fae-fa307b3c4890": {
+          "item_name": "Mutton Biryani",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mutton-biryani.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "34b84fec-e0ac-47f0-9df1-14785a5af30a": {
+          "item_name": "Malai Tikka Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-malai-tikka-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "9009cf0e-f2d4-4207-9de9-1ae3afc380e9": {
+          "item_name": "Chicken Achar Handi",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-achar-handi.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "e2679322-d47f-4cdf-8889-53e8f5cea15b": {
+          "item_name": "Mutton Seekh Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mutton-seekh-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "42bf0603-868d-4ebf-9dd3-8d068807a407": {
+          "item_name": "Chicken Boti",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-boti.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "72b5d1cc-6569-4e6a-9a79-a99c54aea0b9": {
+          "item_name": "Chicken Biryani",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-biryani.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "47ab1287-278a-4065-bc2e-94d669bb4919": {
+          "item_name": "Achar Dal",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-achar-dal.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "74c5c748-0875-496c-800c-ca00d4afd037": {
+          "item_name": "Achar Dal with Steamed Rice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-achar-dal-with-steamed-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "ae08a4ce-cad4-4a7e-9e08-4585d1aa4cd3": {
+          "item_name": "Special Beef Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-beef-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "6e6ee732-036d-4943-8ff9-25addc35c905": {
+          "item_name": "Chef’s Special Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "33972e09-3b97-45a8-9a51-0e6ecf39082d": {
+          "item_name": "Special Tandoori Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-tandoori-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "07799659-0497-4620-afba-6084d0e4b727": {
+          "item_name": "Tandoori Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "6bf752e4-81bb-4581-ac97-281ec416ab53": {
+          "item_name": "Shami Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-shami-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "cb2cb007-0015-4cd8-a81c-3dfe23b6d8c5": {
+          "item_name": "Beef Burger 180",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-beef-burger-180.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "c2955716-b337-4994-ae0a-5bc084b29852": {
+          "item_name": "Chicken Pakora",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-pakora.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "f514684b-5888-49e4-89de-f77417c34818": {
+          "item_name": "Mixed Pakora",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mixed-pakora.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "90b83f91-530b-411d-b310-248199a65d81": {
+          "item_name": "Special Chicken Fry Wings",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-chicken-fry-wings.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "7d42eaa9-d64e-4d17-81c7-d0d3e9b25064": {
+          "item_name": "Fish Pakora",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fish-pakora.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "8456df85-eb5d-4758-b096-4b6bb087f029": {
+          "item_name": "Tandoori Potatoes",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-potatoes.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "fa57dfcc-d0a5-4b1f-b681-f2e11d4540b1": {
+          "item_name": "Special Chips",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-chips.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2F8aa07cd0-0437-4a17-96d6-57cd2a93d277.jpg",
+          "expected_image_fingerprint": "f8c9210fffa7ab63"
+        },
+        "44ad4735-a0f3-42d3-9a41-7c9dc5c8378d": {
+          "item_name": "Four-Season Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-four-season-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "62846ac5-e8ae-443a-8553-9eac0797cf94": {
+          "item_name": "Four-Season Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-four-season-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "4e624bab-1294-4e20-ae26-646cc207bc88": {
+          "item_name": "Chef’s Special Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "b434aa58-5663-48f9-9a9f-ff0bd2adbcd1": {
+          "item_name": "Chef’s Special Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "32d07357-de42-4d8c-9999-7e5b43feee71": {
+          "item_name": "Fish Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fish-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "6a79e0a0-67e0-4ba0-8b18-13db005d5bf4": {
+          "item_name": "Fish Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fish-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "3175a34c-6615-4a07-91f5-0eeb75445fc5": {
+          "item_name": "American Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-american-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "021c176a-8896-499f-a26d-39db3f7e0dee": {
+          "item_name": "American Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-american-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "987d9abd-2b19-4c13-beda-ff4ac3aad1a9": {
+          "item_name": "Tandoori Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "e8863e3a-7dd4-4635-81df-17a29675115b": {
+          "item_name": "Tandoori Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tandoori-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "a34f6011-7831-4f0b-a687-3d4fe7bb6404": {
+          "item_name": "Hawaiian Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-hawaiian-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "5a318351-698b-4c4d-a4d6-8b9fb55b26d0": {
+          "item_name": "Hawaiian Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-hawaiian-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "5c72ec5c-ff3b-4cf8-b5d6-4100aed31241": {
+          "item_name": "Mixed Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mixed-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "dae5eb8d-b22c-4a6a-8a16-22ac47530733": {
+          "item_name": "Mixed Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mixed-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "0c6d6937-fdf3-4a9a-b157-35c57590f9d1": {
+          "item_name": "Meat Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-meat-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "6d212cf9-6135-4157-bb97-fa76e3c6fd89": {
+          "item_name": "Meat Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-meat-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "3a6a7f5c-be1d-44a4-a20d-dd44ad522b81": {
+          "item_name": "Vegetable Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-vegetable-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "a9e26088-9386-4aee-be7a-d2db28d5a4aa": {
+          "item_name": "Vegetable Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-vegetable-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "12a32990-003e-427f-8abf-180055f85b19": {
+          "item_name": "Chicken Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "bd19f33e-a97e-4038-9777-38bfba70beaa": {
+          "item_name": "Chicken Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "de46166c-78f2-426f-91b5-0b3e3c52a23d": {
+          "item_name": "Chicken & Mushroom Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-mushroom-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "74481a69-010c-4e1f-b0a4-6f4e3b12af9a": {
+          "item_name": "Chicken & Mushroom Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chicken-mushroom-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "59c90eea-6001-4280-a2e9-5c60853cc57f": {
+          "item_name": "Margherita Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-margherita-pizza-small.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "99e549f7-abf5-4f3c-a435-83855615cdc8": {
+          "item_name": "Margherita Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-margherita-pizza-large.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "5ca64c0a-b7a2-4bfe-88b3-67b3f6a81985": {
+          "item_name": "Chef’s Special Salad",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-salad.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "80dcdbd0-2a86-4f1a-81bf-f4072812feb9": {
+          "item_name": "Turkish Salad",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-turkish-salad.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "4db5e5c0-752b-4ff9-9b90-19b14123d639": {
+          "item_name": "Shirazi Salad",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-shirazi-salad.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "b660ee69-34c8-4ee4-9bec-ba352d568d04": {
+          "item_name": "Mashhadi Salad",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mashhadi-salad.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "eee6f4b7-e226-4bf6-93cd-61913e0131c1": {
+          "item_name": "Chopan Salad",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chopan-salad.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "13020e99-9fb8-4307-bb30-b05899c6d6c3": {
+          "item_name": "Pickled Salad",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-pickled-salad.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "55a57daf-c43e-45fc-a39c-8164086f7795": {
+          "item_name": "Marinated Olives",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-marinated-olives.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "6059e0bc-9958-4d68-b13f-ce1d42dcc5d3": {
+          "item_name": "Pickled Garlic",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-pickled-garlic.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "7ff86039-1ea9-4791-9894-693e433adc64": {
+          "item_name": "Seasonal Chutney",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-seasonal-chutney.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "bee9473a-e589-4cb5-844f-0107430bf5d2": {
+          "item_name": "Local Yogurt",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-local-yogurt.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "489cc10f-9403-462f-b4a7-697b645e21ee": {
+          "item_name": "Family Yogurt",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-family-yogurt.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "420bae74-8733-44ef-ab30-b0c5f4ac8c04": {
+          "item_name": "Local Doogh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-local-doogh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "896fedec-d137-4601-adcd-56ab835b4232": {
+          "item_name": "Pepsi",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-pepsi.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fbeb9e830-4fe3-41f4-8413-049059a87057.jpg",
+          "expected_image_fingerprint": "39742079adf050c5"
+        },
+        "7c2fa7e4-7a01-4bf7-adf0-41cceff8e705": {
+          "item_name": "Ice Cream Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-ice-cream-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "77ef8340-ff00-4fe7-a81a-a4d31bfe1b09": {
+          "item_name": "Chef’s Special Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "7c331dc4-ed53-4e7b-a31a-73f30c89a16f": {
+          "item_name": "Chef’s Special Cake with Cream",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-cake-with-cream.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "2dacfad8-f43f-4543-a898-f62b5d2f044d": {
+          "item_name": "Chocolate Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chocolate-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "0b2097b6-9355-4e28-9ac8-21f6b7114c8f": {
+          "item_name": "Brownie Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-brownie-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "5827cf3f-4e0e-4050-a7a9-e3687a9db83d": {
+          "item_name": "Chef’s Special Milk Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-milk-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "ee56bbb0-c236-40ca-9cc3-a7e77c65a50e": {
+          "item_name": "Turkish Khajol",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-turkish-khajol.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "b12536eb-1740-4c7b-a459-f050d5d229c2": {
+          "item_name": "Shirazi Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-shirazi-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "42675583-6d46-46d7-9100-4adfdc49a3e3": {
+          "item_name": "Coffee Pastry",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-coffee-pastry.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "9b225c68-7733-4f9c-b8d0-78134ed81cdd": {
+          "item_name": "Strawberry Pastry",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-strawberry-pastry.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "703f1ff4-6b9e-4c91-aebb-e9dfc4ef0d7d": {
+          "item_name": "Banana Pastry",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-banana-pastry.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "28e93c06-3813-4d01-afc1-1f0a3476500a": {
+          "item_name": "Cupcake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-cupcake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "357b2d66-f333-401d-bdc6-58d21524fb8b": {
+          "item_name": "Turkish Rice Pudding",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-turkish-rice-pudding.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "c05222c1-d3dc-449b-b1a6-fcbb131b0d0c": {
+          "item_name": "Special Vermicelli Firni",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-vermicelli-firni.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "67140624-ddc0-4e91-adcb-732c66cfe777": {
+          "item_name": "Hot Chocolate",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-hot-chocolate.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "47b44f98-162c-42d4-9a2d-bb7d7fe28046": {
+          "item_name": "Cappuccino",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-cappuccino.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "ba30a97a-b596-4e24-867c-45e3b194cd69": {
+          "item_name": "Double Espresso",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-double-espresso.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "6e38e8e7-8c30-40d5-bac6-545690356e0d": {
+          "item_name": "Latte",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-latte.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "eb217c15-e8b3-4509-961b-b96c04518bdd": {
+          "item_name": "Latte Art",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-latte-art.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "c8cd4643-28ae-417b-afc2-70edee1e9acc": {
+          "item_name": "Café Chocolate",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-caf-chocolate.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "475c7502-8319-4a80-8f48-dc5579f35217": {
+          "item_name": "Hot Mocha",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-hot-mocha.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "5c24db96-3f1e-4521-8600-336e0529c484": {
+          "item_name": "Espresso",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-espresso.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "4f22082d-ca6c-402f-ac02-972001c1b9cc": {
+          "item_name": "Americano",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-americano.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "f3769f38-d481-44ef-a38a-c00dc7915172": {
+          "item_name": "Turkish Coffee",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-turkish-coffee.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "ed3131be-e495-401b-976e-6b9637c11873": {
+          "item_name": "Latte Macchiato",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-latte-macchiato.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "262484d3-881d-4dcd-a0b9-18300175f745": {
+          "item_name": "Affogato Coffee",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-affogato-coffee.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "cafe39b1-da03-4a38-90eb-df5beedda6c4": {
+          "item_name": "Black Coffee",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-black-coffee.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "1f4cefd7-a5b2-4664-b84c-f9183e1fa1c1": {
+          "item_name": "Cocoa Milk",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-cocoa-milk.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "744b1efc-73a7-4c32-b07e-04b3663ec169": {
+          "item_name": "Nescafé Coffee with Milk",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-nescaf-coffee-with-milk.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "4ce45925-3a81-4b5b-9a5a-00c583aae5d7": {
+          "item_name": "Milk Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-milk-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fd124e1db-3365-4894-ac5a-c9f33c1a8968.jpg",
+          "expected_image_fingerprint": "4270a1b71db97b73"
+        },
+        "25691649-6732-402c-80c4-8952751492cb": {
+          "item_name": "Chef’s Special Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "64ca2471-4799-4dfa-9fa5-b992908a28ab": {
+          "item_name": "Chocolate Glacé",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chocolate-glac.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "bdf64552-a253-4241-bb85-5c1308c55c9c": {
+          "item_name": "Special Majoon",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-majoon.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "13991ea5-0f11-40e7-a6a8-a4a5d33e3002": {
+          "item_name": "Mojito Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mojito-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "bf92851e-8be1-4d3c-adf3-3656416d582a": {
+          "item_name": "Arabic Lemonade",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-arabic-lemonade.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "8d327a1d-5335-4738-888f-29794d99410d": {
+          "item_name": "Banana Split",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-banana-split.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "73ee809d-4ac9-464b-8970-08dd4183dfef": {
+          "item_name": "Smoothie",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-smoothie.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "2db5edcd-9d56-4b03-8242-5a12f95fe74b": {
+          "item_name": "Pistachio Milk",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-pistachio-milk.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "29696a4e-d4c5-4ea9-aeaa-7de84af9a2e3": {
+          "item_name": "Margarita Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-margarita-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "d555249e-3489-41c9-a59e-ab09a122a707": {
+          "item_name": "Orange Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-orange-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "0d8df645-3073-43ba-950a-9f420a10573b": {
+          "item_name": "Pomegranate Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-pomegranate-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "d79328db-9fe3-4ac2-aee5-1b137178f473": {
+          "item_name": "Fruit Ice Cream",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fruit-ice-cream.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "3044dc1b-cc53-4c27-b792-8b3fe486258b": {
+          "item_name": "Cantaloupe Juice with Ice Cream",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-cantaloupe-juice-with-ice-cream.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "6fc1a361-a45d-4555-b541-f560da915580": {
+          "item_name": "Plain Majoon",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-plain-majoon.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "3a828c2b-6344-4e90-b23b-203dace88b62": {
+          "item_name": "Cantaloupe Milk",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-cantaloupe-milk.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "18258d86-4568-464d-8d82-5dbfa4e735aa": {
+          "item_name": "Carrot Juice with Ice Cream",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-carrot-juice-with-ice-cream.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "da12a651-6844-4e70-a53d-a680b06103de": {
+          "item_name": "Grape Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-grape-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "fbb7595b-f32e-47e5-8dd3-d5ce4194cef7": {
+          "item_name": "Coffee Glacé",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-coffee-glac.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "be96fa94-09e3-4e6a-ba79-ad470963c988": {
+          "item_name": "Iced Mocha",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-iced-mocha.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "caad79e4-cae6-4458-8141-235693738e32": {
+          "item_name": "Fruit Juice with Basil Seeds",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fruit-juice-with-basil-seeds.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "f05d0c93-763a-4402-a86e-715409b52ff5": {
+          "item_name": "Apple Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-apple-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "357a9705-7455-4b04-8a4c-279675cf5970": {
+          "item_name": "Lemon Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-lemon-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "5b2d0f0d-6d00-4204-8a31-80d916000c16": {
+          "item_name": "Watermelon Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-watermelon-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "5aed3377-f602-428e-8957-8491ed883172": {
+          "item_name": "Iced Coffee",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-iced-coffee.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "cbccf21f-4d73-4376-8e2d-c96e537b5e63": {
+          "item_name": "Chocolate Ice Cream",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chocolate-ice-cream.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "e96a242c-39a5-4bad-9ea6-9c7ad808553e": {
+          "item_name": "Vanilla Ice Cream",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-vanilla-ice-cream.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "68da464e-1b26-46b7-88af-e8f2c0fded23": {
+          "item_name": "Fresh Fruit Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fresh-fruit-service.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fb33ce2db-1730-4ef4-90fd-554702ef723a.jpg",
+          "expected_image_fingerprint": "0f00350ddb759739"
+        },
+        "1913a937-6efa-4ff9-b0cb-9edd73331dea": {
+          "item_name": "Special Herbal Infusion with Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-herbal-infusion-with-service.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "750234af-e9ea-4f2e-b01c-a6f1e5a37c4a": {
+          "item_name": "Borage Flower Infusion",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-borage-flower-infusion.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "0b35a4ba-745a-46cf-844f-711cd50fb579": {
+          "item_name": "Chamomile Infusion",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chamomile-infusion.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "55edc0f3-8d8e-4b4d-962a-c44a2205d8b8": {
+          "item_name": "Lavender Infusion",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-lavender-infusion.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "b0090f9e-d15a-497c-b722-8cd55146fb76": {
+          "item_name": "Sour Herbal Infusion",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-sour-herbal-infusion.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "57b53aba-e553-47e1-a727-65460170747c": {
+          "item_name": "Thyme Infusion",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-thyme-infusion.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "db0cd624-1eeb-46a7-aed8-1a5c18502243": {
+          "item_name": "Lemon Verbena Infusion",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-lemon-verbena-infusion.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "3dcaf9cc-8e1d-4b75-a1ed-1ba4a34b6130": {
+          "item_name": "Tea with Special Baklava",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tea-with-special-baklava.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "200165be-c8c8-4fef-92ee-008823c43f88": {
+          "item_name": "Saffron Tea with Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-saffron-tea-with-service.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "2f05883f-215f-4fd2-a654-455c661ad908": {
+          "item_name": "Lemon & Honey Tea with Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-lemon-honey-tea-with-service.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "6170fad4-e45f-4372-9669-d5657b2d5ddd": {
+          "item_name": "Special Cinnamon Tea with Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-cinnamon-tea-with-service.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "9635126b-588d-4159-990f-fcff15c7cb21": {
+          "item_name": "Chef’s Special Tea & Shirpera",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-chef-s-special-tea-shirpera.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "74fed005-77f6-430f-b1d4-67f5f34b97e0": {
+          "item_name": "Tea with Gulab Jamun",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tea-with-gulab-jamun.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "6c7445b2-9fb0-4a77-9b1a-405e69ae5c56": {
+          "item_name": "Tea with Turkish Dates",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tea-with-turkish-dates.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "e35cbc7b-5063-48cf-9663-ade424bdc015": {
+          "item_name": "Tea with Jalebi",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-tea-with-jalebi.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "a4585199-43cb-409c-afa5-5bea5801bba8": {
+          "item_name": "Mint Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-mint-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "bc7f698c-ea23-454e-acfb-bbceb9deb26b": {
+          "item_name": "Special Green Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-green-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "335179b0-15a5-4c2b-a602-15039f0d3b14": {
+          "item_name": "Special Black Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-special-black-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "fcd634a4-9e58-4641-ba00-b1e27c54e216": {
+          "item_name": "Ginger Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-ginger-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "483009d2-ed2d-4164-9f88-2ba6c772db54": {
+          "item_name": "Dried Fruit Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-dried-fruit-service.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        },
+        "bb0fbaf6-eaaa-44f5-ae30-c72f7fafba0d": {
+          "item_name": "Fresh Fruit Service — Tea Menu",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/sar-ashpaz-fresh-fruit-service-tea-menu.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fd3008f38-f9a4-4b1c-b8d5-e39be529fb5f%2Fmenu_item%2Fadc4dde6-2756-4b7d-86bf-15ce8db26393.jpg",
+          "expected_image_fingerprint": "8b10630bd72b738f"
+        }
+      }
     },
     "dee417e2-7c95-4b4a-8683-0034cec2dccc": {
       "name": "Shabha-ye Tehran Restaurant",
