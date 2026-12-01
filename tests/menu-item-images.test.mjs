@@ -236,7 +236,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
   assert.equal(auditItems.length, 916);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 505, 'replaced-directory-photo': 5, 'preserved-live-photo': 23, 'replaced-reference': 146, 'replaced-menu-image': 237});
+  assert.deepEqual(states, {missing: 489, 'replaced-menu-image': 241, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 5});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 881});
-  assert.equal(testedMissingImages, 505);
-  assert.equal(checkedAssets.size, 597);
+  assert.deepEqual(kinds, {original: 12, illustration: 869});
+  assert.equal(testedMissingImages, 489);
+  assert.equal(checkedAssets.size, 651);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -456,4 +456,21 @@ test('Parmis tries a reviewed fallback only for the exact owner image and item n
     const menu = {items: [changed]};
     assert.strictEqual(applyMenuItemImages(menu, 'parmis', data), menu);
   }
+});
+
+test('Darbar keeps all 80 live items with 55 distinct branded images and holds eight ambiguous recipes', () => {
+  const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
+  const audit = JSON.parse(readFileSync('tests/fixtures/current-menu-image-audit.json', 'utf8'));
+  const id = 'd6003f47-34b0-4b36-9aa9-d7b684da3fd1';
+  const rows = Object.values(manifest.restaurants[id].items);
+  const images = rows.filter(({src}) => /\/darbar-herat-.+-[a-f0-9]{8}\.webp$/.test(src));
+  assert.equal(audit.restaurants.find(restaurant => restaurant.id === id).items.length, 80);
+  assert.equal(images.length, 55);
+  assert.equal(new Set(images.map(image => image.src)).size, 55);
+  assert.equal(rows.filter(row => row.pending_recipe_review).length, 8);
+  assert.equal(rows.filter(row => row.kind === 'original').length, 2);
+  assert.equal(audit.restaurants.find(restaurant => restaurant.id === id)
+    .items.filter(item => item.image_state === 'preserved-live-photo').length, 15);
+  const uploaded = {id: '5da53ac4-ad9a-49a2-bda9-3328fe355e63', name: 'Negin Dar Kebab', image_url: '/uploads/updated-owner-photo.webp'};
+  assert.strictEqual(applyMenuItemImages({items: [uploaded]}, id, manifest).items[0], uploaded);
 });
