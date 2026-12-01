@@ -992,11 +992,10 @@
         "42faba3a-53a2-4d9a-aab5-aa3ba381410a": {
           "item_name": "Special Doner Box",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/turkish-doner.webp",
+          "src": "/assets/menu-item-images/istanbul-special-doner-box.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "",
-          "pending_recipe_review": true
+          "expected_image_path": ""
         },
         "dd6201df-fbf7-48d9-9e79-f99319229e8a": {
           "item_name": "Kosh Bashla Pideh",
