@@ -2490,21 +2490,21 @@
         },
         "4259f273-9d0e-483c-9d16-f953734366e9": {
           "item_name": "Mac Burger",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F18558632-00f2-4832-8fb4-70ef72dc77f6.webp",
-          "expected_image_fingerprint": "9037aad948229a1d"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-mac-burger.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Mac-Burger-mf7r4n2w7mps9k-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/547f5986-976a-44e2-a974-d89b9b03c505",
+          "expected_image_fingerprint": "5bf6186c068c56d8"
         },
         "1535dc92-3e22-4a50-a3ea-0766e54c82b6": {
           "item_name": "Cheese Burger",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fcce8296d-ed9e-455c-a38b-f4e9630ac9eb.webp",
-          "expected_image_fingerprint": "ec20b135521e2071"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-cheese-burger.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Cheeseburger-mf3jgsbarg7t56-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/b0f6748c-ef51-4185-950e-0d68857b2e9d",
+          "expected_image_fingerprint": "22b2a511cc7bfd1d"
         },
         "201ae57f-5f28-4dc2-ac8d-9f4346eb348b": {
           "item_name": "Chicken Fillet — Small Portion",
@@ -2517,39 +2517,39 @@
         },
         "4c1752d3-4387-4b59-8c22-1430740a6ece": {
           "item_name": "Simple Burger",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F71ee8455-c7eb-4ae2-963f-fb3530e8f2f0.webp",
-          "expected_image_fingerprint": "09eb26d09de7c1bc"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-simple-burger.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Plain-Burger-mf3jcrdm4tx5x5-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/f362ffc8-b6a6-40a5-8f76-43c203755d0b",
+          "expected_image_fingerprint": "5ca34235ffb4c6e1"
         },
         "7b6fcaa9-dbcb-44a3-81c7-6b00b2baee07": {
           "item_name": "Special Mini Burger",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F18a08316-cfea-467a-ba61-300c431679f9.webp",
-          "expected_image_fingerprint": "4310ddb83044c544"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-special-mini-burger.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Mini-Burger-Special-mf3k01bnrnw8xx-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/7a1e4b34-25d7-4ffc-b5ac-926a894ee4d1",
+          "expected_image_fingerprint": "7a6c824483dd9330"
         },
         "bd8f9767-e6f1-4cc0-98e7-3fc968d3639d": {
           "item_name": "Simple Mini Burger",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F4a11778d-5cd6-463f-a374-6d5bb588b6f8.webp",
-          "expected_image_fingerprint": "0204c0b3399b6fbf"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-simple-mini-burger.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Mini-Burger-Plain-mf3jsvzofokwjo-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/93a86c3c-c8b6-4168-bfe4-a246bcd0da44",
+          "expected_image_fingerprint": "bff930ffd2fc1d0b"
         },
         "2164dc00-5315-4eb7-a6b2-fe27192e0420": {
           "item_name": "Plain Fries — Appetizer",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/fries.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F9877fe56-684f-43b3-89fb-1dbb89051e61.webp",
-          "expected_image_fingerprint": "1bae47d1e342a80d"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-plain-fries-appetizer.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Fries-Plain-mf3jne42qfjdlr-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/47f0e0ea-2ba6-47bf-b636-16ea5ecf3ce2",
+          "expected_image_fingerprint": "6cb5b425ad50d861"
         },
         "f7261737-6e35-4a20-be0c-451b9f65e91a": {
           "item_name": "Black Burger — Business Class",
@@ -2563,29 +2563,29 @@
         "ab499638-f7e9-46e0-a21f-aa9a15a96ac7": {
           "item_name": "Double Burger — Business Class",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/double-burger.webp",
+          "src": "/assets/menu-item-images/mr-burger-double-burger-business-class.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F9bea336f-9389-43dd-952e-c1d214f429cb.webp",
-          "expected_image_fingerprint": "10192a9151f4642d"
+          "expected_image_path": "/media/restaurant/6750b5dc-f763-4947-8889-b6eb91e77fa6",
+          "expected_image_fingerprint": "b260d703f78ae93f"
         },
         "b30bb771-12dc-45f1-bcae-2352ce983a41": {
           "item_name": "Special Burger — Business Class",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fd9a42bc3-5119-4264-b1c4-96b0c8c8fc6f.webp",
-          "expected_image_fingerprint": "3577b03a67d82a86"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-special-burger-business-class.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Special-Burger-with-Beef-mf7sflh60kuaue-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/926e0147-1514-4fcc-8bea-bc64ce3a7013",
+          "expected_image_fingerprint": "eee07bd6f1a94bea"
         },
         "71fff8a2-bb78-4843-b0de-9b991e55e815": {
           "item_name": "Royal Burger — Business Class",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F2151ef24-ce09-454b-ae5d-08929c8a4bb9.webp",
-          "expected_image_fingerprint": "6b9d8193b8fc4e7f"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-royal-burger-business-class.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Royal-Burger-with-Beef-mf7rgn3omh47vx-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/05e35d89-2b9b-4dad-94d2-d7c7d574120a",
+          "expected_image_fingerprint": "d2ee461eb12887fa"
         },
         "06edbd27-28f2-4412-9c3c-14947489d625": {
           "item_name": "Special Mushroom Burger — Business Class",
@@ -2607,12 +2607,12 @@
         },
         "806a15e0-081e-4b05-b4ff-52bbb8bb31f2": {
           "item_name": "Natural Burger — Business Class",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F212aa7d4-1540-472d-a81d-2f1d1ab97389.webp",
-          "expected_image_fingerprint": "6a385536e9663e92"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-natural-burger-business-class.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Natural-Burger-mf7s0xvvhl76o7-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/5207409b-7bd0-430a-b202-910946160925",
+          "expected_image_fingerprint": "64430bfdf81bdd91"
         },
         "7bbaf6f5-b110-4c66-bcf7-ed0a99af87e2": {
           "item_name": "Chicken Fillet — Large Portion",
@@ -2634,12 +2634,12 @@
         },
         "a74c93d2-5341-4560-b405-20ce44044fb3": {
           "item_name": "Special Burger — VIP",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
-          "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fc9729d58-8021-480a-b8ba-6d0e01b30626.webp",
-          "expected_image_fingerprint": "f60063507a62d124"
+          "kind": "original",
+          "src": "/assets/menu-item-images/mr-burger-special-burger-vip.webp",
+          "source_url": "https://mizbanapp.com/images/dish/Special-Burger-VIP-mf3kfef95uxex9-1-medium.webp",
+          "source_label": "Mr Burger’s menu listing on Mizban",
+          "expected_image_path": "/media/restaurant/7329ad66-cecd-4654-be16-775954575708",
+          "expected_image_fingerprint": "7e5c67b2ad9cde86"
         },
         "e2514d74-a79e-4170-87c5-3815f7bf5764": {
           "item_name": "Royal Burger — VIP",
@@ -2698,101 +2698,101 @@
         "18a1b729-09b9-4d68-81d7-a708f4826260": {
           "item_name": "Mushroom & Meat Pizza — Small",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-mushroom-meat-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fd310e1aa-e11a-47d4-8ea7-b15c6416358e.webp",
-          "expected_image_fingerprint": "ee6b033a17423c66"
+          "expected_image_path": "/media/restaurant/0383c76c-bb90-455f-bd3f-ccf5185a6a27",
+          "expected_image_fingerprint": "a14d6760a4478bfc"
         },
         "b8cbf9d5-3329-40fa-97f8-480e041f5b02": {
           "item_name": "Mushroom & Meat Pizza — Medium",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-mushroom-meat-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F85188f7d-c668-46b2-b218-d1e356fa1adc.webp",
-          "expected_image_fingerprint": "6a8d9117be89ef6b"
+          "expected_image_path": "/media/restaurant/54316df0-2824-47d9-b032-4af914f1ca6a",
+          "expected_image_fingerprint": "2f01a2980ef97934"
         },
         "83495c4d-ca10-4043-8cba-aae26e062f54": {
           "item_name": "Mushroom & Meat Pizza — Large",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-mushroom-meat-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F03e851df-c7f6-4c05-96b8-670a0517f5b8.webp",
-          "expected_image_fingerprint": "89761246180d33a2"
+          "expected_image_path": "/media/restaurant/1f2406d4-4b88-4d85-b69e-5d71fe46a33a",
+          "expected_image_fingerprint": "ce1bc5dbc92e633f"
         },
         "1b8fc087-f34f-48da-b758-54029fa791ea": {
           "item_name": "Tuna Pizza — Small",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-tuna-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F72131c80-717e-46d6-b10f-1d0bb0153abf.webp",
-          "expected_image_fingerprint": "c9c5e164c225dfa8"
+          "expected_image_path": "/media/restaurant/e22ffcce-3307-4303-967b-d31af70c382b",
+          "expected_image_fingerprint": "3e8679e043f279e4"
         },
         "0470d656-5f7b-4789-8576-57d94d1ccc27": {
           "item_name": "Tuna Pizza — Medium",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-tuna-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fb1df56dd-1983-4f55-a810-2a44b2312384.webp",
-          "expected_image_fingerprint": "a1389656c23e9ee2"
+          "expected_image_path": "/media/restaurant/7d0dc756-a0c9-4849-bcee-33e390fd0931",
+          "expected_image_fingerprint": "5cc962ca6fddeeee"
         },
         "ad147e46-e488-4f98-8f08-5f7945b2dd0e": {
           "item_name": "Tuna Pizza — Large",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-tuna-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F626b0380-d8c9-4a9e-890e-bcd777f36b04.webp",
-          "expected_image_fingerprint": "1e07c7c908f9b28d"
+          "expected_image_path": "/media/restaurant/212d246b-320e-4940-b4ff-a3aba7e8fc70",
+          "expected_image_fingerprint": "23c17ddd9f6d3509"
         },
         "a9654aeb-09d9-4ada-a3d1-55cf13bedf64": {
           "item_name": "Roast Beef Pizza — Small",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-roast-beef-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F557c086a-e1d1-4a95-a80a-b573ae31f55f.webp",
-          "expected_image_fingerprint": "acfc0e515d5e595d"
+          "expected_image_path": "/media/restaurant/d7eb394d-1ff9-4a60-a1b5-3c2232f2769f",
+          "expected_image_fingerprint": "c7dd78a8e916bfec"
         },
         "3f5900b0-4888-4403-ad6b-f933b0a198a8": {
           "item_name": "Roast Beef Pizza — Large",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-roast-beef-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F66ba1899-1763-4aba-b60e-5b33fa9ce362.webp",
-          "expected_image_fingerprint": "a33ab3c5696ed2f1"
+          "expected_image_path": "/media/restaurant/375d9246-bbd9-4c1c-8ca6-3070a3a8aebd",
+          "expected_image_fingerprint": "a727eb6cc1c00b98"
         },
         "c7e9b1ab-45ef-45d4-9994-3437a336d6a1": {
           "item_name": "Alfredo Pizza — Small",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-alfredo-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F53c610a2-931f-4882-b97a-3c4278417a38.webp",
-          "expected_image_fingerprint": "196ceb93ff7e6f47"
+          "expected_image_path": "/media/restaurant/2f69fb2f-c5c1-4e4c-9137-f5af00b1e3b9",
+          "expected_image_fingerprint": "fd70dae0273cf524"
         },
         "8e38bbc5-135f-4532-8c08-0bbe027590a5": {
           "item_name": "Alfredo Pizza — Large",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-alfredo-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F0686cfc3-37e3-4a6a-ae35-4d15596d88dd.webp",
-          "expected_image_fingerprint": "29c490d660cf885a"
+          "expected_image_path": "/media/restaurant/4a3e7dfd-51f0-4271-b2f1-47e49ff67552",
+          "expected_image_fingerprint": "fe4fefc22292c6ce"
         },
         "bcd12eb3-246a-42f7-93e0-88232a7f47cd": {
           "item_name": "Pepperoni Pizza — Medium",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-pepperoni-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F76124530-11f1-41f6-a3b0-1ccf2fdc1df3.webp",
-          "expected_image_fingerprint": "31193e48c01189a4"
+          "expected_image_path": "/media/restaurant/6b44f2f9-768e-4b1a-8bc4-5561857d324c",
+          "expected_image_fingerprint": "f9bb68be08033a0a"
         },
         "e474c52e-b670-402e-a0cc-850681f530cd": {
           "item_name": "Bacon Pizza — Small",
@@ -2824,56 +2824,56 @@
         "b5caf2cd-203a-47c0-bd3b-2130f30ef4ed": {
           "item_name": "Vegetable Pizza — Small",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-vegetable-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Feeaf1b3a-1094-4818-8874-da1a405b810a.webp",
-          "expected_image_fingerprint": "6ef1c925102985d1"
+          "expected_image_path": "/media/restaurant/8962f427-285d-44ef-b466-faa5d4585a19",
+          "expected_image_fingerprint": "0080905db6476661"
         },
         "a85ecf6a-1e59-4245-859c-d0ce44925182": {
           "item_name": "Vegetable Pizza — Large",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-vegetable-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fe421add7-66b7-4be6-8de8-12ad33d2bfae.webp",
-          "expected_image_fingerprint": "cc86acc35b81739f"
+          "expected_image_path": "/media/restaurant/ab77179e-7f0d-4850-bab6-9e75a1893bfd",
+          "expected_image_fingerprint": "373886bf3442709b"
         },
         "1dd703f7-74a3-4e03-958d-044d8832049e": {
           "item_name": "Roast Beef Pizza — Medium",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-roast-beef-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fb9f4fc1c-a5ea-442d-a575-99bd16828ab5.webp",
-          "expected_image_fingerprint": "aa5e6f4580c03ce9"
+          "expected_image_path": "/media/restaurant/31db965c-3d2c-4a50-9439-b5fd9d0f7185",
+          "expected_image_fingerprint": "e619b5a22e1a019e"
         },
         "72ae50ce-b30a-45a6-823b-d0e6affb9008": {
           "item_name": "Alfredo Pizza — Medium",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-alfredo-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F6a5d1ed1-19e8-4860-8ad4-139d3abdd4d7.webp",
-          "expected_image_fingerprint": "40416459b5f1edfd"
+          "expected_image_path": "/media/restaurant/cffe822b-9613-4d5b-a911-2ada2ed19094",
+          "expected_image_fingerprint": "896d1de994c4249d"
         },
         "6a51fd8c-601a-4b58-bf20-aaeb74fc0599": {
           "item_name": "Pepperoni Pizza — Small",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-pepperoni-pizza-small.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fea403549-7ae0-47cd-b528-9553b77efc77.webp",
-          "expected_image_fingerprint": "6324f3da4bec2be6"
+          "expected_image_path": "/media/restaurant/2e5f2a36-3fb3-4ac3-a666-31156500f909",
+          "expected_image_fingerprint": "0ae2a9180732ebfc"
         },
         "eaee63cd-6150-4d16-ab64-9d1792558633": {
           "item_name": "Pepperoni Pizza — Large",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-pepperoni-pizza-large.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2F13867822-9fb9-4a4d-b4f4-bd0826240391.webp",
-          "expected_image_fingerprint": "793fb2ccb9ad72f8"
+          "expected_image_path": "/media/restaurant/82ba9736-6f33-4385-974a-34a39041af6f",
+          "expected_image_fingerprint": "89be5230c025c68c"
         },
         "c0a7ecb0-d876-410b-908a-57ff2ee1a668": {
           "item_name": "Barbecue Pizza — Small",
@@ -2896,11 +2896,11 @@
         "7ae08dc6-74d7-436d-b85e-e37417bac5e6": {
           "item_name": "Vegetable Pizza — Medium",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mr-burger-vegetable-pizza-medium.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmr-burger-herat%2Fmenu_item%2Fe6ae99e7-23ff-4034-a748-84968ca448de.webp",
-          "expected_image_fingerprint": "9fc809bd5b9d6591"
+          "expected_image_path": "/media/restaurant/b75eb52a-e4b0-43ef-971f-09707db6f341",
+          "expected_image_fingerprint": "d1dd945901c3cb2d"
         },
         "eb837ec1-fae5-4f16-8356-deea49eb57ff": {
           "item_name": "Mr Special Pizza — Small",

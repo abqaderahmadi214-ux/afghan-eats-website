@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 20, illustration: 869});
+  assert.deepEqual(kinds, {original: 30, illustration: 859});
   assert.equal(testedMissingImages, 497);
-  assert.equal(checkedAssets.size, 659);
+  assert.equal(checkedAssets.size, 687);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -473,4 +473,29 @@ test('Darbar keeps all 80 live items with 55 distinct branded images and holds e
     .items.filter(item => item.image_state === 'preserved-live-photo').length, 15);
   const uploaded = {id: '5da53ac4-ad9a-49a2-bda9-3328fe355e63', name: 'Negin Dar Kebab', image_url: '/uploads/updated-owner-photo.webp'};
   assert.strictEqual(applyMenuItemImages({items: [uploaded]}, id, manifest).items[0], uploaded);
+});
+
+test('Mr Burger menu image credit does not imply a verified kitchen photograph', () => {
+  const source = {kind: 'original', source_url: 'https://mizbanapp.com/images/dish/example.webp', source_label: 'Mr Burger’s menu listing on Mizban'};
+  assert.match(imageLabelMarkup(source, 'en'), /Mizban menu image/);
+  assert.match(imageLabelMarkup(source, 'fa'), /تصویر منوی میزبان/);
+  assert.doesNotMatch(imageLabelMarkup(source, 'en'), /Restaurant photo/);
+});
+
+test('Mr Burger scoped files are unique and cannot replace a changed source image', () => {
+  const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
+  const items = manifest.restaurants['mr-burger-herat'].items;
+  const updated = Object.entries(items).filter(([,entry]) => entry.src.startsWith('/assets/menu-item-images/mr-burger-'));
+  assert.ok(updated.length >= 10);
+  assert.equal(new Set(updated.map(([,entry]) => entry.src)).size, updated.length);
+  for (const [id,entry] of updated) {
+    const baseline = 'https://afghaneats-api.onrender.com' + entry.expected_image_path;
+    const item = {id,name:entry.item_name,image_url:baseline,price:123,name_dari:'نمونه'};
+    const applied = applyMenuItemImages({items:[item]}, 'mr-burger-herat', manifest).items[0];
+    assert.equal(applied.image_url, entry.src);
+    assert.equal(applied.price, item.price);
+    assert.equal(applied.name_dari, item.name_dari);
+    const changed = {...item,image_url:baseline+'?changed=1'};
+    assert.strictEqual(applyMenuItemImages({items:[changed]}, 'mr-burger-herat', manifest).items[0], changed);
+  }
 });
