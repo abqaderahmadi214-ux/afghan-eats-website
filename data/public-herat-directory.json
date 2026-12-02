@@ -2308,15 +2308,95 @@
       "public_media_source_url": "https://www.mizbanapp.com/en/herat/restaurant/jaspin-burger-and-pizza/overview",
       "public_menu_source_label": "Mizban public menu",
       "public_menu_source_url": "https://mizbanapp.com/en/herat/restaurant/jaspin-burger-and-pizza",
-      "public_menu_checked_at": "2026-09-01",
+      "public_menu_checked_at": "2026-12-02",
       "location": {
         "lat": null,
         "lng": null,
         "accuracy": "unresolved"
       }
     },
-    "categories": [],
-    "items": []
+    "categories": [
+      {
+        "id": "jaspin-burgers",
+        "name": "Types of Burgers",
+        "name_dari": "انواع برگر",
+        "sort_order": 1
+      }
+    ],
+    "items": [
+      {
+        "id": "68ac4380f27aaf46ab9554dc",
+        "category_id": "jaspin-burgers",
+        "name": "Plain Burger",
+        "name_dari": "برگر ساده",
+        "price": 50,
+        "sort_order": 1,
+        "available": true
+      },
+      {
+        "id": "68ac44abf27aaf46ab955678",
+        "category_id": "jaspin-burgers",
+        "name": "Cheese Burger",
+        "name_dari": "چیز برگر",
+        "price": 70,
+        "sort_order": 2,
+        "available": true
+      },
+      {
+        "id": "68ac46f1f27aaf46ab955f3a",
+        "category_id": "jaspin-burgers",
+        "name": "Beef Burger",
+        "name_dari": "بیف برگر",
+        "price": 80,
+        "sort_order": 3,
+        "available": true
+      },
+      {
+        "id": "68ac4913f27aaf46ab95602f",
+        "category_id": "jaspin-burgers",
+        "name": "Grilled Chicken",
+        "name_dari": "مرغ تنوری",
+        "price": 80,
+        "sort_order": 4,
+        "available": true
+      },
+      {
+        "id": "68ac496ef27aaf46ab95603d",
+        "category_id": "jaspin-burgers",
+        "name": "Double Burger",
+        "name_dari": "دبل برگر",
+        "price": 80,
+        "sort_order": 5,
+        "available": true
+      },
+      {
+        "id": "68ac4b1cf27aaf46ab95605d",
+        "category_id": "jaspin-burgers",
+        "name": "Chicken Burger",
+        "name_dari": "چکن برگر",
+        "price": 100,
+        "sort_order": 6,
+        "available": true
+      },
+      {
+        "id": "68ac4bd3f27aaf46ab95606d",
+        "category_id": "jaspin-burgers",
+        "name": "Jaspin Special Burger",
+        "name_dari": "برگر مخصوص جاسپین",
+        "price": 120,
+        "sort_order": 7,
+        "available": true
+      },
+      {
+        "id": "68ac4462f27aaf46ab9555d5",
+        "category_id": "jaspin-burgers",
+        "name": "Special Burger",
+        "name_dari": "برگر مخصوص",
+        "price": 60,
+        "sort_order": 8,
+        "available": true
+      }
+    ]
   },
   {
     "restaurant": {
