@@ -245,6 +245,26 @@
       .replace('</div></article>', `<span class="ae-soldout">${esc(unavailable)}</span></div></article>`);
   };
 
+  function showFullDarbarMenu(content) {
+    const browser = content?.querySelector('.menu-category-browser');
+    const options = browser?.querySelector('.menu-category-options');
+    if (!options || options.children.length < 2) return;
+    const label = lang === 'fa' ? 'تمام منو' : 'Full menu';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'menu-category-option';
+    button.setAttribute('role', 'tab');
+    button.dataset.label = label;
+    const title = document.createElement('span');
+    title.textContent = label;
+    const count = document.createElement('small');
+    count.textContent = browser.querySelectorAll('.menu-item').length;
+    button.append(title, count);
+    button.addEventListener('click', () => selectMenuCategory(button, '*', browser.id));
+    options.prepend(button);
+    selectMenuCategory(button, '*', browser.id);
+  }
+
   const originalInitRestaurantPage = initRestaurantPage;
   initRestaurantPage = async function initRestaurantPageWithBrowseNotice(...args) {
     await loadData();
@@ -284,6 +304,9 @@
         }
       }
       const menuContent = document.querySelector('#menuContent');
+      if (window.currentRestaurant?.id === 'd6003f47-34b0-4b36-9aa9-d7b684da3fd1') {
+        showFullDarbarMenu(menuContent);
+      }
       if (!window.currentRestaurant?._browse_menu_preview && menuContent?.querySelector('[data-branded-cutout]') && !menuContent.querySelector('.menu-image-note')) {
         const note = document.createElement('p');
         note.className = 'menu-image-note';
