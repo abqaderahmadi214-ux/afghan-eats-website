@@ -234,9 +234,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
   assert.equal(Object.keys(manifest.restaurants).length, 25);
   assert.equal(audit.restaurants.length, 25);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 924);
+  assert.equal(auditItems.length, 986);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 497, 'replaced-menu-image': 241, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 5});
+  assert.deepEqual(states, {missing: 497, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 5});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 877});
+  assert.deepEqual(kinds, {original: 12, illustration: 939});
   assert.equal(testedMissingImages, 497);
-  assert.equal(checkedAssets.size, 659);
+  assert.equal(checkedAssets.size, 700);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -486,4 +486,20 @@ test('Jaspin uses eight original illustration assets with no third-party dish im
     assert.match(entry.src, /^\/assets\/menu-item-images\/jaspin-branded-.+\.webp$/);
     assert.ok(existsSync('.' + entry.src));
   }
+});
+
+test('Uranus uses unique illustrations and leaves unverified recipes unpictured', () => {
+ const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
+ const id = 'f0c6fbb1-7e3c-4989-b745-feefa717cc2b';
+ const items = Object.entries(manifest.restaurants[id].items);
+ const ready = items.filter(([,entry])=>!entry.pending_recipe_review);
+ assert.equal(items.length, 62);
+ assert.equal(ready.length, 41);
+ assert.equal(new Set(ready.map(([,entry])=>entry.src)).size, 41);
+ for (const [id,entry] of items) {
+   assert.equal(entry.source_url, '');
+   if (!entry.pending_recipe_review) assert.match(entry.src, /^\/assets\/menu-item-images\/uranus-branded-/);
+   const updated = {id,name:entry.item_name,image_url:'/uploads/replacement-from-owner.webp'};
+   assert.strictEqual(applyMenuItemImages({items:[updated]}, 'f0c6fbb1-7e3c-4989-b745-feefa717cc2b', manifest).items[0], updated);
+ }
 });
