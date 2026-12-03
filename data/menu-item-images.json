@@ -7324,7 +7324,587 @@
     },
     "f0c6fbb1-7e3c-4989-b745-feefa717cc2b": {
       "name": "Uranus Restaurant",
-      "items": {}
+      "items": {
+        "2c0ff7e9-6849-4b0c-a3a5-ff42b902a42a": {
+          "item_name": "Special Joojeh Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fb8eb0595-ee0b-4ba4-baf4-619f6b2d04b1.webp",
+          "expected_image_fingerprint": "0ca6282c1d897bb8",
+          "pending_recipe_review": true
+        },
+        "50c74d0f-4c17-48c3-ae58-f6426fc32306": {
+          "item_name": "Special Negin Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fbdbcd208-eb6b-493d-b170-0b89b925415a.webp",
+          "expected_image_fingerprint": "bae9289159f8138d",
+          "pending_recipe_review": true
+        },
+        "5150b3ee-f346-4005-9a97-db08117212f8": {
+          "item_name": "Koobideh Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-5150b3ee.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fcafa0229-e02f-4199-a8ee-8ff26c750108.webp",
+          "expected_image_fingerprint": "df47695a1bcf67f6"
+        },
+        "d1c3e9b4-7d91-4251-8d0b-e7fc284ba028": {
+          "item_name": "Shami Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-d1c3e9b4.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fff458b69-d351-4f94-9116-e53085e10ec6.webp",
+          "expected_image_fingerprint": "46e4c647a75dbadb"
+        },
+        "be211e62-3fca-485b-9805-cd0c65da637e": {
+          "item_name": "Chahar Maghz Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F3d1aa6f9-e3d9-4a71-ab2c-289c9a47cd34.webp",
+          "expected_image_fingerprint": "c3c11a1ee88fe202",
+          "pending_recipe_review": true
+        },
+        "114518ea-43c9-485f-ad4c-93f360543596": {
+          "item_name": "Kidney Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-114518ea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F2c67e799-df79-4b22-b1c9-ceb02c71460d.webp",
+          "expected_image_fingerprint": "2b3c8dc41c217ce8"
+        },
+        "1e9d19d4-55d8-44ef-af68-1161a1715703": {
+          "item_name": "Liver Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-1e9d19d4.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F74cd1c84-2962-423c-b9e1-3471ee4036a3.webp",
+          "expected_image_fingerprint": "c2890d821296b27e"
+        },
+        "fd563024-1405-447b-88d1-f59c1449e2e1": {
+          "item_name": "Sharing Platter — 4 People",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fab36b34d-285c-4c18-bf52-9d5f6fee9e18.webp",
+          "expected_image_fingerprint": "9cce423af1ca5046",
+          "pending_recipe_review": true
+        },
+        "9bd8e3a8-f9a0-47fd-98fd-dbea9500d837": {
+          "item_name": "Sharing Platter — 3 People",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F6c0b675f-02c9-4f24-b99a-aea7d2ce2be1.webp",
+          "expected_image_fingerprint": "4d42792cc83b5d38",
+          "pending_recipe_review": true
+        },
+        "d83d9169-4b38-4d32-a3ee-2d5ffc8ddfbf": {
+          "item_name": "Sharing Platter — 2 People",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F0d4aea06-0100-41d4-9c55-94a2cd52f5f9.webp",
+          "expected_image_fingerprint": "720b49723f49a8f6",
+          "pending_recipe_review": true
+        },
+        "50ac5da8-907c-458a-b7bc-57b225426d22": {
+          "item_name": "Rosh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/generic-stew.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F3926fbb4-aa84-44c7-bc7e-4683ab57bc6f.webp",
+          "expected_image_fingerprint": "87c2d1d4335d80f0",
+          "pending_recipe_review": true
+        },
+        "aecfc6c4-2ea0-4778-a526-77eed3750257": {
+          "item_name": "Dashi",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/generic-stew.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Ff4928dc9-f651-4357-81d0-95bea9659afa.webp",
+          "expected_image_fingerprint": "974a9095bb29eb81",
+          "pending_recipe_review": true
+        },
+        "7224446b-4810-4532-905c-9f465e905897": {
+          "item_name": "Kofta Pot Dish",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-7224446b.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F293259c7-7dad-45d0-b6b0-bf441d4e82ab.webp",
+          "expected_image_fingerprint": "46f0831ffa32f0bb"
+        },
+        "f062fa9b-883b-404e-aada-c4e11aa077ae": {
+          "item_name": "Calf Trotters",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-f062fa9b.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F349ca97d-b61e-4fbd-b112-d25cfebe5835.webp",
+          "expected_image_fingerprint": "a1447ec495224910"
+        },
+        "3c9c6591-dd06-44eb-9998-0d92934a5b3d": {
+          "item_name": "Chicken Wings & Shoulder Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-3c9c6591.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F09449256-67b6-4d4b-a0cb-8480fa73eff5.webp",
+          "expected_image_fingerprint": "711ce3e1547cd6cd"
+        },
+        "48c9eeee-0322-4598-ab9b-e6b119e1d84a": {
+          "item_name": "Poshti Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Ff8570138-df04-4163-8944-beafa08c0bb1.webp",
+          "expected_image_fingerprint": "7c1e3ac58423e1c9",
+          "pending_recipe_review": true
+        },
+        "0902acaf-5528-4efe-a514-e978781cec1f": {
+          "item_name": "Meat Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fcdb344f9-650f-418f-8d0b-933e7f9b27ca.webp",
+          "expected_image_fingerprint": "71a9b92dcc23f709",
+          "pending_recipe_review": true
+        },
+        "2431a61e-a404-406c-ae55-dbadcf24af13": {
+          "item_name": "Kofta Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-2431a61e.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F3f32dae7-d161-4f17-9493-62393c1a07b4.webp",
+          "expected_image_fingerprint": "7129e489196dbc2d"
+        },
+        "db808056-a6ea-4bb1-a2af-1f9733291e7c": {
+          "item_name": "Negin Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F6b6fbd8c-273a-4eab-915a-3dc3052760be.webp",
+          "expected_image_fingerprint": "e40456c32c95b7f7",
+          "pending_recipe_review": true
+        },
+        "99218c21-fa2b-4d95-b6c6-d32e22d9da50": {
+          "item_name": "Joojeh Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-99218c21.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F659464a6-975b-46f0-9303-30d26699355c.webp",
+          "expected_image_fingerprint": "d0c09f7edc53dba2"
+        },
+        "fcb2f3bd-280a-4bdc-b37c-af790b5e9fc7": {
+          "item_name": "Qabili Malang — 3 People",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F5bad8988-861d-4023-925f-2ed88e12749b.webp",
+          "expected_image_fingerprint": "8f19da9814292d1c",
+          "pending_recipe_review": true
+        },
+        "d0ff7898-1db8-4125-8b2e-aeab0cd79bf8": {
+          "item_name": "Qabili Malang — 2 People",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fd1f7f8c7-5221-4616-bc47-7c45751c2f74.webp",
+          "expected_image_fingerprint": "da79cfc4ce8221b8",
+          "pending_recipe_review": true
+        },
+        "40fffda0-bf70-476a-9f2d-655a805d69a3": {
+          "item_name": "Qabili with Mahicha",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-40fffda0.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Ffd31e01a-2d98-41a6-8086-2b0c367281aa.webp",
+          "expected_image_fingerprint": "e168d40af2b97846"
+        },
+        "7405efe4-072d-44e6-8533-ec4604aa391e": {
+          "item_name": "Qabili with Mutton — Double",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-7405efe4.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fc0a12bdb-4048-41b8-97fc-b3359d0ba4e2.webp",
+          "expected_image_fingerprint": "ce916a2bcb6c9117"
+        },
+        "bf33a2d8-326e-4d59-8c6b-d9fb90307902": {
+          "item_name": "Qabili — Single",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F5e695539-f20c-493c-b268-c5a201b83f75.webp",
+          "expected_image_fingerprint": "3ab02e20923b8f74",
+          "pending_recipe_review": true
+        },
+        "600b6ee9-ac8b-4769-9587-deeedc93fa79": {
+          "item_name": "Qabili with Koobideh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-600b6ee9.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fb2d8c267-9c44-477a-8bff-baadeedc7e44.webp",
+          "expected_image_fingerprint": "08e789585bc1e124"
+        },
+        "4e67a68d-88da-4758-b148-b9cf82a3ef4e": {
+          "item_name": "Qabili with Joojeh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-4e67a68d.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F361e6901-46b9-464c-bff6-fc3df60baedb.webp",
+          "expected_image_fingerprint": "800d6ae9f20f851d"
+        },
+        "b3879f45-9703-4f27-9958-5b6a8280e195": {
+          "item_name": "Qabili Qeema",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-b3879f45.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fd68a20bd-e4e8-47d7-b02d-b6c9bbadf7a0.webp",
+          "expected_image_fingerprint": "82489ec0e2bd06cc"
+        },
+        "b944a6d8-0148-42c1-b909-25d7ab616d79": {
+          "item_name": "Rice with Mahicha",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-b944a6d8.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F5e80dc5f-edc2-47dc-a4f3-de47f80676de.webp",
+          "expected_image_fingerprint": "a0b4e2430a94a207"
+        },
+        "694f69bf-5159-4564-a768-76433a37c433": {
+          "item_name": "Rice with Mutton — Double",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-694f69bf.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F32277421-705c-479e-a0c5-a16c670a6b4f.webp",
+          "expected_image_fingerprint": "46fa00c5919fd009"
+        },
+        "6e7013cc-fcd2-4c3e-ad88-c4fc89c35acf": {
+          "item_name": "Rice — Single",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F494dfc16-042c-456b-9995-55146077281b.webp",
+          "expected_image_fingerprint": "942a2b6de3c46831",
+          "pending_recipe_review": true
+        },
+        "e1e5db9e-9332-447a-88ba-410ce7117796": {
+          "item_name": "Rice with Koobideh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-e1e5db9e.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F5d079aa0-1747-449c-907a-dc6c435cc51b.webp",
+          "expected_image_fingerprint": "0f193266bf65751a"
+        },
+        "b4765cba-a3c5-462f-acc1-cb50c3f60cf2": {
+          "item_name": "Rice with Joojeh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-b4765cba.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F6dfc1c80-cf88-43be-971a-f817411195a2.webp",
+          "expected_image_fingerprint": "6e7562c4c9206310"
+        },
+        "eb0b6173-595c-4fdd-a03a-a936191dfccf": {
+          "item_name": "Mutton Karahi — Per Kilogram",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-eb0b6173.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F49f0cae1-eafb-4fd5-8ad3-cbfbbd7e2368.webp",
+          "expected_image_fingerprint": "c0c0ff6eee913562"
+        },
+        "06446259-4501-488e-a137-cae0c85c0fd5": {
+          "item_name": "Crispy Chicken",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-06446259.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F33d601fb-2ea7-4cdf-9ccb-0297f9c43e97.webp",
+          "expected_image_fingerprint": "ebf48c5a3e3386ce"
+        },
+        "5c9e4967-8e4a-47d7-9da4-46839452f3e4": {
+          "item_name": "Negin Karahi",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/karahi.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F770719b6-f602-4bea-82df-c96a1a09afb9.webp",
+          "expected_image_fingerprint": "9a84fb323a0a30de",
+          "pending_recipe_review": true
+        },
+        "aab00922-087b-4207-9013-a60ca92f83b2": {
+          "item_name": "Adana Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-aab00922.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fdebd5164-85c6-4f49-a437-c475ec3966aa.webp",
+          "expected_image_fingerprint": "a36d4ae1ec3b6505"
+        },
+        "73600b65-aeb9-4d8f-a525-f9714500a616": {
+          "item_name": "Domatesli Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-73600b65.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F415879c9-138e-48d9-80ea-ead2d7e5a3c7.webp",
+          "expected_image_fingerprint": "b4871ad427831df8"
+        },
+        "96eda5ca-84ca-44e9-b60b-4dc767611867": {
+          "item_name": "Adana Durum",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-96eda5ca.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F5eb6c42f-a0eb-46ba-956b-863b7b58fa65.webp",
+          "expected_image_fingerprint": "3665a2bbe3e58387"
+        },
+        "b90c0f32-b50b-4e15-9d7f-509ed028ad13": {
+          "item_name": "Tavuk Durum",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-b90c0f32.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F63438f0e-aa08-417a-a08c-6f5a91ba1eeb.webp",
+          "expected_image_fingerprint": "ed3b7dbb3f54bf1f"
+        },
+        "46aa7d42-a17f-414b-93cc-432849a2e3f3": {
+          "item_name": "Chicken Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-46aa7d42.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F4bcd834b-45fb-4eb7-807d-a616ec4c07bf.webp",
+          "expected_image_fingerprint": "1a6a4773c45361b7"
+        },
+        "ccc2e421-8ff6-469f-a9db-dc7901ef8491": {
+          "item_name": "Mixed Family Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F3ab239f6-332e-45b2-b7a7-9d305f4f485f.webp",
+          "expected_image_fingerprint": "7512aa9c7ffd6bd8",
+          "pending_recipe_review": true
+        },
+        "57d4e9a3-4f0a-4ad3-8579-6873ea9bffbf": {
+          "item_name": "Vegetable Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-57d4e9a3.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F1d21c3b6-977f-46d0-bc0f-8d866d9ae471.webp",
+          "expected_image_fingerprint": "c17f5834a93eaa10"
+        },
+        "5f05861d-9d8f-4ef4-8cbe-18fb58f39d1e": {
+          "item_name": "Meat Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-5f05861d.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fe9b9c21f-6d55-4bd0-9aef-4bd454f6aea4.webp",
+          "expected_image_fingerprint": "5ccff0a7554502db"
+        },
+        "8d036c59-f09b-4206-b521-6f79e46f91f4": {
+          "item_name": "Kiymali Pide",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-8d036c59.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F84d9918b-b4d0-4b14-acf5-7278b7699db0.webp",
+          "expected_image_fingerprint": "048cf825bb4783d9"
+        },
+        "00fd7698-94a7-46bf-9340-720fb8b9f48c": {
+          "item_name": "Rice with Qeema",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-00fd7698.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fc0762f92-1276-4502-8ccb-f64d132c658c.webp",
+          "expected_image_fingerprint": "d9d96af7fadc9c93"
+        },
+        "4e90b78e-d214-4d96-89b6-787969612f40": {
+          "item_name": "Chicken Karahi — Per Kilogram",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-4e90b78e.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Ff5407692-cf2d-4977-b181-3d30dbd3196f.webp",
+          "expected_image_fingerprint": "f349ac16f7f77aea"
+        },
+        "65703986-d5c2-4c64-9ca4-ee4f4a30c36e": {
+          "item_name": "Koobideh Karahi",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-65703986.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Ff2d05403-75fe-4fa4-b983-37cf78e08f82.webp",
+          "expected_image_fingerprint": "8a45fc8b5c41ab1f"
+        },
+        "54966a1b-b25f-4baf-b466-9b9cc18d16db": {
+          "item_name": "Omelette",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-54966a1b.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F459123ef-612d-4ca6-8d0d-f0b65e50c4f8.webp",
+          "expected_image_fingerprint": "f0496ac7baeaad0b"
+        },
+        "1aff9685-1910-4e24-9640-c958121f08b0": {
+          "item_name": "Tavuk Shish Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-1aff9685.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F8505370d-dbaa-472f-8909-6833513ff634.webp",
+          "expected_image_fingerprint": "e1f2c74755a3f6e3"
+        },
+        "9c00e3d3-31f7-4ee5-980e-39502fefa517": {
+          "item_name": "Kanat Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-9c00e3d3.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fbf2107ce-2e59-4d27-9d11-49f1905611d0.webp",
+          "expected_image_fingerprint": "2cd011bfcb35ea63"
+        },
+        "26552d29-1e78-42af-b152-6cb2f2c08647": {
+          "item_name": "Mardin Kabab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F44d3123f-9697-4d21-a558-e4c9b88b10fb.webp",
+          "expected_image_fingerprint": "ef90ca5abdd2fe86",
+          "pending_recipe_review": true
+        },
+        "63974535-f34a-44c4-8485-00235f1ef9ce": {
+          "item_name": "Special Turkish Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F02ed5a08-f4b6-4fed-8e53-c3681b181c62.webp",
+          "expected_image_fingerprint": "f30821c30fe2b8f7",
+          "pending_recipe_review": true
+        },
+        "f3cf7c89-4b0d-4bc2-8254-7ccec813c4d8": {
+          "item_name": "Special Turkish Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F03c1a56e-076c-42cf-af7f-432755270c62.webp",
+          "expected_image_fingerprint": "ac2ed3fc7ef1ee58",
+          "pending_recipe_review": true
+        },
+        "7c752559-1e96-4e35-8875-7e48f224fa6a": {
+          "item_name": "Chicken Pizza — Large",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-7c752559.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Ff0dff913-03be-456e-bd2f-ebe1a8379fbb.webp",
+          "expected_image_fingerprint": "1c60d46f9abf0fa3"
+        },
+        "f097adec-c72b-44ab-ad37-d7d96dedb377": {
+          "item_name": "Vegetable Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-f097adec.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F5bab5daa-61d6-4151-b04f-35a0548b697d.webp",
+          "expected_image_fingerprint": "464a4dfff6428073"
+        },
+        "52358c01-78da-4ec9-9b73-4551a1ebe42a": {
+          "item_name": "Meat Pizza — Small",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-52358c01.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F2563f948-edcf-4c67-adf4-f47f8b89f610.webp",
+          "expected_image_fingerprint": "996dd9a161a116fd"
+        },
+        "27bb81f4-0b3f-4203-a40e-6b35ce764ae8": {
+          "item_name": "Kushbashi Pide",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-27bb81f4.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F5a30bdcf-3ba7-431c-b597-03ea2610a033.webp",
+          "expected_image_fingerprint": "8e61718ccabed9c0"
+        },
+        "8fee375d-5e06-4afe-b70f-320f5d72a508": {
+          "item_name": "Tavuklu Pide",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-8fee375d.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F59dff0f8-4020-426e-9825-9f36bafc755b.webp",
+          "expected_image_fingerprint": "858f534c11ae8138"
+        },
+        "92f8b5d3-2ff8-4fa8-91f8-bb5a8dab7c77": {
+          "item_name": "Karishik Pide",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-92f8b5d3.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2Fc95e0f43-19c0-4004-91c6-a05ab201e682.webp",
+          "expected_image_fingerprint": "4fe14780738018c4"
+        },
+        "20428aa1-3c78-4744-bd21-2d45c46da54b": {
+          "item_name": "Kasharli Yumurtali Pide",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/uranus-branded-20428aa1.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F53ffc27f-212a-4a8d-931b-93cedb0d9d79.webp",
+          "expected_image_fingerprint": "88622cc9bd0d7785"
+        },
+        "8f3a4ac9-7dd2-4b8b-bf81-c0e112693d78": {
+          "item_name": "Lahmacun — Plain / Kasharli (AFN 100–120)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lahmacun.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F749c182d-a121-466b-be50-0fe1b20502f3.webp",
+          "expected_image_fingerprint": "6359995f1ad976c3",
+          "pending_recipe_review": true
+        }
+      }
     },
     "parmis-restaurant": {
       "name": "Parmis Restaurant",

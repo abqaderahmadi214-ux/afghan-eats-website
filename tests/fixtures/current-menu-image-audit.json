@@ -5364,7 +5364,380 @@
     {
       "id": "f0c6fbb1-7e3c-4989-b745-feefa717cc2b",
       "name": "Uranus Restaurant",
-      "items": []
+      "items": [
+        {
+          "id": "2c0ff7e9-6849-4b0c-a3a5-ff42b902a42a",
+          "name": "Special Joojeh Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "50c74d0f-4c17-48c3-ae58-f6426fc32306",
+          "name": "Special Negin Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "5150b3ee-f346-4005-9a97-db08117212f8",
+          "name": "Koobideh Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d1c3e9b4-7d91-4251-8d0b-e7fc284ba028",
+          "name": "Shami Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "be211e62-3fca-485b-9805-cd0c65da637e",
+          "name": "Chahar Maghz Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "114518ea-43c9-485f-ad4c-93f360543596",
+          "name": "Kidney Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "1e9d19d4-55d8-44ef-af68-1161a1715703",
+          "name": "Liver Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fd563024-1405-447b-88d1-f59c1449e2e1",
+          "name": "Sharing Platter — 4 People",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "9bd8e3a8-f9a0-47fd-98fd-dbea9500d837",
+          "name": "Sharing Platter — 3 People",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d83d9169-4b38-4d32-a3ee-2d5ffc8ddfbf",
+          "name": "Sharing Platter — 2 People",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "50ac5da8-907c-458a-b7bc-57b225426d22",
+          "name": "Rosh",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "aecfc6c4-2ea0-4778-a526-77eed3750257",
+          "name": "Dashi",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "7224446b-4810-4532-905c-9f465e905897",
+          "name": "Kofta Pot Dish",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "f062fa9b-883b-404e-aada-c4e11aa077ae",
+          "name": "Calf Trotters",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "3c9c6591-dd06-44eb-9998-0d92934a5b3d",
+          "name": "Chicken Wings & Shoulder Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "48c9eeee-0322-4598-ab9b-e6b119e1d84a",
+          "name": "Poshti Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "0902acaf-5528-4efe-a514-e978781cec1f",
+          "name": "Meat Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "2431a61e-a404-406c-ae55-dbadcf24af13",
+          "name": "Kofta Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "db808056-a6ea-4bb1-a2af-1f9733291e7c",
+          "name": "Negin Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "99218c21-fa2b-4d95-b6c6-d32e22d9da50",
+          "name": "Joojeh Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fcb2f3bd-280a-4bdc-b37c-af790b5e9fc7",
+          "name": "Qabili Malang — 3 People",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d0ff7898-1db8-4125-8b2e-aeab0cd79bf8",
+          "name": "Qabili Malang — 2 People",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "40fffda0-bf70-476a-9f2d-655a805d69a3",
+          "name": "Qabili with Mahicha",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "7405efe4-072d-44e6-8533-ec4604aa391e",
+          "name": "Qabili with Mutton — Double",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "bf33a2d8-326e-4d59-8c6b-d9fb90307902",
+          "name": "Qabili — Single",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "600b6ee9-ac8b-4769-9587-deeedc93fa79",
+          "name": "Qabili with Koobideh",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "4e67a68d-88da-4758-b148-b9cf82a3ef4e",
+          "name": "Qabili with Joojeh",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "b3879f45-9703-4f27-9958-5b6a8280e195",
+          "name": "Qabili Qeema",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "b944a6d8-0148-42c1-b909-25d7ab616d79",
+          "name": "Rice with Mahicha",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "694f69bf-5159-4564-a768-76433a37c433",
+          "name": "Rice with Mutton — Double",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "6e7013cc-fcd2-4c3e-ad88-c4fc89c35acf",
+          "name": "Rice — Single",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "e1e5db9e-9332-447a-88ba-410ce7117796",
+          "name": "Rice with Koobideh",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "b4765cba-a3c5-462f-acc1-cb50c3f60cf2",
+          "name": "Rice with Joojeh",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "eb0b6173-595c-4fdd-a03a-a936191dfccf",
+          "name": "Mutton Karahi — Per Kilogram",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "06446259-4501-488e-a137-cae0c85c0fd5",
+          "name": "Crispy Chicken",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "5c9e4967-8e4a-47d7-9da4-46839452f3e4",
+          "name": "Negin Karahi",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "aab00922-087b-4207-9013-a60ca92f83b2",
+          "name": "Adana Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "73600b65-aeb9-4d8f-a525-f9714500a616",
+          "name": "Domatesli Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "96eda5ca-84ca-44e9-b60b-4dc767611867",
+          "name": "Adana Durum",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "b90c0f32-b50b-4e15-9d7f-509ed028ad13",
+          "name": "Tavuk Durum",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "46aa7d42-a17f-414b-93cc-432849a2e3f3",
+          "name": "Chicken Pizza — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "ccc2e421-8ff6-469f-a9db-dc7901ef8491",
+          "name": "Mixed Family Pizza",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "57d4e9a3-4f0a-4ad3-8579-6873ea9bffbf",
+          "name": "Vegetable Pizza — Large",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "5f05861d-9d8f-4ef4-8cbe-18fb58f39d1e",
+          "name": "Meat Pizza — Large",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "8d036c59-f09b-4206-b521-6f79e46f91f4",
+          "name": "Kiymali Pide",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "00fd7698-94a7-46bf-9340-720fb8b9f48c",
+          "name": "Rice with Qeema",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "4e90b78e-d214-4d96-89b6-787969612f40",
+          "name": "Chicken Karahi — Per Kilogram",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "65703986-d5c2-4c64-9ca4-ee4f4a30c36e",
+          "name": "Koobideh Karahi",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "54966a1b-b25f-4baf-b466-9b9cc18d16db",
+          "name": "Omelette",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "1aff9685-1910-4e24-9640-c958121f08b0",
+          "name": "Tavuk Shish Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "9c00e3d3-31f7-4ee5-980e-39502fefa517",
+          "name": "Kanat Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "26552d29-1e78-42af-b152-6cb2f2c08647",
+          "name": "Mardin Kabab",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "63974535-f34a-44c4-8485-00235f1ef9ce",
+          "name": "Special Turkish Pizza — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "f3cf7c89-4b0d-4bc2-8254-7ccec813c4d8",
+          "name": "Special Turkish Pizza — Large",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "7c752559-1e96-4e35-8875-7e48f224fa6a",
+          "name": "Chicken Pizza — Large",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "f097adec-c72b-44ab-ad37-d7d96dedb377",
+          "name": "Vegetable Pizza — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "52358c01-78da-4ec9-9b73-4551a1ebe42a",
+          "name": "Meat Pizza — Small",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "27bb81f4-0b3f-4203-a40e-6b35ce764ae8",
+          "name": "Kushbashi Pide",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "8fee375d-5e06-4afe-b70f-320f5d72a508",
+          "name": "Tavuklu Pide",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "92f8b5d3-2ff8-4fa8-91f8-bb5a8dab7c77",
+          "name": "Karishik Pide",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "20428aa1-3c78-4744-bd21-2d45c46da54b",
+          "name": "Kasharli Yumurtali Pide",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "8f3a4ac9-7dd2-4b8b-bf81-c0e112693d78",
+          "name": "Lahmacun — Plain / Kasharli (AFN 100–120)",
+          "image_state": "replaced-menu-image",
+          "presentation_kind": "illustration"
+        }
+      ]
     },
     {
       "id": "parmis-restaurant",
