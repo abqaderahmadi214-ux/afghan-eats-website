@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261203-jumeirah-drinks';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261203-menu-image-sources';
   const FETCH_TIMEOUT_MS = 3500;
   const SERVING_REFERENCE = '/assets/menu-item-images/serving-reference.webp';
   const SERVING_THEMES = {
@@ -224,11 +224,36 @@
     return ASSET_PREFIX + 'generic-stew.webp';
   }
 
+  function isDeliveryAppDishImage(value) {
+    if (!value) return false;
+    try {
+      const url = new URL(String(value), 'https://afghan-eats.invalid');
+      const host = url.hostname.toLowerCase().replace(/\.$/, '');
+      return ['mizbanapp.com', 'loqma.delivery'].some(domain => host === domain || host.endsWith('.' + domain));
+    } catch {
+      return false;
+    }
+  }
+
   function fillMissingMenuIllustrations(menu) {
     if (!Array.isArray(menu?.items)) return menu;
     let changed = false;
     const items = menu.items.map((item) => {
-      if (!item || typeof item !== 'object' || item._menuImagePresentation || (item.image_url && !item._menuSourceImageSuppressed)) return item;
+      if (!item || typeof item !== 'object') return item;
+      // Healthy reviewed mappings win above. Never resurrect an older app dish picture
+      // when a mapping fails to load or the original URL no longer matches its baseline.
+      if (isDeliveryAppDishImage(item.image_url)) {
+        changed = true;
+        return {
+          ...item,
+          image_url: SERVING_REFERENCE,
+          _menuImagePresentation: {
+            kind: 'illustration', src: SERVING_REFERENCE, pendingReview: true,
+            source_url: '', source_label: '',
+          },
+        };
+      }
+      if (item._menuImagePresentation || (item.image_url && !item._menuSourceImageSuppressed)) return item;
       const src = classifyMenuIllustration(item, menu.categories);
       changed = true;
       return {
