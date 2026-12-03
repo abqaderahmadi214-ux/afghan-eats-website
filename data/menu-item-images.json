@@ -2932,7 +2932,7 @@
         "4803411f-40ad-4d7c-878d-dfb186527c7e": {
           "item_name": "Chicken Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-4803411f.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -2940,7 +2940,7 @@
         "b3c57675-f0c8-4bc5-b701-4e2ec2184c6e": {
           "item_name": "Tray for Two",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-b3c57675.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -2948,7 +2948,7 @@
         "777c7f40-ea6e-4889-bba2-ec7d28f0d68d": {
           "item_name": "Meat Pizza (Small)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-777c7f40.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -2959,12 +2959,13 @@
           "src": "/assets/menu-item-images/qabuli-rice.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "9d70b0cd-1ed8-4c5a-bf76-c7bd63b80f9c": {
           "item_name": "Chapli Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-9d70b0cd.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -2972,7 +2973,7 @@
         "69133d1c-895d-44e2-ba6c-f9947e164446": {
           "item_name": "Chicken Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-kebab.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-69133d1c.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -2980,7 +2981,7 @@
         "47f0d51f-dd29-4129-b434-45e7bceb0a7b": {
           "item_name": "Beef Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/burger.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-47f0d51f.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -2988,7 +2989,7 @@
         "d25a259b-5b6e-4613-a592-15f984b667f4": {
           "item_name": "Meat Pizza (Medium)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-d25a259b.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -2996,7 +2997,7 @@
         "f0639e15-dfd1-42d4-85b0-91b699a58099": {
           "item_name": "Tray for Three",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-f0639e15.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3004,7 +3005,7 @@
         "0e4e0fea-246c-414b-b47c-9e2ac9376629": {
           "item_name": "Meat Chelow",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-0e4e0fea.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3012,7 +3013,7 @@
         "f33a8a83-f09e-4972-b812-5b330b652188": {
           "item_name": "Chicken Biryani",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/biryani-rice.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-f33a8a83.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3020,7 +3021,7 @@
         "570113ad-8a11-4346-9627-657d6d838aeb": {
           "item_name": "Tandoori Chicken",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/chicken-leg.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-570113ad.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3028,7 +3029,7 @@
         "7046b7a1-306f-4db5-b1c6-280c118a5006": {
           "item_name": "Meat Pizza (Large)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-7046b7a1.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3036,7 +3037,7 @@
         "9e38f96e-9559-4fdd-aeee-74f1e5f42d3d": {
           "item_name": "Tray for Four",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-9e38f96e.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -3044,7 +3045,7 @@
         "0da8ce2d-129e-414e-84fb-bb9a2ac28fef": {
           "item_name": "Tray for Five",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/afghan-sharing-platter.webp",
+          "src": "/assets/menu-item-images/mahtab-branded-0da8ce2d.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""

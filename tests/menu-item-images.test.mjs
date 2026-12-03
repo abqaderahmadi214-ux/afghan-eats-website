@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 939});
   assert.equal(testedMissingImages, 497);
-  assert.equal(checkedAssets.size, 700);
+  assert.equal(checkedAssets.size, 714);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -501,5 +501,21 @@ test('Uranus uses unique illustrations and leaves unverified recipes unpictured'
    if (!entry.pending_recipe_review) assert.match(entry.src, /^\/assets\/menu-item-images\/uranus-branded-/);
    const updated = {id,name:entry.item_name,image_url:'/uploads/replacement-from-owner.webp'};
    assert.strictEqual(applyMenuItemImages({items:[updated]}, 'f0c6fbb1-7e3c-4989-b745-feefa717cc2b', manifest).items[0], updated);
+ }
+});
+
+test('New Mahtab Shinwari maps 14 branded pictures and holds the unverified Qabeli serving', () => {
+ const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
+ const restaurantId = 'fe1d445c-0f51-4236-93f5-d552a94badcf';
+ const map = manifest.restaurants[restaurantId].items;
+ assert.equal(Object.values(map).length, 15);
+ const ready=Object.values(map).filter(entry=>!entry.pending_recipe_review);
+ assert.equal(ready.length, 14);
+ assert.equal(new Set(ready.map(entry=>entry.src)).size, 14);
+ assert(ready.every(entry=>entry.src.startsWith('/assets/menu-item-images/mahtab-branded-')));
+ assert.deepEqual(Object.values(map).filter(entry=>entry.pending_recipe_review).map(entry=>entry.item_name),['Qabeli Palaw (Single)']);
+ for (const [id, entry] of Object.entries(map)) {
+   const newOriginal = {id,name:entry.item_name,image_url:'/uploads/new-owner-dish.webp'};
+   assert.strictEqual(applyMenuItemImages({items:[newOriginal]},restaurantId,manifest).items[0],newOriginal);
  }
 });
