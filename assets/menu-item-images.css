@@ -125,3 +125,13 @@
 .restaurant-page .menu-serving-credit span { display: block; font-weight: 600; }
 .restaurant-page .menu-photo-placeholder:has(> .menu-serving-card) { padding: 0; width: 100%; height: 100%; min-height: 0; }
 .restaurant-page .menu-photo-placeholder[hidden] { display: none; }
+
+/* Jumeirah requested text-only cards where dish pictures are unavailable. */
+.restaurant-page .menu-item[data-menu-text-only],
+.restaurant-page .menu-item[data-menu-text-fallback]:has(> .menu-item-media > .menu-photo-placeholder:not([hidden])) {
+  grid-template-columns: minmax(0,1fr) auto !important;
+  min-height: 0 !important;
+}
+.restaurant-page .menu-item[data-menu-text-fallback] > .menu-item-media:has(> .menu-photo-placeholder:not([hidden])) {
+  display: none !important;
+}

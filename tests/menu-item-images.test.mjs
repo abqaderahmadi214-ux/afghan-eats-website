@@ -650,3 +650,30 @@ test('Jumeirah links every reviewed food card and keeps unverified servings neut
     }
   }
 });
+
+test('Jumeirah omits placeholder art and keeps all menu copy in English and Dari', () => {
+  const id='jumeirah-fast-food-herat';
+  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+  const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id===id);
+  const menu=applyMenuItemImages(directory,id,manifest);
+  for (const language of ['en','fa']) {
+    const ctx=rendererContext({menu});
+    ctx.lang=language;
+    ctx.currentRestaurant=directory.restaurant;
+    const cards=menu.items.map(item=>ctx.publicMenuItemMarkup(item));
+    assert.equal(cards.length,56);
+    assert.equal(cards.filter(html=>html.includes('data-menu-text-only')).length,10);
+    assert.equal(cards.filter(html=>html.includes('data-branded-cutout')).length,46);
+    assert(cards.every(html=>!html.includes('menu-serving-card')&&!html.includes('data-serving-fallback')));
+    for (const [i,item] of menu.items.entries()) {
+      if(!item._menuImagePresentation.pendingReview)continue;
+      const html=cards[i], title=(language==='fa'&&item.name_dari)||item.name;
+      assert(html.includes(ctx.esc(title)),item.id);
+      assert.match(html,/class="price menu-price"/);
+      assert.doesNotMatch(html,/<img|class="menu-item-media"|menu-photo-placeholder/);
+      assert.match(ctx.menuItemMarkup(item,directory.restaurant),/data-menu-text-only/);
+    }
+    ctx.currentRestaurant={id:'darbar-herat',name:'Darbar'};
+    assert.match(ctx.publicMenuItemMarkup(menu.items.find(x=>x._menuImagePresentation.pendingReview)),/menu-serving-card/);
+  }
+});
