@@ -844,7 +844,7 @@
         "2c10b164-4d0a-4eca-a8d6-52b3656737a2": {
           "item_name": "Et Pizza (Meat Pizza)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/istanbul-branded-et-pizza.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -852,7 +852,7 @@
         "cd6ac12e-1137-469a-b709-4d2d4af3154b": {
           "item_name": "Iskender Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/istanbul-branded-iskender-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -860,7 +860,7 @@
         "da4bca56-594f-4d20-b663-c6a75ec56810": {
           "item_name": "Simple Chicken Doner with Lavash",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/turkish-doner.webp",
+          "src": "/assets/menu-item-images/istanbul-branded-chicken-doner-lavash.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -868,7 +868,7 @@
         "fb586dda-bc7a-4c30-b0d1-fc7483aedc6e": {
           "item_name": "Double Meat Doner with Lavash",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/turkish-doner.webp",
+          "src": "/assets/menu-item-images/istanbul-branded-double-meat-doner-lavash.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -876,15 +876,16 @@
         "cd2a88c8-b464-495c-b39b-45cee1c4207d": {
           "item_name": "Chef Special Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/serving-reference.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "7101bbc4-62d4-41a1-972e-4c79b17db929": {
           "item_name": "Adana Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/istanbul-branded-adana-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -892,7 +893,7 @@
         "5165c723-da13-47fc-bbd2-62541e18f074": {
           "item_name": "Shish Kebab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/tandoori-ribs.webp",
+          "src": "/assets/menu-item-images/istanbul-branded-shish-kebab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -900,15 +901,16 @@
         "dad74a17-b40c-44b8-874e-3cef39daeda0": {
           "item_name": "Mixed Family Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/serving-reference.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "",
+          "pending_recipe_review": true
         },
         "42faba3a-53a2-4d9a-aab5-aa3ba381410a": {
           "item_name": "Special Doner Box",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/turkish-doner.webp",
+          "src": "/assets/menu-item-images/istanbul-branded-special-doner-box.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -916,7 +918,7 @@
         "dd6201df-fbf7-48d9-9e79-f99319229e8a": {
           "item_name": "Kosh Bashla Pideh",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/istanbul-branded-kosh-bashla-pideh.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
