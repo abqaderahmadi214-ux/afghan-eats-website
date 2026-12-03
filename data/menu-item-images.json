@@ -7692,7 +7692,7 @@
         "68ac4380f27aaf46ab9554dc": {
           "item_name": "Plain Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jaspin-branded-plain-burger.webp",
+          "src": "/assets/menu-item-images/jaspin-branded-clean-plain-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7700,7 +7700,7 @@
         "68ac44abf27aaf46ab955678": {
           "item_name": "Cheese Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jaspin-branded-cheese-burger.webp",
+          "src": "/assets/menu-item-images/jaspin-branded-clean-cheese-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7708,7 +7708,7 @@
         "68ac46f1f27aaf46ab955f3a": {
           "item_name": "Beef Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jaspin-branded-beef-burger.webp",
+          "src": "/assets/menu-item-images/jaspin-branded-clean-beef-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7716,7 +7716,7 @@
         "68ac4913f27aaf46ab95602f": {
           "item_name": "Grilled Chicken",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jaspin-branded-grilled-chicken.webp",
+          "src": "/assets/menu-item-images/jaspin-branded-clean-grilled-chicken.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7724,7 +7724,7 @@
         "68ac496ef27aaf46ab95603d": {
           "item_name": "Double Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jaspin-branded-double-burger.webp",
+          "src": "/assets/menu-item-images/jaspin-branded-clean-double-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7732,7 +7732,7 @@
         "68ac4b1cf27aaf46ab95605d": {
           "item_name": "Chicken Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jaspin-branded-chicken-burger.webp",
+          "src": "/assets/menu-item-images/jaspin-branded-clean-chicken-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7740,7 +7740,7 @@
         "68ac4bd3f27aaf46ab95606d": {
           "item_name": "Jaspin Special Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jaspin-branded-jaspin-special-burger.webp",
+          "src": "/assets/menu-item-images/jaspin-branded-clean-jaspin-special-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7748,7 +7748,7 @@
         "68ac4462f27aaf46ab9555d5": {
           "item_name": "Special Burger",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jaspin-branded-special-burger.webp",
+          "src": "/assets/menu-item-images/jaspin-branded-clean-special-burger.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
