@@ -5644,49 +5644,49 @@
           "id": "68ac4380f27aaf46ab9554dc",
           "name": "Plain Burger",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "68ac44abf27aaf46ab955678",
           "name": "Cheese Burger",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "68ac46f1f27aaf46ab955f3a",
           "name": "Beef Burger",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "68ac4913f27aaf46ab95602f",
           "name": "Grilled Chicken",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "68ac496ef27aaf46ab95603d",
           "name": "Double Burger",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "68ac4b1cf27aaf46ab95605d",
           "name": "Chicken Burger",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "68ac4bd3f27aaf46ab95606d",
           "name": "Jaspin Special Burger",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "68ac4462f27aaf46ab9555d5",
           "name": "Special Burger",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         }
       ]
     }

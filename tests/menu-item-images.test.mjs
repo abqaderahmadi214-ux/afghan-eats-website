@@ -305,7 +305,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 20, illustration: 869});
+  assert.deepEqual(kinds, {original: 12, illustration: 877});
   assert.equal(testedMissingImages, 497);
   assert.equal(checkedAssets.size, 659);
   assert.doesNotMatch(serialized, /[?&]token=/i);
@@ -473,4 +473,17 @@ test('Darbar keeps all 80 live items with 55 distinct branded images and holds e
     .items.filter(item => item.image_state === 'preserved-live-photo').length, 15);
   const uploaded = {id: '5da53ac4-ad9a-49a2-bda9-3328fe355e63', name: 'Negin Dar Kebab', image_url: '/uploads/updated-owner-photo.webp'};
   assert.strictEqual(applyMenuItemImages({items: [uploaded]}, id, manifest).items[0], uploaded);
+});
+
+test('Jaspin uses eight original illustration assets with no third-party dish image attribution', () => {
+  const {restaurants} = JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+  const items = Object.values(restaurants['jaspin-burger-pizza'].items);
+  assert.equal(items.length, 8);
+  assert.equal(new Set(items.map(({src})=>src)).size, 8);
+  for (const entry of items) {
+    assert.equal(entry.kind, 'illustration');
+    assert.equal(entry.source_url, '');
+    assert.match(entry.src, /^\/assets\/menu-item-images\/jaspin-branded-.+\.webp$/);
+    assert.ok(existsSync('.' + entry.src));
+  }
 });
