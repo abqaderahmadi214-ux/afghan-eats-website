@@ -231,12 +231,12 @@ test('published manifest and sanitized audit cover all current restaurants and e
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const audit = JSON.parse(readFileSync('tests/fixtures/current-menu-image-audit.json', 'utf8'));
   const serialized = JSON.stringify(manifest);
-  assert.equal(Object.keys(manifest.restaurants).length, 25);
-  assert.equal(audit.restaurants.length, 25);
+  assert.equal(Object.keys(manifest.restaurants).length, 26);
+  assert.equal(audit.restaurants.length, 26);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 986);
+  assert.equal(auditItems.length, 1009);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 497, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 5});
+  assert.deepEqual(states, {missing: 515, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 10});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 939});
-  assert.equal(testedMissingImages, 497);
-  assert.equal(checkedAssets.size, 714);
+  assert.deepEqual(kinds, {original: 12, illustration: 962});
+  assert.equal(testedMissingImages, 515);
+  assert.equal(checkedAssets.size, 730);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -517,5 +517,31 @@ test('New Mahtab Shinwari maps 14 branded pictures and holds the unverified Qabe
  for (const [id, entry] of Object.entries(map)) {
    const newOriginal = {id,name:entry.item_name,image_url:'/uploads/new-owner-dish.webp'};
    assert.strictEqual(applyMenuItemImages({items:[newOriginal]},restaurantId,manifest).items[0],newOriginal);
+ }
+});
+
+test('Lala Omid maps 16 original assets with seven held dish images and never overwrites a new owner photo', () => {
+ const {restaurants} = JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+ const directory = JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(({restaurant})=>restaurant.id==='lala-omid-fast-food');
+ const id=directory.restaurant.id;
+ const mapped=restaurants[id].items;
+ assert.equal(directory.restaurant.listing_mode,'directory');
+ assert.equal(directory.restaurant.status,'pending');
+ assert.equal(Object.keys(mapped).length,23);
+ const ready=Object.values(mapped).filter(entry=>!entry.pending_recipe_review);
+ assert.equal(ready.length,16);
+ assert.equal(new Set(ready.map(entry=>entry.src)).size,16);
+ assert(ready.every(entry=>entry.src.startsWith('/assets/menu-item-images/lala-omid-branded-')));
+ assert.equal(directory.items.filter(item=>item.image_url?.includes('mizbanapp')).length,5);
+ assert.deepEqual(Object.keys(mapped).filter(key=>mapped[key].pending_recipe_review).sort(), ["lala-extra-special-pizza","lala-four-seasons-pizza","lala-mixed-pizza","lala-soup","lala-special-burger","lala-special-fries","lala-special-pasta"]);
+ for (const item of directory.items) {
+   const original={...item,image_url:'/uploads/approved-owner-dish.webp'};
+   assert.strictEqual(applyMenuItemImages({items:[original]},id,{version:1,restaurants}).items[0],original);
+   const updated=applyMenuItemImages({items:[item]},id,{version:1,restaurants}).items[0];
+   assert.equal(updated._menuImagePresentation.pendingReview,Boolean(mapped[item.id].pending_recipe_review));
+   assert.deepEqual(updated.price_sizes,item.price_sizes);
+   assert.equal(updated.price,item.price);
+   assert.equal(updated.name_dari,item.name_dari);
+   assert.equal(updated.image_url,mapped[item.id].src);
  }
 });

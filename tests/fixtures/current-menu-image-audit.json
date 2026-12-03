@@ -6062,6 +6062,150 @@
           "presentation_kind": "illustration"
         }
       ]
+    },
+    {
+      "id": "lala-omid-fast-food",
+      "name": "Lala Omid",
+      "items": [
+        {
+          "id": "lala-mixed-pizza",
+          "name": "Mixed Pizza",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-chicken-pizza",
+          "name": "Chicken Pizza",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-chicken-bbq-pizza",
+          "name": "Chicken BBQ Pizza",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-chicken-stroganoff-pizza",
+          "name": "Chicken Stroganoff Pizza",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-pepperoni-pizza",
+          "name": "Pepperoni Pizza",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-roast-beef-pizza",
+          "name": "Roast Beef Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-special-pizza",
+          "name": "Lala Omid Special Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-extra-special-pizza",
+          "name": "Special Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-vegetable-pizza",
+          "name": "Vegetable Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-four-seasons-pizza",
+          "name": "Four Seasons Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-chicken-alfredo",
+          "name": "Chicken Alfredo Pasta",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-cheese-pasta",
+          "name": "Cheese Pasta",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-special-pasta",
+          "name": "Special Pasta",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-lasagna",
+          "name": "Lasagna",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-plain-fries",
+          "name": "Plain Fries",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-cheese-fries",
+          "name": "Cheese Fries",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-special-fries",
+          "name": "Special Fries",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-soup",
+          "name": "Soup",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-classic-burger",
+          "name": "Classic Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-cheeseburger",
+          "name": "Cheeseburger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-special-burger",
+          "name": "Special Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-chicken-cheeseburger",
+          "name": "Chicken Cheeseburger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "lala-chicken-burger",
+          "name": "Chicken Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        }
+      ]
     }
   ]
 }

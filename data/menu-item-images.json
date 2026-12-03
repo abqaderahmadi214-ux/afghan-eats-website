@@ -8335,6 +8335,207 @@
           "expected_image_path": ""
         }
       }
+    },
+    "lala-omid-fast-food": {
+      "name": "Lala Omid",
+      "items": {
+        "lala-mixed-pizza": {
+          "item_name": "Mixed Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Mixed%20Pizza-mkm7zbvzj6z32w-1-small.webp",
+          "expected_image_fingerprint": "45e45385d59728c1",
+          "pending_recipe_review": true
+        },
+        "lala-chicken-pizza": {
+          "item_name": "Chicken Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-chicken-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Chicken%20Pizza-mkm80m9qn5x7g8-1-small.webp",
+          "expected_image_fingerprint": "e5f74b98bced8954"
+        },
+        "lala-chicken-bbq-pizza": {
+          "item_name": "Chicken BBQ Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-chicken-bbq-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Chicken%20BBQ%20Pizza-mkm82h1tm4hzek-1-small.webp",
+          "expected_image_fingerprint": "5b70252e8867b80a"
+        },
+        "lala-chicken-stroganoff-pizza": {
+          "item_name": "Chicken Stroganoff Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-chicken-stroganoff-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Chicken%20Stroganoff%20Pizza-mkm845sbpyahkx-1-small.webp",
+          "expected_image_fingerprint": "964b55af4bd1ea2b"
+        },
+        "lala-pepperoni-pizza": {
+          "item_name": "Pepperoni Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-pepperoni-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Pepperoni%20Pizza-mkm85i10wf8cq-1-small.webp",
+          "expected_image_fingerprint": "3fafc861ba97363d"
+        },
+        "lala-roast-beef-pizza": {
+          "item_name": "Roast Beef Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-roast-beef-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-special-pizza": {
+          "item_name": "Lala Omid Special Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-special-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-extra-special-pizza": {
+          "item_name": "Special Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "lala-vegetable-pizza": {
+          "item_name": "Vegetable Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-vegetable-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-four-seasons-pizza": {
+          "item_name": "Four Seasons Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "lala-chicken-alfredo": {
+          "item_name": "Chicken Alfredo Pasta",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-chicken-alfredo.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-cheese-pasta": {
+          "item_name": "Cheese Pasta",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-cheese-pasta.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-special-pasta": {
+          "item_name": "Special Pasta",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/pasta.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "lala-lasagna": {
+          "item_name": "Lasagna",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-lasagna.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-plain-fries": {
+          "item_name": "Plain Fries",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-plain-fries.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-cheese-fries": {
+          "item_name": "Cheese Fries",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-cheese-fries.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-special-fries": {
+          "item_name": "Special Fries",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/fries.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "lala-soup": {
+          "item_name": "Soup",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/soup.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "lala-classic-burger": {
+          "item_name": "Classic Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-classic-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-cheeseburger": {
+          "item_name": "Cheeseburger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-cheeseburger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-special-burger": {
+          "item_name": "Special Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "lala-chicken-cheeseburger": {
+          "item_name": "Chicken Cheeseburger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-chicken-cheeseburger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "lala-chicken-burger": {
+          "item_name": "Chicken Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/lala-omid-branded-chicken-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        }
+      }
     }
   }
 }
