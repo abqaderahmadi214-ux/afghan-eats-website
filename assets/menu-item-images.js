@@ -1,8 +1,18 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261203-lala-omid';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261203-photo-coverage';
   const FETCH_TIMEOUT_MS = 3500;
+  const SERVING_REFERENCE = '/assets/menu-item-images/serving-reference.webp';
+  const SERVING_THEMES = {
+    'd6003f47-34b0-4b36-9aa9-d7b684da3fd1': 0,
+    'fe1d445c-0f51-4236-93f5-d552a94badcf': 1,
+    '8213b74f-3680-44c8-871a-783302bffbf5': 2,
+    'parmis-restaurant': 2,
+    'f0c6fbb1-7e3c-4989-b745-feefa717cc2b': 3,
+    'lala-omid-fast-food': 4,
+    'jumeirah-fast-food-herat': 5,
+  };
   const ASSET_PREFIX = '/assets/menu-item-images/';
   const ILLUSTRATION_LABEL = 'AI-generated illustration; not an actual restaurant photo';
   let manifestPromise = null;
@@ -248,10 +258,30 @@
     return `<span class="menu-image-presentation menu-image-original" data-menu-image-label>${dari ? 'عکس رستورانت' : 'Restaurant photo'}</span>${source}`;
   }
 
-  function decorateMarkup(markup, item) {
+  function servingCardMarkup(item, restaurant = {}, language = typeof lang === 'string' ? lang : 'en') {
+    const dari = language === 'fa';
+    const title = dari ? (item?.name_dari || item?.name) : item?.name;
+    const brand = dari ? (restaurant.name_dari || restaurant.name) : (restaurant.name || restaurant.name_dari);
+    const status = dari ? 'شیوهٔ سرو تأیید نشده' : 'Serving not verified';
+    const id = String(restaurant.id || '');
+    const theme = SERVING_THEMES[id] ?? [...id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
+    return `<div class="menu-serving-card" data-theme="${theme}"><strong class="menu-serving-brand" title="${escapeHtml(brand)}" dir="auto">${escapeHtml(brand)}</strong><img class="menu-serving-picture" decoding="async" loading="lazy" src="${SERVING_REFERENCE}" alt="${escapeHtml(title)}: ${status}"><strong class="menu-serving-credit">Afghan Eats<span>${status}</span></strong></div>`;
+  }
+
+  function withServingFallback(markup, item, restaurant) {
+    const template = `<template data-serving-fallback>${servingCardMarkup(item, restaurant)}</template>`;
+    return markup.replace('</div><div class="menu-item-copy">', template + '</div><div class="menu-item-copy">');
+  }
+
+  function decorateMarkup(markup, item, restaurant) {
     const presentation = item?._menuImagePresentation;
-    if (!presentation || presentation.pendingReview) return markup;
-    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
+    if (presentation?.pendingReview) {
+      return markup.replace(/<div class="menu-photo-placeholder[^>]*><span>[^<]*<\/span><\/div>/,
+        servingCardMarkup(item, restaurant));
+    }
+    markup = withServingFallback(markup, item, restaurant);
+    if (!presentation) return markup;
+    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const image = markup.replace('<img ', branded ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
     if (branded && presentation.kind === 'illustration') return image;
     return image
@@ -271,9 +301,21 @@
 
   function hideMenuImageBadgeOnError(event) {
     const image = event?.target;
-    if (!image?.hasAttribute?.('data-menu-image-src')) return;
-    image.closest?.('.menu-item')?.querySelectorAll?.('[data-menu-image-label]')
-      ?.forEach((label) => { label.hidden = true; });
+    const card = image?.closest?.('.menu-item');
+    if (!card) return;
+    if (image.hasAttribute('data-menu-image-src')) {
+      card.querySelectorAll?.('[data-menu-image-label]')?.forEach((label) => { label.hidden = true; });
+    }
+    if (!image.hasAttribute?.('data-media-fallbacks')) return;
+    const replacement = card.querySelector?.('template[data-serving-fallback]');
+    const placeholder = card.querySelector?.('.menu-photo-placeholder');
+    if (replacement && placeholder) queueMicrotask(() => {
+      // app.js attempts any real alternate source first. Only replace the empty state.
+      if (image.hidden && placeholder.isConnected && !placeholder.querySelector('.menu-serving-card')) {
+        placeholder.replaceChildren(replacement.content.cloneNode(true));
+        placeholder.removeAttribute('aria-label');
+      }
+    });
   }
 
   globalThis.applyMenuItemImages = applyMenuItemImages;
@@ -282,7 +324,7 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc,
-      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations,
+      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup,
     };
   }
 
@@ -305,15 +347,13 @@
   if (typeof menuItemMarkup === 'function') {
     const originalMenuItemMarkup = menuItemMarkup;
     menuItemMarkup = function menuItemMarkupWithImagePresentation(item, ...args) {
-      if (!item?._menuImagePresentation && !item?._menuSourceImageSuppressed) return originalMenuItemMarkup(item, ...args);
-      return decorateMarkup(originalMenuItemMarkup(itemForImageRender(item), ...args), item);
+      return decorateMarkup(originalMenuItemMarkup(itemForImageRender(item), ...args), item, args[0] || globalThis.currentRestaurant);
     };
   }
   if (typeof publicMenuItemMarkup === 'function') {
     const originalPublicMenuItemMarkup = publicMenuItemMarkup;
     publicMenuItemMarkup = function publicMenuItemMarkupWithImagePresentation(item, ...args) {
-      if (!item?._menuImagePresentation && !item?._menuSourceImageSuppressed) return originalPublicMenuItemMarkup(item, ...args);
-      return decorateMarkup(originalPublicMenuItemMarkup(itemForImageRender(item), ...args), item);
+      return decorateMarkup(originalPublicMenuItemMarkup(itemForImageRender(item), ...args), item, globalThis.currentRestaurant);
     };
   }
   if (typeof document !== 'undefined') document.addEventListener('error', hideMenuImageBadgeOnError, true);
