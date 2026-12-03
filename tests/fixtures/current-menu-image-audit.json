@@ -6390,6 +6390,162 @@
           "name": "Vanilla Shake",
           "image_state": "missing",
           "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-special-mantu",
+          "name": "Special Mantu",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-ashak",
+          "name": "Ashak",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-indian-momos",
+          "name": "Indian Momos",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-lebanese-shawarma",
+          "name": "Lebanese Shawarma",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-cheese-pasta",
+          "name": "Cheese Pasta",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-special-burger",
+          "name": "Jumeirah Special Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-wrapped-burger",
+          "name": "Wrapped Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-cheeseburger",
+          "name": "Cheeseburger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-double-cheeseburger",
+          "name": "Double Cheeseburger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-special-zinger",
+          "name": "Special Zinger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-plain-zinger",
+          "name": "Plain Zinger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-mushroom-burger",
+          "name": "Mushroom Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-plain-burger",
+          "name": "Plain Burger",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-special-pizza",
+          "name": "Special Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-chicken-pizza",
+          "name": "Chicken Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-vegetable-pizza",
+          "name": "Vegetable Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-steak-pizza",
+          "name": "Steak Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-mini-pizza",
+          "name": "Mini Pizza (chicken or meat)",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-hot-dog",
+          "name": "Hot Dog",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-cold-sandwich",
+          "name": "Cold Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-sausage-sandwich",
+          "name": "Sausage Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-special-pack",
+          "name": "Special Pack",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-single-pack",
+          "name": "Single Pack",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-double-pack",
+          "name": "Double Pack",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-triple-pack",
+          "name": "Triple Pack",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-vip-tea",
+          "name": "Jumeirah VIP Tea Service",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
         }
       ]
     }
