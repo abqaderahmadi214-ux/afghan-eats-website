@@ -43,7 +43,8 @@
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/uranus-branded-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/mahtab-branded-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/lala-omid-branded-"]),
-  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/jumeirah-branded-"]) {
+  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/jumeirah-branded-"]),
+  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/istanbul-branded-"]) {
     width: 100% !important;
     height: clamp(145px, 42vw, 190px) !important;
   }
@@ -54,7 +55,8 @@
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/uranus-branded-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/mahtab-branded-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/lala-omid-branded-"],
-  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/jumeirah-branded-"] {
+  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/jumeirah-branded-"],
+  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/istanbul-branded-"] {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -126,7 +128,7 @@
 .restaurant-page .menu-photo-placeholder:has(> .menu-serving-card) { padding: 0; width: 100%; height: 100%; min-height: 0; }
 .restaurant-page .menu-photo-placeholder[hidden] { display: none; }
 
-/* Jumeirah requested text-only cards where dish pictures are unavailable. */
+/* Selected menus use text-only cards where dish pictures are unavailable. */
 .restaurant-page .menu-item[data-menu-text-only],
 .restaurant-page .menu-item[data-menu-text-fallback]:has(> .menu-item-media > .menu-photo-placeholder:not([hidden])) {
   grid-template-columns: minmax(0,1fr) auto !important;
