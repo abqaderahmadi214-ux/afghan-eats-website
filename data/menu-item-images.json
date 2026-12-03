@@ -8789,6 +8789,221 @@
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
+        },
+        "jumeirah-special-mantu": {
+          "item_name": "Special Mantu",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/serving-reference.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "jumeirah-ashak": {
+          "item_name": "Ashak",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-ashak.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-indian-momos": {
+          "item_name": "Indian Momos",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-indian-momos.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-lebanese-shawarma": {
+          "item_name": "Lebanese Shawarma",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-lebanese-shawarma.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-cheese-pasta": {
+          "item_name": "Cheese Pasta",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-cheese-pasta.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-special-burger": {
+          "item_name": "Jumeirah Special Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/serving-reference.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "jumeirah-wrapped-burger": {
+          "item_name": "Wrapped Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/serving-reference.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "jumeirah-cheeseburger": {
+          "item_name": "Cheeseburger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-cheeseburger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-double-cheeseburger": {
+          "item_name": "Double Cheeseburger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-double-cheeseburger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-special-zinger": {
+          "item_name": "Special Zinger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/serving-reference.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "jumeirah-plain-zinger": {
+          "item_name": "Plain Zinger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-plain-zinger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-mushroom-burger": {
+          "item_name": "Mushroom Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-mushroom-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-plain-burger": {
+          "item_name": "Plain Burger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-plain-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-special-pizza": {
+          "item_name": "Special Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/serving-reference.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "jumeirah-chicken-pizza": {
+          "item_name": "Chicken Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-chicken-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-vegetable-pizza": {
+          "item_name": "Vegetable Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-vegetable-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-steak-pizza": {
+          "item_name": "Steak Pizza",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-steak-pizza.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-mini-pizza": {
+          "item_name": "Mini Pizza (chicken or meat)",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/serving-reference.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "jumeirah-hot-dog": {
+          "item_name": "Hot Dog",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-hot-dog.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-cold-sandwich": {
+          "item_name": "Cold Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/serving-reference.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "",
+          "pending_recipe_review": true
+        },
+        "jumeirah-sausage-sandwich": {
+          "item_name": "Sausage Sandwich",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-sausage-sandwich.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-special-pack": {
+          "item_name": "Special Pack",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-special-pack.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-single-pack": {
+          "item_name": "Single Pack",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-single-pack.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-double-pack": {
+          "item_name": "Double Pack",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-double-pack.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-triple-pack": {
+          "item_name": "Triple Pack",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-triple-pack.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-vip-tea": {
+          "item_name": "Jumeirah VIP Tea Service",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-vip-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
         }
       }
     }

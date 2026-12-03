@@ -234,9 +234,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
   assert.equal(Object.keys(manifest.restaurants).length, 27);
   assert.equal(audit.restaurants.length, 27);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 1039);
+  assert.equal(auditItems.length, 1065);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 538, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 17});
+  assert.deepEqual(states, {missing: 564, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 17});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 992});
-  assert.equal(testedMissingImages, 538);
-  assert.equal(checkedAssets.size, 758);
+  assert.deepEqual(kinds, {original: 12, illustration: 1018});
+  assert.equal(testedMissingImages, 564);
+  assert.equal(checkedAssets.size, 778);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -580,7 +580,7 @@ test('The 23 individually pictured Jumeirah teas, juices and shakes preserve men
   const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
   const id='jumeirah-fast-food-herat';
   const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id===id);
-  const rows=Object.entries(manifest.restaurants[id].items).filter(([,value])=>value.expected_image_path==='');
+  const rows=Object.entries(manifest.restaurants[id].items).filter(([,value])=>value.expected_image_path==='' && !value.pending_recipe_review && /(?:-tea|-juice|-shake|-milk|-milkshake|-mocktail|mojito|lemonade|-blue-curacao)[.]webp$/.test(value.src) && !value.src.endsWith('-vip-tea.webp'));
   assert.equal(rows.length,23);
   assert.equal(new Set(rows.map(([,value])=>value.src)).size,23);
   for(const [dishId,value] of rows){
@@ -618,6 +618,35 @@ test('Delivery-app dish assets use a neutral serving card when an approved mappi
       }
       const owner={...item,image_url:'https://photos.example.test/mizbanapp.com/owner-dish.webp'};
       assert.strictEqual(fillMissingMenuIllustrations({items:[owner]}).items[0],owner);
+    }
+  }
+});
+
+test('Jumeirah links every reviewed food card and keeps unverified servings neutral', () => {
+  const id='jumeirah-fast-food-herat';
+  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+  const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id===id);
+  const food={"jumeirah-ashak":"jumeirah-branded-ashak.webp","jumeirah-cheese-pasta":"jumeirah-branded-cheese-pasta.webp","jumeirah-cheeseburger":"jumeirah-branded-cheeseburger.webp","jumeirah-chicken-pizza":"jumeirah-branded-chicken-pizza.webp","jumeirah-double-cheeseburger":"jumeirah-branded-double-cheeseburger.webp","jumeirah-double-pack":"jumeirah-branded-double-pack.webp","jumeirah-hot-dog":"jumeirah-branded-hot-dog.webp","jumeirah-indian-momos":"jumeirah-branded-indian-momos.webp","jumeirah-lebanese-shawarma":"jumeirah-branded-lebanese-shawarma.webp","jumeirah-mushroom-burger":"jumeirah-branded-mushroom-burger.webp","jumeirah-plain-burger":"jumeirah-branded-plain-burger.webp","jumeirah-plain-zinger":"jumeirah-branded-plain-zinger.webp","jumeirah-sausage-sandwich":"jumeirah-branded-sausage-sandwich.webp","jumeirah-single-pack":"jumeirah-branded-single-pack.webp","jumeirah-special-pack":"jumeirah-branded-special-pack.webp","jumeirah-steak-pizza":"jumeirah-branded-steak-pizza.webp","jumeirah-triple-pack":"jumeirah-branded-triple-pack.webp","jumeirah-vegetable-pizza":"jumeirah-branded-vegetable-pizza.webp","jumeirah-vip-tea":"jumeirah-branded-vip-tea.webp"};
+  const held=new Set(["jumeirah-special-mantu","jumeirah-special-burger","jumeirah-wrapped-burger","jumeirah-special-zinger","jumeirah-special-pizza","jumeirah-mini-pizza","jumeirah-cold-sandwich"]);
+  const live=applyMenuItemImages(directory,id,manifest);
+  assert.equal(live.items.length,56);
+  assert.equal(live.items.filter(x=>x._menuImagePresentation.pendingReview).length,10);
+  for (const [i,after] of live.items.entries()) {
+    const before=directory.items[i];
+    if(food[after.id]) {
+      assert.equal(after.image_url,'/assets/menu-item-images/'+food[after.id]);
+      assert.equal(after._menuImagePresentation.pendingReview,false);
+    }
+    if(held.has(after.id)) {
+      assert.equal(after.image_url,'/assets/menu-item-images/serving-reference.webp');
+      assert.equal(after._menuImagePresentation.pendingReview,true);
+    }
+    const {image_url:resultImage, _menuImagePresentation, ...rest}=after;
+    const {image_url:oldImage, ...original}=before;
+    assert.deepEqual(rest,original);
+    if(food[after.id]||held.has(after.id)){
+      const owner={...before,image_url:'/uploads/reviewed-jumeirah.webp'};
+      assert.strictEqual(applyMenuItemImages({items:[owner]},id,manifest).items[0],owner);
     }
   }
 });
