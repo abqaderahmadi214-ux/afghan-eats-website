@@ -594,3 +594,30 @@ test('The 23 individually pictured Jumeirah teas, juices and shakes preserve men
     assert.strictEqual(applyMenuItemImages({items:[later]},id,manifest).items[0],later);
   }
 });
+
+test('Delivery-app dish assets use a neutral serving card when an approved mapping is missing or stale', () => {
+  const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8'));
+  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+  for(const [id,count] of [['jumeirah-fast-food-herat',7],['lala-omid-fast-food',5],['50-50-restaurant',5]]) {
+    const source=directory.find(x=>x.restaurant.id===id);
+    const rows=source.items.filter(i=>/https:\/\/(?:[^/.]+\.)?mizbanapp\.com\//i.test(i.image_url||''));
+    assert.equal(rows.length,count);
+    for(const item of rows) {
+      const normal=fillMissingMenuIllustrations(applyMenuItemImages({items:[item]},id,manifest)).items[0];
+      assert.notEqual(normal.image_url,item.image_url);
+      const changed={...item,image_url:item.image_url+'?source=updated'};
+      const variants=[item,changed,{...item,image_url:'https://cdn.loqma.delivery/assets/item.webp?rev=2'}];
+      for(const variant of variants) {
+        const preview=fillMissingMenuIllustrations({items:[variant]}).items[0];
+        assert.equal(preview.image_url,'/assets/menu-item-images/serving-reference.webp');
+        assert.equal(preview._menuImagePresentation.pendingReview,true);
+        assert.equal(preview.price,variant.price);
+        assert.deepEqual(preview.price_sizes,variant.price_sizes);
+        assert.equal(preview.description,variant.description);
+        assert.equal(preview.name,variant.name);
+      }
+      const owner={...item,image_url:'https://photos.example.test/mizbanapp.com/owner-dish.webp'};
+      assert.strictEqual(fillMissingMenuIllustrations({items:[owner]}).items[0],owner);
+    }
+  }
+});
