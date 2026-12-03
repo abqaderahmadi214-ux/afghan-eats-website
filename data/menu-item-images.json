@@ -7691,66 +7691,66 @@
       "items": {
         "68ac4380f27aaf46ab9554dc": {
           "item_name": "Plain Burger",
-          "kind": "original",
-          "src": "/assets/menu-item-images/jaspin-plain-burger.webp",
-          "source_url": "https://mizbanapp.com/images/dish/Plain-Burger-mer0guysbquu0g-1-medium.webp",
-          "source_label": "Jaspin Burger & Pizza on Mizban",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jaspin-branded-plain-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "68ac44abf27aaf46ab955678": {
           "item_name": "Cheese Burger",
-          "kind": "original",
-          "src": "/assets/menu-item-images/jaspin-cheese-burger.webp",
-          "source_url": "https://mizbanapp.com/images/dish/Cheese-Burger-mer0n9qexeovq4-1-medium.webp",
-          "source_label": "Jaspin Burger & Pizza on Mizban",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jaspin-branded-cheese-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "68ac46f1f27aaf46ab955f3a": {
           "item_name": "Beef Burger",
-          "kind": "original",
-          "src": "/assets/menu-item-images/jaspin-beef-burger.webp",
-          "source_url": "https://mizbanapp.com/images/dish/Beef-Burger-mer0zqxx6ro9tp-1-medium.webp",
-          "source_label": "Jaspin Burger & Pizza on Mizban",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jaspin-branded-beef-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "68ac4913f27aaf46ab95602f": {
           "item_name": "Grilled Chicken",
-          "kind": "original",
-          "src": "/assets/menu-item-images/jaspin-grilled-chicken.webp",
-          "source_url": "https://mizbanapp.com/images/dish/Grilled-Chicken-mer1scgeo3zbyc-1-medium.webp",
-          "source_label": "Jaspin Burger & Pizza on Mizban",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jaspin-branded-grilled-chicken.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "68ac496ef27aaf46ab95603d": {
           "item_name": "Double Burger",
-          "kind": "original",
-          "src": "/assets/menu-item-images/jaspin-double-burger.webp",
-          "source_url": "https://mizbanapp.com/images/dish/Double-Burger-mer1e3l00gacib-1-medium.webp",
-          "source_label": "Jaspin Burger & Pizza on Mizban",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jaspin-branded-double-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "68ac4b1cf27aaf46ab95605d": {
           "item_name": "Chicken Burger",
-          "kind": "original",
-          "src": "/assets/menu-item-images/jaspin-chicken-burger.webp",
-          "source_url": "https://mizbanapp.com/images/dish/Chicken-Burger-mer1riemc4t5jo-1-medium.webp",
-          "source_label": "Jaspin Burger & Pizza on Mizban",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jaspin-branded-chicken-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "68ac4bd3f27aaf46ab95606d": {
           "item_name": "Jaspin Special Burger",
-          "kind": "original",
-          "src": "/assets/menu-item-images/jaspin-jaspin-special-burger.webp",
-          "source_url": "https://mizbanapp.com/images/dish/Jaspin-Special-Burger-mer1qjoezi130m-1-medium.webp",
-          "source_label": "Jaspin Burger & Pizza on Mizban",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jaspin-branded-jaspin-special-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         },
         "68ac4462f27aaf46ab9555d5": {
           "item_name": "Special Burger",
-          "kind": "original",
-          "src": "/assets/menu-item-images/jaspin-special-burger.webp",
-          "source_url": "https://mizbanapp.com/images/dish/Special-Burger-mer0lp3ll371g3-1-medium.webp",
-          "source_label": "Jaspin Burger & Pizza on Mizban",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jaspin-branded-special-burger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
         }
       }
