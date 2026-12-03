@@ -305,7 +305,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 30, illustration: 859});
+  assert.deepEqual(kinds, {original: 20, illustration: 869});
   assert.equal(testedMissingImages, 497);
   assert.equal(checkedAssets.size, 687);
   assert.doesNotMatch(serialized, /[?&]token=/i);
@@ -475,11 +475,18 @@ test('Darbar keeps all 80 live items with 55 distinct branded images and holds e
   assert.strictEqual(applyMenuItemImages({items: [uploaded]}, id, manifest).items[0], uploaded);
 });
 
-test('Mr Burger menu image credit does not imply a verified kitchen photograph', () => {
-  const source = {kind: 'original', source_url: 'https://mizbanapp.com/images/dish/example.webp', source_label: 'Mr Burger’s menu listing on Mizban'};
-  assert.match(imageLabelMarkup(source, 'en'), /Mizban menu image/);
-  assert.match(imageLabelMarkup(source, 'fa'), /تصویر منوی میزبان/);
-  assert.doesNotMatch(imageLabelMarkup(source, 'en'), /Restaurant photo/);
+test('Mr Burger menu uses no Mizban image, source link, or credit', () => {
+  const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
+  const items = Object.values(manifest.restaurants['mr-burger-herat'].items);
+  assert.equal(items.length, 50);
+  assert.equal(items.filter(entry => entry.src.startsWith('/assets/menu-item-images/mr-burger-')).length, 29);
+  for (const entry of items) {
+    assert.equal(entry.kind, 'illustration');
+    assert.equal(entry.source_url, '');
+    assert.doesNotMatch(JSON.stringify(entry), /mizban|میزبان/i);
+    assert.match(imageLabelMarkup(entry, 'en'), /Illustration/);
+    assert.match(imageLabelMarkup(entry, 'fa'), /تصویر نمونه/);
+  }
 });
 
 test('Mr Burger scoped files are unique and cannot replace a changed source image', () => {

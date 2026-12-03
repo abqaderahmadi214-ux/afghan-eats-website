@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261202-mr-burger';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261203-mr-burger-no-mizban';
   const FETCH_TIMEOUT_MS = 3500;
   const ASSET_PREFIX = '/assets/menu-item-images/';
   const ILLUSTRATION_LABEL = 'AI-generated illustration; not an actual restaurant photo';
@@ -245,8 +245,7 @@
     const source = presentation.source_url
       ? `<a class="menu-image-source" data-menu-image-label href="${escapeHtml(presentation.source_url)}" title="${escapeHtml(presentation.source_label || sourceLabel)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>`
       : '';
-    const listingImage = presentation.source_label === 'Mr Burger’s menu listing on Mizban';
-    const caption = listingImage ? (dari ? 'تصویر منوی میزبان' : 'Mizban menu image') : (dari ? 'عکس رستورانت' : 'Restaurant photo');
+    const caption = dari ? 'عکس رستورانت' : 'Restaurant photo';
     return `<span class="menu-image-presentation menu-image-original" data-menu-image-label>${caption}</span>${source}`;
   }
 

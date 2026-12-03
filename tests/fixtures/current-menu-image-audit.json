@@ -1962,13 +1962,13 @@
           "id": "4259f273-9d0e-483c-9d16-f953734366e9",
           "name": "Mac Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "1535dc92-3e22-4a50-a3ea-0766e54c82b6",
           "name": "Cheese Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "201ae57f-5f28-4dc2-ac8d-9f4346eb348b",
@@ -1980,25 +1980,25 @@
           "id": "4c1752d3-4387-4b59-8c22-1430740a6ece",
           "name": "Simple Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "7b6fcaa9-dbcb-44a3-81c7-6b00b2baee07",
           "name": "Special Mini Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "bd8f9767-e6f1-4cc0-98e7-3fc968d3639d",
           "name": "Simple Mini Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "2164dc00-5315-4eb7-a6b2-fe27192e0420",
           "name": "Plain Fries — Appetizer",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "f7261737-6e35-4a20-be0c-451b9f65e91a",
@@ -2016,13 +2016,13 @@
           "id": "b30bb771-12dc-45f1-bcae-2352ce983a41",
           "name": "Special Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "71fff8a2-bb78-4843-b0de-9b991e55e815",
           "name": "Royal Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "06edbd27-28f2-4412-9c3c-14947489d625",
@@ -2040,7 +2040,7 @@
           "id": "806a15e0-081e-4b05-b4ff-52bbb8bb31f2",
           "name": "Natural Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "7bbaf6f5-b110-4c66-bcf7-ed0a99af87e2",
@@ -2058,7 +2058,7 @@
           "id": "a74c93d2-5341-4560-b405-20ce44044fb3",
           "name": "Special Burger — VIP",
           "image_state": "replaced-reference",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "e2514d74-a79e-4170-87c5-3815f7bf5764",
