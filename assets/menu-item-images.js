@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261201-darbar-herat';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261203-uranus';
   const FETCH_TIMEOUT_MS = 3500;
   const ASSET_PREFIX = '/assets/menu-item-images/';
   const ILLUSTRATION_LABEL = 'AI-generated illustration; not an actual restaurant photo';
@@ -67,6 +67,18 @@
     let changed = false;
     const items = menu.items.map((item) => {
       if (!item || typeof item !== 'object' || item.id == null || item.name == null) return item;
+      const dishIllustration = restaurant.dish_illustrations?.[item.name];
+      if (validImageSrc(dishIllustration)) {
+        changed = true;
+        return {
+          ...item,
+          image_url: item.image_url || dishIllustration,
+          _menuImagePresentation: {
+            kind: 'illustration', src: dishIllustration, ownerFallback: Boolean(item.image_url),
+            source_label: ILLUSTRATION_LABEL,
+          },
+        };
+      }
       const fallback = restaurant.owner_image_fallbacks?.[String(item.id)];
       if (item.image_url && fallback?.item_name === item.name && validImageSrc(fallback.src) && matchesImageBaseline(item, fallback)) {
         changed = true;
@@ -253,6 +265,9 @@
     if (!presentation || presentation.pendingReview) return markup;
     const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const image = markup.replace('<img ', branded ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
+    if (presentation.ownerFallback && presentation.src.startsWith(ASSET_PREFIX + 'uranus-')) {
+      return image.replace('</div><div class="menu-item-copy">', `<span class="uranus-fallback-label">${imageLabelMarkup(presentation)}</span></div><div class="menu-item-copy">`);
+    }
     if (branded && presentation.kind === 'illustration') return image;
     return image
       .replace('</div><div class="menu-item-copy">', `${imageLabelMarkup(presentation)}</div><div class="menu-item-copy">`);
@@ -272,6 +287,7 @@
   function hideMenuImageBadgeOnError(event) {
     const image = event?.target;
     if (!image?.hasAttribute?.('data-menu-image-src')) return;
+    if (image.parentElement?.querySelector('.uranus-fallback-label')) return;
     image.closest?.('.menu-item')?.querySelectorAll?.('[data-menu-image-label]')
       ?.forEach((label) => { label.hidden = true; });
   }
