@@ -41,7 +41,8 @@
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/darbar-herat-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/jaspin-branded-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/uranus-branded-"]),
-  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/mahtab-branded-"]) {
+  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/mahtab-branded-"]),
+  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/lala-omid-branded-"]) {
     width: 100% !important;
     height: clamp(145px, 42vw, 190px) !important;
   }
@@ -50,7 +51,8 @@
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/darbar-herat-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/jaspin-branded-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/uranus-branded-"],
-  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/mahtab-branded-"] {
+  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/mahtab-branded-"],
+  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/lala-omid-branded-"] {
     width: 100%;
     height: 100%;
     object-fit: contain;
