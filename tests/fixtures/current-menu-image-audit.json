@@ -6252,6 +6252,144 @@
           "name": "Special Croissant",
           "image_state": "replaced-directory-photo",
           "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-banana-milk",
+          "name": "Banana Milk",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-banana-milkshake",
+          "name": "Banana Milkshake",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-black-tea",
+          "name": "Black Tea",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-blue-curacao",
+          "name": "Blue Curacao Mocktail",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-carrot-juice",
+          "name": "Carrot Juice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-cherry-mocktail",
+          "name": "Cherry Mocktail",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-green-tea",
+          "name": "Green Tea",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-lemon-honey-tea",
+          "name": "Lemon & Honey Tea",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-lemonade",
+          "name": "Lemonade",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-mango-juice",
+          "name": "Mango Juice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-melon-juice",
+          "name": "Melon Juice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-mint-tea",
+          "name": "Mint Tea",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-mojito",
+          "name": "Mojito",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-nutella-shake",
+          "name": "Nutella Shake",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-orange-juice",
+          "name": "Orange Juice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-orange-mocktail",
+          "name": "Orange Mocktail",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-oreo-shake",
+          "name": "Oreo Shake",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-pineapple-juice",
+          "name": "Pineapple Juice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-saffron-tea",
+          "name": "Saffron Tea",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-sour-cherry-juice",
+          "name": "Sour Cherry Juice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-strawberry-juice",
+          "name": "Strawberry Juice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-strawberry-shake",
+          "name": "Strawberry Shake",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-vanilla-shake",
+          "name": "Vanilla Shake",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
         }
       ]
     }

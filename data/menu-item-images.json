@@ -8605,6 +8605,190 @@
           "expected_image_path": "/images/dish/Special-Croissant-mf505qih011gm4-1-small.webp",
           "expected_image_fingerprint": "6541aeb815723ed4",
           "pending_recipe_review": true
+        },
+        "jumeirah-banana-milk": {
+          "item_name": "Banana Milk",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-banana-milk.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-banana-milkshake": {
+          "item_name": "Banana Milkshake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-banana-milkshake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-black-tea": {
+          "item_name": "Black Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-black-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-blue-curacao": {
+          "item_name": "Blue Curacao Mocktail",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-blue-curacao.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-carrot-juice": {
+          "item_name": "Carrot Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-carrot-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-cherry-mocktail": {
+          "item_name": "Cherry Mocktail",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-cherry-mocktail.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-green-tea": {
+          "item_name": "Green Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-green-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-lemon-honey-tea": {
+          "item_name": "Lemon & Honey Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-lemon-honey-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-lemonade": {
+          "item_name": "Lemonade",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-lemonade.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-mango-juice": {
+          "item_name": "Mango Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-mango-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-melon-juice": {
+          "item_name": "Melon Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-melon-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-mint-tea": {
+          "item_name": "Mint Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-mint-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-mojito": {
+          "item_name": "Mojito",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-mojito.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-nutella-shake": {
+          "item_name": "Nutella Shake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-nutella-shake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-orange-juice": {
+          "item_name": "Orange Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-orange-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-orange-mocktail": {
+          "item_name": "Orange Mocktail",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-orange-mocktail.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-oreo-shake": {
+          "item_name": "Oreo Shake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-oreo-shake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-pineapple-juice": {
+          "item_name": "Pineapple Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-pineapple-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-saffron-tea": {
+          "item_name": "Saffron Tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-saffron-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-sour-cherry-juice": {
+          "item_name": "Sour Cherry Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-sour-cherry-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-strawberry-juice": {
+          "item_name": "Strawberry Juice",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-strawberry-juice.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-strawberry-shake": {
+          "item_name": "Strawberry Shake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-strawberry-shake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
+        },
+        "jumeirah-vanilla-shake": {
+          "item_name": "Vanilla Shake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-vanilla-shake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": ""
         }
       }
     }

@@ -234,9 +234,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
   assert.equal(Object.keys(manifest.restaurants).length, 27);
   assert.equal(audit.restaurants.length, 27);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 1016);
+  assert.equal(auditItems.length, 1039);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 515, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 17});
+  assert.deepEqual(states, {missing: 538, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 17});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 969});
-  assert.equal(testedMissingImages, 515);
-  assert.equal(checkedAssets.size, 735);
+  assert.deepEqual(kinds, {original: 12, illustration: 992});
+  assert.equal(testedMissingImages, 538);
+  assert.equal(checkedAssets.size, 758);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -550,7 +550,7 @@ test('Jumeirah replaces or neutralizes seven exact delivery-app images, not a ne
  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
  const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id==='jumeirah-fast-food-herat');
  const actual=applyMenuItemImages(directory,'jumeirah-fast-food-herat',manifest);
- const changed=actual.items.filter((item,i)=>item!==directory.items[i]);
+ const changed=actual.items.filter((item,i)=>item!==directory.items[i] && directory.items[i].image_url);
  assert.equal(actual.items.length,56);
  assert.equal(changed.length,7);
  assert.equal(changed.filter(item=>item._menuImagePresentation.pendingReview).length,3);
@@ -574,4 +574,23 @@ test('Serving art names the restaurant and does not claim a verified dish photo'
  assert.match(fa,/Afghan Eats/);
  assert.doesNotMatch(en,/Illustration|Restaurant photo/);
  assert(existsSync('assets/menu-item-images/serving-reference.webp'));
+});
+
+test('The 23 individually pictured Jumeirah teas, juices and shakes preserve menu fields and future photos', () => {
+  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+  const id='jumeirah-fast-food-herat';
+  const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id===id);
+  const rows=Object.entries(manifest.restaurants[id].items).filter(([,value])=>value.expected_image_path==='');
+  assert.equal(rows.length,23);
+  assert.equal(new Set(rows.map(([,value])=>value.src)).size,23);
+  for(const [dishId,value] of rows){
+    const dish=directory.items.find(item=>item.id===dishId);
+    const result=applyMenuItemImages({items:[dish]},id,manifest).items[0];
+    assert.equal(result.name,value.item_name);
+    assert.equal(result.price,dish.price);
+    assert(!result._menuImagePresentation.pendingReview);
+    assert.equal(result.image_url,value.src);
+    const later={...dish,image_url:'/uploads/verified-jumeirah-owner.webp'};
+    assert.strictEqual(applyMenuItemImages({items:[later]},id,manifest).items[0],later);
+  }
 });
