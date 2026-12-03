@@ -7,7 +7,7 @@ import {existsSync, readFileSync} from 'node:fs';
 const require = createRequire(import.meta.url);
 const {
   applyMenuItemImages, imageLabelMarkup, imagePath, imageFingerprint,
-  classifyMenuIllustration, fillMissingMenuIllustrations,
+  classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup,
 } = require('../assets/menu-item-images.js');
 const script = readFileSync('assets/menu-item-images.js', 'utf8');
 const app = readFileSync('assets/app.js', 'utf8');
@@ -231,12 +231,12 @@ test('published manifest and sanitized audit cover all current restaurants and e
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const audit = JSON.parse(readFileSync('tests/fixtures/current-menu-image-audit.json', 'utf8'));
   const serialized = JSON.stringify(manifest);
-  assert.equal(Object.keys(manifest.restaurants).length, 26);
-  assert.equal(audit.restaurants.length, 26);
+  assert.equal(Object.keys(manifest.restaurants).length, 27);
+  assert.equal(audit.restaurants.length, 27);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 1009);
+  assert.equal(auditItems.length, 1016);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 515, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 10});
+  assert.deepEqual(states, {missing: 515, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 17});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 962});
+  assert.deepEqual(kinds, {original: 12, illustration: 969});
   assert.equal(testedMissingImages, 515);
-  assert.equal(checkedAssets.size, 730);
+  assert.equal(checkedAssets.size, 735);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -488,7 +488,7 @@ test('Jaspin uses eight original illustration assets with no third-party dish im
   }
 });
 
-test('Uranus uses unique illustrations and leaves unverified recipes unpictured', () => {
+test('Uranus uses unique illustrations and retains recipe uncertainty flags', () => {
  const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
  const id = 'f0c6fbb1-7e3c-4989-b745-feefa717cc2b';
  const items = Object.entries(manifest.restaurants[id].items);
@@ -544,4 +544,34 @@ test('Lala Omid maps 16 original assets with seven held dish images and never ov
    assert.equal(updated.name_dari,item.name_dari);
    assert.equal(updated.image_url,mapped[item.id].src);
  }
+});
+
+test('Jumeirah replaces or neutralizes seven exact delivery-app images, not a new owner photo', () => {
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+ const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id==='jumeirah-fast-food-herat');
+ const actual=applyMenuItemImages(directory,'jumeirah-fast-food-herat',manifest);
+ const changed=actual.items.filter((item,i)=>item!==directory.items[i]);
+ assert.equal(actual.items.length,56);
+ assert.equal(changed.length,7);
+ assert.equal(changed.filter(item=>item._menuImagePresentation.pendingReview).length,3);
+ assert.equal(changed.filter(item=>item.image_url.startsWith('/assets/menu-item-images/jumeirah-branded-')).length,4);
+ for(const row of changed) {
+   const original={...row,image_url:'/uploads/reviewed-owner.webp'};
+   assert.strictEqual(applyMenuItemImages({items:[original]},'jumeirah-fast-food-herat',manifest).items[0],original);
+ }
+});
+
+test('Serving art names the restaurant and does not claim a verified dish photo', () => {
+ const item={name:'Special <platter>',name_dari:'سینی مخصوص'};
+ const restaurant={id:'jumeirah-fast-food-herat',name:'Jumeirah & Afghan',name_dari:'فست‌فود جمیرا'};
+ const en=servingCardMarkup(item,restaurant,'en');
+ const fa=servingCardMarkup(item,restaurant,'fa');
+ assert.match(en,/serving-reference[.]webp/);
+ assert.match(en,/Special &lt;platter&gt;: Serving not verified/);
+ assert.match(en,/Jumeirah &amp; Afghan/);
+ assert.match(fa,/فست‌فود جمیرا/);
+ assert.match(fa,/شیوهٔ سرو تأیید نشده/);
+ assert.match(fa,/Afghan Eats/);
+ assert.doesNotMatch(en,/Illustration|Restaurant photo/);
+ assert(existsSync('assets/menu-item-images/serving-reference.webp'));
 });

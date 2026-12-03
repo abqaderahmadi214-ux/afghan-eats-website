@@ -6206,6 +6206,54 @@
           "presentation_kind": "illustration"
         }
       ]
+    },
+    {
+      "id": "jumeirah-fast-food-herat",
+      "name": "Jumeirah Fast Food",
+      "items": [
+        {
+          "id": "jumeirah-special-cake",
+          "name": "Jumeirah Special Cake",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-vanilla-cake",
+          "name": "Vanilla Cake",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-chocolate-cream-cake",
+          "name": "Chocolate Cream Cake",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-nescafe-cake",
+          "name": "Nescafe Cake",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-chocolate-cake",
+          "name": "Chocolate Cake",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-sweet-cake",
+          "name": "Sweet Cake",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "jumeirah-special-croissant",
+          "name": "Special Croissant",
+          "image_state": "replaced-directory-photo",
+          "presentation_kind": "illustration"
+        }
+      ]
     }
   ]
 }

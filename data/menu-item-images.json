@@ -8536,6 +8536,77 @@
           "expected_image_path": ""
         }
       }
+    },
+    "jumeirah-fast-food-herat": {
+      "name": "Jumeirah Fast Food",
+      "items": {
+        "jumeirah-special-cake": {
+          "item_name": "Jumeirah Special Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/cake-pastry.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Jumeirah-Special-Cake-mf4zm04xbtlb1f-1-small.webp",
+          "expected_image_fingerprint": "92466c483199b754",
+          "pending_recipe_review": true
+        },
+        "jumeirah-vanilla-cake": {
+          "item_name": "Vanilla Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-vanilla-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Vanilla-Cake-mf4zq2rld3tz1r-1-small.webp",
+          "expected_image_fingerprint": "a31703e91ece963d"
+        },
+        "jumeirah-chocolate-cream-cake": {
+          "item_name": "Chocolate Cream Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-chocolate-cream-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Chocolate-Cream-Cake-mf4zsr7dkjhcuc-1-small.webp",
+          "expected_image_fingerprint": "5bdcd9faaecb1b86"
+        },
+        "jumeirah-nescafe-cake": {
+          "item_name": "Nescafe Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-nescafe-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Nescafe-Cake-mf4zwelwpyiyim-1-small.webp",
+          "expected_image_fingerprint": "2bf70f60c1a378bc"
+        },
+        "jumeirah-chocolate-cake": {
+          "item_name": "Chocolate Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/jumeirah-branded-chocolate-cake.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Chocolate-Cake-mf4zz61cprw8ur-1-small.webp",
+          "expected_image_fingerprint": "4c8a8727b6195df3"
+        },
+        "jumeirah-sweet-cake": {
+          "item_name": "Sweet Cake",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/cake-pastry.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Sweet-Cake-mf50307jr2v4y6-1-small.webp",
+          "expected_image_fingerprint": "57c8043b8fee5d37",
+          "pending_recipe_review": true
+        },
+        "jumeirah-special-croissant": {
+          "item_name": "Special Croissant",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/cake-pastry.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/images/dish/Special-Croissant-mf505qih011gm4-1-small.webp",
+          "expected_image_fingerprint": "6541aeb815723ed4",
+          "pending_recipe_review": true
+        }
+      }
     }
   }
 }
