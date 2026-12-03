@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261203-istanbul-doner';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261203-mr-burger-dishes';
   const FETCH_TIMEOUT_MS = 3500;
   const SERVING_REFERENCE = '/assets/menu-item-images/serving-reference.webp';
   const SERVING_THEMES = {
@@ -300,7 +300,7 @@
 
   function decorateMarkup(markup, item, restaurant) {
     const presentation = item?._menuImagePresentation;
-    const textOnlyFallback = ['jumeirah-fast-food-herat', '3468d9fe-52be-41a5-9a24-8b0279cb4ff8'].includes(restaurant?.id);
+    const textOnlyFallback = ['jumeirah-fast-food-herat', '3468d9fe-52be-41a5-9a24-8b0279cb4ff8', 'mr-burger-herat'].includes(restaurant?.id);
     if (textOnlyFallback) {
       markup = markup.replace('<article ', '<article data-menu-text-fallback ');
       if (presentation?.pendingReview) {
@@ -314,7 +314,7 @@
     }
     if (!textOnlyFallback) markup = withServingFallback(markup, item, restaurant);
     if (!presentation) return markup;
-    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
+    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const image = markup.replace('<img ', branded ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
     if (branded && presentation.kind === 'illustration') return image;
     return image
