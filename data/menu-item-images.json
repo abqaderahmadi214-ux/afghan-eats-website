@@ -32,7 +32,7 @@
         "b9bf8ece-664f-41ea-8bff-e87e8288580e": {
           "item_name": "Shishlik Kebab with Rice",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/char-fasl-branded-shishlik-with-rice.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -48,7 +48,7 @@
         "13ee5c27-0641-4c92-93fe-96f1c1a5154b": {
           "item_name": "Qabili Mutton for Two",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/char-fasl-branded-qabili-mutton-for-two.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -96,7 +96,7 @@
         "914d1a62-3c61-4358-ace0-a7b9320fabbf": {
           "item_name": "Koobideh Kebab with Rice",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/rice-with-accompaniment.webp",
+          "src": "/assets/menu-item-images/char-fasl-branded-koobideh-with-rice.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""

@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1018});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 852);
+  assert.equal(checkedAssets.size, 855);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -828,6 +828,17 @@ test('Maza Biryani karahi sizes use distinct pictures and preserves future owner
   const entry=manifest.restaurants[id].items[key];
   assert.equal(entry.src,'/assets/menu-item-images/maza-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
   assert.match(entry.expected_image_path,/^\/v0\/b\//);assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);
+  const owner={id:key,name:entry.item_name,image_url:'/uploads/replacement-owner-photo.webp'};
+  assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
+ }
+});
+
+test('Char Fasl uses its own pictures and preserves future owner photos', () => {
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')), id='d490f576-1690-42c9-a548-c58831a07b9c';
+ for(const [key,slug] of [["b9bf8ece-664f-41ea-8bff-e87e8288580e","shishlik-with-rice"],["914d1a62-3c61-4358-ace0-a7b9320fabbf","koobideh-with-rice"],["13ee5c27-0641-4c92-93fe-96f1c1a5154b","qabili-mutton-for-two"]]) {
+  const entry=manifest.restaurants[id].items[key];
+  assert.equal(entry.src,'/assets/menu-item-images/char-fasl-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
+  assert.equal(entry.expected_image_path,'');assert(!entry.expected_image_fingerprint);
   const owner={id:key,name:entry.item_name,image_url:'/uploads/replacement-owner-photo.webp'};
   assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
  }
