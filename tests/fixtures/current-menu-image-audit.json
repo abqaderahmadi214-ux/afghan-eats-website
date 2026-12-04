@@ -2354,7 +2354,32 @@
     {
       "id": "a0af9735-5ea0-4dde-aa44-0c5fbb208c2b",
       "name": "Navid Restaurant",
-      "items": []
+      "items": [
+        {
+          "id": "abe3562f-feac-41b0-831a-a2adb40e402d",
+          "name": "ران گوسفند تنوری",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "614c483d-1540-4d9c-85af-0aa9e9c56573",
+          "name": "دست گوسفند تنوری",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "4ef092d8-466a-404b-a00b-bece7936e391",
+          "name": "گردن گوسفند تنوری",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "e304ff35-c835-4bdd-8953-f437d00d8ec2",
+          "name": "قبرغه گوسفند تنوری",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        }
+      ]
     },
     {
       "id": "fe1d445c-0f51-4236-93f5-d552a94badcf",
