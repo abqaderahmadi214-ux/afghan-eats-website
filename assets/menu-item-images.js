@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261204-padehda-kebabs-sides';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261204-padehda-kichiri-abrisham';
   const FETCH_TIMEOUT_MS = 3500;
   const SERVING_REFERENCE = '/assets/menu-item-images/serving-reference.webp';
   const SERVING_THEMES = {
