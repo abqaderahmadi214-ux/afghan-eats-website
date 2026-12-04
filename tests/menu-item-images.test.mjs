@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1018});
   assert.equal(testedMissingImages, 564);
-  assert.equal(checkedAssets.size, 815);
+  assert.equal(checkedAssets.size, 817);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -494,8 +494,20 @@ test('Uranus uses unique illustrations and retains recipe uncertainty flags', ()
  const items = Object.entries(manifest.restaurants[id].items);
  const ready = items.filter(([,entry])=>!entry.pending_recipe_review);
  assert.equal(items.length, 62);
- assert.equal(ready.length, 41);
- assert.equal(new Set(ready.map(([,entry])=>entry.src)).size, 41);
+ assert.equal(ready.length, 43);
+ assert.equal(new Set(ready.map(([,entry])=>entry.src)).size, 43);
+ assert.equal(items.length - ready.length, 19);
+ const map = manifest.restaurants[id].items;
+ for (const [itemId, slug] of [
+   ['26552d29-1e78-42af-b152-6cb2f2c08647', 'mardin-kabab'],
+   ['8f3a4ac9-7dd2-4b8b-bf81-c0e112693d78', 'lahmacun-plain-kasarli'],
+ ]) {
+   const entry = map[itemId];
+   assert.equal(entry.src, '/assets/menu-item-images/uranus-branded-' + slug + '.webp');
+   assert.equal(entry.pending_recipe_review, undefined);
+   assert.ok(existsSync('.' + entry.src));
+   assert.ok(entry.expected_image_path && entry.expected_image_fingerprint);
+ }
  for (const [id,entry] of items) {
    assert.equal(entry.source_url, '');
    if (!entry.pending_recipe_review) assert.match(entry.src, /^\/assets\/menu-item-images\/uranus-branded-/);
