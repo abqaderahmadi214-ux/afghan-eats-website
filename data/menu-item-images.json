@@ -3133,6 +3133,78 @@
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2F1e3a257e-ab38-4193-908c-351077878241.webp",
           "expected_image_fingerprint": "25f8273514794b09"
+        },
+        "01a85a45-0fd2-4fd9-88cb-a714e2caa61c": {
+          "item_name": "منتو",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/navid-branded-mantu.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2Ffd075bac-119c-439a-8a25-5bade50b5fbc.webp",
+          "expected_image_fingerprint": "c5263971c3f14465"
+        },
+        "f1e86341-5d89-4d1f-9234-8071bb272306": {
+          "item_name": "قابلی ساده",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/navid-branded-plain-qabili.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2Ffd075bac-119c-439a-8a25-5bade50b5fbc.webp",
+          "expected_image_fingerprint": "c5263971c3f14465"
+        },
+        "3054ee9a-7bd9-4d1a-b648-44f2c4d5f790": {
+          "item_name": "بریانی گوشت مرغ",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/navid-branded-chicken-biryani.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2F3910011f-2602-4f30-87cf-9b688ad6b83a.webp",
+          "expected_image_fingerprint": "991cd475974183e1"
+        },
+        "cb58610b-beeb-4320-ac8d-9f3d4e5886da": {
+          "item_name": "بریانی گوشت گوسفند",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/navid-branded-mutton-biryani.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2F3910011f-2602-4f30-87cf-9b688ad6b83a.webp",
+          "expected_image_fingerprint": "991cd475974183e1"
+        },
+        "d8a0dfcd-5d5d-4aff-b14a-c6680228c1b8": {
+          "item_name": "کباب جوجه",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/navid-branded-joojeh-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2F3d615445-6eaa-48eb-823c-ac461733b00e.webp",
+          "expected_image_fingerprint": "8b1a3dc4d1b5c788"
+        },
+        "fda0645c-7487-4f88-87aa-9bf93622f113": {
+          "item_name": "چلو جوجه",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/navid-branded-chelo-joojeh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2Ffd075bac-119c-439a-8a25-5bade50b5fbc.webp",
+          "expected_image_fingerprint": "c5263971c3f14465"
+        },
+        "b4a90156-6a86-4f9f-b8ca-33454db02783": {
+          "item_name": "کباب کوبیده",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/navid-branded-koobideh-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2F3d615445-6eaa-48eb-823c-ac461733b00e.webp",
+          "expected_image_fingerprint": "8b1a3dc4d1b5c788"
+        },
+        "5f1789e6-caaa-4302-870d-38cdca852bf0": {
+          "item_name": "چلو کوبیده",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/navid-branded-chelo-koobideh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fa0af9735-5ea0-4dde-aa44-0c5fbb208c2b%2Fmenu_item%2Ffd075bac-119c-439a-8a25-5bade50b5fbc.webp",
+          "expected_image_fingerprint": "c5263971c3f14465"
         }
       }
     },
