@@ -19,3 +19,22 @@ test('careers can retry a failed request instead of staying on loading',async({p
  let calls=0;await page.route('**/api/trpc/operations.publicCareerPositions*',r=>++calls===1?r.fulfill({status:503,json:{error:{message:'Temporarily unavailable'}}}):r.fulfill({json:{result:{data:{json:[job]}}}}));
  await page.goto('/careers');await expect(page.locator('#career-jobs')).toContainText('Openings are temporarily unavailable.');await page.locator('#career-retry').click();await expect(page.locator('#career-count')).toHaveText('1 open role');
 });
+
+test('careers focuses the first application field as soon as the dialog opens', async ({page}) => {
+  await page.route('**/api/trpc/operations.publicCareerPositions*', route =>
+    route.fulfill({json:{result:{data:{json:[job]}}}})
+  );
+  await page.goto('/careers');
+  await page.evaluate(() => {
+    document.addEventListener('click', event => {
+      if (event.target.closest('[data-apply-id]')) {
+        const dialog = document.getElementById('career-apply-dialog');
+        dialog.dataset.focusOnOpen = document.activeElement.getAttribute('name') || '';
+      }
+    });
+  });
+  await page.getByRole('button',{name:'Apply for this role',exact:true}).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAttribute('data-focus-on-open', 'fullName');
+});

@@ -54,7 +54,7 @@
     const job = jobs.find(item => String(item.id) === String(id)); if (!job) return;
     form.reset(); message.textContent = ''; message.className = 'career-form-message'; document.getElementById('career-position-id').value = job.id;
     document.getElementById('career-apply-role').textContent = `${localized(job, 'title')} · ${job.department}`;
-    dialog.showModal(); setTimeout(() => form.elements.fullName.focus(), 80);
+    dialog.showModal();
   }
   jobsRoot.addEventListener('click', event => { const button = event.target.closest('[data-apply-id]'); if (button) openApply(button.dataset.applyId); });
   document.querySelectorAll('[data-career-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
