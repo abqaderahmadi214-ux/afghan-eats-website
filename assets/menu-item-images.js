@@ -358,6 +358,30 @@
     });
   }
 
+  function safeSearchImage(value) {
+    if (!value || isDeliveryAppDishImage(value) || imagePath(value) === SERVING_REFERENCE) return '';
+    const src = String(value);
+    const rootRelative = src.startsWith('/') && !src.startsWith('//') && !src.includes('\\');
+    return rootRelative || validImageSrc(src) ? src : '';
+  }
+
+  function dishSearchImage(raw, restaurantIds, manifest) {
+    if (!raw || typeof raw !== 'object') return '';
+    const item = {...raw, id: raw.id ?? raw.item_id ?? raw.dish_id ?? raw.itemId,
+      name: raw.name || raw.name_dari || raw.title || '', image_url: raw.image_url || raw.imageUrl || ''};
+    const rowIds = [...new Set((restaurantIds || []).filter(Boolean).map(String))];
+    let matchedId = rowIds[0];
+    let candidate = item;
+    for (const id of rowIds) {
+      const mapped = applyMenuItemImages({items: [item]}, id, manifest).items[0];
+      if (mapped !== item) { matchedId = id; candidate = mapped; break; }
+    }
+    if (candidate._menuImagePresentation?.pendingReview) return '';
+    const safe = suppressMenuReferenceImages({items: [candidate]}, matchedId, manifest).items[0];
+    return safeSearchImage(safe.image_url);
+  }
+
+  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage });
   globalThis.applyMenuItemImages = applyMenuItemImages;
   globalThis.menuImageLabelMarkup = imageLabelMarkup;
   globalThis.hideMenuImageBadgeOnError = hideMenuImageBadgeOnError;
@@ -367,6 +391,9 @@
       imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup,
     };
   }
+
+  // The restaurants directory reads this module without changing menu functions or card hooks.
+  if (typeof document !== 'undefined' && document.currentScript?.hasAttribute('data-search-menu-images')) return;
 
   if (typeof getMenu === 'function') {
     const originalGetMenu = getMenu;
