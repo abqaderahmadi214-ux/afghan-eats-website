@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1018});
   assert.equal(testedMissingImages, 564);
-  assert.equal(checkedAssets.size, 827);
+  assert.equal(checkedAssets.size, 835);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -762,7 +762,20 @@ test('Padehda named Qabuli and Chalaw dishes use distinct branded pictures', () 
  const id='9b3eed54-f239-4d6c-9cc9-9bf10bee3413',map=restaurants[id].items;
  const entries=[["2f6ce697-bbd5-4dd5-9aba-2e584657e891","qabuli-lamb-neck"],["8357b380-d8c5-4795-9b40-b880ef5c26b2","qabuli-lamb-shank"],["d2b64c45-b8c0-4f5a-ba0d-2b81d7220c3f","qabuli-chicken-kebab"],["8ca69c9f-a0f0-4c8b-ba31-ae82eeb2b682","qabuli-chicken-leg"],["93db74f0-7f40-443f-a988-e64bd75c998e","qabuli-koobideh-kebab"],["21bc89f2-7ba2-4976-ac09-2ec6b6832ab8","chalaw-lamb-neck"],["da615acd-9881-47c6-af10-4c22816b92fb","chalaw-lamb-shank"],["2436c9f7-04b0-4f09-9aef-b089afc110d0","chalaw-chicken-kebab"],["c4735b0a-66a3-4d2a-aa15-7ca2181a0b17","chalaw-chicken-leg"],["a3c5f83a-d414-40a4-8db2-2ba2b97bc743","chalaw-koobideh-kebab"]];
  assert.equal(Object.keys(map).length,76);
- assert.equal(new Set(Object.values(map).map(x=>x.src)).size,26);
+ assert.equal(new Set(Object.values(map).map(x=>x.src)).size,30);
+ for(const [dish,slug] of entries){
+   const entry=map[dish];assert.equal(entry.src,'/assets/menu-item-images/padehda-branded-'+slug+'.webp');
+   assert.equal(entry.source_url,'');assert.equal(entry.kind,'illustration');assert.ok(existsSync('.'+entry.src));
+   assert.ok(entry.expected_image_path && entry.expected_image_fingerprint);
+   const owner={id:dish,name:entry.item_name,image_url:'/uploads/future-real-owner-picture.webp'};
+   assert.strictEqual(applyMenuItemImages({items:[owner]},id,{restaurants}).items[0],owner);
+ }
+});
+
+test('Padehda named kebabs and sides have their own guarded branded pictures', () => {
+ const {restaurants}=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+ const id='9b3eed54-f239-4d6c-9cc9-9bf10bee3413',map=restaurants[id].items;
+ const entries=[["6ab10ee1-c8ef-4f42-b80a-b81b9fafbb18","whole-lamb-neck"],["2e344a75-b90f-4a7e-8c9b-14a5167990e2","lamb-shank"],["14cd0412-0565-4ccf-b5fc-2d6f3bfc7773","mixed-kebab-two-skewers"],["7765db34-65df-49f1-9bfb-4dca8f4435ab","grilled-chicken-wings"],["b8ea29b7-fc15-45ad-964c-7d39e56da66e","chicken-kebab"],["b97d5f2e-8d42-4bd3-9c1a-9ae0ea9c1d73","chicken-leg"],["2a3b2497-f9de-4023-a202-223f26fe3019","koobideh-kebab"],["c52fb81e-31cf-47ab-8f1b-58ce55c35289","grilled-tomato"],["1fdd44f7-d15e-4361-938b-63a1de2bc954","doogh"],["acb0ea31-b7a1-488a-96b3-47ffb617dc47","firni"],["0b70a857-43b3-40aa-9e82-8d010f6c9fc2","large-yogurt"],["4bd64b69-9b55-4175-979e-b509e698aa03","small-yogurt"]];
  for(const [dish,slug] of entries){
    const entry=map[dish];assert.equal(entry.src,'/assets/menu-item-images/padehda-branded-'+slug+'.webp');
    assert.equal(entry.source_url,'');assert.equal(entry.kind,'illustration');assert.ok(existsSync('.'+entry.src));
