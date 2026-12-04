@@ -234,9 +234,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
   assert.equal(Object.keys(manifest.restaurants).length, 27);
   assert.equal(audit.restaurants.length, 27);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 1065);
+  assert.equal(auditItems.length, 1071);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 562, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 148, 'replaced-directory-photo': 17});
+  assert.deepEqual(states, {missing: 562, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 154, 'replaced-directory-photo': 17});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 1018});
+  assert.deepEqual(kinds, {original: 12, illustration: 1024});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 855);
+  assert.equal(checkedAssets.size, 861);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -839,6 +839,17 @@ test('Char Fasl uses its own pictures and preserves future owner photos', () => 
   const entry=manifest.restaurants[id].items[key];
   assert.equal(entry.src,'/assets/menu-item-images/char-fasl-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
   assert.equal(entry.expected_image_path,'');assert(!entry.expected_image_fingerprint);
+  const owner={id:key,name:entry.item_name,image_url:'/uploads/replacement-owner-photo.webp'};
+  assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
+ }
+});
+
+test('Char Fasl Food Complex reuses no menu crop when a scoped original picture exists', () => {
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')), id='char-fasl-food-complex';
+ for(const [key,slug] of [["b891e6f3-438f-457b-9696-d827c3ccdfd7","challow-murgh"],["4fe5dab4-bb62-4429-a8c1-36b18180b647","qabili-murgh"],["6a7f6bea-2ef4-46db-a015-4630400b2965","biryani-murgh"],["3abc8e25-a39a-45f7-995f-04db4d08f79f","saffron-tea"],["d98da1cd-6775-43a1-b3d2-3b1bb8b703e0","green-tea"],["062b14ce-598e-4f87-8d62-5d91b5901035","black-tea"]]) {
+  const entry=manifest.restaurants[id].items[key];
+  assert.equal(entry.src,'/assets/menu-item-images/char-fasl-ghalib-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
+  assert.match(entry.expected_image_path,/^\/v0\/b\//);assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);
   const owner={id:key,name:entry.item_name,image_url:'/uploads/replacement-owner-photo.webp'};
   assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
  }
