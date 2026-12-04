@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1018});
   assert.equal(testedMissingImages, 564);
-  assert.equal(checkedAssets.size, 785);
+  assert.equal(checkedAssets.size, 815);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -709,4 +709,38 @@ test('Istanbul has eight distinct dish-specific images and two text-only unverif
   assert.strictEqual(applyMenuItemImages({items:[genuine]},id,manifest).items[0],genuine);
  }
  assert.equal(new Set(pictured).size,8);
+});
+
+test('Mr Burger exact media baselines, unique images, text-only dishes, and owner precedence',()=>{
+ const id='mr-burger-herat', restaurant={id,name:'Mr Burger Herat',name_dari:'مستر برگر هرات'};
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+ const map=manifest.restaurants[id].items;
+ const items=Object.entries(map).map(([id,m])=>({id,name:m.item_name,description:'Example preserved menu description',price:100,image_url:'https://afghaneats-api.onrender.com'+m.expected_image_path,is_available:true,category_id:'same-category'}));
+ assert.equal(items.length,50);
+ const result=applyMenuItemImages({items},id,manifest);
+ const ctx=rendererContext({menu:result});ctx.currentRestaurant=restaurant;
+ const shown=new Set();
+ for(let i=0;i<items.length;i++){
+   const before=items[i], entry=map[before.id], row=result.items[i];
+   const {image_url:oldImage,...unchanged}=before;
+   const {image_url,_menuImagePresentation,...rest}=row;
+   assert.deepEqual(rest,unchanged);
+   assert.equal(image_url,entry.src);
+   assert.equal(_menuImagePresentation.pendingReview,Boolean(entry.pending_recipe_review));
+   assert.equal(imageFingerprint(oldImage),entry.expected_image_fingerprint);
+   if(!entry.pending_recipe_review){
+    assert.match(entry.src,/mrburger-branded-/);
+    shown.add(entry.src);
+   }
+   const updated={...before,image_url:'https://afghaneats-api.onrender.com/media/restaurant/new-owner-file'};
+   assert.strictEqual(applyMenuItemImages({items:[updated]},id,manifest).items[0],updated);
+ }
+ assert.equal(shown.size,33);
+ for(const language of ['en','fa']){
+  ctx.lang=language;
+  const cards=result.items.map(item=>ctx.publicMenuItemMarkup(item));
+  assert.equal(cards.filter(x=>x.includes('data-menu-text-only')).length,17);
+  assert.equal(cards.filter(x=>x.includes('data-branded-cutout')).length,33);
+  assert(cards.every(x=>!x.includes('menu-serving-card')));
+ }
 });
