@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1018});
   assert.equal(testedMissingImages, 564);
-  assert.equal(checkedAssets.size, 815);
+  assert.equal(checkedAssets.size, 817);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
