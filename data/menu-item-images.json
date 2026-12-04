@@ -7824,12 +7824,11 @@
         "26552d29-1e78-42af-b152-6cb2f2c08647": {
           "item_name": "Mardin Kabab",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/grilled-meat-kebab.webp",
+          "src": "/assets/menu-item-images/uranus-branded-mardin-kabab.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F44d3123f-9697-4d21-a558-e4c9b88b10fb.webp",
-          "expected_image_fingerprint": "ef90ca5abdd2fe86",
-          "pending_recipe_review": true
+          "expected_image_fingerprint": "ef90ca5abdd2fe86"
         },
         "63974535-f34a-44c4-8485-00235f1ef9ce": {
           "item_name": "Special Turkish Pizza — Small",
@@ -7917,12 +7916,11 @@
         "8f3a4ac9-7dd2-4b8b-bf81-c0e112693d78": {
           "item_name": "Lahmacun — Plain / Kasharli (AFN 100–120)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/lahmacun.webp",
+          "src": "/assets/menu-item-images/uranus-branded-lahmacun-plain-kasarli.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Ff0c6fbb1-7e3c-4989-b745-feefa717cc2b%2Fmenu_item%2F749c182d-a121-466b-be50-0fe1b20502f3.webp",
-          "expected_image_fingerprint": "6359995f1ad976c3",
-          "pending_recipe_review": true
+          "expected_image_fingerprint": "6359995f1ad976c3"
         }
       }
     },
