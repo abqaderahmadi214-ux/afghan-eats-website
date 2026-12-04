@@ -51,6 +51,30 @@
           "name": "Black tea",
           "image_state": "replaced-reference",
           "presentation_kind": "illustration"
+        },
+        {
+          "id": "29f8f435-9310-401a-a9aa-17b33bd39f4d",
+          "name": "Barberry Rice with Chicken",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "67eb1a26-1913-4925-af48-705d83a2f77f",
+          "name": "Chelo Kofta",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "964c27ea-534f-4606-8527-3faa0d0cb9cd",
+          "name": "Plain Koobideh Kebab",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d312e40e-a8f0-4a3a-8edb-667559884fe9",
+          "name": "Chelow Kebab Koobideh Sada",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
         }
       ]
     },
