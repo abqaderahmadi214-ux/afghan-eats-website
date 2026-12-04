@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1047});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 886);
+  assert.equal(checkedAssets.size, 888);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -749,12 +749,13 @@ test('Mr Burger exact media baselines, unique images, text-only dishes, and owne
    const updated={...before,image_url:'https://afghaneats-api.onrender.com/media/restaurant/new-owner-file'};
    assert.strictEqual(applyMenuItemImages({items:[updated]},id,manifest).items[0],updated);
  }
- assert.equal(shown.size,33);
+ assert.equal(shown.size,35);
  for(const language of ['en','fa']){
   ctx.lang=language;
   const cards=result.items.map(item=>ctx.publicMenuItemMarkup(item));
-  assert.equal(cards.filter(x=>x.includes('data-menu-text-only')).length,17);
-  assert.equal(cards.filter(x=>x.includes('data-branded-cutout')).length,33);
+  assert.equal(cards.filter(x=>x.includes('data-menu-text-only')).length,15);
+  assert.equal(cards.filter(x=>x.includes('data-branded-cutout')).length,35);
+  assert.equal(cards.filter(x=>x.includes('data-generated-picture-note')).length,2);
   assert(cards.every(x=>!x.includes('menu-serving-card')));
  }
 });
