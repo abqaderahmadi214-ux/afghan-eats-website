@@ -6839,10 +6839,11 @@
         "shah-lamb-shoulder-tandoori": {
           "item_name": "Tandoori Lamb Shoulder",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/tandoori-lamb-shoulder.webp",
+          "src": "/assets/menu-item-images/shah-branded-tandoori-lamb-shoulder.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "/media/restaurant/7ef1d515-fab1-4869-95d7-860fa8097efb",
+          "expected_image_fingerprint": "79cc2f93c801c2cf"
         },
         "shah-chalo-mahiche": {
           "item_name": "Shah Special Lamb Shank Chalo",
@@ -7127,10 +7128,11 @@
         "shah-tandoori-chicken": {
           "item_name": "Tandoori Chicken",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/whole-chicken.webp",
+          "src": "/assets/menu-item-images/shah-branded-whole-tandoori-chicken.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": ""
+          "expected_image_path": "/media/restaurant/6cca3132-e953-43ad-a720-1cef611904cd",
+          "expected_image_fingerprint": "e9f4db145ead51f0"
         },
         "shah-qabili-4": {
           "item_name": "Qabili Mooling - 4 People",
@@ -7255,7 +7257,7 @@
         "shah-qabili-neck": {
           "item_name": "Special Lamb Neck Qabili",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/shah-branded-qabili-lamb-neck.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7279,7 +7281,7 @@
         "shah-qabili-mahiche": {
           "item_name": "Special Lamb Shank Qabili",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/shah-branded-qabili-lamb-shank.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7319,7 +7321,7 @@
         "shah-kichiri-neck": {
           "item_name": "Special Lamb Neck Kichiri",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/kichiri-rice.webp",
+          "src": "/assets/menu-item-images/shah-branded-kichiri-lamb-neck.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""
@@ -7327,7 +7329,7 @@
         "shah-kichiri-mahiche": {
           "item_name": "Special Lamb Shank Kichiri",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/kichiri-rice.webp",
+          "src": "/assets/menu-item-images/shah-branded-kichiri-lamb-shank.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": ""

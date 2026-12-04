@@ -4984,7 +4984,7 @@
         {
           "id": "shah-lamb-shoulder-tandoori",
           "name": "Tandoori Lamb Shoulder",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5200,7 +5200,7 @@
         {
           "id": "shah-tandoori-chicken",
           "name": "Tandoori Chicken",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {

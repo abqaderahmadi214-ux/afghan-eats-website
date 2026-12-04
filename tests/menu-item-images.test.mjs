@@ -236,7 +236,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
   assert.equal(auditItems.length, 1065);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 564, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 146, 'replaced-directory-photo': 17});
+  assert.deepEqual(states, {missing: 562, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 148, 'replaced-directory-photo': 17});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -306,8 +306,8 @@ test('published manifest and sanitized audit cover all current restaurants and e
     }
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1018});
-  assert.equal(testedMissingImages, 564);
-  assert.equal(checkedAssets.size, 841);
+  assert.equal(testedMissingImages, 562);
+  assert.equal(checkedAssets.size, 846);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -795,5 +795,18 @@ test('Padehda named Kichiri dishes and Abrisham Kebab have their own guarded bra
    assert.ok(entry.expected_image_path && entry.expected_image_fingerprint);
    const owner={id:dish,name:entry.item_name,image_url:'/uploads/future-real-owner-picture.webp'};
    assert.strictEqual(applyMenuItemImages({items:[owner]},id,{restaurants}).items[0],owner);
+ }
+});
+
+test('Shah replaces only reviewed references and missing images for newly branded dishes', () => {
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')),id='shah-restaurant-herat',m=manifest.restaurants[id].items;
+ const entries=[["shah-lamb-shoulder-tandoori","tandoori-lamb-shoulder","reviewed-mismatched-reference"],["shah-tandoori-chicken","whole-tandoori-chicken","reviewed-mismatched-reference"],["shah-qabili-neck","qabili-lamb-neck","blank"],["shah-qabili-mahiche","qabili-lamb-shank","blank"],["shah-kichiri-neck","kichiri-lamb-neck","blank"],["shah-kichiri-mahiche","kichiri-lamb-shank","blank"]];
+ for(const [key,slug,guard] of entries){
+   const entry=m[key];assert.equal(entry.src,'/assets/menu-item-images/shah-branded-'+slug+'.webp');
+   assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
+   if(guard==='blank')assert.equal(entry.expected_image_path,'');
+   else {assert(entry.expected_image_path.startsWith('/media/restaurant/'));assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);}
+   const owner={id:key,name:entry.item_name,image_url:'/uploads/new-shah-owner-photo.webp'};
+   assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
  }
 });
