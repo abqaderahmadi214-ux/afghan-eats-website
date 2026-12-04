@@ -196,7 +196,13 @@
       const name = typeof displayName === 'function' ? displayName(restaurant) : (restaurant?.name || 'Restaurant');
       const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : [])].filter(Boolean);
       const image = typeof resilientImageMarkup === 'function' ? resilientImageMarkup(sources, name) : '';
-      const initials = typeof restaurantPlaceholderInitials === 'function' ? restaurantPlaceholderInitials(restaurant) : 'AE';
+      const logo = typeof safeMediaUrl === 'function' ? safeMediaUrl(restaurant?.logo_url) : '';
+      if (!logo && typeof restaurantProfileCover === 'function') {
+        return `${image}${restaurantProfileCover('card', Boolean(image))}`;
+      }
+      // Leave a real-logo listing on its existing visual treatment.
+      const words = name.trim().split(/\s+/).filter(Boolean);
+      const initials = (words.length > 1 ? words[0][0] + words[1][0] : name.trim().slice(0, 2) || 'AE').toUpperCase();
       const placeholder = `<div class="restaurant-photo-placeholder restaurant-specific-placeholder media-fallback" aria-label="${esc(copy('Restaurant photo unavailable', 'عکس رستورانت در دسترس نیست'))}"${image ? ' hidden' : ''}><span class="restaurant-placeholder-mark" aria-hidden="true">${esc(initials)}</span><b>${esc(name)}</b><small>${esc(copy('Photo unavailable', 'عکس در دسترس نیست'))}</small></div>`;
       return `${image}${placeholder}`;
     };
