@@ -2730,22 +2730,20 @@
         "b30bb771-12dc-45f1-bcae-2352ce983a41": {
           "item_name": "Special Burger — Business Class",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/serving-reference.webp",
+          "src": "/assets/menu-item-images/mrburger-branded-handmade-special-beef.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/media/restaurant/926e0147-1514-4fcc-8bea-bc64ce3a7013",
-          "expected_image_fingerprint": "eee07bd6f1a94bea",
-          "pending_recipe_review": true
+          "expected_image_fingerprint": "eee07bd6f1a94bea"
         },
         "71fff8a2-bb78-4843-b0de-9b991e55e815": {
           "item_name": "Royal Burger — Business Class",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/serving-reference.webp",
+          "src": "/assets/menu-item-images/mrburger-branded-handmade-royal-beef.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/media/restaurant/05e35d89-2b9b-4dad-94d2-d7c7d574120a",
-          "expected_image_fingerprint": "d2ee461eb12887fa",
-          "pending_recipe_review": true
+          "expected_image_fingerprint": "d2ee461eb12887fa"
         },
         "06edbd27-28f2-4412-9c3c-14947489d625": {
           "item_name": "Special Mushroom Burger — Business Class",
@@ -8881,12 +8879,11 @@
         "jumeirah-special-croissant": {
           "item_name": "Special Croissant",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/cake-pastry.webp",
+          "src": "/assets/menu-item-images/jumeirah-branded-evidence-special-croissant.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/images/dish/Special-Croissant-mf505qih011gm4-1-small.webp",
-          "expected_image_fingerprint": "6541aeb815723ed4",
-          "pending_recipe_review": true
+          "expected_image_fingerprint": "6541aeb815723ed4"
         },
         "jumeirah-banana-milk": {
           "item_name": "Banana Milk",
@@ -9216,11 +9213,10 @@
         "jumeirah-mini-pizza": {
           "item_name": "Mini Pizza (chicken or meat)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/serving-reference.webp",
+          "src": "/assets/menu-item-images/jumeirah-branded-evidence-mini-chicken-pizza.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "",
-          "pending_recipe_review": true
+          "expected_image_path": ""
         },
         "jumeirah-hot-dog": {
           "item_name": "Hot Dog",
