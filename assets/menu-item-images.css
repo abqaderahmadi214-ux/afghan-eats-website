@@ -45,6 +45,7 @@
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/shah-branded-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/maza-branded-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/char-fasl-branded-"]),
+  .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/char-fasl-ghalib-branded-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/mahtab-branded-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/lala-omid-branded-"]),
   .restaurant-page .premium-menu-card .menu-item-media:has(img[src*="/menu-item-images/jumeirah-branded-"]),
@@ -62,6 +63,7 @@
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/shah-branded-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/maza-branded-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/char-fasl-branded-"],
+  .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/char-fasl-ghalib-branded-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/mahtab-branded-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/lala-omid-branded-"],
   .restaurant-page .premium-menu-card .menu-item-media img[src*="/menu-item-images/jumeirah-branded-"],
@@ -147,3 +149,5 @@
 .restaurant-page .menu-item[data-menu-text-fallback] > .menu-item-media:has(> .menu-photo-placeholder:not([hidden])) {
   display: none !important;
 }
+
+.menu-generated-picture-note { display: block; font-size: .75rem; margin-bottom: .15rem; }

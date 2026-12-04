@@ -16,7 +16,62 @@
     },
     "char-fasl-food-complex": {
       "name": "Char Fasl Food Complex",
-      "items": {}
+      "items": {
+        "b891e6f3-438f-457b-9696-d827c3ccdfd7": {
+          "item_name": "Challow Murgh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-challow-murgh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Ff428c240-920e-4194-b074-ab22220a5108.webp",
+          "expected_image_fingerprint": "02ebc7f89eea9df4"
+        },
+        "4fe5dab4-bb62-4429-a8c1-36b18180b647": {
+          "item_name": "Qabili Murgh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-qabili-murgh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Ff428c240-920e-4194-b074-ab22220a5108.webp",
+          "expected_image_fingerprint": "02ebc7f89eea9df4"
+        },
+        "6a7f6bea-2ef4-46db-a015-4630400b2965": {
+          "item_name": "Biryani Murgh",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-biryani-murgh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Ff428c240-920e-4194-b074-ab22220a5108.webp",
+          "expected_image_fingerprint": "02ebc7f89eea9df4"
+        },
+        "3abc8e25-a39a-45f7-995f-04db4d08f79f": {
+          "item_name": "Saffron tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-saffron-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F0da4f1ec-c49c-48ed-8aca-456caee93f36.webp",
+          "expected_image_fingerprint": "405152c44d613780"
+        },
+        "d98da1cd-6775-43a1-b3d2-3b1bb8b703e0": {
+          "item_name": "Green tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-green-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F0da4f1ec-c49c-48ed-8aca-456caee93f36.webp",
+          "expected_image_fingerprint": "405152c44d613780"
+        },
+        "062b14ce-598e-4f87-8d62-5d91b5901035": {
+          "item_name": "Black tea",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-black-tea.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F0da4f1ec-c49c-48ed-8aca-456caee93f36.webp",
+          "expected_image_fingerprint": "405152c44d613780"
+        }
+      }
     },
     "d490f576-1690-42c9-a548-c58831a07b9c": {
       "name": "Char Fasl Restaurant",
