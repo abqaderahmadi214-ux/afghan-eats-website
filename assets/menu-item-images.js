@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261204-navid-rice-kebabs';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261204-jumeirah-croissant-mini';
   const FETCH_TIMEOUT_MS = 3500;
   const SERVING_REFERENCE = '/assets/menu-item-images/serving-reference.webp';
   const SERVING_THEMES = {
@@ -317,9 +317,10 @@
     const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-', 'padehda-branded-', 'shah-branded-', 'maza-branded-', 'char-fasl-branded-', 'char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const image = markup.replace('<img ', branded ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
     if (branded && presentation.kind === 'illustration') {
-      if (['char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix))) {
+      if (['char-fasl-ghalib-branded-', 'navid-branded-', 'jumeirah-branded-evidence-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix))) {
         const note = typeof lang === 'string' && lang === 'fa' ? 'تصویر ساخته‌شده با هوش مصنوعی' : 'AI-generated picture';
-        return image.replace('<div class="menu-item-copy">', '<div class="menu-item-copy"><small class="menu-generated-picture-note" data-generated-picture-note>' + note + '</small>');
+        const choice = presentation.src.endsWith('/jumeirah-branded-evidence-mini-chicken-pizza.webp') ? (typeof lang === 'string' && lang === 'fa' ? ' · نوع مرغ' : ' · Chicken option shown') : '';
+        return image.replace('<div class="menu-item-copy">', '<div class="menu-item-copy"><small class="menu-generated-picture-note" data-generated-picture-note>' + note + choice + '</small>');
       }
       return image;
     }
