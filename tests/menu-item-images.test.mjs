@@ -234,9 +234,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
   assert.equal(Object.keys(manifest.restaurants).length, 27);
   assert.equal(audit.restaurants.length, 27);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 1086);
+  assert.equal(auditItems.length, 1094);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 562, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 169, 'replaced-directory-photo': 17});
+  assert.deepEqual(states, {missing: 562, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 177, 'replaced-directory-photo': 17});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 1039});
+  assert.deepEqual(kinds, {original: 12, illustration: 1047});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 876);
+  assert.equal(checkedAssets.size, 884);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -880,6 +880,17 @@ test('Char Fasl Food Complex third picture batch preserves future owner uploads'
 test('Navid’s four named tandoori cuts preserve future owner uploads', () => {
  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')), id='a0af9735-5ea0-4dde-aa44-0c5fbb208c2b';
  for(const [key,slug] of [["abe3562f-feac-41b0-831a-a2adb40e402d","sheep-hind-leg-tandoori"],["614c483d-1540-4d9c-85af-0aa9e9c56573","sheep-forequarter-tandoori"],["4ef092d8-466a-404b-a00b-bece7936e391","sheep-neck-tandoori"],["e304ff35-c835-4bdd-8953-f437d00d8ec2","sheep-ribs-tandoori"]]) {
+  const entry=manifest.restaurants[id].items[key];
+  assert.equal(entry.src,'/assets/menu-item-images/navid-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
+  assert.match(entry.expected_image_path,/^\/v0\/b\//);assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);
+  const owner={id:key,name:entry.item_name,image_url:'/uploads/replacement-owner-photo.webp'};
+  assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
+ }
+});
+
+test('Navid rice, dumpling and kebab pictures preserve future owner uploads', () => {
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')), id='a0af9735-5ea0-4dde-aa44-0c5fbb208c2b';
+ for(const [key,slug] of [["01a85a45-0fd2-4fd9-88cb-a714e2caa61c","mantu"],["f1e86341-5d89-4d1f-9234-8071bb272306","plain-qabili"],["3054ee9a-7bd9-4d1a-b648-44f2c4d5f790","chicken-biryani"],["cb58610b-beeb-4320-ac8d-9f3d4e5886da","mutton-biryani"],["d8a0dfcd-5d5d-4aff-b14a-c6680228c1b8","joojeh-kebab"],["fda0645c-7487-4f88-87aa-9bf93622f113","chelo-joojeh"],["b4a90156-6a86-4f9f-b8ca-33454db02783","koobideh-kebab"],["5f1789e6-caaa-4302-870d-38cdca852bf0","chelo-koobideh"]]) {
   const entry=manifest.restaurants[id].items[key];
   assert.equal(entry.src,'/assets/menu-item-images/navid-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
   assert.match(entry.expected_image_path,/^\/v0\/b\//);assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);

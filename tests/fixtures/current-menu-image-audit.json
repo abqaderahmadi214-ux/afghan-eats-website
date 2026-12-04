@@ -2378,6 +2378,54 @@
           "name": "قبرغه گوسفند تنوری",
           "image_state": "replaced-reference",
           "presentation_kind": "illustration"
+        },
+        {
+          "id": "01a85a45-0fd2-4fd9-88cb-a714e2caa61c",
+          "name": "منتو",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "f1e86341-5d89-4d1f-9234-8071bb272306",
+          "name": "قابلی ساده",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "3054ee9a-7bd9-4d1a-b648-44f2c4d5f790",
+          "name": "بریانی گوشت مرغ",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "cb58610b-beeb-4320-ac8d-9f3d4e5886da",
+          "name": "بریانی گوشت گوسفند",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d8a0dfcd-5d5d-4aff-b14a-c6680228c1b8",
+          "name": "کباب جوجه",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "fda0645c-7487-4f88-87aa-9bf93622f113",
+          "name": "چلو جوجه",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "b4a90156-6a86-4f9f-b8ca-33454db02783",
+          "name": "کباب کوبیده",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "5f1789e6-caaa-4302-870d-38cdca852bf0",
+          "name": "چلو کوبیده",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
         }
       ]
     },
