@@ -70,6 +70,42 @@
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F0da4f1ec-c49c-48ed-8aca-456caee93f36.webp",
           "expected_image_fingerprint": "405152c44d613780"
+        },
+        "29f8f435-9310-401a-a9aa-17b33bd39f4d": {
+          "item_name": "Barberry Rice with Chicken",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-barberry-rice-chicken.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Ff428c240-920e-4194-b074-ab22220a5108.webp",
+          "expected_image_fingerprint": "02ebc7f89eea9df4"
+        },
+        "67eb1a26-1913-4925-af48-705d83a2f77f": {
+          "item_name": "Chelo Kofta",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-chelo-kofta.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F7bec07a7-93ae-4fce-b95b-de02a790cb88.webp",
+          "expected_image_fingerprint": "3e08d43c0d0d9240"
+        },
+        "964c27ea-534f-4606-8527-3faa0d0cb9cd": {
+          "item_name": "Plain Koobideh Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-plain-koobideh.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Fe4dd40d3-7e9a-46f9-8ca2-bb2b0f046b2a.webp",
+          "expected_image_fingerprint": "0e2dbd28932e271c"
+        },
+        "d312e40e-a8f0-4a3a-8edb-667559884fe9": {
+          "item_name": "Chelow Kebab Koobideh Sada",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-chelow-koobideh-sada.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Fbdbf9d27-cd72-45ec-9c7f-52b2a9093bac.webp",
+          "expected_image_fingerprint": "0ee293ef01b698db"
         }
       }
     },
