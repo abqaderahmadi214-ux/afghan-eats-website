@@ -8879,12 +8879,11 @@
         "jumeirah-special-croissant": {
           "item_name": "Special Croissant",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/cake-pastry.webp",
+          "src": "/assets/menu-item-images/jumeirah-branded-evidence-special-croissant.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/images/dish/Special-Croissant-mf505qih011gm4-1-small.webp",
-          "expected_image_fingerprint": "6541aeb815723ed4",
-          "pending_recipe_review": true
+          "expected_image_fingerprint": "6541aeb815723ed4"
         },
         "jumeirah-banana-milk": {
           "item_name": "Banana Milk",
@@ -9214,11 +9213,10 @@
         "jumeirah-mini-pizza": {
           "item_name": "Mini Pizza (chicken or meat)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/serving-reference.webp",
+          "src": "/assets/menu-item-images/jumeirah-branded-evidence-mini-chicken-pizza.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "",
-          "pending_recipe_review": true
+          "expected_image_path": ""
         },
         "jumeirah-hot-dog": {
           "item_name": "Hot Dog",

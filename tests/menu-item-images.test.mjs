@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1047});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 886);
+  assert.equal(checkedAssets.size, 888);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -565,8 +565,8 @@ test('Jumeirah replaces or neutralizes seven exact delivery-app images, not a ne
  const changed=actual.items.filter((item,i)=>item!==directory.items[i] && directory.items[i].image_url);
  assert.equal(actual.items.length,56);
  assert.equal(changed.length,7);
- assert.equal(changed.filter(item=>item._menuImagePresentation.pendingReview).length,3);
- assert.equal(changed.filter(item=>item.image_url.startsWith('/assets/menu-item-images/jumeirah-branded-')).length,4);
+ assert.equal(changed.filter(item=>item._menuImagePresentation.pendingReview).length,2);
+ assert.equal(changed.filter(item=>item.image_url.startsWith('/assets/menu-item-images/jumeirah-branded-')).length,5);
  for(const row of changed) {
    const original={...row,image_url:'/uploads/reviewed-owner.webp'};
    assert.strictEqual(applyMenuItemImages({items:[original]},'jumeirah-fast-food-herat',manifest).items[0],original);
@@ -638,11 +638,11 @@ test('Jumeirah links every reviewed food card and keeps unverified servings neut
   const id='jumeirah-fast-food-herat';
   const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
   const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id===id);
-  const food={"jumeirah-ashak":"jumeirah-branded-ashak.webp","jumeirah-cheese-pasta":"jumeirah-branded-cheese-pasta.webp","jumeirah-cheeseburger":"jumeirah-branded-cheeseburger.webp","jumeirah-chicken-pizza":"jumeirah-branded-chicken-pizza.webp","jumeirah-double-cheeseburger":"jumeirah-branded-double-cheeseburger.webp","jumeirah-double-pack":"jumeirah-branded-double-pack.webp","jumeirah-hot-dog":"jumeirah-branded-hot-dog.webp","jumeirah-indian-momos":"jumeirah-branded-indian-momos.webp","jumeirah-lebanese-shawarma":"jumeirah-branded-lebanese-shawarma.webp","jumeirah-mushroom-burger":"jumeirah-branded-mushroom-burger.webp","jumeirah-plain-burger":"jumeirah-branded-plain-burger.webp","jumeirah-plain-zinger":"jumeirah-branded-plain-zinger.webp","jumeirah-sausage-sandwich":"jumeirah-branded-sausage-sandwich.webp","jumeirah-single-pack":"jumeirah-branded-single-pack.webp","jumeirah-special-pack":"jumeirah-branded-special-pack.webp","jumeirah-steak-pizza":"jumeirah-branded-steak-pizza.webp","jumeirah-triple-pack":"jumeirah-branded-triple-pack.webp","jumeirah-vegetable-pizza":"jumeirah-branded-vegetable-pizza.webp","jumeirah-vip-tea":"jumeirah-branded-vip-tea.webp"};
-  const held=new Set(["jumeirah-special-mantu","jumeirah-special-burger","jumeirah-wrapped-burger","jumeirah-special-zinger","jumeirah-special-pizza","jumeirah-mini-pizza","jumeirah-cold-sandwich"]);
+  const food={"jumeirah-special-croissant":"jumeirah-branded-evidence-special-croissant.webp","jumeirah-mini-pizza":"jumeirah-branded-evidence-mini-chicken-pizza.webp","jumeirah-ashak":"jumeirah-branded-ashak.webp","jumeirah-cheese-pasta":"jumeirah-branded-cheese-pasta.webp","jumeirah-cheeseburger":"jumeirah-branded-cheeseburger.webp","jumeirah-chicken-pizza":"jumeirah-branded-chicken-pizza.webp","jumeirah-double-cheeseburger":"jumeirah-branded-double-cheeseburger.webp","jumeirah-double-pack":"jumeirah-branded-double-pack.webp","jumeirah-hot-dog":"jumeirah-branded-hot-dog.webp","jumeirah-indian-momos":"jumeirah-branded-indian-momos.webp","jumeirah-lebanese-shawarma":"jumeirah-branded-lebanese-shawarma.webp","jumeirah-mushroom-burger":"jumeirah-branded-mushroom-burger.webp","jumeirah-plain-burger":"jumeirah-branded-plain-burger.webp","jumeirah-plain-zinger":"jumeirah-branded-plain-zinger.webp","jumeirah-sausage-sandwich":"jumeirah-branded-sausage-sandwich.webp","jumeirah-single-pack":"jumeirah-branded-single-pack.webp","jumeirah-special-pack":"jumeirah-branded-special-pack.webp","jumeirah-steak-pizza":"jumeirah-branded-steak-pizza.webp","jumeirah-triple-pack":"jumeirah-branded-triple-pack.webp","jumeirah-vegetable-pizza":"jumeirah-branded-vegetable-pizza.webp","jumeirah-vip-tea":"jumeirah-branded-vip-tea.webp"};
+  const held=new Set(["jumeirah-special-mantu","jumeirah-special-burger","jumeirah-wrapped-burger","jumeirah-special-zinger","jumeirah-special-pizza","jumeirah-cold-sandwich"]);
   const live=applyMenuItemImages(directory,id,manifest);
   assert.equal(live.items.length,56);
-  assert.equal(live.items.filter(x=>x._menuImagePresentation.pendingReview).length,10);
+  assert.equal(live.items.filter(x=>x._menuImagePresentation.pendingReview).length,8);
   for (const [i,after] of live.items.entries()) {
     const before=directory.items[i];
     if(food[after.id]) {
@@ -674,8 +674,10 @@ test('Jumeirah omits placeholder art and keeps all menu copy in English and Dari
     ctx.currentRestaurant=directory.restaurant;
     const cards=menu.items.map(item=>ctx.publicMenuItemMarkup(item));
     assert.equal(cards.length,56);
-    assert.equal(cards.filter(html=>html.includes('data-menu-text-only')).length,10);
-    assert.equal(cards.filter(html=>html.includes('data-branded-cutout')).length,46);
+    assert.equal(cards.filter(html=>html.includes('data-menu-text-only')).length,8);
+    assert.equal(cards.filter(html=>html.includes('data-branded-cutout')).length,48);
+    assert.equal(cards.filter(html=>html.includes('data-generated-picture-note')).length,2);
+    assert.equal(cards.filter(html=>html.includes(language==='fa'?'نوع مرغ':'Chicken option shown')).length,1);
     assert(cards.every(html=>!html.includes('menu-serving-card')&&!html.includes('data-serving-fallback')));
     for (const [i,item] of menu.items.entries()) {
       if(!item._menuImagePresentation.pendingReview)continue;
