@@ -75,6 +75,48 @@
           "name": "Chelow Kebab Koobideh Sada",
           "image_state": "replaced-reference",
           "presentation_kind": "illustration"
+        },
+        {
+          "id": "b2a02045-19a8-40c6-8314-e048bdd999b8",
+          "name": "Shirazi Salad",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "c9b941b2-fd0b-4a13-9412-a5028d791950",
+          "name": "Chelo Qormeh Sabzi",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "d7f0a914-8cdc-4dff-afc1-70d2010924e7",
+          "name": "Plain Qabili",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "e8b438b6-de7d-4db5-965c-647008afec27",
+          "name": "Plain Joojeh Kebab",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "eaaec6c1-34bc-427d-9212-4c0219bc228d",
+          "name": "Chelow Kebab Jujeh Sada",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "b16cbd2e-8a1d-4e32-a0b7-50e2f08a03a2",
+          "name": "Bal Kebab",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "29cb4ba4-d5db-410c-a2d5-94275237b748",
+          "name": "Cheeseburger",
+          "image_state": "replaced-reference",
+          "presentation_kind": "illustration"
         }
       ]
     },

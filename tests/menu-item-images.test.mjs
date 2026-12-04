@@ -234,9 +234,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
   assert.equal(Object.keys(manifest.restaurants).length, 27);
   assert.equal(audit.restaurants.length, 27);
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
-  assert.equal(auditItems.length, 1075);
+  assert.equal(auditItems.length, 1082);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 562, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 158, 'replaced-directory-photo': 17});
+  assert.deepEqual(states, {missing: 562, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 165, 'replaced-directory-photo': 17});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -305,9 +305,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 1028});
+  assert.deepEqual(kinds, {original: 12, illustration: 1035});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 865);
+  assert.equal(checkedAssets.size, 872);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -858,6 +858,17 @@ test('Char Fasl Food Complex reuses no menu crop when a scoped original picture 
 test('Char Fasl Food Complex rice and kebab pictures preserve future owner uploads', () => {
  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')), id='char-fasl-food-complex';
  for(const [key,slug] of [["29f8f435-9310-401a-a9aa-17b33bd39f4d","barberry-rice-chicken"],["67eb1a26-1913-4925-af48-705d83a2f77f","chelo-kofta"],["964c27ea-534f-4606-8527-3faa0d0cb9cd","plain-koobideh"],["d312e40e-a8f0-4a3a-8edb-667559884fe9","chelow-koobideh-sada"]]) {
+  const entry=manifest.restaurants[id].items[key];
+  assert.equal(entry.src,'/assets/menu-item-images/char-fasl-ghalib-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
+  assert.match(entry.expected_image_path,/^\/v0\/b\//);assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);
+  const owner={id:key,name:entry.item_name,image_url:'/uploads/replacement-owner-photo.webp'};
+  assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
+ }
+});
+
+test('Char Fasl Food Complex third picture batch preserves future owner uploads', () => {
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')), id='char-fasl-food-complex';
+ for(const [key,slug] of [["b2a02045-19a8-40c6-8314-e048bdd999b8","shirazi-salad"],["c9b941b2-fd0b-4a13-9412-a5028d791950","chelo-qormeh-sabzi"],["d7f0a914-8cdc-4dff-afc1-70d2010924e7","plain-qabili"],["e8b438b6-de7d-4db5-965c-647008afec27","plain-joojeh-kebab"],["eaaec6c1-34bc-427d-9212-4c0219bc228d","chelow-juj-plain"],["b16cbd2e-8a1d-4e32-a0b7-50e2f08a03a2","bal-kebab"],["29cb4ba4-d5db-410c-a2d5-94275237b748","cheeseburger"]]) {
   const entry=manifest.restaurants[id].items[key];
   assert.equal(entry.src,'/assets/menu-item-images/char-fasl-ghalib-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
   assert.match(entry.expected_image_path,/^\/v0\/b\//);assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);
