@@ -2290,7 +2290,7 @@
         "17cc6b64-a824-4d76-9ea2-b25452ce777e": {
           "item_name": "Chicken Biryani",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/biryani-rice.webp",
+          "src": "/assets/menu-item-images/maza-branded-chicken-biryani.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmaza-biryani-herat%2Fmenu_item%2Fb1c87810-2240-4e7f-b475-ac48ec3fa752.webp",
@@ -2344,7 +2344,7 @@
         "954f46ff-6c47-4413-9715-5cf162f3dc5e": {
           "item_name": "Samosa (1 Piece)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/samosa.webp",
+          "src": "/assets/menu-item-images/maza-branded-samosa-single.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmaza-biryani-herat%2Fmenu_item%2F6de0018f-2155-4d68-bb36-f827f42595bc.webp",
@@ -2353,7 +2353,7 @@
         "e664f39d-78ae-4657-b4a0-6793fa891799": {
           "item_name": "Plain Fries",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/fries.webp",
+          "src": "/assets/menu-item-images/maza-branded-plain-fries.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmaza-biryani-herat%2Fmenu_item%2F95b95cbd-1737-4760-ac7e-e435ea07c17d.webp",

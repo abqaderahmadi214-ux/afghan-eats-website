@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1018});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 846);
+  assert.equal(checkedAssets.size, 848);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -808,5 +808,16 @@ test('Shah replaces only reviewed references and missing images for newly brande
    else {assert(entry.expected_image_path.startsWith('/media/restaurant/'));assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);}
    const owner={id:key,name:entry.item_name,image_url:'/uploads/new-shah-owner-photo.webp'};
    assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
+ }
+});
+
+test('Maza Biryani uses its own pictures and preserves future owner photos', () => {
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')), id='maza-biryani-herat';
+ for(const [key,slug] of [["17cc6b64-a824-4d76-9ea2-b25452ce777e","chicken-biryani"],["954f46ff-6c47-4413-9715-5cf162f3dc5e","samosa-single"],["e664f39d-78ae-4657-b4a0-6793fa891799","plain-fries"]]) {
+  const entry=manifest.restaurants[id].items[key];
+  assert.equal(entry.src,'/assets/menu-item-images/maza-branded-'+slug+'.webp');assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
+  assert.match(entry.expected_image_path,/^\/v0\/b\//);assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);
+  const owner={id:key,name:entry.item_name,image_url:'/uploads/replacement-owner-photo.webp'};
+  assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
  }
 });
