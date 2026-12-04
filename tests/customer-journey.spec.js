@@ -439,8 +439,12 @@ test('failed restaurant images reveal a branded fallback instead of an empty car
   await page.goto('/restaurants');
   const card=page.locator('.restaurant-card').filter({hasText:'Broken Photo Kitchen'});
   await expect(card.locator('img')).toBeHidden();
-  await expect(card.locator('.media-fallback')).toBeVisible();
-  await expect(card.locator('.media-fallback')).toContainText('Broken Photo Kitchen');
+  await expect(card.getByRole('heading',{name:'Broken Photo Kitchen'})).toBeVisible();
+  await expect(card.locator('a.restaurant-card-link')).toHaveAttribute('href','/restaurant.html?id=broken-photo-restaurant');
+  const fallback=card.locator('.media-fallback');
+  await expect(fallback).toBeVisible();
+  await expect(fallback).toContainText('New photo coming soon');
+  await expect(fallback).toHaveCSS('background-image',/restaurant-profile-coming-soon-v1\.webp/);
 });
 
 test('checkout schedule language does not leak across English and Dari', async ({page})=>{
