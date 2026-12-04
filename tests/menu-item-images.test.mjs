@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1018});
   assert.equal(testedMissingImages, 564);
-  assert.equal(checkedAssets.size, 817);
+  assert.equal(checkedAssets.size, 827);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -754,5 +754,20 @@ test('Mr Burger exact media baselines, unique images, text-only dishes, and owne
   assert.equal(cards.filter(x=>x.includes('data-menu-text-only')).length,17);
   assert.equal(cards.filter(x=>x.includes('data-branded-cutout')).length,33);
   assert(cards.every(x=>!x.includes('menu-serving-card')));
+ }
+});
+
+test('Padehda named Qabuli and Chalaw dishes use distinct branded pictures', () => {
+ const {restaurants}=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+ const id='9b3eed54-f239-4d6c-9cc9-9bf10bee3413',map=restaurants[id].items;
+ const entries=[["2f6ce697-bbd5-4dd5-9aba-2e584657e891","qabuli-lamb-neck"],["8357b380-d8c5-4795-9b40-b880ef5c26b2","qabuli-lamb-shank"],["d2b64c45-b8c0-4f5a-ba0d-2b81d7220c3f","qabuli-chicken-kebab"],["8ca69c9f-a0f0-4c8b-ba31-ae82eeb2b682","qabuli-chicken-leg"],["93db74f0-7f40-443f-a988-e64bd75c998e","qabuli-koobideh-kebab"],["21bc89f2-7ba2-4976-ac09-2ec6b6832ab8","chalaw-lamb-neck"],["da615acd-9881-47c6-af10-4c22816b92fb","chalaw-lamb-shank"],["2436c9f7-04b0-4f09-9aef-b089afc110d0","chalaw-chicken-kebab"],["c4735b0a-66a3-4d2a-aa15-7ca2181a0b17","chalaw-chicken-leg"],["a3c5f83a-d414-40a4-8db2-2ba2b97bc743","chalaw-koobideh-kebab"]];
+ assert.equal(Object.keys(map).length,76);
+ assert.equal(new Set(Object.values(map).map(x=>x.src)).size,26);
+ for(const [dish,slug] of entries){
+   const entry=map[dish];assert.equal(entry.src,'/assets/menu-item-images/padehda-branded-'+slug+'.webp');
+   assert.equal(entry.source_url,'');assert.equal(entry.kind,'illustration');assert.ok(existsSync('.'+entry.src));
+   assert.ok(entry.expected_image_path && entry.expected_image_fingerprint);
+   const owner={id:dish,name:entry.item_name,image_url:'/uploads/future-real-owner-picture.webp'};
+   assert.strictEqual(applyMenuItemImages({items:[owner]},id,{restaurants}).items[0],owner);
  }
 });
