@@ -2416,7 +2416,7 @@
         "987afaa3-1c1d-44a2-ae2b-69b7c4a461ad": {
           "item_name": "Chicken Karahi (1 kg)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/karahi.webp",
+          "src": "/assets/menu-item-images/maza-branded-chicken-karahi-kilo.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmaza-biryani-herat%2Fmenu_item%2F24a31b50-8516-4eb1-b889-60bce063bfd1.webp",
@@ -2425,7 +2425,7 @@
         "2ac3c066-72d4-4b0f-a95c-b3100c2297fc": {
           "item_name": "Chicken Karahi (1 Serving)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/karahi.webp",
+          "src": "/assets/menu-item-images/maza-branded-chicken-karahi-single.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmaza-biryani-herat%2Fmenu_item%2Ff04239d7-3a73-4dbe-bac4-87babe918ec8.webp",
@@ -2434,7 +2434,7 @@
         "439acd76-6316-45dc-bc34-2eff1d12dd12": {
           "item_name": "Lamb Karahi (1 kg)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/karahi.webp",
+          "src": "/assets/menu-item-images/maza-branded-lamb-karahi-kilo.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmaza-biryani-herat%2Fmenu_item%2Fbdc4ef56-4e56-4e5e-a00c-9c226c276ef5.webp",
@@ -2443,7 +2443,7 @@
         "78a4c0b8-5734-4535-bf73-b071a38d99ba": {
           "item_name": "Lamb Karahi (½ kg)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/karahi.webp",
+          "src": "/assets/menu-item-images/maza-branded-lamb-karahi-half-kilo.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fmaza-biryani-herat%2Fmenu_item%2Ff43df720-ed58-4efb-9b28-c31ba30988c0.webp",
