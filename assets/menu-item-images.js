@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261204-jumeirah-croissant-mini';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261204-darbar-text-only';
   const FETCH_TIMEOUT_MS = 3500;
   const SERVING_REFERENCE = '/assets/menu-item-images/serving-reference.webp';
   const SERVING_THEMES = {
@@ -300,7 +300,7 @@
 
   function decorateMarkup(markup, item, restaurant) {
     const presentation = item?._menuImagePresentation;
-    const textOnlyFallback = ['jumeirah-fast-food-herat', '3468d9fe-52be-41a5-9a24-8b0279cb4ff8', 'mr-burger-herat'].includes(restaurant?.id);
+    const textOnlyFallback = ['jumeirah-fast-food-herat', '3468d9fe-52be-41a5-9a24-8b0279cb4ff8', 'mr-burger-herat', 'darbar-herat', 'd6003f47-34b0-4b36-9aa9-d7b684da3fd1'].includes(restaurant?.id);
     if (textOnlyFallback) {
       markup = markup.replace('<article ', '<article data-menu-text-fallback ');
       if (presentation?.pendingReview) {

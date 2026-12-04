@@ -687,7 +687,7 @@ test('Jumeirah omits placeholder art and keeps all menu copy in English and Dari
       assert.doesNotMatch(html,/<img|class="menu-item-media"|menu-photo-placeholder/);
       assert.match(ctx.menuItemMarkup(item,directory.restaurant),/data-menu-text-only/);
     }
-    ctx.currentRestaurant={id:'darbar-herat',name:'Darbar'};
+    ctx.currentRestaurant={id:'restaurant-with-neutral-serving-art',name:'Restaurant with neutral serving art'};
     assert.match(ctx.publicMenuItemMarkup(menu.items.find(x=>x._menuImagePresentation.pendingReview)),/menu-serving-card/);
   }
 });
@@ -899,5 +899,35 @@ test('Navid rice, dumpling and kebab pictures preserve future owner uploads', ()
   assert.match(entry.expected_image_path,/^\/v0\/b\//);assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);
   const owner={id:key,name:entry.item_name,image_url:'/uploads/replacement-owner-photo.webp'};
   assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
+ }
+});
+
+test('Darbar shows only its eight unverified dishes text-only in both languages and keeps owner photos', () => {
+ const id='d6003f47-34b0-4b36-9aa9-d7b684da3fd1';
+ const aliases=[id,'darbar-herat'];
+ const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+ const held=Object.entries(manifest.restaurants[id].items).filter(([,row])=>row.pending_recipe_review);
+ assert.equal(held.length,8);
+ const pictured=Object.entries(manifest.restaurants[id].items).find(([,row])=>row.src.includes('/darbar-herat-')&&!row.pending_recipe_review);
+ assert(pictured);
+ for(const restaurantId of aliases)for(const lang of ['en','fa']){
+   const ctx=rendererContext({});
+   const restaurant={id:restaurantId,name:'Darbar Herat',name_dari:'دربار هرات'};
+   ctx.currentRestaurant=restaurant;ctx.lang=lang;
+   for(const [itemId,row] of held){
+     const item={id:itemId,name:row.item_name,name_dari:'عنوان غذا',price:170,description:'Original dish details',image_url:row.src,_menuImagePresentation:{kind:row.kind,src:row.src,pendingReview:true}};
+     for(const html of [ctx.publicMenuItemMarkup(item),ctx.menuItemMarkup(item,restaurant)]){
+       assert.match(html,/data-menu-text-only/);assert.match(html,/menu-price/);assert.match(html,/Original dish details/);
+       assert.doesNotMatch(html,/<img|menu-serving-card|menu-serving-picture|data-serving-fallback|menu-item-media/);
+     }
+     const owner={...item,image_url:'/uploads/new-darbar-owner-photo.webp'};delete owner._menuImagePresentation;
+     assert.strictEqual(applyMenuItemImages({items:[owner]},id,manifest).items[0],owner);
+     assert.doesNotMatch(ctx.publicMenuItemMarkup(owner),/data-menu-text-only/);
+     assert.match(ctx.publicMenuItemMarkup(owner),/new-darbar-owner-photo/);
+   }
+   const [itemId,row]=pictured;
+   const known={id:itemId,name:row.item_name,price:170,image_url:row.src,_menuImagePresentation:{kind:row.kind,src:row.src,pendingReview:false}};
+   assert.match(ctx.publicMenuItemMarkup(known),/data-branded-cutout/);
+   assert.doesNotMatch(ctx.publicMenuItemMarkup(known),/data-menu-text-only/);
  }
 });
