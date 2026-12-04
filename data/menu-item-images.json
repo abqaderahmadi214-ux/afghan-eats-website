@@ -106,6 +106,69 @@
           "source_label": "AI-generated illustration; not an actual restaurant photo",
           "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Fbdbf9d27-cd72-45ec-9c7f-52b2a9093bac.webp",
           "expected_image_fingerprint": "0ee293ef01b698db"
+        },
+        "b2a02045-19a8-40c6-8314-e048bdd999b8": {
+          "item_name": "Shirazi Salad",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-shirazi-salad.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F24e4b598-103c-4724-827a-93d2137c6fa3.webp",
+          "expected_image_fingerprint": "5dccf23f9fd68beb"
+        },
+        "c9b941b2-fd0b-4a13-9412-a5028d791950": {
+          "item_name": "Chelo Qormeh Sabzi",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-chelo-qormeh-sabzi.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F7bec07a7-93ae-4fce-b95b-de02a790cb88.webp",
+          "expected_image_fingerprint": "3e08d43c0d0d9240"
+        },
+        "d7f0a914-8cdc-4dff-afc1-70d2010924e7": {
+          "item_name": "Plain Qabili",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-plain-qabili.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F7bec07a7-93ae-4fce-b95b-de02a790cb88.webp",
+          "expected_image_fingerprint": "3e08d43c0d0d9240"
+        },
+        "e8b438b6-de7d-4db5-965c-647008afec27": {
+          "item_name": "Plain Joojeh Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-plain-joojeh-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Fe4dd40d3-7e9a-46f9-8ca2-bb2b0f046b2a.webp",
+          "expected_image_fingerprint": "0e2dbd28932e271c"
+        },
+        "eaaec6c1-34bc-427d-9212-4c0219bc228d": {
+          "item_name": "Chelow Kebab Jujeh Sada",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-chelow-juj-plain.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Fbdbf9d27-cd72-45ec-9c7f-52b2a9093bac.webp",
+          "expected_image_fingerprint": "0ee293ef01b698db"
+        },
+        "b16cbd2e-8a1d-4e32-a0b7-50e2f08a03a2": {
+          "item_name": "Bal Kebab",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-bal-kebab.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2Fe4dd40d3-7e9a-46f9-8ca2-bb2b0f046b2a.webp",
+          "expected_image_fingerprint": "0e2dbd28932e271c"
+        },
+        "29cb4ba4-d5db-410c-a2d5-94275237b748": {
+          "item_name": "Cheeseburger",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/char-fasl-ghalib-branded-cheeseburger.webp",
+          "source_url": "",
+          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "expected_image_path": "/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2Fchar-fasl-food-complex%2Fmenu_item%2F89fb52b8-e083-4d47-bd6c-1f2ae160a3f2.webp",
+          "expected_image_fingerprint": "028c4c8c5f7ae178"
         }
       }
     },
