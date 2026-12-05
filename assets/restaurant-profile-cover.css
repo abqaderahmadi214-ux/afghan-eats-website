@@ -50,6 +50,6 @@
 }
 
 /* Directory cards need space for artwork even without an in-flow photo. */
-.restaurants-page .browse-restaurant-card .restaurant-image:has(> .ae-restaurant-profile-cover--card:not([hidden])) {
-  aspect-ratio: 16 / 9;
+.restaurants-page :is(#restaurantGrid, .ae-featured-shelf-track) .restaurant-image:has(> .ae-restaurant-profile-cover--card:not([hidden])) {
+  aspect-ratio: 2 / 1 !important;
 }
