@@ -3,6 +3,8 @@
 
   const MANIFEST_URL = '/data/menu-item-images.json?v=20261204-darbar-text-only';
   const FETCH_TIMEOUT_MS = 3500;
+  const showPhotoComingSoon = typeof document !== 'undefined'
+    && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
   const SERVING_REFERENCE = '/assets/menu-item-images/serving-reference.webp';
   const SERVING_THEMES = {
     'd6003f47-34b0-4b36-9aa9-d7b684da3fd1': 0,
@@ -298,10 +300,28 @@
     return markup.replace('</div><div class="menu-item-copy">', template + '</div><div class="menu-item-copy">');
   }
 
+  function photoComingSoonMarkup(hidden = false, language = typeof lang === 'string' ? lang : 'en') {
+    const dari = language === 'fa';
+    const status = dari ? 'عکس غذا به‌زودی' : 'Dish photo coming soon';
+    return `<div class="menu-dish-photo-soon media-fallback" data-photo-coming-soon${hidden ? ' hidden' : ''}>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 10h5l2-3h10l2 3h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/>
+        <circle cx="17.5" cy="18" r="4.5"/><path d="M34 2v7m-3.5-3.5h7M36 13v4m-2-2h4"/>
+      </svg>
+      <small lang="en">Afghan Eats</small><strong lang="${dari ? 'fa' : 'en'}" dir="${dari ? 'rtl' : 'ltr'}">${status}</strong>
+    </div>`;
+  }
+
   function decorateMarkup(markup, item, restaurant) {
     const presentation = item?._menuImagePresentation;
     const textOnlyFallback = ['jumeirah-fast-food-herat', '3468d9fe-52be-41a5-9a24-8b0279cb4ff8', 'mr-burger-herat', 'darbar-herat', 'd6003f47-34b0-4b36-9aa9-d7b684da3fd1'].includes(restaurant?.id);
-    if (textOnlyFallback) {
+    if (showPhotoComingSoon) {
+      // Keep the shared media fallback next to the image so real photos and
+      // all their alternate sources still have priority.
+      markup = markup.replace(/<div class="menu-photo-placeholder[^"]*"([^>]*)><span>[^<]*<\/span><\/div>/,
+        (_, attributes) => photoComingSoonMarkup(/(?:^|\s)hidden(?:\s|$)/.test(attributes)));
+      if (presentation?.pendingReview) return markup;
+    } else if (textOnlyFallback) {
       markup = markup.replace('<article ', '<article data-menu-text-fallback ');
       if (presentation?.pendingReview) {
         return markup.replace(/<div class="menu-item-media">[\s\S]*?<\/div><div class="menu-item-copy">/,
@@ -312,7 +332,7 @@
       return markup.replace(/<div class="menu-photo-placeholder[^>]*><span>[^<]*<\/span><\/div>/,
         servingCardMarkup(item, restaurant));
     }
-    if (!textOnlyFallback) markup = withServingFallback(markup, item, restaurant);
+    if (!showPhotoComingSoon && !textOnlyFallback) markup = withServingFallback(markup, item, restaurant);
     if (!presentation) return markup;
     const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-', 'padehda-branded-', 'shah-branded-', 'maza-branded-', 'char-fasl-branded-', 'char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const image = markup.replace('<img ', branded ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
