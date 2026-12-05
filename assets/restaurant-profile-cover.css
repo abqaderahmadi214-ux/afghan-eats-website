@@ -48,3 +48,46 @@
   font-weight: 700;
   overflow-wrap: break-word;
 }
+
+/* Directory cards need space for artwork even without an in-flow photo. */
+.restaurants-page :is(#restaurantGrid, .ae-featured-shelf-track) .restaurant-image:has(> .ae-restaurant-profile-cover--card:not([hidden])) {
+  aspect-ratio: 2 / 1 !important;
+}
+
+/* Keep the seven updated card boxes fixed while their photos load or fail. */
+.restaurants-page :is(#restaurantGrid, .ae-featured-shelf-track) .restaurant-card-link:is(
+  [href$="id=qoqnoos-restaurant"],
+  [href$="id=food-box-restaurant"],
+  [href$="id=mawlana-restaurant"],
+  [href$="id=parmis-restaurant"],
+  [href$="id=mahtab-restaurant"],
+  [href$="id=dee417e2-7c95-4b4a-8683-0034cec2dccc"],
+  [href$="id=f0c6fbb1-7e3c-4989-b745-feefa717cc2b"]
+) > .restaurant-image {
+  aspect-ratio: 2 / 1 !important;
+}
+.restaurants-page :is(#restaurantGrid, .ae-featured-shelf-track) .restaurant-card-link:is(
+  [href$="id=qoqnoos-restaurant"],
+  [href$="id=food-box-restaurant"],
+  [href$="id=mawlana-restaurant"],
+  [href$="id=parmis-restaurant"],
+  [href$="id=mahtab-restaurant"],
+  [href$="id=dee417e2-7c95-4b4a-8683-0034cec2dccc"],
+  [href$="id=f0c6fbb1-7e3c-4989-b745-feefa717cc2b"]
+) > .restaurant-image > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.restaurants-page :is(#restaurantGrid, .ae-featured-shelf-track) .restaurant-card-link:is(
+  [href$="id=qoqnoos-restaurant"],
+  [href$="id=food-box-restaurant"],
+  [href$="id=mawlana-restaurant"],
+  [href$="id=parmis-restaurant"],
+  [href$="id=mahtab-restaurant"],
+  [href$="id=dee417e2-7c95-4b4a-8683-0034cec2dccc"],
+  [href$="id=f0c6fbb1-7e3c-4989-b745-feefa717cc2b"]
+) > .restaurant-image > img[hidden] { display: none !important; }
