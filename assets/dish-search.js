@@ -40,7 +40,8 @@
       restaurantNameDari: raw?.restaurantNameDari || raw?.restaurant_name_dari || restaurant?.name_dari || '',
       restaurantId: raw?.restaurantId || raw?.restaurant_id || restaurant?.slug || restaurant?.public_slug || restaurant?.id || '',
       price: Number(raw?.price || 0),
-      image: raw?.searchImage || ''
+      image: raw?.searchImage || '',
+      imageKind: raw?.searchImageKind || ''
     };
   }
 
@@ -57,6 +58,7 @@
       ${media}
       <div class="smart-card-content">
         <div class="smart-card-title"><h3 dir="auto">${esc(name)}</h3><b dir="ltr">${esc(price)}</b></div>
+        ${dish.image && dish.imageKind === 'illustration' ? `<small class="smart-reason">${fa ? 'تصویر ساخته‌شده با هوش مصنوعی' : 'AI-generated illustration'}</small>` : ''}
         <div class="tagline" dir="auto">${esc(restaurantName || (fa ? 'رستورانت هرات' : 'Herat restaurant'))}</div>
         <span class="smart-reason">${fa ? 'مشاهده در منو' : 'View on menu'}</span>
       </div>
@@ -140,7 +142,8 @@
       const match = directory.find(r => [r?.id, r?.slug, r?.public_slug].some(v => v != null && ids.includes(String(v))));
       const candidates = [...ids, match?.id, match?.slug, match?.public_slug];
       // If the policy module is unavailable, never fall back to unreviewed search image URLs.
-      return {...raw, searchImage: manifest && photo ? photo.image(raw, candidates, manifest) : ''};
+      const detail = manifest && photo?.details ? photo.details(raw, candidates, manifest) : {src: '', kind: ''};
+      return {...raw, searchImage: detail.src, searchImageKind: detail.kind};
     }), query);
   }
 
@@ -225,4 +228,3 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
-

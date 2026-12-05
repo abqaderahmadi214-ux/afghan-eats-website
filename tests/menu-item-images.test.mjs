@@ -307,7 +307,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 12, illustration: 1047});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 888);
+  assert.equal(checkedAssets.size, 891);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -516,16 +516,29 @@ test('Uranus uses unique illustrations and retains recipe uncertainty flags', ()
  }
 });
 
-test('New Mahtab Shinwari maps 14 branded pictures and holds the unverified Qabeli serving', () => {
+test('New Mahtab Shinwari maps 14 existing pictures and the reviewed Qabeli illustration', () => {
  const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
  const restaurantId = 'fe1d445c-0f51-4236-93f5-d552a94badcf';
  const map = manifest.restaurants[restaurantId].items;
  assert.equal(Object.values(map).length, 15);
  const ready=Object.values(map).filter(entry=>!entry.pending_recipe_review);
- assert.equal(ready.length, 14);
- assert.equal(new Set(ready.map(entry=>entry.src)).size, 14);
- assert(ready.every(entry=>entry.src.startsWith('/assets/menu-item-images/mahtab-branded-')));
- assert.deepEqual(Object.values(map).filter(entry=>entry.pending_recipe_review).map(entry=>entry.item_name),['Qabeli Palaw (Single)']);
+ assert.equal(ready.length, 15);
+ assert.equal(new Set(ready.map(entry=>entry.src)).size, 15);
+ assert.equal(ready.filter(entry=>entry.src.startsWith('/assets/menu-item-images/mahtab-branded-')).length, 14);
+ const qabeli = map['93f11523-b54f-400b-b4d0-cc879cd54bc3'];
+ assert.equal(qabeli.src, '/assets/menu-item-images/mahtab-qabeli-single-reviewed.webp');
+ assert.equal(qabeli.kind, 'illustration');
+ assert.ok(existsSync('.' + qabeli.src));
+ assert.deepEqual(Object.values(map).filter(entry=>entry.pending_recipe_review), []);
+ const dish = {id:'93f11523-b54f-400b-b4d0-cc879cd54bc3', name:qabeli.item_name, price:200};
+ const menu = applyMenuItemImages({items:[dish]}, restaurantId, manifest);
+ const ctx = rendererContext({menu});
+ ctx.currentRestaurant = {id:restaurantId, name:'New Mahtab Shinwari'};
+ for (const language of ['en','fa']) {
+   ctx.lang = language;
+   const html = ctx.publicMenuItemMarkup(menu.items[0]);
+   assert(html.includes('data-menu-image-label') && html.includes(language === 'fa' ? 'تصویر نمونه' : 'Illustration'));
+ }
  for (const [id, entry] of Object.entries(map)) {
    const newOriginal = {id,name:entry.item_name,image_url:'/uploads/new-owner-dish.webp'};
    assert.strictEqual(applyMenuItemImages({items:[newOriginal]},restaurantId,manifest).items[0],newOriginal);
@@ -692,7 +705,7 @@ test('Jumeirah omits placeholder art and keeps all menu copy in English and Dari
   }
 });
 
-test('Istanbul has eight distinct dish-specific images and two text-only unverified pizzas', () => {
+test('Istanbul has eight existing pictures and two labelled reviewed pizza illustrations', () => {
  const id='3468d9fe-52be-41a5-9a24-8b0279cb4ff8';
  const restaurant={id,name:'Istanbul Doner & Pizza House'};
  const realItems=[{"id":"2c10b164-4d0a-4eca-a8d6-52b3656737a2","name":"Et Pizza (Meat Pizza)","name_dari":"پیتزا گوشت","category_id":"ccb50b62-955c-4eeb-8a3b-dfebb3df1b4e","price":250},{"id":"cd6ac12e-1137-469a-b709-4d2d4af3154b","name":"Iskender Kebab","name_dari":"کباب اسکندر","category_id":"e5a3b714-6569-406b-bd7a-eaa1660b56f2","price":250},{"id":"da4bca56-594f-4d20-b663-c6a75ec56810","name":"Simple Chicken Doner with Lavash","name_dari":"دونر مرغ ساده با لواش","category_id":"b28bd4ba-21fc-4405-a651-c4b5ccde2218","price":100},{"id":"fb586dda-bc7a-4c30-b0d1-fc7483aedc6e","name":"Double Meat Doner with Lavash","name_dari":"دونر گوشت دوبل با لواش","category_id":"b28bd4ba-21fc-4405-a651-c4b5ccde2218","price":150},{"id":"cd2a88c8-b464-495c-b39b-45cee1c4207d","name":"Chef Special Pizza","name_dari":"پیتزا مخصوص سرآشپز","category_id":"ccb50b62-955c-4eeb-8a3b-dfebb3df1b4e","price":300},{"id":"7101bbc4-62d4-41a1-972e-4c79b17db929","name":"Adana Kebab","name_dari":"کباب آدانا","category_id":"e5a3b714-6569-406b-bd7a-eaa1660b56f2","price":180},{"id":"5165c723-da13-47fc-bbd2-62541e18f074","name":"Shish Kebab","name_dari":"شیش کباب","category_id":"e5a3b714-6569-406b-bd7a-eaa1660b56f2","price":220},{"id":"dad74a17-b40c-44b8-874e-3cef39daeda0","name":"Mixed Family Pizza","name_dari":"پیتزا مخلوط خانوادگی","category_id":"ccb50b62-955c-4eeb-8a3b-dfebb3df1b4e","price":400},{"id":"42faba3a-53a2-4d9a-aab5-aa3ba381410a","name":"Special Doner Box","name_dari":"باکس دونر مخصوص","category_id":"b28bd4ba-21fc-4405-a651-c4b5ccde2218","price":200},{"id":"dd6201df-fbf7-48d9-9e79-f99319229e8a","name":"Kosh Bashla Pideh","name_dari":"پیده کوش باشلا","category_id":"ccb50b62-955c-4eeb-8a3b-dfebb3df1b4e","price":250}];
@@ -704,25 +717,25 @@ test('Istanbul has eight distinct dish-specific images and two text-only unverif
  for (const language of ['en','fa']) {
   ctx.lang=language;
   const decorated=menu.items.map(item=>ctx.publicMenuItemMarkup(item));
-  assert.equal(decorated.filter(x=>x.includes('data-menu-text-only')).length,2);
+  assert.equal(decorated.filter(x=>x.includes('data-menu-text-only')).length,0);
   assert.equal(decorated.filter(x=>x.includes('data-branded-cutout')).length,8);
+  const pizzaCards = menu.items.filter(item=>['Chef Special Pizza','Mixed Family Pizza'].includes(item.name)).map(item=>ctx.publicMenuItemMarkup(item));
+  assert(pizzaCards.every(html=>html.includes('data-menu-image-label') && html.includes(language === 'fa' ? 'تصویر نمونه' : 'Illustration')));
   assert(decorated.every(x=>!x.includes('menu-serving-card')));
  }
  const pictured=[];
  for(const [i,item] of menu.items.entries()){
   const {image_url,_menuImagePresentation,...rest}=item;
   assert.deepEqual(rest,realItems[i]);
-  if(_menuImagePresentation.pendingReview){
-    assert(['Chef Special Pizza','Mixed Family Pizza'].includes(item.name));
-    assert.doesNotMatch(ctx.publicMenuItemMarkup(item),/<img|menu-item-media|menu-photo-placeholder/);
-  } else {
-    assert.match(image_url,/^\/assets\/menu-item-images\/istanbul-branded-/);
-    pictured.push(image_url);
-  }
+  assert.equal(_menuImagePresentation.pendingReview, false);
+  assert.equal(_menuImagePresentation.kind, 'illustration');
+  assert.match(image_url,/^\/assets\/menu-item-images\/istanbul-(?:branded-|chef-special-reviewed|mixed-family-reviewed)/);
+  assert.ok(existsSync('.' + image_url));
+  pictured.push(image_url);
   const genuine={...realItems[i],image_url:'/uploads/istanbul-owner.webp'};
   assert.strictEqual(applyMenuItemImages({items:[genuine]},id,manifest).items[0],genuine);
  }
- assert.equal(new Set(pictured).size,8);
+ assert.equal(new Set(pictured).size,10);
 });
 
 test('Mr Burger exact media baselines, unique images, text-only dishes, and owner precedence',()=>{

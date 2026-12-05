@@ -365,8 +365,8 @@
     return rootRelative || validImageSrc(src) ? src : '';
   }
 
-  function dishSearchImage(raw, restaurantIds, manifest) {
-    if (!raw || typeof raw !== 'object') return '';
+  function dishSearchImageDetails(raw, restaurantIds, manifest) {
+    if (!raw || typeof raw !== 'object') return { src: '', kind: '' };
     const item = {...raw, id: raw.id ?? raw.item_id ?? raw.dish_id ?? raw.itemId,
       name: raw.name || raw.name_dari || raw.title || '', image_url: raw.image_url || raw.imageUrl || ''};
     const rowIds = [...new Set((restaurantIds || []).filter(Boolean).map(String))];
@@ -376,12 +376,20 @@
       const mapped = applyMenuItemImages({items: [item]}, id, manifest).items[0];
       if (mapped !== item) { matchedId = id; candidate = mapped; break; }
     }
-    if (candidate._menuImagePresentation?.pendingReview) return '';
+    if (candidate._menuImagePresentation?.pendingReview) return { src: '', kind: '' };
     const safe = suppressMenuReferenceImages({items: [candidate]}, matchedId, manifest).items[0];
-    return safeSearchImage(safe.image_url);
+    const src = safeSearchImage(safe.image_url);
+    const presentation = candidate._menuImagePresentation;
+    const kind = src && presentation?.kind === 'illustration' && !presentation.ownerFallback
+      && safeSearchImage(presentation.src) === src ? 'illustration' : '';
+    return { src, kind };
   }
 
-  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage });
+  function dishSearchImage(raw, restaurantIds, manifest) {
+    return dishSearchImageDetails(raw, restaurantIds, manifest).src;
+  }
+
+  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, details: dishSearchImageDetails, safe: safeSearchImage });
   globalThis.applyMenuItemImages = applyMenuItemImages;
   globalThis.menuImageLabelMarkup = imageLabelMarkup;
   globalThis.hideMenuImageBadgeOnError = hideMenuImageBadgeOnError;
