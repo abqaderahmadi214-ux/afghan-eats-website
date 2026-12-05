@@ -195,12 +195,16 @@
       if (!document.body.classList.contains('restaurants-page')) return originalMedia ? originalMedia(restaurant) : '';
       const name = typeof displayName === 'function' ? displayName(restaurant) : (restaurant?.name || 'Restaurant');
       const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : [])].filter(Boolean);
+      // This listing's profile already uses its existing high-resolution image.
+      // Keep newer owner covers and galleries ahead of that existing fallback.
+      if (String(restaurant?.id || '') === 'dee417e2-7c95-4b4a-8683-0034cec2dccc' && restaurant?.logo_url) {
+        sources.push(restaurant.logo_url);
+      }
       const image = typeof resilientImageMarkup === 'function' ? resilientImageMarkup(sources, name) : '';
-      const logo = typeof safeMediaUrl === 'function' ? safeMediaUrl(restaurant?.logo_url) : '';
-      if (!logo && typeof restaurantProfileCover === 'function') {
+      if (typeof restaurantProfileCover === 'function') {
         return `${image}${restaurantProfileCover('card', Boolean(image))}`;
       }
-      // Leave a real-logo listing on its existing visual treatment.
+      // Compatibility fallback if the shared cover renderer is unavailable.
       const words = name.trim().split(/\s+/).filter(Boolean);
       const initials = (words.length > 1 ? words[0][0] + words[1][0] : name.trim().slice(0, 2) || 'AE').toUpperCase();
       const placeholder = `<div class="restaurant-photo-placeholder restaurant-specific-placeholder media-fallback" aria-label="${esc(copy('Restaurant photo unavailable', 'عکس رستورانت در دسترس نیست'))}"${image ? ' hidden' : ''}><span class="restaurant-placeholder-mark" aria-hidden="true">${esc(initials)}</span><b>${esc(name)}</b><small>${esc(copy('Photo unavailable', 'عکس در دسترس نیست'))}</small></div>`;
@@ -211,7 +215,7 @@
       if (!document.body.classList.contains('restaurants-page')) return html;
       let result = html;
       const logoUrl = typeof safeMediaUrl === 'function' ? safeMediaUrl(restaurant?.logo_url) : '';
-      const logo = logoUrl ? `<span class="ae-card-logo" aria-hidden="true"><img src="${esc(logoUrl)}" alt="" loading="lazy" decoding="async"></span>` : '';
+      const logo = logoUrl ? `<span class="ae-card-logo" aria-hidden="true"><img src="${esc(logoUrl)}" alt="" loading="lazy" decoding="async" data-media-fallbacks="[]"></span>` : '';
       if (logo) result = result.replace(/(<div class="restaurant-image">[\s\S]*?)(<\/div><div class="restaurant-body">)/, `$1${logo}$2`);
       result = result.replace('<h3>', '<h3 dir="auto">').replace('<div class="tagline">', '<div class="tagline" dir="auto">');
       const directory = typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant);
