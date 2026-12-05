@@ -1030,11 +1030,10 @@
         "cd2a88c8-b464-495c-b39b-45cee1c4207d": {
           "item_name": "Chef Special Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/serving-reference.webp",
+          "src": "/assets/menu-item-images/istanbul-chef-special-reviewed.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "",
-          "pending_recipe_review": true
+          "expected_image_path": ""
         },
         "7101bbc4-62d4-41a1-972e-4c79b17db929": {
           "item_name": "Adana Kebab",
@@ -1055,11 +1054,10 @@
         "dad74a17-b40c-44b8-874e-3cef39daeda0": {
           "item_name": "Mixed Family Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/serving-reference.webp",
+          "src": "/assets/menu-item-images/istanbul-mixed-family-reviewed.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "",
-          "pending_recipe_review": true
+          "expected_image_path": ""
         },
         "42faba3a-53a2-4d9a-aab5-aa3ba381410a": {
           "item_name": "Special Doner Box",
@@ -3236,11 +3234,10 @@
         "93f11523-b54f-400b-b4d0-cc879cd54bc3": {
           "item_name": "Qabeli Palaw (Single)",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/qabuli-rice.webp",
+          "src": "/assets/menu-item-images/mahtab-qabeli-single-reviewed.webp",
           "source_url": "",
           "source_label": "AI-generated illustration; not an actual restaurant photo",
-          "expected_image_path": "",
-          "pending_recipe_review": true
+          "expected_image_path": ""
         },
         "9d70b0cd-1ed8-4c5a-bf76-c7bd63b80f9c": {
           "item_name": "Chapli Kebab",
