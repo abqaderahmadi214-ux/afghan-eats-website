@@ -40,7 +40,7 @@
       restaurantNameDari: raw?.restaurantNameDari || raw?.restaurant_name_dari || restaurant?.name_dari || '',
       restaurantId: raw?.restaurantId || raw?.restaurant_id || restaurant?.slug || restaurant?.public_slug || restaurant?.id || '',
       price: Number(raw?.price || 0),
-      image: raw?.image_url || raw?.imageUrl || ''
+      image: raw?.searchImage || ''
     };
   }
 
@@ -125,6 +125,25 @@
     return [];
   }
 
+  async function renderSafeResults(items, query, requestId, input) {
+    const rows = (Array.isArray(items) ? items : []).filter(raw => {
+      const dish = normalizeDish(raw);
+      return dish.name && dish.restaurantId;
+    }).slice(0, 12);
+    const photo = window.AfghanEatsSearchDishImages;
+    const manifest = rows.length && photo ? await photo.load().catch(() => null) : null;
+    if (requestId !== requestSequence || query !== String(input?.value || '').trim()) return;
+    const directory = typeof restaurants !== 'undefined' && Array.isArray(restaurants) ? restaurants : [];
+    renderDishResults(rows.map(raw => {
+      const rawRestaurant = raw?.restaurant || {};
+      const ids = [normalizeDish(raw).restaurantId, raw?.restaurant_id, rawRestaurant.id, rawRestaurant.slug, rawRestaurant.public_slug].filter(Boolean).map(String);
+      const match = directory.find(r => [r?.id, r?.slug, r?.public_slug].some(v => v != null && ids.includes(String(v))));
+      const candidates = [...ids, match?.id, match?.slug, match?.public_slug];
+      // If the policy module is unavailable, never fall back to unreviewed search image URLs.
+      return {...raw, searchImage: manifest && photo ? photo.image(raw, candidates, manifest) : ''};
+    }), query);
+  }
+
   async function runSearch() {
     const input = document.getElementById('search');
     const query = String(input?.value || '').trim();
@@ -156,10 +175,10 @@
         return rows.some(row => [row.id, row.slug, row.public_slug].some(value => value != null && String(value) === id)
           && window.aeBrowseAreaMatchesRestaurant(row));
       }) : results;
-      renderDishResults(eligible.length ? eligible : localDishMatches(query), query);
+      await renderSafeResults(eligible.length ? eligible : localDishMatches(query), query, requestId, input);
     } catch (error) {
       if (error?.name === 'AbortError' || requestId !== requestSequence || query !== String(input?.value || '').trim()) return;
-      renderDishResults(localDishMatches(query), query);
+      await renderSafeResults(localDishMatches(query), query, requestId, input);
     } finally {
       if (requestId === requestSequence && host) host.setAttribute('aria-busy', 'false');
     }
