@@ -44,7 +44,9 @@ test('failed photos reveal the branded cover only after all available images fai
  e.handleMediaError({target:img}); assert.equal(img.src,gallery);assert.equal(fallback.hidden,true);
  e.handleMediaError({target:img});assert.equal(img.hidden,true);assert.equal(fallback.hidden,false);
 });
-test('the cache version changes only for the listing module',()=>{
+test('directory loads current cover styles without changing dish search',()=>{
+ assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurants-page \.browse-restaurant-card \.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 16 \/ 9;/);
+ assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261205-directory-cover/);
  assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261205-directory-cover/);
  assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261204-search-policy"/);
 });
