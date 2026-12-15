@@ -248,3 +248,51 @@ body.premium-home .ae-home-business-card h2 { color:white; }
   body.premium-home .ae-hero-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
   .herat-team { width:min(100%,340px); justify-self:center; }
 }
+
+/* Lead with dish search and use the existing editorial feast on wide screens. */
+body.premium-home .ae-hero {
+  background: #f7f1e6;
+  padding-block: clamp(24px, 4vw, 60px);
+}
+body.premium-home .ae-discovery-panel .ae-home-search { margin: 0 0 12px; }
+body.premium-home .ae-home-search-control {
+  border-color: #c7d2c7;
+  box-shadow: 0 8px 24px rgb(16 59 48 / 8%);
+}
+body.premium-home .ae-home-search-control button { background: #0d4a3a; }
+body.premium-home .ae-home-search-icon {
+  display: grid;
+  place-items: center;
+  color: #0d4a3a;
+}
+body.premium-home .ae-home-area-form { margin: 0; }
+body.premium-home #aeHomeAreaNote {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 4px 0 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  color: #4d5e52;
+}
+body.premium-home .ae-home-feast {
+  align-self: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #103b30;
+  box-shadow: 0 20px 44px rgb(16 59 48 / 16%);
+}
+body.premium-home .ae-home-feast img {
+  width: 100%;
+  height: clamp(300px, 34vw, 470px);
+  object-fit: cover;
+}
+html[dir="rtl"] body.premium-home :is(.ae-departments-head h2, .ae-restaurants h2) {
+  font-family: inherit;
+}
+@media (max-width: 760px) {
+  body.premium-home .ae-home-feast { display: none; }
+  body.premium-home .ae-hero-grid { gap: 0; }
+}
