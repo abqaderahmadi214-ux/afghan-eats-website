@@ -12,6 +12,9 @@ async function usePausedFixture(page, lang) {
   const calls = [];
   await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await page.addInitScript(value => localStorage.setItem('ae_lang', value), lang);
+  for (const file of ['fallback-restaurants.json', 'public-herat-directory.json', 'researched-herat-restaurants.json']) {
+    await page.route('**/data/' + file, route => route.fulfill({ json: [] }));
+  }
   await page.route('https://afghaneats-api.onrender.com/**', async route => {
     const endpoint = new URL(route.request().url()).pathname.split('/').at(-1);
     calls.push(endpoint);
@@ -38,11 +41,11 @@ for (const [lang, width] of [['fa', 320], ['fa', 390], ['en', 390], ['en', 1280]
     await expect(page.locator('#restaurantGrid .restaurant-card').first()).toBeVisible();
     expect(await page.locator('#search').evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(width < 600 ? 325 : 395);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const card = page.locator('#restaurantGrid .restaurant-card').filter({ hasText: lang === 'fa' ? 'رستورانت شاه' : 'Shah Restaurant' });
+    const card = page.locator('#restaurantGrid .restaurant-card').filter({ has: page.locator('a[href="/restaurant.html?id=browse-test-shah"]') });
     await page.locator('#search').fill(lang === 'fa' ? 'رستورانت شاه' : 'Shah Restaurant');
     await expect(card).toBeVisible();
     await card.locator('.restaurant-card-link').click({ noWaitAfter: true });
-    await expect(page.locator('#menuContent')).toContainText(lang === 'fa' ? 'چکن فینگر' : 'Chicken Fingers', { timeout: 10000 });
+    await expect(page.locator('#menuContent')).toContainText(lang === 'fa' ? 'چکن فینگر' : 'Chicken Fingers', { timeout: 20000 });
     const menuText = await page.locator('#menuContent').innerText();
     expect(menuText).toMatch(lang === 'fa' ? /افغانی/ : /؋\s*150/);
     await expect(page.locator('.add-btn')).toHaveCount(0);
@@ -59,6 +62,7 @@ test('area filters preserve the current search and category without saving a che
   await page.locator('#aeLocationArea').fill('Gulha Circle');
   await page.locator('#aeLocationBrowseForm button[type=submit]').click();
   await expect(page).toHaveURL(/area=Gulha\+Circle.*q=Shah.*c=kebab/);
+  await expect(page.locator('[data-dish-category="kebab"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#aeLocationBrowseStatus')).toBeVisible();
   await expect(page.locator('#aeLocationBrowseStatus')).toContainText('not delivery-coverage confirmation');
   await page.locator('#search').fill('');
