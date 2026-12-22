@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 76f0aa1a5cb21e4428f4e8697d6d6d08af7bb317
+          ref: 9745202cce84f972b29f66e0f4e527db4a1ad599
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -32,13 +32,13 @@ jobs:
               const p=await b.newPage({viewport:{width:w,height:w>740?850:702},serviceWorkers:'block',reducedMotion:'reduce',isMobile:w<740});
               p.on('pageerror',e=>console.log(e.message));
               await p.addInitScript(([l,s])=>{localStorage.ae_lang=l;if(s)localStorage.ae_address='Herat Citadel'},[lang,saved]);
-              await p.route('https://**',async r=>{
+              await p.route('https://afghaneats-api.onrender.com/**',async r=>{
                 const path=new URL(r.request().url()).pathname;
                 let data=[];
-                if(path.endsWith('platform.publicStatus'))data={orderingEnabled:false};
+                if(path.endsWith('platform.publicStatus'))data={orderingEnabled:false,orderingMessageEn:'New ordering is temporarily paused.',orderingMessageDari:'ثبت سفارش موقتاً متوقف است.',banner:null,incidents:[]};
                 if(active&&path.endsWith('restaurants.list'))data=[{id:'sample-herat',status:'active',name:'Herat Kitchen',name_dari:'آشپزخانه هرات',city:'Herat',address:'Gulha Circle, Herat',cuisine_tags:['Afghan','Kebab'],has_delivery:true,has_takeaway:true,verification_status:'owner_confirmed',is_open:true,cover_image_url:'/assets/images/ae-category-kebab-original.jpg'}];
                 if(path.endsWith('orders.quote'))data={restaurantId:'sample-herat',fulfillment:'delivery',deliveryFee:50,minimumOrder:0,etaMin:20,etaMax:35,source:'test'};
-                await r.fulfill({json:{result:{data:{json:data}}},headers:{'Access-Control-Allow-Origin':'*'}});
+                await r.fulfill({json:{result:{data:{json:data}}},headers:{'Access-Control-Allow-Origin':'http://127.0.0.1:4173','Access-Control-Allow-Credentials':'true'}});
               });
               await p.goto('http://127.0.0.1:4173/restaurants');
               await p.waitForTimeout(1000);
