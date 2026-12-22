@@ -114,7 +114,7 @@ body.premium-home .ae-home-business-card h2 { color:white; }
   body.premium-home #homeRestaurants { grid-template-columns:minmax(0,1fr) !important; }
 }
 @media(max-width:760px) {
-  body.premium-home .ae-hero-grid { grid-template-columns:minmax(0,1fr); gap:0; padding-block:22px 14px; }
+  body.premium-home .ae-hero-grid { grid-template-columns:minmax(0,1fr) min(27%,132px); gap:0 5%; padding-block:22px 14px; }
   body.premium-home .herat-table h1 { font-size:clamp(33px,8.9vw,50px); }
   body.premium-home.rtl .herat-table h1 { font-size:clamp(25px,6.7vw,38px); }
   body.premium-home .herat-table .hero-kicker { font-size:.62rem; margin-bottom:10px; }
@@ -123,7 +123,7 @@ body.premium-home .ae-home-business-card h2 { color:white; }
   body.premium-home .ae-home-search { margin-top:24px; }
   body.premium-home .ae-home-search-control { padding-inline-start:12px; gap:6px; }
   body.premium-home .ae-home-search-control button { padding-inline:12px; font-size:.86rem; }
-  .herat-table .ae-home-feast { position:absolute; top:21px; inset-inline-end:1.5%; width:min(27%,132px); min-height:0; height:clamp(98px,28vw,140px); outline-offset:4px; border-radius:50% 50% 12px 12px; }
+  .herat-table .ae-home-feast { grid-column:2; grid-row:1/3; width:95%; min-height:0; outline-offset:4px; border-radius:50% 50% 12px 12px; }
   .herat-table figcaption { display:none; }
   body.premium-home .dish-trail { gap:9px; padding-block:20px 16px; }
   .dish-trail a { flex-basis:78px; font-size:.82rem; gap:8px; }
@@ -141,8 +141,11 @@ body.premium-home .ae-home-business-card h2 { color:white; }
   body.premium-home #homeRestaurants .restaurant-card-link { grid-template-columns:78px minmax(0,1fr); }
 }
 @media(max-width:760px) {
-  body.premium-home .herat-table h1 { max-width:69%; text-wrap:initial; }
+  body.premium-home .herat-table .ae-hero-copy { display:contents; }
+  body.premium-home .herat-table .hero-kicker { grid-column:1; grid-row:1; }
+  body.premium-home .herat-table .ae-hero-copy h1 { grid-column:1; grid-row:2; text-wrap:initial; min-width:0; }
+  body.premium-home .herat-table :is(.ae-discovery-panel,.ae-home-status-slot) { grid-column:1/-1; min-width:0; }
   body.premium-home .ae-home-search-control button svg { display:none; }
   body.premium-home .ae-home-search-control input { font-size: max(14px, min(3.65vw,16px)); }
-  .herat-table .ae-home-feast { height:clamp(86px,26vw,135px); }
+  .herat-table .ae-home-feast { min-height:clamp(86px,26vw,135px); }
 }
