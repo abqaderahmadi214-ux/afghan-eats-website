@@ -21,14 +21,14 @@ async function stubPublicApi(page) {
   });
 }
 
-test('home features the Afghan Eats team and keeps search available', async ({ page }) => {
+test('home features Herat food and keeps search available', async ({ page }) => {
   await stubPublicApi(page);
   await page.goto('/');
 
   const heroImage = page.locator('.herat-team img');
-  await expect(heroImage).toHaveAttribute('src', '/assets/home/herat-team.webp');
+  await expect(heroImage).toHaveAttribute('src', '/assets/images/afghan-feast-small.webp');
   await expect(heroImage).toHaveAttribute('alt', '');
-  await expect(page.getByRole('heading', {level: 1})).toContainText('close to home.');
+  await expect(page.getByRole('heading', {level: 1})).toContainText('in Herat?');
   await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   await expect(page.locator('.ae-hero-visual video')).toHaveCount(0);
   await expect(page.locator('.ae-hero-accent')).toHaveCount(0);
@@ -62,8 +62,56 @@ test('mobile home puts area and search controls first, fits the viewport, and re
   await expect(page.locator('.ae-home-business-link')).toBeVisible();
   const heroImage = page.locator('.herat-team img');
   await expect(heroImage).toBeVisible();
-  await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0 && new URL(image.currentSrc).pathname)).toBe('/assets/home/herat-team.webp');
+  await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0 && new URL(image.currentSrc).pathname)).toBe('/assets/images/afghan-feast-small.webp');
   await expect(page.locator('#aeMarketplaceTabs')).toHaveCount(0);
   expect((await page.locator('.ae-restaurants').boundingBox()).y).toBeLessThan(900);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+for (const language of ['en', 'fa']) {
+  test(`dish shortcuts fit and use the current search language (${language})`, async ({ page }) => {
+    await stubPublicApi(page);
+    await page.addInitScript(lang => localStorage.setItem('ae_lang', lang), language);
+    await page.goto('/');
+    await expect(page.locator('.dish-trail a')).toHaveCount(8);
+    for (const width of [320, 390, 768, 1366]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      const heading = await page.locator('.herat-table h1').boundingBox();
+      const feast = await page.locator('.ae-home-feast').boundingBox();
+      expect(heading.x + heading.width <= feast.x || feast.x + feast.width <= heading.x).toBeTruthy();
+    }
+    await page.locator('.dish-trail a').first().click();
+    expect(new URL(page.url()).searchParams.get('q')).toBe(language === 'fa' ? 'کباب' : 'Kebab');
+  });
+}
+
+test('dish link finds a later category, filters bilingually and recovers a full paused menu', async ({ page }) => {
+  const categories = [{ id: 'grill', name: 'Grill' }, { id: 'rice', name: 'Rice' }];
+  const items = [
+    { id: 'kebab', category_id: 'grill', name: 'Chicken kebab', name_dari: 'کباب مرغ', price: 130 },
+    { id: 'rice2', category_id: 'rice', name: 'Palaw', name_dari: 'قابلی', price: 160 }
+  ];
+  const row = { id: 'finder-restaurant', slug: 'finder-restaurant', name: 'Menu Finder Kitchen',
+    city: 'Herat', status: 'active', category_primary: 'Afghan', is_open: true, has_delivery: true,
+    listing_mode: 'directory', partnership_status: 'prospect', verification_status: 'public_seeded',
+    public_menu_item_count: 2, _categories: categories, _items: items };
+  await page.route('https://afghaneats-api.onrender.com/**', route => {
+    const path = new URL(route.request().url()).pathname.split('/').pop();
+    const data = path === 'platform.publicStatus' ? paused : path === 'restaurants.list' ? [row]
+      : path === 'restaurants.getMenu' || path === 'restaurants.getBrowseMenu' ? { items, categories } : [];
+    return route.fulfill({ json: { result: { data: { json: data } } }, headers: { 'Access-Control-Allow-Origin': '*' } });
+  });
+  await page.goto('/restaurant.html?id=finder-restaurant&dish=rice2');
+  const finder = page.locator('.menu-finder input');
+  await expect(finder).toHaveValue('Palaw');
+  await expect(page.locator('[data-dish-id="rice2"]')).toBeVisible();
+  await finder.fill('كباب');
+  await expect(page.locator('[data-dish-id="kebab"]')).toBeVisible();
+  await finder.fill('no such dish');
+  await expect(page.locator('.menu-finder p')).toContainText('No dishes');
+  await page.locator('.menu-finder button').click();
+  await expect(page.locator('.menu-category-option:visible')).toHaveCount(2);
+  await expect(page.locator('.add-btn:visible')).toHaveCount(0);
 });

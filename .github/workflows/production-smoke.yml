@@ -58,7 +58,10 @@ jobs:
             retry_contains "https://afghaneats.net/checkout.html" "savedAddressChoices" /tmp/ae-checkout-v45.html
             retry_contains "https://afghaneats.net/" "premium-home" /tmp/ae-home-premium.html
             retry_contains "https://afghaneats.net/assets/home-premium.css" "homepage v2" /tmp/ae-home-premium.css
-            retry_contains "https://afghaneats.net/" "close to home." /tmp/ae-home-hero.html
+            retry_contains "https://afghaneats.net/" "What’s cooking" /tmp/ae-home-hero.html
+            retry_contains "https://afghaneats.net/" "چی میل دارید؟" /tmp/ae-home-hero-fa.html
+            retry_contains "https://afghaneats.net/assets/food-first.css" ".ae-home-feast" /tmp/ae-home-style.css
+            retry_contains "https://afghaneats.net/" "Qabuli palaw" /tmp/ae-home-dish.html
             retry_contains "https://afghaneats.net/assets/hero-carousel.js" "AUTOPLAY_MS = 3600" /tmp/ae-hero-carousel.js
             retry_contains "https://afghaneats.net/" "Herat restaurants" /tmp/ae-home-cuisine.html
             retry_contains "https://afghaneats.net/assets/cuisine-motion.js" "IntersectionObserver" /tmp/ae-cuisine-motion.js

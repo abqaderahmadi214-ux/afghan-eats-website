@@ -34,6 +34,7 @@
   function normalizeDish(raw) {
     const restaurant = raw?.restaurant || {};
     return {
+      id: raw?.id ?? raw?.itemId ?? raw?.item_id ?? '',
       name: raw?.name || raw?.name_dari || raw?.title || '',
       nameDari: raw?.name_dari || raw?.nameFa || '',
       restaurantName: raw?.restaurantName || raw?.restaurant_name || restaurant?.name || '',
@@ -51,9 +52,10 @@
     const media = dish.image
       ? `<div class="smart-card-media"><img src="${esc(dish.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></div>`
       : '';
-    const price = dish.price > 0 ? `؋ ${dish.price.toLocaleString(fa ? 'fa-AF' : 'en-US')}` : (fa ? 'قیمت هنگام سفارش' : 'Price at restaurant');
+    const price = dish.price > 0 ? (fa ? `${dish.price.toLocaleString('fa-AF')} افغانی` : `؋ ${dish.price.toLocaleString('en-US')}`) : (fa ? 'قیمت هنگام سفارش' : 'Price at restaurant');
 
-    return `<a class="smart-card dish-result-card" href="/restaurant.html?id=${encodeURIComponent(dish.restaurantId)}">
+    const target = dish.id ? '&amp;dish=' + encodeURIComponent(dish.id) : '&amp;find=' + encodeURIComponent(name);
+    return `<a class="smart-card dish-result-card" href="/restaurant.html?id=${encodeURIComponent(dish.restaurantId)}${target}">
       ${media}
       <div class="smart-card-content">
         <div class="smart-card-title"><h3 dir="auto">${esc(name)}</h3><b dir="ltr">${esc(price)}</b></div>
