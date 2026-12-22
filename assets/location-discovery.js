@@ -85,6 +85,8 @@
     status.textContent = document.documentElement.lang === 'fa' ? copy.fa : copy.en;
     status.dataset.state = state;
     status.dir = 'auto';
+    const context = document.getElementById('aeAreaContext');
+    if (context) context.hidden = state === 'unselected';
   }
 
   function filterByArea(rows) {
@@ -113,6 +115,20 @@
   };
   window.aeBrowseAreaSelected = () => selectedArea;
 
+  function currentDiscoveryFilters(url) {
+    return {
+      q: (document.getElementById('search')?.value ?? url.searchParams.get('q') ?? '').trim(),
+      c: window.AE_DISH_CATEGORY ?? url.searchParams.get('c') ?? ''
+    };
+  }
+
+  function applyDiscoveryFilters(url, filters) {
+    for (const [key, value] of Object.entries(filters)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+  }
+
   function init() {
     const homeInput = document.getElementById('aeHomeArea');
     if (homeInput && selectedArea) homeInput.value = selectedArea;
@@ -138,12 +154,7 @@
         const next = new URL('/restaurants', window.location.origin);
         next.searchParams.set('area', value);
         const current = new URL(window.location.href);
-        for (const key of ['q', 'c']) {
-          const currentValue = key === 'q'
-            ? (document.getElementById('search')?.value ?? current.searchParams.get(key) ?? '').trim()
-            : (current.searchParams.get(key) || '');
-          if (currentValue) next.searchParams.set(key, currentValue);
-        }
+        applyDiscoveryFilters(next, currentDiscoveryFilters(current));
         window.location.assign(next.href);
       });
     }
@@ -154,6 +165,7 @@
       localStorage.removeItem('ae_browse_area');
       const current = new URL(window.location.href);
       current.searchParams.delete('area');
+      applyDiscoveryFilters(current, currentDiscoveryFilters(current));
       window.location.assign(`${current.pathname}${current.search}${current.hash}`);
     });
 

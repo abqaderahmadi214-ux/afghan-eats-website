@@ -138,7 +138,7 @@
     note.id = 'aeListingAreaNote';
     note.className = 'ae-listing-browse-note';
     note.setAttribute('role', 'note');
-    note.innerHTML = `<span class="ae-listing-browse-icon" aria-hidden="true">i</span><p><span class="en-copy">Enter a delivery address to refresh restaurant-level quotes. Fees and times appear only when a restaurant returns an address-specific quote; this page does not place orders.</span><span class="fa-copy">برای تازه‌سازی نرخ‌های هر رستورانت، آدرس تحویل را وارد کنید. هزینه و زمان تنها هنگام دریافت نرخ مخصوص همان آدرس نمایش داده می‌شود؛ از این صفحه سفارش ثبت نمی‌شود.</span></p>`;
+    note.innerHTML = `<span class="ae-listing-browse-icon" aria-hidden="true">i</span><p><span class="en-copy">Choose delivery or pickup to check availability. Fees and times appear only when a restaurant returns an address-specific quote. This page does not place orders.</span><span class="fa-copy">برای بررسی دسترسی، تحویل یا دریافت حضوری را انتخاب کنید. هزینه و زمان تحویل به نرخ فعلی آدرس شما بستگی دارد. در این صفحه سفارش ثبت نمی‌شود.</span></p>`;
     anchor.insertAdjacentElement('afterend', note);
   }
 
@@ -146,7 +146,7 @@
     return [
       { key: '', en: 'All cuisines', fa: 'همه دسته‌ها', markEn: 'All', markFa: 'همه' },
       { key: 'afghan', en: 'Afghan', fa: 'افغانی', art: '/assets/images/afghan-feast-small.webp' },
-      { key: 'rice-dishes', en: 'Qabili & rice', fa: 'قابلی و برنجی', art: '/assets/images/afghan-feast-small.webp' },
+      { key: 'rice-dishes', en: 'Qabili & rice', fa: 'قابلی و برنجی', art: '/assets/menu-item-images/shah-branded-qabili-lamb-shank.webp' },
       { key: 'kebab', en: 'Kebab', fa: 'کباب', art: '/assets/images/kebab.webp' },
       { key: 'pizza', en: 'Pizza', fa: 'پیتزا', art: '/assets/images/pizza.webp' },
       { key: 'burgers', en: 'Burgers', fa: 'برگر', art: '/assets/images/burger.webp' },
@@ -158,7 +158,11 @@
     if (!row || row.dataset.reviewTilesReady === 'true') return;
     row.dataset.reviewTilesReady = 'true';
     row.setAttribute('aria-label', copy('Browse by cuisine', 'جستجو بر اساس دسته'));
-    row.innerHTML = cuisineData().map((item, index) => `<button class="dish-category-chip${index === 0 ? ' active' : ''}" type="button" data-dish-category="${esc(item.key)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${item.art ? `<span class="dish-category-image"><img src="${esc(item.art)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="dish-category-image"><span class="dish-category-all"><span class="en-copy">${item.markEn}</span><span class="fa-copy">${item.markFa}</span></span></span>`}<strong><span class="en-copy">${item.en}</span><span class="fa-copy">${item.fa}</span></strong></button>`).join('');
+    const requestedCategory = new URLSearchParams(location.search).get('c') || '';
+    const categories = cuisineData();
+    const initialCategory = categories.find(item => item.key === requestedCategory)?.key || '';
+    window.AE_DISH_CATEGORY = initialCategory;
+    row.innerHTML = categories.map(item => `<button class="dish-category-chip${item.key === initialCategory ? ' active' : ''}" type="button" data-dish-category="${esc(item.key)}" aria-pressed="${item.key === initialCategory ? 'true' : 'false'}">${item.art ? `<span class="dish-category-image"><img src="${esc(item.art)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="dish-category-image"><span class="dish-category-all"><span class="en-copy">${item.markEn}</span><span class="fa-copy">${item.markFa}</span></span></span>`}<strong><span class="en-copy">${item.en}</span><span class="fa-copy">${item.fa}</span></strong></button>`).join('');
     row.addEventListener('click', event => {
       const button = event.target.closest('[data-dish-category]');
       if (!button || !row.contains(button)) return;
@@ -168,6 +172,11 @@
         chip.setAttribute('aria-pressed', String(selected));
       });
       window.AE_DISH_CATEGORY = button.dataset.dishCategory || '';
+      const url = new URL(location.href);
+      if (url.searchParams.has('c') && url.searchParams.get('c') !== window.AE_DISH_CATEGORY) {
+        url.searchParams.delete('c');
+        history.replaceState(history.state, '', url);
+      }
       window.advancedRestaurantSearch?.();
       window.AfghanEatsDishSearch?.scheduleSearch?.();
       syncFilterState();
@@ -649,7 +658,7 @@
     const oldRow = bar?.querySelector('.restaurant-filter-row');
     if (!container || !bar || !service || !oldRow || container.querySelector('.restaurant-layout-review')) return;
 
-    const searchWrap = oldRow.querySelector('.restaurant-search-wrap');
+    const searchWrap = container.querySelector('.ae-discovery-quick .restaurant-search-wrap');
     const search = searchWrap?.querySelector('#search');
     const sort = oldRow.querySelector('#sort');
     const open = oldRow.querySelector('[data-filter="open"]');
@@ -711,10 +720,10 @@
     filterTrigger.setAttribute('aria-controls', 'aeMobileFiltersDialog');
     filterTrigger.setAttribute('aria-expanded', 'false');
     filterTrigger.innerHTML = `<span aria-hidden="true">☷</span><span class="en-copy">Filters</span><span class="fa-copy">فیلترها</span><span class="ae-filter-count" id="aeFilterCount" hidden></span>`;
-    toolbar.append(searchWrap, sortLabel, filterTrigger);
+    toolbar.append(sortLabel, filterTrigger);
     if (viewToggle) toolbar.append(viewToggle);
 
-    const noteAnchor = container.querySelector('.section-head.restaurant-page-head');
+    const noteAnchor = container.querySelector('#aeQuoteHeading');
     addBrowseNote(noteAnchor);
     const categoryRow = container.querySelector('.dish-category-row');
     makeCuisineTiles(categoryRow);
@@ -726,7 +735,7 @@
     const discoveryLink = container.querySelector('.discovery-link');
     const resultsHeading = document.createElement('div');
     resultsHeading.className = 'restaurant-results-heading';
-    resultsHeading.innerHTML = `<div><h2><span class="en-copy">Restaurants in Herat</span><span class="fa-copy">رستورانت‌های هرات</span></h2><p><span class="en-copy">Browse public menus. Delivery availability, fees and timing appear only when an address-specific quote is returned.</span><span class="fa-copy">منوهای عمومی را ببینید؛ دسترسی ارسال، هزینه و زمان تنها هنگام دریافت نرخ مخصوص همان آدرس نمایش داده می‌شود.</span></p></div>`;
+    resultsHeading.innerHTML = `<div><h2><span class="en-copy">All restaurants</span><span class="fa-copy">همهٔ رستورانت‌ها</span></h2><p><span class="en-copy">Open a restaurant to see its menu.</span><span class="fa-copy">برای دیدن مینو، رستورانت را باز کنید.</span></p></div>`;
 
     const feeContext = document.createElement('p');
     feeContext.className = 'ae-fee-context';
@@ -741,7 +750,10 @@
     shelf.setAttribute('aria-labelledby', 'aeFeaturedShelfTitle');
     shelf.innerHTML = `<div class="ae-featured-shelf-head"><h2 id="aeFeaturedShelfTitle"><span class="en-copy">Menus from local partners</span><span class="fa-copy">منوهای همکاران محلی</span></h2><a href="#restaurantGrid"><span class="en-copy">See all restaurants</span><span class="fa-copy">دیدن همۀ رستورانت‌ها</span></a></div><div class="ae-featured-shelf-track"></div>`;
 
-    content.append(service, toolbar, activeChips);
+    content.append(toolbar, activeChips);
+    const deliveryInfo = container.querySelector('.ae-secondary-quotes');
+    if (deliveryInfo) deliveryInfo.append(service);
+    else content.append(service);
     if (categoryRow) content.append(categoryRow);
     content.append(feeContext, shelf);
     if (mapView) content.append(mapView);
@@ -767,7 +779,8 @@
     const footer = document.createElement('footer');
     footer.className = 'ae-listing-footer';
     footer.innerHTML = `<a href="mailto:support@afghaneats.net">support@afghaneats.net</a><a href="/partner"><span class="en-copy">For restaurants</span><span class="fa-copy">برای رستورانت‌ها</span></a><a href="/organizations/"><span class="en-copy">For organizations</span><span class="fa-copy">برای سازمان‌ها</span></a><a href="/rider-portal"><span class="en-copy">Rider portal</span><span class="fa-copy">درگاه پیک</span></a><a href="/careers"><span class="en-copy">Careers</span><span class="fa-copy">فرصت‌های کاری</span></a><a href="/help"><span class="en-copy">Help</span><span class="fa-copy">راهنما</span></a><a href="/terms"><span class="en-copy">Terms</span><span class="fa-copy">شرایط</span></a><a href="/privacy"><span class="en-copy">Privacy</span><span class="fa-copy">حریم خصوصی</span></a><span class="ae-listing-copyright">© ${new Date().getFullYear()} Afghan Eats</span>`;
-    if (grid) grid.insertAdjacentElement('afterend', footer);
+    if (deliveryInfo) container.append(deliveryInfo, footer);
+    else layout.insertAdjacentElement('afterend', footer);
 
     const backTop = document.createElement('button');
     backTop.type = 'button';

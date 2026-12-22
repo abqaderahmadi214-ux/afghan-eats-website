@@ -56,6 +56,9 @@ function rendererContext({fetchImpl = async () => ({ok: true, json: async () => 
     getMenu: async () => menu,
   };
   context.globalThis = context;
+  const menuMoneyStart = app.indexOf('function menuMoney(');
+  const menuMoneyEnd = app.indexOf('function publicMenuPrice(', menuMoneyStart);
+  vm.runInNewContext(app.slice(menuMoneyStart, menuMoneyEnd), context);
   const start = app.indexOf('function publicMenuItemMarkup(');
   const end = app.indexOf('async function initRestaurantPage()', start);
   assert.ok(start >= 0 && end > start);
