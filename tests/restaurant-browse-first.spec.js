@@ -30,6 +30,7 @@ for (const [lang, width] of [['fa', 320], ['fa', 390], ['en', 390], ['en', 1280]
     await page.goto('/restaurants', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
     await expect(page.locator('#aeOrderingPauseContext')).toHaveCount(1);
+    expect(await page.locator('#search').evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('#aeOrderingPauseContext')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
     await expect(page.locator('#aeAreaDisclosure summary')).toBeVisible();
     await expect(page.locator('#aeLocationArea')).toBeHidden();
     await expect(page.locator('.header .ae-cart')).toBeHidden();
