@@ -1,0 +1,64 @@
+name: Restaurant mobile layout check
+on:
+  push:
+    branches: [qa/restaurant-mobile-20261222]
+    paths: ['.github/workflows/restaurant-mobile-check.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 76f0aa1a5cb21e4428f4e8697d6d6d08af7bb317
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npx playwright install --with-deps chromium
+      - name: Review both languages with sample addresses and public directory data
+        run: |
+          set -eu
+          node tests/server.mjs &
+          mkdir preview
+          node <<'JS'
+          const {chromium}=require('@playwright/test');
+          (async()=>{
+            const b=await chromium.launch();
+            for(const [w,lang,saved,active] of [[360,'fa',1,1],[390,'en',0,1],[320,'fa',1,0],[412,'fa',0,1],[1440,'en',1,1],[375,'en',1,0],[360,'en',1,1]]){
+              const p=await b.newPage({viewport:{width:w,height:w>740?850:702},serviceWorkers:'block',reducedMotion:'reduce',isMobile:w<740});
+              p.on('pageerror',e=>console.log(e.message));
+              await p.addInitScript(([l,s])=>{localStorage.ae_lang=l;if(s)localStorage.ae_address='Herat Citadel'},[lang,saved]);
+              await p.route('https://**',async r=>{
+                const path=new URL(r.request().url()).pathname;
+                let data=[];
+                if(path.endsWith('platform.publicStatus'))data={orderingEnabled:false};
+                if(active&&path.endsWith('restaurants.list'))data=[{id:'sample-herat',status:'active',name:'Herat Kitchen',name_dari:'آشپزخانه هرات',city:'Herat',address:'Gulha Circle, Herat',cuisine_tags:['Afghan','Kebab'],has_delivery:true,has_takeaway:true,verification_status:'owner_confirmed',is_open:true,cover_image_url:'/assets/images/ae-category-kebab-original.jpg'}];
+                if(path.endsWith('orders.quote'))data={restaurantId:'sample-herat',fulfillment:'delivery',deliveryFee:50,minimumOrder:0,etaMin:20,etaMax:35,source:'test'};
+                await r.fulfill({json:{result:{data:{json:data}}},headers:{'Access-Control-Allow-Origin':'*'}});
+              });
+              await p.goto('http://127.0.0.1:4173/restaurants');
+              await p.waitForTimeout(1000);
+              await p.evaluate(()=>document.fonts.ready);
+              await p.screenshot({path:'preview/'+w+lang+'.png'});
+              const info=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,...[...document.querySelectorAll('.header,.brand,#aeBrowseAreaTrigger,.actions,.restaurant-page-head,#aeOrderingPauseContext,.restaurant-service-row,.restaurant-toolbar,.dish-category-row,.restaurant-results-heading,#restaurantGrid,.restaurant-card,.ae-featured-shelf,.restaurant-top-count,.mobile-nav')].slice(0,14).map(el=>[el.id||el.className,...['x','y','width','height'].map(k=>Math.round(el.getBoundingClientRect()[k]))])]);
+              require('fs').writeFileSync('preview/'+w+lang+'.json',JSON.stringify(info));
+              if(w===360&&lang==='fa'){
+                await p.locator('#restaurantGrid').evaluate(el=>scrollBy(0,el.getBoundingClientRect().top-98));
+                await p.waitForTimeout(350);
+                await p.screenshot({path:'preview/cards.png'});
+              }
+              await p.close();
+            }
+            await b.close()
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restaurant-mobile-layout
+          path: preview
+          retention-days: 2
