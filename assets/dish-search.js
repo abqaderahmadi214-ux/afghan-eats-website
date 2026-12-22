@@ -85,6 +85,21 @@
     host.innerHTML = dishes.map(dishResultMarkup).join('');
   }
 
+  // Some public menus list a dish in only one language. Keep the customer's
+  // query on screen and use a translated term only when there is no match.
+  function alternateTerm(query) {
+    const key = aeNormalizeFoodSearch(query);
+    const pairs = [
+      ['kebab', 'کباب'], ['qabuli', 'قابلی'], ['mantu', 'منتو'], ['pizza', 'پیتزا'],
+      ['karahi', 'کرایی'], ['burger', 'برگر'], ['doner', 'دونر'], ['ice cream', 'بستنی']
+    ];
+    for (const [en, fa] of pairs) {
+      if (key === fa) return en;
+      if (key === en) return fa;
+    }
+    return '';
+  }
+
   function localDishMatches(query) {
     const needle = aeNormalizeFoodSearch(query);
     const source = typeof restaurants !== 'undefined' && Array.isArray(restaurants) ? restaurants : [];
@@ -167,20 +182,39 @@
       host.setAttribute('aria-busy', 'true');
     }
 
-    try {
-      const results = await fetchDishResults(aeNormalizeDiscoveryText(query), controller.signal);
-      if (requestId !== requestSequence || query !== String(input?.value || '').trim()) return;
+    const current = () => requestId === requestSequence && query === String(input?.value || '').trim();
+    const eligible = results => {
+      if (!window.aeBrowseAreaSelected?.()) return results;
       const rows = typeof restaurants !== 'undefined' && Array.isArray(restaurants) ? restaurants : [];
-      const selectedArea = Boolean(window.aeBrowseAreaSelected?.());
-      const eligible = selectedArea ? results.filter(raw => {
+      return results.filter(raw => {
         const id = String(normalizeDish(raw).restaurantId);
         return rows.some(row => [row.id, row.slug, row.public_slug].some(value => value != null && String(value) === id)
           && window.aeBrowseAreaMatchesRestaurant(row));
-      }) : results;
-      await renderSafeResults(eligible.length ? eligible : localDishMatches(query), query, requestId, input);
+      });
+    };
+    const alt = alternateTerm(query);
+    try {
+      let results = await fetchDishResults(aeNormalizeDiscoveryText(query), controller.signal);
+      if (!current()) return;
+      if (!results.length && typeof loadData === 'function' && typeof restaurants !== 'undefined' && !restaurants.length) {
+        await loadData();
+        if (!current()) return;
+      }
+      results = eligible(results);
+      if (!results.length) results = localDishMatches(query);
+      if (!results.length && alt) {
+        results = localDishMatches(alt);
+        if (!results.length) {
+          const translated = await fetchDishResults(alt, controller.signal);
+          if (!current()) return;
+          results = eligible(translated);
+        }
+      }
+      await renderSafeResults(results, query, requestId, input);
     } catch (error) {
-      if (error?.name === 'AbortError' || requestId !== requestSequence || query !== String(input?.value || '').trim()) return;
-      await renderSafeResults(localDishMatches(query), query, requestId, input);
+      if (error?.name === 'AbortError' || !current()) return;
+      const local = localDishMatches(query);
+      await renderSafeResults(local.length || !alt ? local : localDishMatches(alt), query, requestId, input);
     } finally {
       if (requestId === requestSequence && host) host.setAttribute('aria-busy', 'false');
     }
