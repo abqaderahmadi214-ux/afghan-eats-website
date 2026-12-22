@@ -26,7 +26,7 @@ async function usePausedFixture(page, lang) {
   return calls;
 }
 
-for (const [lang, width] of [['fa', 320], ['fa', 390], ['en', 390], ['en', 1280], ['fa', 1280]]) {
+for (const [lang, width] of [['fa', 320], ['en', 320], ['fa', 390], ['en', 390], ['en', 1280], ['fa', 1280]]) {
   test(`browse-first / ${lang} at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     const calls = await usePausedFixture(page, lang);
@@ -39,6 +39,24 @@ for (const [lang, width] of [['fa', 320], ['fa', 390], ['en', 390], ['en', 1280]
     await expect(page.locator('.header .ae-cart')).toBeHidden();
     await expect(page.locator('.header .ae-cart')).not.toHaveAttribute('href', '/checkout');
     await expect(page.locator('#restaurantGrid .restaurant-card').first()).toBeVisible();
+    expect(await page.locator('.ae-secondary-quotes').evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.ae-listing-footer')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+    await expect(page.locator('.ae-secondary-quotes .mode-tabs')).toBeHidden();
+    if (width < 600) {
+      await expect(page.locator(`.restaurant-sort-label .${lang}-copy`)).toBeVisible();
+      const nav = page.locator('body > .mobile-nav');
+      await expect(nav).toBeVisible();
+      const iconBoxes = await nav.locator('a > svg').evaluateAll(icons => icons.map(icon => {
+        const rect = icon.getBoundingClientRect();
+        return { width: rect.width, height: rect.height, left: rect.left, right: rect.right };
+      }));
+      expect(iconBoxes).toHaveLength(4);
+      for (const box of iconBoxes) {
+        expect(box.width).toBe(20);
+        expect(box.height).toBe(20);
+        expect(box.left).toBeGreaterThanOrEqual(0);
+        expect(box.right).toBeLessThanOrEqual(width);
+      }
+    }
     expect(await page.locator('#search').evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(width < 600 ? 325 : 395);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     const card = page.locator('#restaurantGrid .restaurant-card').filter({ has: page.locator('a[href="/restaurant.html?id=browse-test-shah"]') });

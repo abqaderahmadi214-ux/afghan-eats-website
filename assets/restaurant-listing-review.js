@@ -146,7 +146,7 @@
     return [
       { key: '', en: 'All cuisines', fa: 'همه دسته‌ها', markEn: 'All', markFa: 'همه' },
       { key: 'afghan', en: 'Afghan', fa: 'افغانی', art: '/assets/images/afghan-feast-small.webp' },
-      { key: 'rice-dishes', en: 'Qabili & rice', fa: 'قابلی و برنجی', art: '/assets/images/afghan-feast-small.webp' },
+      { key: 'rice-dishes', en: 'Qabili & rice', fa: 'قابلی و برنجی', art: '/assets/menu-item-images/shah-branded-qabili-lamb-shank.webp' },
       { key: 'kebab', en: 'Kebab', fa: 'کباب', art: '/assets/images/kebab.webp' },
       { key: 'pizza', en: 'Pizza', fa: 'پیتزا', art: '/assets/images/pizza.webp' },
       { key: 'burgers', en: 'Burgers', fa: 'برگر', art: '/assets/images/burger.webp' },
@@ -735,7 +735,7 @@
     const discoveryLink = container.querySelector('.discovery-link');
     const resultsHeading = document.createElement('div');
     resultsHeading.className = 'restaurant-results-heading';
-    resultsHeading.innerHTML = `<div><h2><span class="en-copy">Restaurants in Herat</span><span class="fa-copy">رستورانت‌های هرات</span></h2><p><span class="en-copy">Open a restaurant to see its menu.</span><span class="fa-copy">برای دیدن مینو، رستورانت را باز کنید.</span></p></div>`;
+    resultsHeading.innerHTML = `<div><h2><span class="en-copy">All restaurants</span><span class="fa-copy">همهٔ رستورانت‌ها</span></h2><p><span class="en-copy">Open a restaurant to see its menu.</span><span class="fa-copy">برای دیدن مینو، رستورانت را باز کنید.</span></p></div>`;
 
     const feeContext = document.createElement('p');
     feeContext.className = 'ae-fee-context';
@@ -779,7 +779,8 @@
     const footer = document.createElement('footer');
     footer.className = 'ae-listing-footer';
     footer.innerHTML = `<a href="mailto:support@afghaneats.net">support@afghaneats.net</a><a href="/partner"><span class="en-copy">For restaurants</span><span class="fa-copy">برای رستورانت‌ها</span></a><a href="/organizations/"><span class="en-copy">For organizations</span><span class="fa-copy">برای سازمان‌ها</span></a><a href="/rider-portal"><span class="en-copy">Rider portal</span><span class="fa-copy">درگاه پیک</span></a><a href="/careers"><span class="en-copy">Careers</span><span class="fa-copy">فرصت‌های کاری</span></a><a href="/help"><span class="en-copy">Help</span><span class="fa-copy">راهنما</span></a><a href="/terms"><span class="en-copy">Terms</span><span class="fa-copy">شرایط</span></a><a href="/privacy"><span class="en-copy">Privacy</span><span class="fa-copy">حریم خصوصی</span></a><span class="ae-listing-copyright">© ${new Date().getFullYear()} Afghan Eats</span>`;
-    if (grid) grid.insertAdjacentElement('afterend', footer);
+    if (deliveryInfo) container.append(deliveryInfo, footer);
+    else layout.insertAdjacentElement('afterend', footer);
 
     const backTop = document.createElement('button');
     backTop.type = 'button';
