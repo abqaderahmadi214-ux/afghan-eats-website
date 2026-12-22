@@ -1,0 +1,13 @@
+#menuContent .menu-finder { margin:6px 0 18px; scroll-margin-block-start:100px; }
+#menuContent .menu-finder > div {
+  display:flex; align-items:center; gap:12px; padding:5px 12px; border-radius:16px;
+  border:1px solid #b3cabe; background:#fff; color:#0d4a3a;
+}
+#menuContent .menu-finder > div:focus-within { box-shadow:0 0 0 3px #d0e8dc; border-color:#0d4a3a; }
+#menuContent .menu-finder input {
+  flex:1; width:100%; min-width:0; border:0; background:none; box-shadow:none;
+  padding:0; outline:none; font:inherit; font-size:16px; min-height:44px; text-align:start; color:#162f28;
+}
+#menuContent .menu-finder button { min-height:44px; background:#eff6f0; border-radius:12px; padding-inline:14px; color:#0d4a3a; font:inherit; font-weight:750; border:0; cursor:pointer; }
+#menuContent .menu-finder p { color:#334d41; font-size:.9rem; margin:9px 0 0; }
+#menuContent .finder-hidden, #menuContent .finder-results .menu-item-count, #menuContent .menu-finder [hidden], #menuContent .menu-finder p:empty { display:none !important; }
