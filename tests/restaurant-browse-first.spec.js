@@ -40,7 +40,8 @@ for (const [lang, width] of [['fa', 320], ['en', 320], ['fa', 390], ['en', 390],
     await expect(page.locator('.header .ae-cart')).not.toHaveAttribute('href', '/checkout');
     await expect(page.locator('#restaurantGrid .restaurant-card').first()).toBeVisible();
     expect(await page.locator('.ae-secondary-quotes').evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.ae-listing-footer')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-    await expect(page.locator('.ae-secondary-quotes .mode-tabs')).toBeHidden();
+    await expect(page.locator('.ae-secondary-quotes .mode-tabs')).toBeVisible();
+    await expect(page.locator('#aeListingAreaNote')).toContainText(lang === 'fa' ? 'در این صفحه سفارش ثبت نمی‌شود' : 'This page does not place orders');
     if (width < 600) {
       await expect(page.locator(`.restaurant-sort-label .${lang}-copy`)).toBeVisible();
       const nav = page.locator('body > .mobile-nav');

@@ -1,0 +1,35 @@
+.ae-onboarding-prep {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid #39785d;
+  border-radius: 8px;
+  background: #edf5ed;
+  color: #163c30;
+}
+@media (max-width: 850px) {
+  .claim-shell .claim-layout,
+  .rider-apply-page .partner-hero > .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .claim-shell .claim-layout > *,
+  .claim-shell :is(.claim-card,.claim-summary,.claim-step > div),
+  .rider-apply-page .partner-hero > .container > *,
+  .rider-apply-page .form-card {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .claim-shell .grid2,
+  .rider-apply-page .form-card .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .claim-shell .claim-step { grid-template-columns: 34px minmax(0, 1fr); }
+  .claim-shell .field,
+  .rider-apply-page .field { min-inline-size: 0; }
+  :is(.claim-shell,.rider-apply-page) .form-card :is(input,select,textarea),
+  .claim-shell .claim-card :is(input,select,textarea) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+  :is(.claim-shell,.rider-apply-page) main .btn,
+  .rider-apply-page .partner-hero .btn { white-space: normal; }
+}

@@ -8,6 +8,7 @@
   const submit = document.getElementById('career-submit');
   const languageButton = document.getElementById('career-lang') || document.querySelector('.actions .lang');
   let jobs = [];
+  let listingsLoaded = false;
 
   function escapeHtml(value) { return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;'); }
   function lang() { return (localStorage.getItem('ae_lang') || localStorage.getItem('ae_career_lang')) === 'fa' ? 'fa' : 'en'; }
@@ -47,8 +48,11 @@
     jobsRoot.innerHTML = jobs.map(jobCard).join('');
   }
   async function load() {
-    try { jobs = await trpc('operations.publicCareerPositions', null); render(); }
-    catch (error) { jobsRoot.setAttribute('aria-busy', 'false'); count.textContent = ''; jobsRoot.innerHTML = `<div class="career-empty"><h3><span class="en-copy">Openings are temporarily unavailable.</span><span class="fa-copy">فرصت‌ها موقتاً در دسترس نیستند.</span></h3><p>${escapeHtml(error.message || '')}</p><button class="btn btn-light" id="career-retry" type="button"><span class="en-copy">Try again</span><span class="fa-copy">تلاش دوباره</span></button></div>`; document.getElementById('career-retry')?.addEventListener('click', load); }
+    jobsRoot.setAttribute('aria-busy', 'true');
+    const retry = document.getElementById('career-retry');
+    if (retry) retry.disabled = true;
+    try { jobs = await trpc('operations.publicCareerPositions', null); listingsLoaded = true; render(); }
+    catch { listingsLoaded = false; jobsRoot.setAttribute('aria-busy', 'false'); count.textContent = ''; jobsRoot.innerHTML = `<div class="career-empty"><h3><span class="en-copy">Openings are temporarily unavailable.</span><span class="fa-copy">فرصت‌ها موقتاً در دسترس نیستند.</span></h3><p><span class="en-copy">Please try loading the openings again.</span><span class="fa-copy">لطفاً دوباره برای دیدن فرصت‌ها تلاش کنید.</span></p><button class="btn btn-light" id="career-retry" type="button"><span class="en-copy">Try again</span><span class="fa-copy">تلاش دوباره</span></button></div>`; document.getElementById('career-retry')?.addEventListener('click', load); }
   }
   function openApply(id) {
     const job = jobs.find(item => String(item.id) === String(id)); if (!job) return;
@@ -68,6 +72,6 @@
     finally { submit.disabled = false; }
   });
   languageButton?.removeAttribute('onclick');
-  languageButton?.addEventListener('click', () => { setLang(lang() === 'fa' ? 'en' : 'fa'); render(); });
+  languageButton?.addEventListener('click', () => { setLang(lang() === 'fa' ? 'en' : 'fa'); if (listingsLoaded) render(); });
   setLang(lang()); load();
 })();

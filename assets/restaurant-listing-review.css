@@ -944,7 +944,7 @@ body.restaurants-page #aeOrderingPauseContext.unavailable { background: #fff9e8;
 }
 .restaurants-page #restaurantGrid :is(.title-row,.tagline) { padding-inline-end: 46px; }
 .restaurants-page #restaurantGrid .tagline { white-space: normal; }
-.restaurants-page[data-ordering-available="false"] .ae-secondary-quotes .mode-tabs { display: none !important; }
+
 
 @media (max-width: 600px) {
   .restaurants-page .restaurant-page-kicker { display: none; }
