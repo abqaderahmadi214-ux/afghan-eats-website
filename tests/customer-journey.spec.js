@@ -1086,7 +1086,7 @@ test('discovery review frames cover English and Dari at desktop, tablet, mobile 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
   await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(2);
-  await expect(page.locator('#search')).toHaveAttribute('placeholder','رستورانت‌ها، غذاها و دسته‌بندی‌ها');
+  await expect(page.locator('#search')).toHaveAttribute('placeholder','جستجوی غذا یا رستورانت');
   await expect(page.locator('.dish-category-chip[data-dish-category="kebab"]')).toContainText('کباب');
   await expect(page.locator('.ae-department-nav')).toHaveCount(0);
   await expect(page.locator('#restaurantGrid .restaurant-card').first()).toContainText('آشپزخانه هرات');
@@ -1128,7 +1128,7 @@ test('phone browse keeps restaurant navigation visible and labels unavailable so
   await mockApi(page,{restaurants:[{...restaurant,rating:null,total_reviews:0}]});
   await page.setViewportSize({width:390,height:844});
   await page.goto('/restaurants');
-  await expect(page.locator('#search')).toHaveAttribute('placeholder','Search restaurants, items, and categories');
+  await expect(page.locator('#search')).toHaveAttribute('placeholder','Find a dish or restaurant');
   await expect(page.locator('#search')).toHaveAttribute('aria-label','Search restaurants, items, and categories');
   await expect(page.locator('.mobile-nav a[href="/restaurants"]')).toBeVisible();
   await expect(page.locator('#aeMarketplaceTabs [data-department]')).toHaveCount(0);
