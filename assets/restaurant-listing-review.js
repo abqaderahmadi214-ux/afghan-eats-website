@@ -146,9 +146,9 @@
 
   function cuisineData() {
     return [
-      { key: '', en: 'All', fa: 'همه', markEn: 'All', markFa: 'همه' },
+      { key: '', en: 'All', fa: 'همه' },
       { key: 'afghan', en: 'Afghan', fa: 'افغانی', art: '/assets/images/afghan-feast-small.webp' },
-      { key: 'rice-dishes', en: 'Qabili & rice', fa: 'قابلی', art: '/assets/discovery/qabuli-rice.webp' },
+      { key: 'rice-dishes', en: 'Rice', fa: 'قابلی', art: '/assets/discovery/qabuli-rice.webp' },
       { key: 'kebab', en: 'Kebab', fa: 'کباب', art: '/assets/discovery/grilled-meat-kebab.webp' },
       { key: 'pizza', en: 'Pizza', fa: 'پیتزا', art: '/assets/discovery/generic-pizza.webp' },
       { key: 'burgers', en: 'Burgers', fa: 'برگر', art: '/assets/discovery/burger.webp' },
@@ -522,8 +522,8 @@
     input.setAttribute('dir', 'auto');
     input.dataset.ariaEn = 'Search restaurants, items, and categories';
     input.dataset.ariaFa = 'جستجوی رستورانت‌ها، غذاها و دسته‌بندی‌ها';
-    input.dataset.phEn = 'Search restaurants, items, and categories';
-    input.dataset.phFa = 'رستورانت‌ها، غذاها و دسته‌بندی‌ها';
+    input.dataset.phEn = 'Find a dish or restaurant';
+    input.dataset.phFa = 'جستجوی غذا یا رستورانت';
     input.placeholder = copy(input.dataset.phEn, input.dataset.phFa);
     input.setAttribute('list', 'aeRestaurantRecentSearches');
     const datalist = document.createElement('datalist');
@@ -754,6 +754,16 @@
       summary.setAttribute('aria-live', 'polite');
       summary.setAttribute('aria-atomic', 'true');
       resultsHeading.prepend(summary);
+      const count = summary.querySelector('#resultCount');
+      if (count && isDari()) {
+        // Both the initial list and subsequent filters replace the count text.
+        const localizeCount = () => {
+          const match = /^(\d+) فهرست$/.exec(count.textContent.trim());
+          if (match) count.textContent = faDigits(Number(match[1])) + ' رستورانت';
+        };
+        new MutationObserver(localizeCount).observe(count, { childList: true });
+        localizeCount();
+      }
     }
     (discoveryLink || oldHeading)?.insertAdjacentElement('afterend', layout);
     bar.remove();
