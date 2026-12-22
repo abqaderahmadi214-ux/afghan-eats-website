@@ -139,18 +139,20 @@
     note.className = 'ae-listing-browse-note';
     note.setAttribute('role', 'note');
     note.innerHTML = `<span class="ae-listing-browse-icon" aria-hidden="true">i</span><p><span class="en-copy">Enter a delivery address to refresh restaurant-level quotes. Fees and times appear only when a restaurant returns an address-specific quote; this page does not place orders.</span><span class="fa-copy">برای تازه‌سازی نرخ‌های هر رستورانت، آدرس تحویل را وارد کنید. هزینه و زمان تنها هنگام دریافت نرخ مخصوص همان آدرس نمایش داده می‌شود؛ از این صفحه سفارش ثبت نمی‌شود.</span></p>`;
-    anchor.insertAdjacentElement('afterend', note);
+    const panel = anchor.querySelector('.ae-browse-area-panel');
+    if (panel) panel.append(note);
+    else anchor.insertAdjacentElement('afterend', note);
   }
 
   function cuisineData() {
     return [
-      { key: '', en: 'All cuisines', fa: 'همه دسته‌ها', markEn: 'All', markFa: 'همه' },
+      { key: '', en: 'All', fa: 'همه', markEn: 'All', markFa: 'همه' },
       { key: 'afghan', en: 'Afghan', fa: 'افغانی', art: '/assets/images/afghan-feast-small.webp' },
-      { key: 'rice-dishes', en: 'Qabili & rice', fa: 'قابلی و برنجی', art: '/assets/images/afghan-feast-small.webp' },
-      { key: 'kebab', en: 'Kebab', fa: 'کباب', art: '/assets/images/kebab.webp' },
-      { key: 'pizza', en: 'Pizza', fa: 'پیتزا', art: '/assets/images/pizza.webp' },
-      { key: 'burgers', en: 'Burgers', fa: 'برگر', art: '/assets/images/burger.webp' },
-      { key: 'desserts', en: 'Desserts', fa: 'دسر', art: '/assets/images/sweets.webp' }
+      { key: 'rice-dishes', en: 'Qabili & rice', fa: 'قابلی', art: '/assets/discovery/qabuli-rice.webp' },
+      { key: 'kebab', en: 'Kebab', fa: 'کباب', art: '/assets/discovery/grilled-meat-kebab.webp' },
+      { key: 'pizza', en: 'Pizza', fa: 'پیتزا', art: '/assets/discovery/generic-pizza.webp' },
+      { key: 'burgers', en: 'Burgers', fa: 'برگر', art: '/assets/discovery/burger.webp' },
+      { key: 'desserts', en: 'Desserts', fa: 'دسر', art: '/assets/discovery/ice-cream.webp' }
     ];
   }
 
@@ -158,7 +160,7 @@
     if (!row || row.dataset.reviewTilesReady === 'true') return;
     row.dataset.reviewTilesReady = 'true';
     row.setAttribute('aria-label', copy('Browse by cuisine', 'جستجو بر اساس دسته'));
-    row.innerHTML = cuisineData().map((item, index) => `<button class="dish-category-chip${index === 0 ? ' active' : ''}" type="button" data-dish-category="${esc(item.key)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${item.art ? `<span class="dish-category-image"><img src="${esc(item.art)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="dish-category-image"><span class="dish-category-all"><span class="en-copy">${item.markEn}</span><span class="fa-copy">${item.markFa}</span></span></span>`}<strong><span class="en-copy">${item.en}</span><span class="fa-copy">${item.fa}</span></strong></button>`).join('');
+    row.innerHTML = cuisineData().map((item, index) => `<button class="dish-category-chip${index === 0 ? ' active' : ''}" type="button" data-dish-category="${esc(item.key)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${item.art ? `<span class="dish-category-image"><img src="${esc(item.art)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="dish-category-image"><svg class="herat-grid-icon" aria-hidden="true" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>`}<strong><span class="en-copy">${item.en}</span><span class="fa-copy">${item.fa}</span></strong></button>`).join('');
     row.addEventListener('click', event => {
       const button = event.target.closest('[data-dish-category]');
       if (!button || !row.contains(button)) return;
@@ -710,9 +712,9 @@
     filterTrigger.setAttribute('aria-haspopup', 'dialog');
     filterTrigger.setAttribute('aria-controls', 'aeMobileFiltersDialog');
     filterTrigger.setAttribute('aria-expanded', 'false');
-    filterTrigger.innerHTML = `<span aria-hidden="true">☷</span><span class="en-copy">Filters</span><span class="fa-copy">فیلترها</span><span class="ae-filter-count" id="aeFilterCount" hidden></span>`;
-    toolbar.append(searchWrap, sortLabel, filterTrigger);
-    if (viewToggle) toolbar.append(viewToggle);
+    filterTrigger.innerHTML = `<svg aria-hidden="true" width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="2.7"/><circle cx="15" cy="17" r="2.7"/></svg><span class="en-copy">Filters</span><span class="fa-copy">فیلترها</span><span class="ae-filter-count" id="aeFilterCount" hidden></span>`;
+    toolbar.append(searchWrap, filterTrigger);
+    if (viewToggle) service.append(viewToggle);
 
     const noteAnchor = container.querySelector('.section-head.restaurant-page-head');
     addBrowseNote(noteAnchor);
@@ -726,11 +728,7 @@
     const discoveryLink = container.querySelector('.discovery-link');
     const resultsHeading = document.createElement('div');
     resultsHeading.className = 'restaurant-results-heading';
-    resultsHeading.innerHTML = `<div><h2><span class="en-copy">Restaurants in Herat</span><span class="fa-copy">رستورانت‌های هرات</span></h2><p><span class="en-copy">Browse public menus. Delivery availability, fees and timing appear only when an address-specific quote is returned.</span><span class="fa-copy">منوهای عمومی را ببینید؛ دسترسی ارسال، هزینه و زمان تنها هنگام دریافت نرخ مخصوص همان آدرس نمایش داده می‌شود.</span></p></div>`;
-
-    const feeContext = document.createElement('p');
-    feeContext.className = 'ae-fee-context';
-    feeContext.innerHTML = `<span aria-hidden="true">i</span><span><span class="en-copy">Delivery timing and fees appear only after an address quote.</span><span class="fa-copy">زمان و هزینهٔ ارسال تنها پس از تأیید آدرس نمایش داده می‌شود.</span></span>`;
+    resultsHeading.append(sortLabel);
     const activeChips = document.createElement('div');
     activeChips.id = 'aeActiveFilterChips';
     activeChips.className = 'ae-active-filter-chips';
@@ -741,9 +739,9 @@
     shelf.setAttribute('aria-labelledby', 'aeFeaturedShelfTitle');
     shelf.innerHTML = `<div class="ae-featured-shelf-head"><h2 id="aeFeaturedShelfTitle"><span class="en-copy">Menus from local partners</span><span class="fa-copy">منوهای همکاران محلی</span></h2><a href="#restaurantGrid"><span class="en-copy">See all restaurants</span><span class="fa-copy">دیدن همۀ رستورانت‌ها</span></a></div><div class="ae-featured-shelf-track"></div>`;
 
-    content.append(service, toolbar, activeChips);
+    content.append(toolbar, service, activeChips);
     if (categoryRow) content.append(categoryRow);
-    content.append(feeContext, shelf);
+    content.append(shelf);
     if (mapView) content.append(mapView);
     if (dishResults) content.append(dishResults);
     content.append(resultsHeading);
@@ -755,11 +753,9 @@
       summary.setAttribute('role', 'status');
       summary.setAttribute('aria-live', 'polite');
       summary.setAttribute('aria-atomic', 'true');
-      if (discoveryLink) discoveryLink.insertAdjacentElement('afterend', summary);
-      else (oldHeading || container.firstElementChild)?.insertAdjacentElement('afterend', summary);
+      resultsHeading.prepend(summary);
     }
-    if (summary?.parentElement === container) summary.insertAdjacentElement('afterend', layout);
-    else (discoveryLink || oldHeading)?.insertAdjacentElement('afterend', layout);
+    (discoveryLink || oldHeading)?.insertAdjacentElement('afterend', layout);
     bar.remove();
 
     buildMobileFilterDialog(rail, filterTrigger);
