@@ -115,3 +115,19 @@ test('dish link finds a later category, filters bilingually and recovers a full 
   await expect(page.locator('.menu-category-option:visible')).toHaveCount(2);
   await expect(page.locator('.add-btn:visible')).toHaveCount(0);
 });
+
+test('city context keeps the paused homepage neutral and Dari Mantu finds the English-only item', async ({page}) => {
+  await stubPublicApi(page);
+  await page.addInitScript(() => localStorage.setItem('ae_lang', 'fa'));
+  await page.goto('/');
+  await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
+  await expect(page.locator('.herat-kicker .fa-copy')).toHaveText('افغان ایتس · هرات');
+  await expect(page.locator('.herat-table')).not.toContainText('ارسال در سراسر');
+  await page.locator('.dish-trail a[data-query-fa="منتو"]').click();
+  await expect(page.locator('#search')).toHaveValue('منتو');
+  const dish = page.locator('#dishResults a[href*="dish=jumeirah-special-mantu"]');
+  await expect(dish).toBeVisible();
+  await expect(dish).toContainText('افغانی');
+  await dish.click();
+  await expect(page.locator('[data-dish-id="jumeirah-special-mantu"]:visible').first()).toBeVisible();
+});
