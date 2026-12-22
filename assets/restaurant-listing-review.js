@@ -138,7 +138,7 @@
     note.id = 'aeListingAreaNote';
     note.className = 'ae-listing-browse-note';
     note.setAttribute('role', 'note');
-    note.innerHTML = `<span class="ae-listing-browse-icon" aria-hidden="true">i</span><p><span class="en-copy">Choose delivery or pickup to check availability. Delivery fees and times require a current quote for your address. This page does not place orders.</span><span class="fa-copy">برای بررسی دسترسی، تحویل یا دریافت حضوری را انتخاب کنید. هزینه و زمان تحویل به نرخ فعلی آدرس شما بستگی دارد. در این صفحه سفارش ثبت نمی‌شود.</span></p>`;
+    note.innerHTML = `<span class="ae-listing-browse-icon" aria-hidden="true">i</span><p><span class="en-copy">Choose delivery or pickup to check availability. Fees and times appear only when a restaurant returns an address-specific quote. This page does not place orders.</span><span class="fa-copy">برای بررسی دسترسی، تحویل یا دریافت حضوری را انتخاب کنید. هزینه و زمان تحویل به نرخ فعلی آدرس شما بستگی دارد. در این صفحه سفارش ثبت نمی‌شود.</span></p>`;
     anchor.insertAdjacentElement('afterend', note);
   }
 
