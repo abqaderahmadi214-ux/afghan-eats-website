@@ -22,6 +22,11 @@
     catch { return null; }
   }
 
+  function orderingIsAvailable() {
+    try { return typeof AEPLATFORM !== 'undefined' && AEPLATFORM.status?.orderingEnabled === true; }
+    catch { return false; }
+  }
+
   function setBrowseAreaLabel(trigger, value) {
     const label = document.getElementById('aeBrowseAreaName');
     const caption = trigger?.querySelector('small');
@@ -251,6 +256,10 @@
   }
 
   function safeQuoteMeta(restaurant) {
+    if (typeof isOrderableRestaurant === 'function' && !isOrderableRestaurant(restaurant)) {
+      return copy('Ordering not active', 'سفارش فعال نیست');
+    }
+    const pausePrefix = orderingIsAvailable() ? '' : copy('Ordering not active', 'سفارش فعال نیست');
     const quote = restaurant?._deliveryQuote || null;
     const pickup = typeof mode !== 'undefined' ? mode === 'pickup' : localStorage.getItem('ae_mode') === 'pickup';
     const pieces = [];
@@ -264,7 +273,7 @@
       } else {
         pieces.push(copy('Pickup timing not confirmed', 'زمان دریافت تأیید نشده است'));
       }
-      return pieces.join(' · ');
+      return [pausePrefix, ...pieces].filter(Boolean).join(' · ');
     }
     const deliveryQuote = deliveryQuoteFor(restaurant);
     const etaMin = deliveryQuote?.etaMin;
@@ -284,7 +293,7 @@
     }
     const minimumOrder = Number(deliveryQuote?.minimumOrder);
     if (Number.isFinite(minimumOrder) && minimumOrder > 0) pieces.push(copy(`Minimum order ${browseAfn(minimumOrder)}`, `حداقل سفارش ${browseAfn(minimumOrder)}`));
-    return pieces.join(' · ');
+    return [pausePrefix, ...pieces].filter(Boolean).join(' · ');
   }
 
   function currentFilterButtons() {
@@ -306,7 +315,7 @@
       const labels = {
         open: ['Open now', 'اکنون باز'],
         favorites: ['Saved favourites', 'علاقه‌مندی‌ها'],
-        verified: ['Verified information', 'معلومات تأییدشده']
+        verified: ['Confirmed partners', 'همکاران تأییدشده']
       };
       chips.innerHTML = buttons.filter(button => button.classList.contains('active')).map(button => {
         const [en, fa] = labels[button.dataset.filter] || [button.textContent.trim(), button.textContent.trim()];
@@ -325,7 +334,7 @@
     const openSupported = rows.length > 0 && rows.every(row => typeof row?.is_open === 'boolean');
     const openButton = document.querySelector('#restaurantFilterRail [data-filter="open"]');
     if (openButton) openButton.hidden = !openSupported;
-    const verifiedSupported = rows.some(row => ['field_verified', 'owner_confirmed'].includes(row?.verification_status));
+    const verifiedSupported = rows.some(row => ['field_verified', 'owner_confirmed'].includes(row?.verification_status) || ['active_partner', 'approved'].includes(row?.partnership_status));
     const verifiedButton = document.querySelector('#restaurantFilterRail [data-filter="verified"]');
     if (verifiedButton) verifiedButton.hidden = !verifiedSupported;
   }
@@ -393,7 +402,8 @@
 
   function renderFeaturedShelf(shelf, before) {
     if (!shelf || !before) return;
-    const rows = getRows().filter(cardAvailableForBrowsing).filter(row => row?.status === 'active');
+    const filtered = typeof window.listFilters === 'function' ? window.listFilters() : getRows();
+    const rows = filtered.filter(cardAvailableForBrowsing).filter(row => row?.status === 'active');
     if (rows.length < 3 || typeof window.restaurantCard !== 'function') {
       shelf.hidden = true;
       shelf.querySelector('.ae-featured-shelf-track')?.replaceChildren();
@@ -401,6 +411,11 @@
     }
     const ranked = typeof compareRecommended === 'function' ? [...rows].sort(compareRecommended) : rows;
     const selected = ranked.slice(0, 4);
+    const area = typeof window.aeBrowseAreaSelected === 'function' ? String(window.aeBrowseAreaSelected() || '').trim() : '';
+    const title = shelf.querySelector('#aeFeaturedShelfTitle');
+    if (title) title.innerHTML = area
+      ? `<span class="en-copy">Featured in ${esc(area)}</span><span class="fa-copy">منتخب در ${esc(area)}</span>`
+      : `<span class="en-copy">Featured across Herat</span><span class="fa-copy">منتخب در سراسر هرات</span>`;
     shelf.hidden = false;
     shelf.querySelector('.ae-featured-shelf-track').innerHTML = selected.map(restaurant => window.restaurantCard(restaurant)).join('');
     sanitizeRestaurantCards();
@@ -429,7 +444,7 @@
     for (const filter of filters) {
       if (filter === 'open') rows = rows.filter(row => !(typeof isDirectoryListing === 'function' && isDirectoryListing(row)) && (row?.is_open ?? row?.status === 'active'));
       if (filter === 'favorites') rows = rows.filter(row => typeof isFav === 'function' && isFav(row?.id));
-      if (filter === 'verified') rows = rows.filter(row => ['field_verified', 'owner_confirmed'].includes(row?.verification_status));
+      if (filter === 'verified') rows = rows.filter(row => ['field_verified', 'owner_confirmed'].includes(row?.verification_status) || ['active_partner', 'approved'].includes(row?.partnership_status));
     }
     return rows;
   }
@@ -580,14 +595,25 @@
     const hasSearch = Boolean(String(document.getElementById('search')?.value || '').trim());
     const hasFilters = currentFilterButtons().some(button => button.classList.contains('active')) ||
       Boolean(window.AE_DISH_CATEGORY || new URLSearchParams(location.search).get('c'));
+    const area = typeof window.aeBrowseAreaSelected === 'function' ? String(window.aeBrowseAreaSelected() || '').trim() : '';
     const title = hasRows
       ? copy('No matching restaurants', 'رستورانتی پیدا نشد')
       : copy('Restaurant list unavailable', 'فهرست رستورانت‌ها در دسترس نیست');
     const body = hasRows
-      ? copy('Try another dish, cuisine or restaurant.', 'نام غذا، دسته یا رستورانت دیگری را جستجو کنید.')
+      ? (area
+        ? copy(`No published restaurant address matches “${area}”. Try another area or show all Herat restaurants.`, `هیچ نشانی عمومی رستورانت با «${area}» مطابقت ندارد. ساحهٔ دیگری را امتحان کنید یا همهٔ رستورانت‌های هرات را ببینید.`)
+        : copy('Try another dish, cuisine or restaurant.', 'نام غذا، دسته یا رستورانت دیگری را جستجو کنید.'))
       : copy('Try loading the list again.', 'فهرست را دوباره بارگیری کنید.');
-    grid.innerHTML = `<div class="ae-empty-state" role="status"><h3>${esc(title)}</h3><p>${esc(body)}</p>${hasRows && (hasSearch || hasFilters) ? `<button type="button" data-empty-clear>${esc(copy('Clear search and filters', 'پاک‌کردن جستجو و فیلترها'))}</button> <a href="/restaurants" data-browse-all>${esc(copy('Browse all restaurants', 'دیدن تمام رستورانت‌ها'))}</a>` : `<button type="button" data-empty-retry>${esc(copy('Try again', 'تلاش دوباره'))}</button>`}</div>`;
-    grid.querySelector('[data-empty-clear]')?.addEventListener('click', () => window.clearAdvancedFilters?.());
+    const showAll = `<a class="btn btn-primary" href="/restaurants" data-browse-all data-show-all-herat><span class="en-copy">Show all Herat restaurants</span><span class="fa-copy">دیدن همهٔ رستورانت‌های هرات</span></a>`;
+    const clear = hasSearch || hasFilters || area
+      ? `<button type="button" data-empty-clear><span class="en-copy">Clear search and filters</span><span class="fa-copy">پاک‌کردن جستجو و فیلترها</span></button>`
+      : '';
+    grid.innerHTML = `<div class="ae-empty-state" role="status"><h3>${esc(title)}</h3><p>${esc(body)}</p>${hasRows ? `${showAll}${clear && !area ? ` ${clear}` : ''}` : `<button type="button" data-empty-retry>${esc(copy('Try again', 'تلاش دوباره'))}</button>`}</div>`;
+    grid.querySelector('[data-empty-clear]')?.addEventListener('click', () => {
+      localStorage.removeItem('ae_browse_area');
+      if (typeof window.aeClearBrowseArea === 'function') window.aeClearBrowseArea();
+      window.clearAdvancedFilters?.();
+    });
     grid.querySelector('[data-browse-all]')?.addEventListener('click', () => localStorage.removeItem('ae_browse_area'));
     grid.querySelector('[data-empty-retry]')?.addEventListener('click', async () => {
       const refresh = appFunction('refreshLiveRestaurants') || appFunction('loadData');
@@ -696,7 +722,7 @@
     const favoriteButton = normaliseFilter(favorites, 'favorites', 'Saved favourites', 'علاقه‌مندی‌ها');
     if (openButton) options.append(openButton);
     if (favoriteButton) options.append(favoriteButton);
-    const verified = createFilterButton('verified', 'Verified information', 'معلومات تأییدشده');
+    const verified = createFilterButton('verified', 'Confirmed partners', 'همکاران تأییدشده');
     verified.dataset.filterOptional = 'verified';
     options.append(verified);
 
@@ -748,7 +774,7 @@
     shelf.className = 'ae-featured-shelf';
     shelf.hidden = true;
     shelf.setAttribute('aria-labelledby', 'aeFeaturedShelfTitle');
-    shelf.innerHTML = `<div class="ae-featured-shelf-head"><h2 id="aeFeaturedShelfTitle"><span class="en-copy">Menus from local partners</span><span class="fa-copy">منوهای همکاران محلی</span></h2><a href="#restaurantGrid"><span class="en-copy">See all restaurants</span><span class="fa-copy">دیدن همۀ رستورانت‌ها</span></a></div><div class="ae-featured-shelf-track"></div>`;
+    shelf.innerHTML = `<div class="ae-featured-shelf-head"><h2 id="aeFeaturedShelfTitle"><span class="en-copy">Featured across Herat</span><span class="fa-copy">منتخب در سراسر هرات</span></h2><a href="#restaurantGrid"><span class="en-copy">See all restaurants</span><span class="fa-copy">دیدن همۀ رستورانت‌ها</span></a></div><div class="ae-featured-shelf-track"></div>`;
 
     content.append(toolbar, activeChips);
     const deliveryInfo = container.querySelector('.ae-secondary-quotes');
@@ -853,4 +879,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();
-

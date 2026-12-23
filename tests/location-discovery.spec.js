@@ -124,8 +124,11 @@ test('city names alone do not count as an address-area match', async ({ page }) 
   await stubApi(page, [], { restaurants: [cityOnlyListing] });
   await stubEmptyStaticData(page);
   await page.goto('/restaurants?area=Herat');
-  await expect(page.locator('#aeLocationBrowseStatus')).toContainText('No published restaurant address matches');
-  await expect(page.locator('#aeLocationBrowseStatus')).toContainText('Showing all Herat restaurant listings instead');
+  await expect(page.locator('#aeLocationBrowseStatus')).toContainText('No matching restaurants in “Herat”');
+  await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(0);
+  await expect(page.locator('#restaurantGrid')).toContainText('Show all Herat restaurants');
+  await page.locator('#restaurantGrid [data-show-all-herat]').first().click();
+  await expect(page).toHaveURL(/\/restaurants(?:\?.*)?$/);
   await expect(page.locator('#restaurantGrid .restaurant-card').filter({ hasText: 'City Only Kitchen' })).toBeVisible();
 });
 
@@ -143,21 +146,22 @@ test('area browsing still shows matching directory cards when a saved delivery a
   expect(quoteInputs.some(input => input.restaurantId === 'airport-orderable-kitchen')).toBe(true);
 });
 
-test('when no published location matches, all Herat listings are shown and clearing the area keeps delivery address separate', async ({ page }) => {
+test('when no published location matches, show-all is explicit and clearing the area keeps delivery address separate', async ({ page }) => {
   await stubApi(page);
   await page.addInitScript(() => localStorage.setItem('ae_address', 'Saved delivery address'));
   await page.goto('/restaurants?area=Atlantis');
-  await expect(page.locator('#aeLocationBrowseStatus')).toContainText('No published restaurant address matches');
-  await expect(page.locator('#aeLocationBrowseStatus')).toContainText('Showing all Herat restaurant listings instead');
-  for (const name of ['Gulha Location Kitchen', 'Dari Location Kitchen', 'Far Location Kitchen']) {
-    await expect(page.locator('#restaurantGrid .restaurant-card').filter({ hasText: name })).toBeVisible();
-  }
+  await expect(page.locator('#aeLocationBrowseStatus')).toContainText('No matching restaurants in “Atlantis”');
+  await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(0);
+  await expect(page.locator('#restaurantGrid')).toContainText('Show all Herat restaurants');
   await expect(page.locator('#restaurantGrid .restaurant-card').filter({ hasText: 'Kabul Location Kitchen' })).toHaveCount(0);
   await page.locator('#aeClearLocationBrowseArea').click();
   await expect(page).toHaveURL(/\/restaurants(?:\?.*)?$/);
   await expect(page).not.toHaveURL(/area=/);
   expect(await page.evaluate(() => localStorage.getItem('ae_browse_area'))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem('ae_address'))).toBe('Saved delivery address');
+  for (const name of ['Gulha Location Kitchen', 'Dari Location Kitchen', 'Far Location Kitchen']) {
+    await expect(page.locator('#restaurantGrid .restaurant-card').filter({ hasText: name })).toBeVisible();
+  }
 });
 
 test('area-matched restaurant menus remain browse-only while global ordering is paused', async ({ page }) => {

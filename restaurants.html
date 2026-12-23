@@ -13,7 +13,7 @@
   <meta name="description" content="Browse Herat restaurant menus by restaurant, dish or cuisine. Delivery availability, fees and timing require address confirmation.">
   <link rel="canonical" href="https://afghaneats.net/restaurants">
   <meta property="og:type" content="website"><meta property="og:title" content="Restaurants and dishes in Herat | Afghan Eats"><meta property="og:description" content="Browse Herat restaurant menus by restaurant, dish or cuisine. Delivery availability, fees and timing require address confirmation."><meta property="og:url" content="https://afghaneats.net/restaurants">
-  <link rel="stylesheet" href="/assets/styles.css?v=premium-experience-2"><link rel="stylesheet" href="/assets/advanced.css"><script src="/config.js?v=20261123-discovery-review-browse-first"></script>
+  <link rel="stylesheet" href="/assets/styles.css?v=premium-experience-2"><link rel="stylesheet" href="/assets/advanced.css"><script src="/config.js?v=20261224-browse-consistency"></script>
   <link rel="stylesheet" href="/assets/customer-premium.css?v=premium-experience-2">
   <link rel="stylesheet" href="/assets/restaurant-discovery-map.css?v=20261006-1">
   <link rel="stylesheet" href="/assets/restaurant-card-stability.css?v=20260905-2">
@@ -40,7 +40,7 @@
         <datalist id="aeLocationAreaOptions"><option value="Jebrael" label="جبرئیل"></option><option value="Injil" label="انجیل"></option><option value="Guzara" label="گذره"></option><option value="Tank Markaz" label="تانک مرکز"></option><option value="Gulha Circle" label="چهارراه گل‌ها"></option><option value="Mustofiat" label="مستوفیت"></option><option value="Airport Road" label="جاده میدان هوایی"></option><option value="Bagh-e-Mellat" label="باغ ملت"></option></datalist>
         <input type="hidden" name="q" value=""><input type="hidden" name="c" value="">
       </form></div></details></div>
-      <div class="ae-browse-area-context" id="aeAreaContext" hidden><p id="aeLocationBrowseStatus" role="status" aria-live="polite" dir="auto"><span class="en-copy">Choose an area for address-based matches. Delivery availability is checked separately.</span><span class="fa-copy">برای تطبیق بر اساس آدرس، ساحه را انتخاب کنید. دسترسی تحویل جداگانه بررسی می‌شود.</span></p><div class="ae-browse-area-actions"><button class="ae-browse-area-clear" id="aeClearLocationBrowseArea" type="button"><span class="en-copy">Show all Herat restaurants</span><span class="fa-copy">دیدن همهٔ رستورانت‌های هرات</span></button></div></div>
+      <div class="ae-browse-area-context" id="aeAreaContext" hidden><p id="aeLocationBrowseStatus" role="status" aria-live="polite" dir="auto"><span class="en-copy">Choose an area for address-based matches. Fees and times appear only when a restaurant returns an address-specific quote.</span><span class="fa-copy">برای تطبیق بر اساس آدرس، ساحه را انتخاب کنید. هزینه و زمان تنها زمانی نمایش داده می‌شود که رستورانت نرخ مربوط به آدرس را برگرداند.</span></p><div class="ae-browse-area-actions"><button class="ae-browse-area-clear" id="aeClearLocationBrowseArea" type="button"><span class="en-copy">Show all Herat restaurants</span><span class="fa-copy">دیدن همهٔ رستورانت‌های هرات</span></button></div></div>
 
     <p class="discovery-link"><a href="/discover"><span class="en-copy">Explore more Herat restaurants on Google Maps →</span><span class="fa-copy">رستورانت‌های بیشتر هرات در گوگل مپس ←</span></a></p><div class="restaurant-discovery-bar">
       <div class="restaurant-service-row"><div class="mode-tabs"><button data-mode="delivery" onclick="setMode('delivery')" data-i18n="delivery"></button><button data-mode="pickup" onclick="setMode('pickup')" data-i18n="pickup"></button></div><div class="restaurant-view-toggle" role="group" aria-label="Restaurant view"><button type="button" class="active" data-restaurant-view="list" aria-pressed="true"><span class="en-copy">List</span><span class="fa-copy">فهرست</span></button><button type="button" data-restaurant-view="map" aria-pressed="false"><span class="en-copy">Map</span><span class="fa-copy">نقشه</span></button></div><div id="addressSummary" class="address-summary"></div></div>
@@ -83,15 +83,15 @@
     const initialRestaurantSearch = new URLSearchParams(location.search).get('q');
     if (initialRestaurantSearch) document.getElementById('search').value = initialRestaurantSearch.slice(0, 120);
   </script>
-  <script src="/assets/app.js?v=20261204-profile-cover-20261222-menu-links-menu-afghani"></script><script src="/assets/location-discovery.js?v=20261222-browse-first"></script><script src="/assets/advanced.js?v=restaurant-workspace-1-browse-first"></script><script data-search-menu-images src="/assets/menu-item-images.js?v=20261204-search-policy"></script><script src="/assets/dish-search.js?v=20261222-menu-links-b"></script><script src="/assets/customer.js?v=premium-experience-2"></script>
+  <script src="/assets/app.js?v=20261224-browse-consistency"></script><script src="/assets/location-discovery.js?v=20261224-browse-consistency"></script><script src="/assets/advanced.js?v=20261224-browse-consistency"></script><script data-search-menu-images src="/assets/menu-item-images.js?v=20261204-search-policy"></script><script src="/assets/dish-search.js?v=20261224-browse-consistency"></script><script src="/assets/customer.js?v=premium-experience-2"></script>
 <script src="/assets/restaurant-discovery-map.js?v=20261123-review-1"></script>
 <script src="/assets/design-2026.js?v=20260913-final"></script><script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('/assets/sw.js', { scope: '/' }).catch(() => {}));
   }
 </script><script src="/assets/pwa-install.js" defer></script><script src="/assets/growth.js?v=20261122-offer-expiry"></script>
-<script src="/assets/menu-preview.js?v=20261101-browse-only"></script>
-<script src="/assets/restaurant-listing-review.js?v=20261223-quote-copy"></script>
+<script src="/assets/menu-preview.js?v=20261224-browse-consistency"></script>
+<script src="/assets/restaurant-listing-review.js?v=20261224-browse-consistency"></script>
 <script src="/assets/marketplace-navigation.js?v=20261124-1" defer></script>
 </body>
 </html>

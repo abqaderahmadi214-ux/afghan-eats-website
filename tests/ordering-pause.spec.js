@@ -21,7 +21,7 @@ test('ordering pause is clear across customer paths without hiding restaurant re
 
   await page.goto('/');
   await expect(page.locator('#aePlatformStatus')).toHaveCount(0);
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('You can still browse menus');
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText('you can still browse menus');
   await expect(page.locator('#aePlatformStatus.ae-platform-pause-duplicate')).toBeHidden();
   await expect(page.locator('.ae-order-box')).toHaveCount(0);
   await expect(page.locator('#aeHomeAreaForm')).toBeVisible();
@@ -32,7 +32,7 @@ test('ordering pause is clear across customer paths without hiding restaurant re
 
   await page.goto('/restaurants');
   await expect(page.locator('#aeOrderingPauseContext')).toContainText('New orders are temporarily paused');
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('You can still browse menus');
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText('you can still browse menus');
   await expect(page.locator('#aePlatformStatus')).toBeHidden();
   await expect(page.locator('.restaurants-page .mode-tabs button[data-mode="delivery"]')).toBeEnabled();
   await expect(page.locator('.restaurants-page .mode-tabs button[data-mode="pickup"]')).toBeEnabled();
@@ -52,6 +52,7 @@ test('ordering pause is clear across customer paths without hiding restaurant re
   await expect(page.locator('#aeOrderingPauseContext')).toContainText('New orders are temporarily paused');
   await expect(page.locator('.account-container')).toContainText('Track guest orders here or in your account');
 
+  await page.evaluate(() => { localStorage.setItem('ae_mode', 'pickup'); localStorage.setItem('ae_cart', JSON.stringify([{ id: 'kebab', restaurantId: 'shah-restaurant-herat', restaurantName: 'Shah Restaurant Herat', name: 'Kebab', qty: 1, price: 250 }])); });
   await page.goto('/checkout');
   await expect(page.locator('#aeOrderingPauseContext')).toHaveCount(0);
   await expect(page.locator('#aeOrderingPauseNote')).toBeVisible();

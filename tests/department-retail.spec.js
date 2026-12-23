@@ -121,7 +121,7 @@ test('gate API errors and missing API configuration are explicitly unverified an
   expect(requests.some(url=>url.includes('/api/trpc/departmentRetail.')&&!url.includes('departmentRetail.departmentGates'))).toBe(false);
 
   await page.unroute(`${API}**`);
-  await page.route('**/config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.AFGHAN_EATS_CONFIG={apiBaseUrl:""};'}));
+  await page.route('**/config.js*',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.AFGHAN_EATS_CONFIG={apiBaseUrl:""};'}));
   await page.goto('/department-partner');
   await expect(page.locator('#gate-headline')).toHaveText('Department availability could not be verified');
   await expect(page.locator('#gate-summary')).toContainText('Availability API unavailable · applications unavailable');

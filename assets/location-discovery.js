@@ -66,10 +66,10 @@
         fa: `فهرست رستورانت‌هایی نمایش داده می‌شود که جزئیات موقعیت عمومی‌شان با «${area}» مطابقت دارد. این تطبیق، محدودهٔ تحویل را تأیید نمی‌کند.`
       };
     }
-    if (state === 'fallback') {
+    if (state === 'empty') {
       return {
-        en: `No published restaurant address matches “${area}”. Showing all Herat restaurant listings instead. This does not confirm delivery coverage.`,
-        fa: `هیچ نشانی عمومی رستورانت با «${area}» مطابقت ندارد. در عوض همهٔ فهرست‌های رستورانت‌های هرات نمایش داده می‌شوند. این کار دسترسی تحویل را تأیید نمی‌کند.`
+        en: `No matching restaurants in “${area}”. Try another area or show all Herat restaurants. This does not confirm delivery coverage.`,
+        fa: `هیچ رستورانتی با «${area}» مطابقت ندارد. ساحهٔ دیگری را امتحان کنید یا همهٔ رستورانت‌های هرات را ببینید. این تطبیق، محدودهٔ تحویل را تأیید نمی‌کند.`
       };
     }
     return {
@@ -98,8 +98,8 @@
     const matches = matchingListings();
     if (!allRestaurants().length) return list;
     if (!matches.length) {
-      renderAreaStatus('fallback');
-      return list.filter(isHeratListing);
+      renderAreaStatus('empty');
+      return [];
     }
     const ids = new Set(matches.map(row => String(row?.id || '')));
     renderAreaStatus('matched');
@@ -111,9 +111,19 @@
     if (!selectedArea) return true;
     if (!isHeratListing(restaurant)) return false;
     const matches = matchingListings();
-    return !matches.length || matches.some(row => String(row?.id || '') === String(restaurant?.id || ''));
+    return matches.some(row => String(row?.id || '') === String(restaurant?.id || ''));
   };
   window.aeBrowseAreaSelected = () => selectedArea;
+  window.aeClearBrowseArea = () => {
+    selectedArea = '';
+    window.AE_BROWSE_AREA = '';
+    localStorage.removeItem('ae_browse_area');
+    const url = new URL(window.location.href);
+    url.searchParams.delete('area');
+    applyDiscoveryFilters(url, currentDiscoveryFilters(url));
+    history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
+    renderAreaStatus('unselected');
+  };
 
   function currentDiscoveryFilters(url) {
     return {
@@ -169,7 +179,7 @@
       window.location.assign(`${current.pathname}${current.search}${current.hash}`);
     });
 
-    renderAreaStatus(selectedArea ? (matchingListings().length ? 'matched' : 'fallback') : 'unselected');
+    renderAreaStatus(selectedArea ? (matchingListings().length ? 'matched' : 'empty') : 'unselected');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

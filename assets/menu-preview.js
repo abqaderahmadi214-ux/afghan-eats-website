@@ -212,14 +212,7 @@
     if (isHiddenListing(restaurant) || (isDirectoryListing(restaurant) && !hasPublicMenuItems(restaurant))) return '';
     if (!restaurant?._browse_menu_preview) return originalRestaurantCard(restaurant);
     const safeDisplayRow = { ...restaurant, verification_status: 'public_seeded', partnership_status: 'prospect' };
-    const markup = originalRestaurantCard(safeDisplayRow);
-    const badge = lang === 'fa' ? 'پیش‌نمایش منو · فقط مرور' : 'Menu preview · browse only';
-    const note = lang === 'fa'
-      ? 'فقط مرور؛ تحویل و سفارش آنلاین فعال نیست'
-      : 'Browse only; delivery and online ordering are unavailable';
-    return markup
-      .replace(/>(?:Preview|پیش‌نمایش)<\/span>/, `>${esc(badge)}</span>`)
-      .replace(/>(?:Menu preview|پیش‌نمایش منو)<\/div>/, `>${esc(note)}</div>`);
+    return originalRestaurantCard(safeDisplayRow);
   };
 
   const originalGetMenu = getMenu;
@@ -236,8 +229,8 @@
   };
 
   const originalPublicMenuItemMarkup = publicMenuItemMarkup;
-  publicMenuItemMarkup = function publicMenuItemMarkupWithAvailability(item) {
-    const markup = originalPublicMenuItemMarkup(item);
+  publicMenuItemMarkup = function publicMenuItemMarkupWithAvailability(item, restaurant) {
+    const markup = originalPublicMenuItemMarkup(item, restaurant);
     if (item?.is_available !== false) return markup;
     const unavailable = lang === 'fa' ? 'فعلاً ناموجود' : 'Temporarily unavailable';
     return markup
@@ -273,8 +266,8 @@
           notice.className = 'menu-preview-browse-only';
           notice.setAttribute('role', 'status');
           notice.textContent = lang === 'fa'
-            ? 'پیش‌نمایش منو · فقط برای مرور. تحویل و ثبت سفارش آنلاین در دسترس نیست.'
-            : 'Menu preview · browse only. Delivery and online ordering are unavailable.';
+            ? 'پیش‌نمایش منو · فقط مرور. سفارش فعال نیست.'
+            : 'Menu preview · browse only. Ordering is not active.';
           if (detail.querySelector('[data-branded-cutout]')) {
             notice.textContent += lang === 'fa'
               ? ' تصاویر این منو با هوش مصنوعی ساخته شده‌اند.'

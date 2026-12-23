@@ -17,6 +17,7 @@
   let timer = null;
   let requestController = null;
   let requestSequence = 0;
+  let dishState = { items: [], query: '', visible: 12 };
 
   function esc(value) {
     return String(value ?? '')
@@ -65,12 +66,14 @@
     </a>`;
   }
 
-  function renderDishResults(items, query) {
+  function paintDishResults() {
     const host = document.getElementById('dishResults');
     if (!host) return;
     host.setAttribute('aria-live', 'polite');
     host.setAttribute('aria-busy', 'false');
-    const dishes = (Array.isArray(items) ? items : []).map(normalizeDish).filter(dish => dish.name && dish.restaurantId).slice(0, 12);
+    const dishes = dishState.items;
+    const query = dishState.query;
+    const fa = currentLanguage() === 'fa';
     if (!query) {
       host.innerHTML = '';
       host.hidden = true;
@@ -78,11 +81,31 @@
     }
     host.hidden = false;
     if (!dishes.length) {
-      const message = currentLanguage() === 'fa' ? 'غذای مطابق پیدا نشد؛ جستجوی دیگری را امتحان کنید.' : 'No matching dishes. Try another search.';
+      const message = fa ? 'غذای مطابق پیدا نشد؛ جستجوی دیگری را امتحان کنید.' : 'No matching dishes. Try another search.';
       host.innerHTML = `<p class="dish-search-empty" role="status">${esc(message)}</p>`;
       return;
     }
-    host.innerHTML = dishes.map(dishResultMarkup).join('');
+    const total = dishes.length;
+    const visible = Math.min(dishState.visible, total);
+    const summary = fa
+      ? `نمایش ${visible.toLocaleString('fa-AF')} از ${total.toLocaleString('fa-AF')} غذای مطابق`
+      : `Showing ${visible} of ${total} matching dishes`;
+    const more = visible < total
+      ? `<button type="button" class="btn btn-light dish-load-more" data-dish-load-more>${fa ? `نمایش ${Math.min(12, total - visible).toLocaleString('fa-AF')} غذای بیشتر` : 'Load more dishes'}</button>`
+      : '';
+    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${dishes.slice(0, visible).map(dishResultMarkup).join('')}${more}`;
+    if (typeof host.querySelector === 'function') {
+      host.querySelector('[data-dish-load-more]')?.addEventListener('click', () => {
+        dishState.visible = Math.min(total, dishState.visible + 12);
+        paintDishResults();
+      });
+    }
+  }
+
+  function renderDishResults(items, query) {
+    const dishes = (Array.isArray(items) ? items : []).map(normalizeDish).filter(dish => dish.name && dish.restaurantId);
+    dishState = { items: dishes, query: String(query || ''), visible: 12 };
+    paintDishResults();
   }
 
   // Some public menus list a dish in only one language. Keep the customer's
@@ -119,7 +142,6 @@
           restaurantName: restaurant?.name || '',
           restaurantNameDari: restaurant?.name_dari || ''
         });
-        if (results.length >= 12) return results;
       }
     }
     return results;
@@ -146,7 +168,7 @@
     const rows = (Array.isArray(items) ? items : []).filter(raw => {
       const dish = normalizeDish(raw);
       return dish.name && dish.restaurantId;
-    }).slice(0, 12);
+    });
     const photo = window.AfghanEatsSearchDishImages;
     const manifest = rows.length && photo ? await photo.load().catch(() => null) : null;
     if (requestId !== requestSequence || query !== String(input?.value || '').trim()) return;

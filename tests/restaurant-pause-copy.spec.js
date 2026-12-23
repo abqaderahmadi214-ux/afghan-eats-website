@@ -57,13 +57,16 @@ test('global ordering pause replaces only positive restaurant status copy and re
   const merchantBanner = page.locator('#aeMerchantBanner');
   const merchantState = page.locator('#aeMerchantBanner .ae-merchant-banner');
   const pauseNotice = page.locator('#aeOrderingPauseContext');
-  await expect(pauseNotice).toHaveText('The restaurant is open. You can browse the menu while new orders are temporarily paused.');
+  await expect(pauseNotice).toContainText('New orders are temporarily paused site-wide. A restaurant being open does not mean Afghan Eats is accepting orders');
+  await expect(pauseNotice).toContainText('ثبت سفارش جدید در سراسر سایت موقتاً متوقف است.');
   await expect(page.locator('#aePlatformStatus')).toHaveCount(0);
   await expect(merchantBanner).toBeHidden();
   await expect(page.locator('.cart-panel')).toBeHidden();
-  await expect(page.locator('.store-badges .status-pill')).toHaveText('Open');
-  await expect(page.locator('.menu-item .add-btn')).toBeDisabled();
-  await expect.poll(() => page.evaluate(() => window.currentRestaurant?._availability?.acceptingNow)).toBe(true);
+  await expect(page.locator('.store-badges .status-pill')).toHaveText(['Confirmed partner','Ordering not active']);
+  await expect(page.locator('.menu-item .add-btn')).toHaveCount(0);
+  await expect(page.locator('.browse-only-notice')).toContainText('reference prices from public sources');
+  await expect(page.locator('.price-confirmation.reference').first()).toContainText('Reference price — not confirmed by restaurant');
+  expect(await page.evaluate(() => window.currentRestaurant?._availability?.acceptingNow)).not.toBe(true);
   expect(await page.evaluate(() => window.currentRestaurant?.is_open)).toBe(true);
 
   await page.evaluate(() => renderPublicStatus({ orderingEnabled: true, banner: null, incidents: [] }));
@@ -75,11 +78,11 @@ test('global ordering pause replaces only positive restaurant status copy and re
 
   await page.evaluate(() => localStorage.setItem('ae_lang', 'fa'));
   await page.reload();
-  await expect(pauseNotice).toHaveText('رستورانت باز است. فعلاً می‌توانید منو را ببینید؛ ثبت سفارش موقتاً متوقف است.');
+  await expect(pauseNotice).toContainText('ثبت سفارش جدید در سراسر سایت موقتاً متوقف است. باز بودن رستورانت به معنی پذیرش سفارش از سوی افغان ایتس نیست — می‌توانید منوها را ببینید.');
+  await expect(pauseNotice).toContainText('New orders are temporarily paused site-wide.');
   await expect(merchantBanner).toBeHidden();
-  await expect(page.locator('.store-meta-line')).toContainText('دریافت حضوری');
-  expect((await page.locator('.store-meta-line').innerText()).match(/دریافت حضوری/g)).toHaveLength(1);
-  await expect(page.locator('.store-badges .status-pill')).toHaveText('باز');
+  await expect(page.locator('.store-meta-line')).toHaveCount(0);
+  await expect(page.locator('.store-badges .status-pill')).toHaveText(['همکار تأییدشده','سفارش فعال نیست']);
 });
 
 test('a failed status check can be retried without losing the saved basket or posting orders', async ({ page }) => {
@@ -116,7 +119,7 @@ test('a failed status check can be retried without losing the saved basket or po
     catRenderCart();
   });
   await page.evaluate(() => renderPublicStatus({ orderingEnabled: false }));
-  await expect(notice).toContainText('new orders are temporarily paused');
+  await expect(notice).toContainText('New orders are temporarily paused site-wide');
   await expect(page.locator('.cart-order-actions')).toBeHidden();
   await expect(page.locator('.group-order')).toBeHidden();
   await expect(page.locator('.saved-basket-note')).toBeVisible();

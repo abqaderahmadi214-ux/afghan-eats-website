@@ -35,7 +35,7 @@ test('premium home is search-first, keeps peer department choices, and switches 
   await expect(page.locator('.ae-value-strip')).toHaveCount(0);
   await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('You can still browse menus');
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText(/you can still browse menus/i);
   await expect(page.locator('.ae-cart')).toHaveAttribute('aria-disabled', 'true');
   await expect(page.locator('.ae-order-box')).toHaveCount(0);
   await expect(page.locator('.lang')).toHaveAccessibleName('Switch language to Dari');

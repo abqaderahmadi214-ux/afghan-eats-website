@@ -468,10 +468,10 @@ test('public Herat directory listings retain sourced menus when no live catalog 
   const listing=page.locator('.restaurant-card').first();
   await expect(listing).toContainText('Jumeirah Fast Food');
   await expect(listing).toContainText('Public listing');
-  await expect(listing).toContainText('Ordering not active yet');
+  await expect(listing).toContainText('Ordering not active');
   await expect(listing.locator('img')).toHaveAttribute('src',/Jumeirah%20Fast%20Food/);
   await listing.click();
-  await expect(page.locator('.directory-detail')).toContainText('Ordering not active yet');
+  await expect(page.locator('.directory-detail')).toContainText('Ordering not active');
   await expect(page.locator('.directory-detail a[href^="tel:"]')).toHaveCount(3);
   await expect(page.locator('.directory-contact-list a[target="_blank"]')).toHaveCount(0);
   await expect(page.locator('.directory-menu-head a[target="_blank"]')).toHaveCount(0);
@@ -489,7 +489,8 @@ test('a claimed restaurant uses its owner-managed menu instead of the public sou
   await page.goto('/restaurant.html?id=jumeirah-fast-food-herat');
   await expect(page.locator('#menuContent')).toContainText('Kebab');
   await expect(page.locator('.directory-detail')).toHaveCount(0);
-  await expect(page.locator('.add-btn')).toHaveCount(1);
+  await expect(page.locator('.add-btn')).toHaveCount(0);
+  await expect(page.locator('.browse-only-notice')).toBeVisible();
 });
 
 test('a public listing can be claimed without creating or activating another restaurant', async ({page})=>{
@@ -694,7 +695,7 @@ test('public directory pages prefer the current API catalog over stale source sn
   page.on('request',request=>{if(request.method()!=='GET'&&request.url().includes('/api/trpc/'))mutationRequests++});
   await page.goto('/restaurant.html?id=jumeirah-fast-food-herat');
   await expect(page.locator('#storeHero')).toContainText('Public listing');
-  await expect(page.locator('.directory-detail')).toContainText('Ordering not active yet');
+  await expect(page.locator('.directory-detail')).toContainText('Ordering not active');
   await expect(page.locator('.directory-detail')).toContainText('Public menu');
   await expect(page.locator('#menuContent .public-menu-item')).toHaveCount(2);
   await expect(page.locator('#directoryMenuBrowser [role="tab"]')).toHaveCount(1);
@@ -760,7 +761,7 @@ test('all 13 approved active restaurants appear as clearly browse-only directory
   for (const restaurant of approvedBrowseRestaurants) {
     await expect(page.getByRole('heading', { name: restaurant.name, exact: true })).toBeVisible();
   }
-  await expect(page.locator('.restaurant-card .browse-card-meta').first()).toContainText('Browse only; delivery and online ordering are unavailable');
+  await expect(page.locator('.restaurant-card .browse-card-meta').first()).toContainText('Ordering not active');
   await expect(page.locator('.restaurant-card .status-pill')).toHaveCount(13);
   await expect(page.locator('.restaurant-card .add-btn')).toHaveCount(0);
 });
@@ -792,7 +793,7 @@ test('browse-only restaurant menus show unavailable items but expose no cart or 
     if (request.method() !== 'GET' && request.url().includes('/api/trpc/')) mutationRequests++;
   });
   await page.goto(`/restaurant.html?id=${encodeURIComponent(target.id)}`);
-  await expect(page.locator('.menu-preview-browse-only')).toContainText('Menu preview · browse only. Delivery and online ordering are unavailable.');
+  await expect(page.locator('.menu-preview-browse-only')).toContainText('Menu preview · browse only. Ordering is not active.');
   await expect(page.locator('#menuContent .public-menu-item')).toHaveCount(2);
   await expect(page.locator('#menuContent .menu-item-unavailable')).toHaveCount(2);
   await expect(page.locator('#menuContent .ae-soldout')).toHaveCount(2);
@@ -823,7 +824,8 @@ test('zero-item candidates and pending empty-directory records stay hidden', asy
   await mockApi(page, { restaurants: [zeroItemApprovedCandidate, zeroItemPendingDirectory], menuPreviewRows: [] });
   await page.goto('/restaurants');
   await expect(page.locator('.restaurant-card')).toHaveCount(0);
-  await expect(page.locator('#restaurantGrid')).toContainText('Restaurant list unavailable');
+  await expect(page.locator('#restaurantGrid')).toContainText('No matching restaurants');
+  await expect(page.locator('#restaurantGrid')).toContainText('Show all Herat restaurants');
 });
 
 test('empty, rejected and archived static fallback listings stay hidden', async ({page}) => {
