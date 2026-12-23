@@ -59,6 +59,14 @@ function rendererContext({fetchImpl = async () => ({ok: true, json: async () => 
   const menuMoneyStart = app.indexOf('function menuMoney(');
   const menuMoneyEnd = app.indexOf('function publicMenuPrice(', menuMoneyStart);
   vm.runInNewContext(app.slice(menuMoneyStart, menuMoneyEnd), context);
+  const partnerStart = app.indexOf('function orderingAvailable(');
+  const partnerEnd = app.indexOf('function applyLang(', partnerStart);
+  assert.ok(partnerStart >= 0 && partnerEnd > partnerStart);
+  vm.runInNewContext(app.slice(partnerStart, partnerEnd), context);
+  const helpersStart = app.indexOf('function itemPriceConfirmed(');
+  const helpersEnd = app.indexOf('function publicMenuItemMarkup(', helpersStart);
+  assert.ok(helpersStart >= 0 && helpersEnd > helpersStart);
+  vm.runInNewContext(app.slice(helpersStart, helpersEnd), context);
   const start = app.indexOf('function publicMenuItemMarkup(');
   const end = app.indexOf('async function initRestaurantPage()', start);
   assert.ok(start >= 0 && end > start);
