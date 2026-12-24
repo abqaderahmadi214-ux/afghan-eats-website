@@ -88,6 +88,6 @@ test('browser search stays unchanged; decoration is only enabled on menu details
  const e=setup('en',false,true);
  assert.doesNotMatch(e.publicMenuItemMarkup(row),/data-photo-coming-soon/);
  assert.equal(e.AfghanEatsSearchDishImages.safe('https://mizbanapp.com/sample.webp'),'');
- assert.match(read('../restaurant.html'),/data-dish-photo-coming-soon src="\/assets\/menu-item-images\.js\?v=20261225-hd-photo-quality"/);
+ assert.match(read('../restaurant.html'),/data-dish-photo-coming-soon src="\/assets\/menu-item-images\.js\?v=20261225-orange-glass-dessert-hd"/);
  assert.match(read('../assets/menu-item-images.css'),/menu-dish-photo-soon\[hidden\] \{ display: none !important/);
 });

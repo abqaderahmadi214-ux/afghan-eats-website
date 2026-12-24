@@ -76,7 +76,14 @@ function appContext() {
   return context;
 }
 
-test('all 28 selected menu illustrations exist as HD WebP assets and retain exact item mappings', () => {
+function menuImageContext() {
+  const context = {URL};
+  vm.createContext(context);
+  vm.runInContext(readFileSync('assets/menu-item-images.js', 'utf8'), context);
+  return context;
+}
+
+test('all 29 selected menu illustrations exist as HD WebP assets and retain exact item mappings', () => {
   const expected = [
     ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'b5353674-0e4e-4211-9778-f35aa541a63d', 'Koobideh Kebab', '/assets/menu-item-images/hd/darbar-herat-restaurant-koobideh-kebab.webp'],
     ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'ed8d8061-e1f2-4b72-ab15-0dbf7b96581a', 'Qabili Gosht', '/assets/menu-item-images/hd/darbar-herat-restaurant-qabili-gosht.webp'],
@@ -106,6 +113,7 @@ test('all 28 selected menu illustrations exist as HD WebP assets and retain exac
     ['jumeirah-fast-food-herat', 'jumeirah-special-croissant', 'Special Croissant', '/assets/menu-item-images/hd/jumeirah-fast-food-special-croissant.webp'],
     ['1327d332-053d-4702-a5d7-05abd85fa73c', '365dfac3-27ee-4fbc-b6bd-3b721f95e926', 'Rice Dishes', '/assets/menu-item-images/hd/qoqnoos-restaurant-rice-dishes.webp'],
     ['50-50-restaurant', 'fifty-mango-glass-dessert', 'Mango Glass Dessert', '/assets/menu-item-images/hd/50-50-restaurant-mango-glass-dessert.webp'],
+    ['50-50-restaurant', 'fifty-orange-glass-dessert', 'Orange Glass Dessert', '/assets/menu-item-images/hd/50-50-restaurant-orange-glass-dessert.webp'],
   ];
   const selected = [];
   for (const [restaurantId, restaurant] of Object.entries(menuManifest.restaurants)) {
@@ -121,10 +129,29 @@ test('all 28 selected menu illustrations exist as HD WebP assets and retain exac
       selected.push([restaurantId, itemId, item.item_name, item.src]);
     }
   }
-  assert.equal(selected.length, 28);
-  assert.equal(new Set(selected.map(([, , , src]) => src)).size, 28);
+  assert.equal(selected.length, 29);
+  assert.equal(new Set(selected.map(([, , , src]) => src)).size, 29);
   const byItemId = (a, b) => a[1].localeCompare(b[1]);
   assert.deepEqual(selected.sort(byItemId), expected.sort(byItemId));
+});
+
+test('Orange Glass Dessert uses its exact HD mapping without changing menu facts or exposing source text', () => {
+  const ctx = menuImageContext();
+  const item = {
+    id: 'fifty-orange-glass-dessert',
+    name: 'Orange Glass Dessert',
+    description: 'Fresh orange juice, cold and naturally refreshing.',
+    price: 90,
+    image_url: '',
+  };
+  const mapped = ctx.applyMenuItemImages({items: [item]}, '50-50-restaurant', menuManifest).items[0];
+  assert.equal(mapped.image_url, '/assets/menu-item-images/hd/50-50-restaurant-orange-glass-dessert.webp');
+  assert.equal(mapped.name, item.name);
+  assert.equal(mapped.description, item.description);
+  assert.equal(mapped.price, item.price);
+  assert.equal(mapped._menuImagePresentation.kind, 'illustration');
+  assert.equal(mapped._menuImagePresentation.source_url, '');
+  assert.equal(mapped._menuImagePresentation.source_label, '');
 });
 
 test('restaurant cover illustrations are exact-ID HD fallbacks and label only the chosen illustration', () => {

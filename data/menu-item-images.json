@@ -8308,9 +8308,9 @@
         "fifty-orange-glass-dessert": {
           "item_name": "Orange Glass Dessert",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/fifty-orange-glass-dessert-studio.webp",
+          "src": "/assets/menu-item-images/hd/50-50-restaurant-orange-glass-dessert.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": ""
         },
         "fifty-chefs-special-pizza": {
