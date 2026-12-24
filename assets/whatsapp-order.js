@@ -102,9 +102,27 @@
     }
   }
 
-  function updateButton({ restaurant, restaurantName, items, customerName, address } = {}) {
+  let lastButtonState = null;
+
+  function orderingAvailable() {
+    return document.body?.dataset.orderingAvailable === 'true';
+  }
+
+  function updateButton(state = {}) {
+    lastButtonState = state;
+    const { restaurant, restaurantName, items, customerName, address } = state;
     const button = document.getElementById('waOrderBtn');
     if (!button) return '';
+    if (!orderingAvailable()) {
+      button.hidden = true;
+      button.style.display = 'none';
+      button.removeAttribute('href');
+      button.removeAttribute('target');
+      button.removeAttribute('rel');
+      button.setAttribute('aria-disabled', 'true');
+      button.style.pointerEvents = 'none';
+      return '';
+    }
 
     const phone = resolvePhone(restaurant);
     button.hidden = !phone;
@@ -137,6 +155,10 @@
     button.style.opacity = '';
     return link;
   }
+
+  document.addEventListener('ae:platformstatus', () => {
+    if (lastButtonState) updateButton(lastButtonState);
+  });
 
   global.AfghanEatsWhatsApp = {
     waOrderLink,

@@ -105,7 +105,7 @@ function applyCityText() {
   const hero = document.querySelector('[data-i18n="hero"]');
   if (hero) hero.textContent = cText(`Food you love, delivered across ${name}`, `غذای مورد علاقه شما، در سراسر ${name}`);
   const kicker = document.querySelector('.hero-kicker');
-  if (kicker) {
+  if (kicker && kicker.dataset.serviceAreaPaused !== 'true') {
     const en = kicker.querySelector('.en-copy');
     const fa = kicker.querySelector('.fa-copy');
     if (en) en.textContent = `Delivering across ${city.name_en}`;

@@ -19,7 +19,7 @@
     <h1 data-en="Register your shop in Herat" data-fa="فروشگاه خود را در هرات ثبت کنید">Register your shop in Herat</h1>
   </section>
   <section class="dr-panel">
-    <div class="dr-panel-head"><div><h2 data-en="Tell us about your business" data-fa="دربارهٔ کاروبار خود بگویید">Tell us about your business</h2></div><span class="dr-pill" id="application-gate-state">Closed</span></div>
+    <div class="dr-panel-head"><div><h2 data-en="Tell us about your business" data-fa="دربارهٔ کاروبار خود بگویید">Tell us about your business</h2></div><span class="dr-pill dr-pill-muted" id="application-gate-state">Checking</span></div>
     <form id="department-interest-form">
       <label><span data-en="Department" data-fa="بخش">Department</span><select id="departmentKey" name="departmentKey" required><option value="" data-en="Choose one of six departments" data-fa="یکی از شش بخش را انتخاب کنید">Choose one of six departments</option><option value="groceries">Groceries · مواد خوراکی</option><option value="health-beauty">Health &amp; Beauty · صحت و زیبایی</option><option value="convenience">Convenience · ضروریات روزانه</option><option value="gifts">Gifts · تحفه‌ها</option><option value="electronics">Electronics · الکترونیک</option><option value="pet-supplies">Pet Supplies · لوازم حیوانات خانگی</option></select></label>
       <details><summary data-en="Application availability" data-fa="وضعیت پذیرش درخواست‌ها">Application availability</summary>
@@ -41,7 +41,7 @@
         </div>
         <label><span data-en="Products you carry and other application notes" data-fa="محصولات موجود و توضیحات درخواست">Products you carry and other application notes</span><textarea name="productSummary" rows="3" maxlength="1200"></textarea></label>
         <label class="dr-check"><input name="understandsPaused" type="checkbox" required><span data-en="I understand this is an application, not launch approval. Applying does not itself activate public listings or ordering." data-fa="می‌دانم این درخواست است، نه تأیید راه‌اندازی. ارسال درخواست به‌تنهایی فهرست عمومی یا سفارش‌دهی را فعال نمی‌کند.">I understand this is an application, not launch approval. Applying does not itself activate public listings or ordering.</span></label>
-        <button id="application-submit" type="submit" class="dr-button" disabled data-en="Applications closed" data-fa="درخواست‌ها بسته است">Applications closed</button>
+        <button id="application-submit" type="submit" class="dr-button" disabled data-en="Checking availability" data-fa="بررسی دسترسی">Checking availability</button>
       </fieldset>
       <p id="application-result" class="dr-message" role="status" aria-live="polite" hidden></p>
     </form>

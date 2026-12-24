@@ -43,7 +43,7 @@ test('closed department gate prevents application POST while gate query still wo
   const language={textContent:'',addEventListener(name,fn){listeners[`lang:${name}`]=fn;}};
   const nodes={'gate-summary':gate,'application-gate-state':pill,'application-fields':fields,'application-submit':submit,'interest-message':appMessage,'application-result':appResult,'departmentKey':department,'department-interest-form':form,'status-lookup-form':statusForm,'status-result':{hidden:false,textContent:'',classList:{toggle(){}}},'resend-verification':resend,'dr-language':language};
   const listeners={},calls=[];
-  const context={window:{AFGHAN_EATS_CONFIG:{apiBaseUrl:'https://api.example'}},document:{documentElement:{},querySelectorAll:()=>[],getElementById:id=>nodes[id]||null},localStorage:{getItem:()=> 'en',setItem(){}},AbortSignal,FormData:class{get(name){return name==='departmentKey'?'groceries':''}},fetch:async url=>{calls.push(url);return{ok:true,text:async()=>JSON.stringify({result:{data:{json:idsInResponse}}})};}};
+  const context={window:{AFGHAN_EATS_CONFIG:{apiBaseUrl:'https://api.example'}},document:{documentElement:{},querySelectorAll:()=>[],getElementById:id=>nodes[id]||null},localStorage:{getItem:()=> 'en',setItem(){}},URLSearchParams,AbortSignal,FormData:class{get(name){return name==='departmentKey'?'groceries':''}},fetch:async url=>{calls.push(url);return{ok:true,text:async()=>JSON.stringify({result:{data:{json:idsInResponse}}})};}};
   vm.runInNewContext(partnerJs,context);await new Promise(resolve=>setTimeout(resolve,0));
   assert.equal(calls.length,1);assert.match(calls[0],/departmentRetail\.departmentGates/);
   assert.match(gate.textContent,/All 6/);assert.equal(fields.disabled,true);assert.equal(submit.disabled,true);

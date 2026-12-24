@@ -127,3 +127,86 @@ test('a failed status check can be retried without losing the saved basket or po
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('ae_cart')))).toEqual(saved);
   expect(orderRequests).toEqual([]);
 });
+
+test('WhatsApp, shared-basket and live group-order actions remain blocked until ordering explicitly resumes', async ({ page }) => {
+  const groupCalls = [];
+  const sharedBasket = encodeURIComponent(Buffer.from(JSON.stringify({ restaurantId: restaurant.id, items: [{ id: 'kebab', qty: 1 }] }), 'utf8').toString('base64'));
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.addInitScript(() => localStorage.setItem('ae_cart', '[]'));
+  await page.route('https://afghaneats-api.onrender.com/api/trpc/**', async route => {
+    const endpoint = new URL(route.request().url()).pathname.split('/').at(-1);
+    if (endpoint.startsWith('groupOrder.')) groupCalls.push(endpoint);
+    const response = {
+      'platform.publicStatus': pausedStatus,
+      'restaurants.list': [restaurant],
+      'restaurants.getMenu': menu,
+      'merchant.publicAvailabilityBatch': [openAvailability],
+      'groupOrder.create': { sessionId: 'group-test', inviteToken: 'invite-test', hostToken: 'host-test', memberId: 'member-test', memberToken: 'member-token' },
+      'groupOrder.addItem': { success: true },
+      'groupOrder.view': { session: { restaurantId: restaurant.id, status: 'open' }, members: [{ id: 'member-test', display_name: 'Test Host', is_host: true }], items: [], subtotal: 0, hasUnavailable: false }
+    };
+    return route.fulfill({ status: 200, contentType: 'application/json', body: trpc(response[endpoint] || []) });
+  });
+
+  await page.goto(`/restaurant.html?id=${restaurant.id}#cart=${sharedBasket}`);
+  await page.waitForFunction(id => typeof window.startLiveGroupOrder === 'function' && window.AfghanEatsWhatsApp?.updateButton && window.currentRestaurant?.id === id, restaurant.id);
+  await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.body.dataset.orderingAvailable)).toBe('false');
+  await expect(page.locator('#waOrderBtn')).toBeHidden();
+  await page.evaluate(() => {
+    window.__shareInvocations = 0;
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => { window.__shareInvocations += 1; } });
+    AfghanEatsWhatsApp.updateButton({ restaurant: { phone: '+93700000000' }, restaurantName: 'Shah Restaurant Herat', items: [{ name: 'Kebab', quantity: 1, price: 250 }] });
+  });
+  await expect(page.locator('#waOrderBtn')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('#waOrderBtn')).not.toHaveAttribute('href', /.+/);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('ae_cart'))).toBe('[]');
+
+  await page.evaluate(id => {
+    cart = [{ id: 'kebab', restaurantId: id, restaurantName: 'Shah Restaurant Herat', name: 'Kebab', price: 250, qty: 1 }];
+    localStorage.setItem('ae_cart', JSON.stringify(cart));
+    if (typeof catRenderCart === 'function') catRenderCart();
+    else if (typeof renderCart === 'function') renderCart();
+  }, restaurant.id);
+  const blocked = await page.evaluate(async () => ({
+    shareBasket: await shareCart(),
+    startGroup: await startLiveGroupOrder(),
+    joinGroup: await joinLiveGroup(),
+    shareGroup: await shareLiveGroupOrder(),
+    loadGroup: await loadGroupView(),
+    changeQuantity: await groupQty('row-test', 2),
+    removeItem: await removeGroupItem('row-test'),
+    cancelGroup: await cancelLiveGroup(),
+    reopenGroup: await reopenLiveGroup(),
+    checkoutGroup: await groupCheckout(),
+    reopenBeforeCheckout: await reopenGroupBeforeCheckout()
+  }));
+  expect(Object.values(blocked)).toEqual(Array(Object.keys(blocked).length).fill(false));
+  expect(groupCalls).toEqual([]);
+  await expect.poll(() => page.evaluate(() => window.__shareInvocations)).toBe(0);
+
+  await page.evaluate(() => renderPublicStatus({ orderingEnabled: true, banner: null, incidents: [] }));
+  await expect.poll(() => page.evaluate(() => document.body.dataset.orderingAvailable)).toBe('true');
+  await expect(page.locator('#waOrderBtn')).not.toHaveAttribute('hidden', '');
+  await expect(page.locator('#waOrderBtn')).toHaveAttribute('aria-disabled', 'false');
+  await expect(page.locator('#waOrderBtn')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+  await page.evaluate(() => shareCart());
+  await expect.poll(() => page.evaluate(() => window.__shareInvocations)).toBe(1);
+
+  await page.evaluate(() => { window.prompt = () => 'Test Host'; });
+  await page.evaluate(() => startLiveGroupOrder());
+  expect(groupCalls.filter(endpoint => endpoint === 'groupOrder.create')).toHaveLength(1);
+  expect(groupCalls).toContain('groupOrder.addItem');
+  expect(groupCalls).toContain('groupOrder.view');
+  await expect.poll(() => page.evaluate(() => window.addCurrent?.toString())).toContain('grpOrderingAvailable');
+  await page.evaluate(() => { currentItem = { id: 'kebab' }; });
+  const allowedGroupAdds = groupCalls.filter(endpoint => endpoint === 'groupOrder.addItem').length;
+  await page.evaluate(async () => window.addCurrent());
+  expect(groupCalls.filter(endpoint => endpoint === 'groupOrder.addItem')).toHaveLength(allowedGroupAdds + 1);
+  await page.evaluate(() => renderPublicStatus({ orderingEnabled: false, banner: null, incidents: [] }));
+  await expect.poll(() => page.evaluate(() => document.body.dataset.orderingAvailable)).toBe('false');
+  const pausedGroupAdds = groupCalls.filter(endpoint => endpoint === 'groupOrder.addItem').length;
+  expect(await page.evaluate(async () => window.addCurrent())).toBe(false);
+  expect(groupCalls.filter(endpoint => endpoint === 'groupOrder.addItem')).toHaveLength(pausedGroupAdds);
+  await expect.poll(() => page.evaluate(() => window.__shareInvocations)).toBe(2);
+});

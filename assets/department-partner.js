@@ -6,6 +6,8 @@
   const form = document.getElementById('department-interest-form');
   const fields = document.getElementById('application-fields');
   const department = document.getElementById('departmentKey');
+  const requestedDepartment = new URLSearchParams(window.location?.search || '').get('department');
+  if (department && ids.includes(requestedDepartment)) department.value = requestedDepartment;
   const gateSummary = document.getElementById('gate-summary');
   const gateHeadline = document.getElementById('gate-headline');
   const gatePill = document.getElementById('application-gate-state');
@@ -13,7 +15,7 @@
   const appResult = document.getElementById('application-result');
   const statusForm = document.getElementById('status-lookup-form');
   const statusPanel = document.getElementById('application-status');
-  if (statusPanel && window.location.hash === '#application-status') statusPanel.open = true;
+  if (statusPanel && window.location?.hash === '#application-status') statusPanel.open = true;
   const statusResult = document.getElementById('status-result');
   const resendButton = document.getElementById('resend-verification');
   let lang = localStorage.getItem('ae_lang') === 'fa' ? 'fa' : 'en';
@@ -37,7 +39,7 @@
       gateSummary.textContent=text(`${known} of 6 department gates verified · ${openCount} open · remaining unverified`,`وضعیت ${known} از ۶ دروازه تأیید شد · ${openCount} باز · بقیه تأییدنشده`);
       gateSummary.dataset.state='unknown';
     } else if (openCount) {
-      gateSummary.textContent=text(`${openCount} application gate(s) open · only selected departments accept submissions`,`دروازهٔ ${openCount} بخش باز است · فقط همان بخش‌ها درخواست می‌پذیرند`);
+      gateSummary.textContent=openCount===ids.length?text('All 6 application gates are open','دروازهٔ درخواست هر ۶ بخش باز است'):text(`${openCount} of 6 application gates are open · only departments with a confirmed open gate accept submissions`,`${openCount} دروازه از ۶ دروازه باز است · فقط بخش‌های دارای دروازهٔ بازشده درخواست می‌پذیرند`);
       gateSummary.dataset.state='open';
     } else {
       gateSummary.textContent=text('All 6 department application gates closed','دروازهٔ درخواست هر شش بخش بسته است');

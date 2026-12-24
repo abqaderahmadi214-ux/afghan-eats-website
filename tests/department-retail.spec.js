@@ -51,11 +51,11 @@ test('gate summary and application wording stay bilingual and accurate through e
   await page.getByRole('button',{name:'Change language'}).click();
   await expect(page.locator('#gate-summary')).toHaveText('دسترسی بخش‌ها در حال بررسی است…');
   releaseGate();
-  await expect(page.locator('#gate-summary')).toHaveText('دروازهٔ 1 بخش باز است · فقط همان بخش‌ها درخواست می‌پذیرند');
+  await expect(page.locator('#gate-summary')).toHaveText('1 دروازه از ۶ دروازه باز است · فقط بخش‌های دارای دروازهٔ بازشده درخواست می‌پذیرند');
   await expect(page.locator('#gate-summary')).toHaveAttribute('data-state','open');
   await expect(page.locator('#interest-message')).toContainText('ارسال فقط درخواست بررسی می‌سازد و به‌تنهایی فهرست عمومی یا سفارش‌دهی را فعال نمی‌کند');
   await page.getByRole('button',{name:'Change language'}).click();
-  await expect(page.locator('#gate-summary')).toHaveText('1 application gate(s) open · only selected departments accept submissions');
+  await expect(page.locator('#gate-summary')).toHaveText('1 of 6 application gates are open · only departments with a confirmed open gate accept submissions');
   await expect(page.locator('#interest-message')).toContainText('Submitting creates a review request only; it does not itself activate public listings or ordering');
   await expect(page.locator('#interest-message')).not.toContainText('remain closed');
 
@@ -91,6 +91,23 @@ test('partially open gates are described correctly with no selection and a close
   await page.locator('#departmentKey').selectOption('health-beauty');
   await expect(page.locator('#interest-message')).toContainText('Applications for Health & Beauty are closed');
   await expect(page.locator('#application-fields [name="businessName"]')).toBeDisabled();
+});
+
+test('department query links preselect the requested gate and keep closed departments unavailable',async({page})=>{
+  await page.route(`${API}**`,async route=>{
+    if(tRPCPath(route.request().url())==='departmentRetail.departmentGates')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(envelope(departments.map(department_key=>({department_key,applications_open:department_key==='groceries',listing_enabled:false,ordering_enabled:false}))))});
+    return route.fulfill({status:404,contentType:'application/json',body:JSON.stringify({error:{message:'unexpected API call'}})});
+  });
+  await page.goto('/department-partner?department=groceries');
+  await expect(page.locator('#departmentKey')).toHaveValue('groceries');
+  await expect(page.locator('#interest-message')).toContainText('The Groceries application gate is open');
+  await expect(page.locator('#application-fields')).toBeEnabled();
+
+  await page.goto('/department-partner?department=pet-supplies');
+  await expect(page.locator('#departmentKey')).toHaveValue('pet-supplies');
+  await expect(page.locator('#interest-message')).toContainText('Applications for Pet Supplies are closed');
+  await expect(page.locator('#application-fields [name="businessName"]')).toBeDisabled();
+  await expect(page.locator('#application-submit')).toBeDisabled();
 });
 
 test('incomplete gate response reports unknown departments and keeps them unavailable',async({page})=>{

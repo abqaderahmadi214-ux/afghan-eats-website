@@ -8,6 +8,8 @@ const read = path => readFileSync(new URL(path, root), 'utf8');
 const slugs = ['groceries', 'health-beauty', 'convenience', 'gifts', 'electronics', 'pet-supplies'];
 const pages = Object.fromEntries(slugs.map(slug => [slug, read(`${slug}.html`)]));
 const homepage = read('index.html');
+const partnerPage = read('partner.html');
+const cityScript = read('assets/cities.js');
 
 test('each department has a complete bilingual, image-led landing page that remains closed to shoppers', () => {
   for (const slug of slugs) {
@@ -18,13 +20,17 @@ test('each department has a complete bilingual, image-led landing page that rema
     assert.match(page, /Coming soon/);
     assert.match(page, /به‌زودی/);
     if (slug === 'groceries') {
-      assert.match(page, /Apply as a shop owner/);
+      assert.match(page, /Check whether grocery applications are available/);
       assert.equal((page.match(/<li class="department-plan-card">/g) || []).length, 4);
     } else {
       assert.match(page, /No public shops are listed yet/);
       assert.match(page, /no retail order can be placed here/);
     }
-    assert.match(page, /https:\/\/afghaneats\.net\/department-partner\.html/);
+    assert.match(page, /Check application availability/);
+    assert.doesNotMatch(page, /Applications are open|Apply as a shop owner/i, `${slug} does not presume its application gate is open`);
+    const partnerTargets = [...page.matchAll(/href="(?:https:\/\/afghaneats\.net)?\/department-partner\.html([^\"]*)"/g)].map(match => match[1]);
+    assert.ok(partnerTargets.length, `${slug} links business owners to the application availability page`);
+    assert.ok(partnerTargets.every(query => query === `?department=${slug}`), `${slug} carries its selected department in every application link`);
     assert.match(page, /class="department-planned-title"/);
     assert.doesNotMatch(page, /\bAlcohol\b/i);
     assert.doesNotMatch(page, /fetch\s*\(|addToCart|data-product=|href="\/checkout"/i, `${slug} has no live shop or checkout behavior`);
@@ -34,6 +40,14 @@ test('each department has a complete bilingual, image-led landing page that rema
     for (const peerSlug of slugs) assert.match(peerNav, new RegExp(`href="/${peerSlug}"`), `${slug} links to ${peerSlug} as a peer`);
     assert.equal((peerNav.match(/class="department-peer(?:\s|"|\[)/g) ?? []).length, 7, `${slug} has Restaurants plus six peer departments`);
   }
+});
+
+test('partner landing names Herat as the current service area without implying live delivery', () => {
+  const kicker = partnerPage.match(/<span class="hero-kicker" data-service-area-paused="true">([\s\S]*?)<\/span><h1 class="en-copy"/)?.[1] ?? '';
+  assert.match(kicker, /Current service area: Herat · Orders and delivery are paused/);
+  assert.match(kicker, /ساحهٔ فعلی خدمات: هرات · ثبت سفارش و تحویل متوقف است/);
+  assert.doesNotMatch(kicker, /Delivering across|Currently delivering/i);
+  assert.match(cityScript, /kicker && kicker\.dataset\.serviceAreaPaused !== 'true'/);
 });
 
 test('homepage keeps all marketplace departments as peers and links each Coming soon tile', () => {
