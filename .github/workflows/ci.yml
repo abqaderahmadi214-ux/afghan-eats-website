@@ -149,6 +149,8 @@ jobs:
           PY
       - name: Organizations page regression test
         run: node --test tests/organizations-page.test.mjs
+      - name: Department landing regression test
+        run: node --test tests/department-landing.test.mjs
       - name: Security regression checks
         run: |
           python - <<'PY'

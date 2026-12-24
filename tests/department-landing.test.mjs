@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
@@ -47,14 +47,24 @@ test('homepage keeps all marketplace departments as peers and links each Coming 
   assert.doesNotMatch(departmentNav, /data-department="alcohol"/i);
 });
 
-test('static route aliases, Render rewrites, and sitemap expose all six page URLs', () => {
+test('static route aliases and Render rewrites keep all six page URLs accessible', () => {
   const redirects = read('_redirects').split(/\r?\n/);
   const render = JSON.parse(read('render-static-config.json'));
-  const sitemap = read('sitemap.xml');
   for (const slug of slugs) {
     assert.ok(redirects.includes(`/${slug} /${slug}.html 200`), `${slug} has a static redirect alias`);
     assert.ok(render.routes.some(route => route.type === 'rewrite' && route.source === `/${slug}` && route.destination === `/${slug}.html`), `${slug} has a Render rewrite`);
-    assert.ok(sitemap.includes(`<loc>https://afghaneats.net/${slug}</loc>`), `${slug} is in the sitemap`);
+  }
+});
+test('coming-soon department pages are noindex, follow and excluded from the sitemap', () => {
+  const sitemap = read('sitemap.xml');
+  const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
+  const departmentPages = readdirSync(root)
+    .filter(name => name.endsWith('.html') && /class="[^"]*department-page/.test(read(name)))
+    .sort();
+  assert.deepEqual(departmentPages, slugs.map(slug => `${slug}.html`).sort(), 'only the six coming-soon department pages use the department landing shell');
+  for (const slug of slugs) {
+    assert.match(pages[slug], /<meta name="robots" content="noindex, follow">/, `${slug} is noindex, follow`);
+    assert.ok(!sitemapUrls.has(`https://afghaneats.net/${slug}`), `${slug} is excluded from the sitemap`);
   }
 });
 
