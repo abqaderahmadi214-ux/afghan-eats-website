@@ -42,6 +42,14 @@ const openAvailability = {
 };
 const trpc = data => JSON.stringify({ result: { data: { json: data } } });
 
+async function expectNoOrderPrompts(page) {
+  await expect(page.locator('.cart-order-actions, #waOrderBtn, .group-order, #startLiveGroupOrder, #mobileBasketBar, .safety-note')).toHaveCount(0);
+  const pageText = await page.locator('body').innerText();
+  for (const prompt of ['Go to checkout', 'Order on WhatsApp', 'Share basket link', 'Ordering together?', 'Start live group order', 'View basket']) {
+    expect(pageText).not.toContain(prompt);
+  }
+}
+
 test('global ordering pause replaces only positive restaurant status copy and restores it when resumed', async ({ page }) => {
   await page.route('https://afghaneats-api.onrender.com/api/trpc/**', async route => {
     const endpoint = new URL(route.request().url()).pathname.split('/').at(-1);
@@ -64,6 +72,7 @@ test('global ordering pause replaces only positive restaurant status copy and re
   await expect(page.locator('.cart-panel')).toBeHidden();
   await expect(page.locator('.store-badges .status-pill')).toHaveText(['Confirmed partner','Ordering not active']);
   await expect(page.locator('.menu-item .add-btn')).toHaveCount(0);
+  await expectNoOrderPrompts(page);
   await expect(page.locator('.browse-only-notice')).toContainText('reference prices from public sources');
   await expect(page.locator('.price-confirmation.reference').first()).toContainText('Reference price — not confirmed by restaurant');
   expect(await page.evaluate(() => window.currentRestaurant?._availability?.acceptingNow)).not.toBe(true);
@@ -75,6 +84,8 @@ test('global ordering pause replaces only positive restaurant status copy and re
   await expect(merchantState).toHaveClass(/open/);
   await expect(page.locator('.menu-item .add-btn')).toBeEnabled();
   await expect(page.locator('.store-badges .status-pill')).toHaveText('Open');
+  await expect(page.locator('.cart-order-actions, #waOrderBtn, .group-order, #mobileBasketBar')).toHaveCount(4);
+  await expect(page.locator('.cart-order-actions a[data-i18n="checkout"]')).toHaveText('Go to checkout');
 
   await page.evaluate(() => localStorage.setItem('ae_lang', 'fa'));
   await page.reload();
@@ -107,7 +118,7 @@ test('a failed status check can be retried without losing the saved basket or po
   const notice = page.locator('#aeOrderingPauseContext');
   await expect(notice).toContainText('Ordering availability could not be confirmed');
   await expect(page.locator('.menu-item')).toContainText('Kebab');
-  await expect(page.locator('.cart-order-actions')).toBeHidden();
+  await expectNoOrderPrompts(page);
   await expect(page.locator('.menu-item .add-btn')).toBeHidden();
   statusAvailable = true;
   await notice.getByRole('button', { name: 'Retry' }).click();
@@ -120,8 +131,7 @@ test('a failed status check can be retried without losing the saved basket or po
   });
   await page.evaluate(() => renderPublicStatus({ orderingEnabled: false }));
   await expect(notice).toContainText('New orders are temporarily paused site-wide');
-  await expect(page.locator('.cart-order-actions')).toBeHidden();
-  await expect(page.locator('.group-order')).toBeHidden();
+  await expectNoOrderPrompts(page);
   await expect(page.locator('.saved-basket-note')).toBeVisible();
   await expect(page.locator('#cartItems')).toContainText('Kebab');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('ae_cart')))).toEqual(saved);
@@ -152,14 +162,13 @@ test('WhatsApp, shared-basket and live group-order actions remain blocked until 
   await page.waitForFunction(id => typeof window.startLiveGroupOrder === 'function' && window.AfghanEatsWhatsApp?.updateButton && window.currentRestaurant?.id === id, restaurant.id);
   await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.body.dataset.orderingAvailable)).toBe('false');
-  await expect(page.locator('#waOrderBtn')).toBeHidden();
+  await expectNoOrderPrompts(page);
   await page.evaluate(() => {
     window.__shareInvocations = 0;
     Object.defineProperty(navigator, 'share', { configurable: true, value: async () => { window.__shareInvocations += 1; } });
     AfghanEatsWhatsApp.updateButton({ restaurant: { phone: '+93700000000' }, restaurantName: 'Shah Restaurant Herat', items: [{ name: 'Kebab', quantity: 1, price: 250 }] });
   });
-  await expect(page.locator('#waOrderBtn')).toHaveAttribute('aria-disabled', 'true');
-  await expect(page.locator('#waOrderBtn')).not.toHaveAttribute('href', /.+/);
+  await expect(page.locator('#waOrderBtn')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => localStorage.getItem('ae_cart'))).toBe('[]');
 
   await page.evaluate(id => {
@@ -187,6 +196,11 @@ test('WhatsApp, shared-basket and live group-order actions remain blocked until 
 
   await page.evaluate(() => renderPublicStatus({ orderingEnabled: true, banner: null, incidents: [] }));
   await expect.poll(() => page.evaluate(() => document.body.dataset.orderingAvailable)).toBe('true');
+  await expect(page.locator('.cart-order-actions, #waOrderBtn, .group-order, #mobileBasketBar')).toHaveCount(4);
+  await expect(page.locator('#startLiveGroupOrder')).toHaveCount(1);
+  await expect(page.locator('.cart-order-actions')).toBeVisible();
+  await expect(page.locator('.group-order')).toBeVisible();
+  await expect(page.locator('#waOrderBtn')).toBeVisible();
   await expect(page.locator('#waOrderBtn')).not.toHaveAttribute('hidden', '');
   await expect(page.locator('#waOrderBtn')).toHaveAttribute('aria-disabled', 'false');
   await expect(page.locator('#waOrderBtn')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
@@ -198,13 +212,14 @@ test('WhatsApp, shared-basket and live group-order actions remain blocked until 
   expect(groupCalls.filter(endpoint => endpoint === 'groupOrder.create')).toHaveLength(1);
   expect(groupCalls).toContain('groupOrder.addItem');
   expect(groupCalls).toContain('groupOrder.view');
-  await expect.poll(() => page.evaluate(() => window.addCurrent?.toString())).toContain('grpOrderingAvailable');
+  await expect.poll(() => page.evaluate(() => AEGROUP.patched)).toBe(true);
   await page.evaluate(() => { currentItem = { id: 'kebab' }; });
   const allowedGroupAdds = groupCalls.filter(endpoint => endpoint === 'groupOrder.addItem').length;
   await page.evaluate(async () => window.addCurrent());
   expect(groupCalls.filter(endpoint => endpoint === 'groupOrder.addItem')).toHaveLength(allowedGroupAdds + 1);
   await page.evaluate(() => renderPublicStatus({ orderingEnabled: false, banner: null, incidents: [] }));
   await expect.poll(() => page.evaluate(() => document.body.dataset.orderingAvailable)).toBe('false');
+  await expectNoOrderPrompts(page);
   const pausedGroupAdds = groupCalls.filter(endpoint => endpoint === 'groupOrder.addItem').length;
   expect(await page.evaluate(async () => window.addCurrent())).toBe(false);
   expect(groupCalls.filter(endpoint => endpoint === 'groupOrder.addItem')).toHaveLength(pausedGroupAdds);
