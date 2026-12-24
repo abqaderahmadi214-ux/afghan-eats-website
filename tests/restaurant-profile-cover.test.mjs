@@ -73,6 +73,6 @@ test('homepage, public directory and restaurant page load the art independently 
  for(const file of ['index.html','restaurants.html','restaurant.html']){
    const page=read('../'+file);
    assert.match(page,/restaurant-profile-cover\.css\?v=/);
-   assert.match(page,/assets\/app\.js\?v=20261225-hd-photo-quality/);
+   assert.match(page,/assets\/app\.js\?v=20261225-hd-cover-fallback/);
  }
 });

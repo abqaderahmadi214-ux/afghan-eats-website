@@ -31,9 +31,9 @@ for(const lang of ['en','fa'])test('an empty directory card gets branded Afghan 
 });
 test('Shabha keeps its photo last behind any owner cover and gallery',()=>{
  const e=harness();
- assert.match(e.browseRestaurantMedia(shabha),/^<img src="https:\/\/photos\.example\/profile\.webp"/);
+ assert.match(e.browseRestaurantMedia(shabha),/^<img [^>]*\ssrc="https:\/\/photos\.example\/profile\.webp"/);
  const p=e.browseRestaurantMedia({...shabha,cover_image_url:cover,gallery_images:[gallery]});
- assert.match(p,/^<img src="[^"]*owner\.webp".*gallery\.webp.*profile\.webp/);
+ assert.match(p,/^<img [^>]*\ssrc="[^"]*owner\.webp".*gallery\.webp.*profile\.webp/);
  assert.match(p,/--card media-fallback" hidden/);
  assert.match(e.browseRestaurantMedia({...shabha,id:'different-id'}),/^<div /);
 });
@@ -47,7 +47,7 @@ test('failed photos reveal the branded cover only after all available images fai
 test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 2 \/ 1 !important;/);
  assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261225-hd-photo-quality/);
- assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-hd-photo-quality/);
+ assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-hd-cover-fallback/);
  assert.match(listing,/resilientRestaurantImageMarkup/);
  assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-hd-photo-quality"/);
 });
