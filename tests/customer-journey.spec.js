@@ -269,17 +269,16 @@ test('photo-free dishes receive bilingual local illustrations without remote ima
   await expect(page.locator('#itemModal img')).toHaveCount(0);
   await page.locator(`#itemModal button[onclick="addCurrent()"]`).click();
   await expect(page.locator('#mobileBasketBar')).toHaveClass(/show/);
-  const profileCoverPath='/assets/images/restaurant-profile-coming-soon-v1.webp';
+  const oldProfileCoverPath='/assets/images/restaurant-profile-coming-soon-v1.webp';
   const profileCover=page.locator('.store-hero .ae-restaurant-profile-cover');
   await expect(profileCover).toBeVisible();
-  await expect(profileCover).toContainText('New photo coming soon');
-  await expect(profileCover).toHaveCSS('background-image',/restaurant-profile-coming-soon-v1\.webp/);
-  expect(imageRequests.some(url=>new URL(url).pathname===profileCoverPath)).toBe(true);
+  await expect(profileCover).toContainText('Afghan Eats');
+  await expect(profileCover).not.toHaveCSS('background-image',/restaurant-profile-coming-soon-v1\.webp/);
+  expect(imageRequests.some(url=>new URL(url).pathname===oldProfileCoverPath)).toBe(false);
   for(const url of imageRequests){
     const imageUrl=new URL(url);
     expect(imageUrl.origin).toBe(pageOrigin);
-    // This exact local request is the profile art, not a dish image.
-    if(imageUrl.pathname!==profileCoverPath) expect(imageUrl.pathname).toMatch(/^\/assets\/menu-item-images\//);
+    expect(imageUrl.pathname).toMatch(/^\/assets\/menu-item-images\//);
   }
 });
 
@@ -443,8 +442,8 @@ test('failed restaurant images reveal a branded fallback instead of an empty car
   await expect(card.locator('a.restaurant-card-link')).toHaveAttribute('href','/restaurant.html?id=broken-photo-restaurant');
   const fallback=card.locator('.media-fallback');
   await expect(fallback).toBeVisible();
-  await expect(fallback).toContainText('New photo coming soon');
-  await expect(fallback).toHaveCSS('background-image',/restaurant-profile-coming-soon-v1\.webp/);
+  await expect(fallback).toContainText('Afghan Eats');
+  await expect(fallback).not.toHaveCSS('background-image',/restaurant-profile-coming-soon-v1\.webp/);
 });
 
 test('checkout schedule language does not leak across English and Dari', async ({page})=>{

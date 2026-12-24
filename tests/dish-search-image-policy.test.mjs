@@ -29,7 +29,7 @@ test('empty API uses exact seed cake text-only and croissant overlay', async()=>
  assert.doesNotMatch(c.result.innerHTML,/<img|mizban/i);
  const p=setup('Special Croissant',{lang:'fa'});
  await p.context.AfghanEatsDishSearch.runSearch();
- assert.match(p.result.innerHTML,/jumeirah-branded-evidence-special-croissant\.webp/);
+ assert.match(p.result.innerHTML,/jumeirah-fast-food-special-croissant\.webp/);
  assert.doesNotMatch(p.result.innerHTML,/mizban/i);
  assert.equal(p.context.getMenu,p.realMenu);
  assert.equal(p.getHooks(),1); // Only dish-search, not the menu-card error handler.
@@ -37,7 +37,7 @@ test('empty API uses exact seed cake text-only and croissant overlay', async()=>
 test('API result respects canonical ID guard and a replacement owner image wins',async()=>{
  const x=setup('Special Croissant',{api:[{...croissant,restaurant:{id:venue.restaurant.id},restaurantName:venue.restaurant.name}]});
  await x.context.AfghanEatsDishSearch.runSearch();
- assert.match(x.result.innerHTML,/jumeirah-branded-evidence-special-croissant/);
+ assert.match(x.result.innerHTML,/jumeirah-fast-food-special-croissant/);
  const u=setup('Special Croissant',{api:[{...croissant,image_url:'https://photos.example.test/jumeirah-croissant.webp',restaurant_id:venue.restaurant.id}]});
  await u.context.AfghanEatsDishSearch.runSearch();
  assert.match(u.result.innerHTML,/photos\.example\.test\/jumeirah-croissant/);
@@ -67,6 +67,6 @@ test('an older query cannot replace the current dish when the image policy finis
  resolveManifest(manifest);
  await Promise.all([earlier,later]);
  assert.match(x.result.innerHTML,/Special Croissant/);
- assert.match(x.result.innerHTML,/jumeirah-branded-evidence-special-croissant/);
+ assert.match(x.result.innerHTML,/jumeirah-fast-food-special-croissant/);
  assert.doesNotMatch(x.result.innerHTML,/Jumeirah Special Cake/);
 });

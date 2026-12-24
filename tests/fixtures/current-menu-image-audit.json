@@ -290,7 +290,7 @@
           "id": "b5353674-0e4e-4211-9778-f35aa541a63d",
           "name": "Koobideh Kebab",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "b788fe91-2d51-4b77-9b39-4ec875d43b3a",
@@ -332,7 +332,7 @@
           "id": "ed8d8061-e1f2-4b72-ab15-0dbf7b96581a",
           "name": "Qabili Gosht",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "0b6239dd-dcbc-4149-9f13-0d050f494415",
@@ -709,7 +709,7 @@
           "id": "b5766be7-30f1-44fc-8769-da011c696f4d",
           "name": "Fried Chicken (2 pieces)",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "23606de6-0502-4987-9a6c-38cd65ac0514",
@@ -1273,7 +1273,7 @@
           "id": "7e9af416-4433-477d-bf54-94c1683149bb",
           "name": "Oven Qabili for Four",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "ab485359-3a7c-43f8-9761-51cc00b0c24c",
@@ -3505,7 +3505,7 @@
           "id": "65c01db9-ff87-4f98-a1a0-f0e9db0d2159",
           "name": "Royal Burger (Special)",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "36dd7652-151b-46b6-b42b-42d79d90e913",
@@ -3559,7 +3559,7 @@
           "id": "e2d4cd38-0820-4a5d-89e9-fc8ef875e7a5",
           "name": "Local Platter",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "476e558a-505e-47f7-a3e2-aa574e6eb4b5",
@@ -3571,13 +3571,13 @@
           "id": "0378a73c-490a-4347-8d73-18fdbf570661",
           "name": "Qabeli with Mahicha",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "e2e01ed5-9530-4a95-a01d-ad6811f8fd7e",
           "name": "Qabeli with Meat",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "33a7d568-18a0-4fff-bfb4-f432250181c7",
@@ -3643,13 +3643,13 @@
           "id": "5af4d500-4d3c-41ad-a0bd-157fe99cb6dd",
           "name": "Kebab Platter",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "365dfac3-27ee-4fbc-b6bd-3b721f95e926",
           "name": "Rice Dishes",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         }
       ]
     },
@@ -5443,7 +5443,7 @@
           "id": "shah-chicken-fingers",
           "name": "Chicken Fingers",
           "image_state": "missing",
-          "presentation_kind": "original"
+          "presentation_kind": "illustration"
         },
         {
           "id": "shah-plain-koobideh",

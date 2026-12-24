@@ -12,7 +12,7 @@ const originalAlt='https://restaurant.example/alternate.webp';
 function setup(lang,active=true,search=false){
  const ctx={lang,URL,AbortController,setTimeout,clearTimeout,queueMicrotask,HTMLImageElement:class {},
    location:{origin:'https://afghaneats.net'},document:{currentScript:{hasAttribute:k=>k==='data-dish-photo-coming-soon'?active:k==='data-search-menu-images'&&search},addEventListener(){}},
-   esc:s=>String(s),publicMenuPrice:i=>'؋ '+i.price,
+   esc:s=>String(s),publicMenuPrice:i=>'؋ '+i.price,restaurantConfirmsItem:()=>false,priceConfirmationMarkup:()=>'',dishConfirmedDetailsMarkup:()=>'',
    menuItemMarkup(i){return ctx.publicMenuItemMarkup(i);}};
  ctx.window=ctx;ctx.currentRestaurant={id:'darbar-herat',name:'Darbar'};
  vm.createContext(ctx);
@@ -20,14 +20,15 @@ function setup(lang,active=true,search=false){
    between('function publicMenuItemMarkup(','function menuItemMarkup('),script].join('\n'),ctx);
  return ctx;
 }
-for(const lang of ['en','fa'])test('blank and pending dishes show clear decorative copy in '+lang,()=>{
+for(const lang of ['en','fa'])test('blank and pending dishes show neutral image-unavailable copy in '+lang,()=>{
  const e=setup(lang);
  const pending={...row,image_url:'/assets/menu-item-images/serving-reference.webp',_menuImagePresentation:{kind:'illustration',pendingReview:true,src:'/assets/menu-item-images/serving-reference.webp'}};
  for(const i of [row,pending]){
   const mark=e.publicMenuItemMarkup(i);
   assert.ok(mark.includes(near+'>'));
   assert.match(mark,/Afghan Eats/);
-  assert.match(mark,lang==='fa'?/عکس غذا به‌زودی/:/Dish photo coming soon/);
+  assert.match(mark,lang==='fa'?/عکس موجود نیست/:/Photo unavailable/);
+  assert.doesNotMatch(mark,/Photo source|به‌زودی|coming soon/i);
   assert.match(mark,lang==='fa'?/غذای نمونه/:/Fixture dish/);
   assert.match(mark,/120/);
   assert.doesNotMatch(mark,/<img|serving-reference|data-menu-text-only|menu-serving-card|Illustration/);
@@ -40,10 +41,39 @@ test('working owner photo renders unchanged with the new fallback hidden',()=>{
  assert.match(m,/Fixture dish/);
 });
 test('reviewed image and source credit are retained',()=>{
- const e=setup('en');const m=e.publicMenuItemMarkup({...row,image_url:photo,
-  _menuImagePresentation:{kind:'original',src:photo,source_url:'https://restaurant.example/menu',source_label:'Restaurant menu'}});
+ const e=setup('en'),metadata={kind:'original',src:photo,source_url:'https://restaurant.example/menu',source_label:'Restaurant menu'};
+ const item={...row,image_url:photo,_menuImagePresentation:metadata},m=e.publicMenuItemMarkup(item);
  assert.match(m,/data-menu-image-src="true"/);
- assert.match(m,/Photo source/);assert.ok(m.includes(near+' hidden>'));
+ assert.match(m,/data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden"/);
+ assert.doesNotMatch(m,/Photo source|href="https:\/\/restaurant\.example\/menu"/);assert.ok(m.includes(near+' hidden>'));
+ assert.equal(item._menuImagePresentation.source_url,'https://restaurant.example/menu');
+ assert.equal(item._menuImagePresentation.source_label,'Restaurant menu');
+});
+test('illustration images also receive the HD gate and neutral bilingual label',()=>{
+ const e=setup('en'),asset='/assets/menu-item-images/hd/fixture-dish.webp';
+ const item={...row,image_url:asset,_menuImagePresentation:{kind:'illustration',src:asset,source_url:'',source_label:'local provenance'}};
+ const english=e.publicMenuItemMarkup(item);
+ assert.match(english,/data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden"/);
+ assert.match(english,/>Illustration</);
+ assert.doesNotMatch(english,/AI-generated|Photo source|local provenance/);
+ e.lang='fa';
+ const dari=e.publicMenuItemMarkup(item);
+ assert.match(dari,/>تصویر نمونه</);
+ assert.doesNotMatch(dari,/هوش مصنوعی|منبع عکس/);
+});
+test('public menu previews keep browse-only wording without AI or photo-source disclosure',()=>{
+ const preview=read('../assets/menu-preview.js');
+ assert.match(preview,/Menu preview · browse only\. Ordering is not active\./);
+ assert.match(preview,/پیش‌نمایش منو · فقط مرور\. سفارش فعال نیست\./);
+ assert.doesNotMatch(preview,/AI-generated|AI generated|هوش مصنوعی|منبع عکس|Photo source/i);
+});
+test('a real menu photo below HD is hidden and its neutral fallback is shown',()=>{
+ const e=setup('en'),fallback={hidden:true,classList:{contains:c=>c==='media-fallback'}};
+ const image=vm.runInContext('new HTMLImageElement()',e);
+ Object.assign(image,{dataset:{menuPhoto:'true',mediaMinWidth:'1280',mediaMinHeight:'720',mediaFallbacks:'[]'},nextElementSibling:fallback,naturalWidth:675,naturalHeight:1200});
+ e.handleMediaLoad({target:image});
+ assert.equal(image.hidden,true);
+ assert.equal(fallback.hidden,false);
 });
 test('real alternate photos are tried before revealing new artwork on failure',()=>{
  const e=setup('en');const fallback={hidden:true,classList:{contains:c=>c==='media-fallback'}};
@@ -58,6 +88,6 @@ test('browser search stays unchanged; decoration is only enabled on menu details
  const e=setup('en',false,true);
  assert.doesNotMatch(e.publicMenuItemMarkup(row),/data-photo-coming-soon/);
  assert.equal(e.AfghanEatsSearchDishImages.safe('https://mizbanapp.com/sample.webp'),'');
- assert.match(read('../restaurant.html'),/data-dish-photo-coming-soon src="\/assets\/menu-item-images\.js\?v=20261205-photo-coming-soon"/);
+ assert.match(read('../restaurant.html'),/data-dish-photo-coming-soon src="\/assets\/menu-item-images\.js\?v=20261225-hd-photo-quality"/);
  assert.match(read('../assets/menu-item-images.css'),/menu-dish-photo-soon\[hidden\] \{ display: none !important/);
 });

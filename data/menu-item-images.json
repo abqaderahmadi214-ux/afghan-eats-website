@@ -344,10 +344,10 @@
         },
         "b5353674-0e4e-4211-9778-f35aa541a63d": {
           "item_name": "Koobideh Kebab",
-          "kind": "original",
-          "src": "/assets/menu-item-images/darbar-herat-restaurant-koobideh-kebab-f427a616.jpg",
-          "source_url": "https://www.instagram.com/darbareherat/reel/DewyrOvAkbE/",
-          "source_label": "Official Instagram post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/darbar-herat-restaurant-koobideh-kebab.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "b788fe91-2d51-4b77-9b39-4ec875d43b3a": {
@@ -400,10 +400,10 @@
         },
         "ed8d8061-e1f2-4b72-ab15-0dbf7b96581a": {
           "item_name": "Qabili Gosht",
-          "kind": "original",
-          "src": "/assets/menu-item-images/darbar-herat-restaurant-qabili-gosht-78341d2a.jpg",
-          "source_url": "https://www.facebook.com/61578327164468/posts/122178064028944238/",
-          "source_label": "Official Facebook post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/darbar-herat-restaurant-qabili-gosht.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "0b6239dd-dcbc-4149-9f13-0d050f494415": {
@@ -835,10 +835,10 @@
         },
         "b5766be7-30f1-44fc-8769-da011c696f4d": {
           "item_name": "Fried Chicken (2 pieces)",
-          "kind": "original",
-          "src": "/assets/menu-item-images/food-box-fried-chicken-2-pieces.webp",
-          "source_url": "https://www.facebook.com/foodboxresturant/posts/132214539177086/",
-          "source_label": "Official Facebook post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/food-box-restaurant-fried-chicken-2-pieces.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "23606de6-0502-4987-9a6c-38cd65ac0514": {
@@ -1574,10 +1574,10 @@
         },
         "7e9af416-4433-477d-bf54-94c1683149bb": {
           "item_name": "Oven Qabili for Four",
-          "kind": "original",
-          "src": "/assets/menu-item-images/mawlana-oven-qabili-for-four.webp",
-          "source_url": "https://www.instagram.com/mawlanarest/p/DdL59PXFHU3/",
-          "source_label": "Official Instagram post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/mawlana-restaurant-oven-qabili-for-four.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "ab485359-3a7c-43f8-9761-51cc00b0c24c": {
@@ -4573,10 +4573,10 @@
         },
         "65c01db9-ff87-4f98-a1a0-f0e9db0d2159": {
           "item_name": "Royal Burger (Special)",
-          "kind": "original",
-          "src": "/assets/menu-item-images/parmis-restaurant-royal-burger-special-2ded437f.jpg",
-          "source_url": "https://www.facebook.com/Parmisresturant/posts/1143914734973985/",
-          "source_label": "Official Facebook post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/parmis-restaurant-royal-burger-special.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "36dd7652-151b-46b6-b42b-42d79d90e913": {
@@ -4645,10 +4645,10 @@
         },
         "e2d4cd38-0820-4a5d-89e9-fc8ef875e7a5": {
           "item_name": "Local Platter",
-          "kind": "original",
-          "src": "/assets/menu-item-images/parmis-restaurant-local-platter-40b797fe.jpg",
-          "source_url": "https://www.facebook.com/Parmisresturant/posts/2840486486164963/",
-          "source_label": "Official Facebook post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/parmis-restaurant-local-platter.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "476e558a-505e-47f7-a3e2-aa574e6eb4b5": {
@@ -4662,18 +4662,18 @@
         },
         "0378a73c-490a-4347-8d73-18fdbf570661": {
           "item_name": "Qabeli with Mahicha",
-          "kind": "original",
-          "src": "/assets/menu-item-images/parmis-qabeli-with-mahicha-photo.webp",
-          "source_url": "https://www.facebook.com/Parmisresturant/posts/2980165855530358/",
-          "source_label": "Official Facebook post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-mahicha.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "e2e01ed5-9530-4a95-a01d-ad6811f8fd7e": {
           "item_name": "Qabeli with Meat",
-          "kind": "original",
-          "src": "/assets/menu-item-images/parmis-qabeli-with-meat-photo.webp",
-          "source_url": "https://www.facebook.com/Parmisresturant/posts/2980165855530358/",
-          "source_label": "Official Facebook post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-meat.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "33a7d568-18a0-4fff-bfb4-f432250181c7": {
@@ -4847,18 +4847,18 @@
       "items": {
         "5af4d500-4d3c-41ad-a0bd-157fe99cb6dd": {
           "item_name": "Kebab Platter",
-          "kind": "original",
-          "src": "/assets/menu-item-images/qoqnoos-restaurant-kebab-platter-5ffd0151.jpg",
-          "source_url": "https://www.facebook.com/qoqnoos892/posts/210315218422316/",
-          "source_label": "Official Facebook post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/qoqnoos-restaurant-kebab-platter.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "365dfac3-27ee-4fbc-b6bd-3b721f95e926": {
           "item_name": "Rice Dishes",
-          "kind": "original",
-          "src": "/assets/menu-item-images/qoqnoos-restaurant-rice-dishes-067a9749.jpg",
-          "source_url": "https://www.facebook.com/qoqnoos892/posts/197924276328077/",
-          "source_label": "Official Facebook post",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/qoqnoos-restaurant-rice-dishes.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         }
       }
@@ -7477,10 +7477,10 @@
         },
         "shah-chicken-fingers": {
           "item_name": "Chicken Fingers",
-          "kind": "original",
-          "src": "/assets/menu-item-images/shah-chicken-fingers-original.webp",
-          "source_url": "https://www.instagram.com/reel/DayAk_hiF0T/",
-          "source_label": "Shah Restaurant official Instagram; clean frame from Chicken Fingers video",
+          "kind": "illustration",
+          "src": "/assets/menu-item-images/hd/shah-restaurant-herat-chicken-fingers.webp",
+          "source_url": "",
+          "source_label": "",
           "expected_image_path": ""
         },
         "shah-plain-koobideh": {
@@ -8263,45 +8263,45 @@
         "fifty-coffee-glass-dessert": {
           "item_name": "Coffee Glass Dessert",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/fifty-coffee-glass-dessert-studio.webp",
+          "src": "/assets/menu-item-images/hd/50-50-restaurant-coffee-glass-dessert.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Coffee-Glass-Dessert-medx5qb3ys7bh9-1-small.webp",
           "expected_image_fingerprint": "b0c1f1b2a53c21be"
         },
         "fifty-pineapple-glass-dessert": {
           "item_name": "Pineapple Glass Dessert",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/fifty-pineapple-glass-dessert-studio.webp",
+          "src": "/assets/menu-item-images/hd/50-50-restaurant-pineapple-glass-dessert.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Pineapple-Glass-Dessert-medxp5rytikj7m-1-small.webp",
           "expected_image_fingerprint": "94aef9d52e777cb9"
         },
         "fifty-chocolate-glass-dessert": {
           "item_name": "Chocolate Glass Dessert",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/fifty-chocolate-glass-dessert-studio.webp",
+          "src": "/assets/menu-item-images/hd/50-50-restaurant-chocolate-glass-dessert.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Chocolate-Glass-Dessert-medxrgdx1mlpmj-1-small.webp",
           "expected_image_fingerprint": "798449db5f5e9397"
         },
         "fifty-banana-glass-dessert": {
           "item_name": "Banana Glass Dessert",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/fifty-banana-glass-dessert-studio.webp",
+          "src": "/assets/menu-item-images/hd/50-50-restaurant-banana-glass-dessert.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Banana-Glass-Dessert-medxud8bdwap1j-1-small.webp",
           "expected_image_fingerprint": "d860f902cf17e9fe"
         },
         "fifty-mango-glass-dessert": {
           "item_name": "Mango Glass Dessert",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/fifty-mango-glass-dessert-studio.webp",
+          "src": "/assets/menu-item-images/hd/50-50-restaurant-mango-glass-dessert.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Mango-Glass-Dessert-medxx34b625wjq-1-small.webp",
           "expected_image_fingerprint": "bac4eaffff395b0b"
         },
@@ -8622,9 +8622,9 @@
         "lala-mixed-pizza": {
           "item_name": "Mixed Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/generic-pizza.webp",
+          "src": "/assets/menu-item-images/hd/lala-omid-mixed-pizza.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Mixed%20Pizza-mkm7zbvzj6z32w-1-small.webp",
           "expected_image_fingerprint": "45e45385d59728c1",
           "pending_recipe_review": true
@@ -8632,36 +8632,36 @@
         "lala-chicken-pizza": {
           "item_name": "Chicken Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/lala-omid-branded-chicken-pizza.webp",
+          "src": "/assets/menu-item-images/hd/lala-omid-chicken-pizza.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Chicken%20Pizza-mkm80m9qn5x7g8-1-small.webp",
           "expected_image_fingerprint": "e5f74b98bced8954"
         },
         "lala-chicken-bbq-pizza": {
           "item_name": "Chicken BBQ Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/lala-omid-branded-chicken-bbq-pizza.webp",
+          "src": "/assets/menu-item-images/hd/lala-omid-chicken-bbq-pizza.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Chicken%20BBQ%20Pizza-mkm82h1tm4hzek-1-small.webp",
           "expected_image_fingerprint": "5b70252e8867b80a"
         },
         "lala-chicken-stroganoff-pizza": {
           "item_name": "Chicken Stroganoff Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/lala-omid-branded-chicken-stroganoff-pizza.webp",
+          "src": "/assets/menu-item-images/hd/lala-omid-chicken-stroganoff-pizza.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Chicken%20Stroganoff%20Pizza-mkm845sbpyahkx-1-small.webp",
           "expected_image_fingerprint": "964b55af4bd1ea2b"
         },
         "lala-pepperoni-pizza": {
           "item_name": "Pepperoni Pizza",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/lala-omid-branded-pepperoni-pizza.webp",
+          "src": "/assets/menu-item-images/hd/lala-omid-pepperoni-pizza.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Pepperoni%20Pizza-mkm85i10wf8cq-1-small.webp",
           "expected_image_fingerprint": "3fafc861ba97363d"
         },
@@ -8823,9 +8823,9 @@
         "jumeirah-special-cake": {
           "item_name": "Jumeirah Special Cake",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/cake-pastry.webp",
+          "src": "/assets/menu-item-images/hd/jumeirah-fast-food-jumeirah-special-cake.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Jumeirah-Special-Cake-mf4zm04xbtlb1f-1-small.webp",
           "expected_image_fingerprint": "92466c483199b754",
           "pending_recipe_review": true
@@ -8833,45 +8833,45 @@
         "jumeirah-vanilla-cake": {
           "item_name": "Vanilla Cake",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jumeirah-branded-vanilla-cake.webp",
+          "src": "/assets/menu-item-images/hd/jumeirah-fast-food-vanilla-cake.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Vanilla-Cake-mf4zq2rld3tz1r-1-small.webp",
           "expected_image_fingerprint": "a31703e91ece963d"
         },
         "jumeirah-chocolate-cream-cake": {
           "item_name": "Chocolate Cream Cake",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jumeirah-branded-chocolate-cream-cake.webp",
+          "src": "/assets/menu-item-images/hd/jumeirah-fast-food-chocolate-cream-cake.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Chocolate-Cream-Cake-mf4zsr7dkjhcuc-1-small.webp",
           "expected_image_fingerprint": "5bdcd9faaecb1b86"
         },
         "jumeirah-nescafe-cake": {
           "item_name": "Nescafe Cake",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jumeirah-branded-nescafe-cake.webp",
+          "src": "/assets/menu-item-images/hd/jumeirah-fast-food-nescafe-cake.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Nescafe-Cake-mf4zwelwpyiyim-1-small.webp",
           "expected_image_fingerprint": "2bf70f60c1a378bc"
         },
         "jumeirah-chocolate-cake": {
           "item_name": "Chocolate Cake",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jumeirah-branded-chocolate-cake.webp",
+          "src": "/assets/menu-item-images/hd/jumeirah-fast-food-chocolate-cake.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Chocolate-Cake-mf4zz61cprw8ur-1-small.webp",
           "expected_image_fingerprint": "4c8a8727b6195df3"
         },
         "jumeirah-sweet-cake": {
           "item_name": "Sweet Cake",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/cake-pastry.webp",
+          "src": "/assets/menu-item-images/hd/jumeirah-fast-food-sweet-cake.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Sweet-Cake-mf50307jr2v4y6-1-small.webp",
           "expected_image_fingerprint": "57c8043b8fee5d37",
           "pending_recipe_review": true
@@ -8879,9 +8879,9 @@
         "jumeirah-special-croissant": {
           "item_name": "Special Croissant",
           "kind": "illustration",
-          "src": "/assets/menu-item-images/jumeirah-branded-evidence-special-croissant.webp",
+          "src": "/assets/menu-item-images/hd/jumeirah-fast-food-special-croissant.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": "/images/dish/Special-Croissant-mf505qih011gm4-1-small.webp",
           "expected_image_fingerprint": "6541aeb815723ed4"
         },

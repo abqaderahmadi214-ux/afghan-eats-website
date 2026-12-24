@@ -112,14 +112,13 @@
   border: 2px solid var(--serving-accent);
   border-radius: 55% 40% 47% 44% / 43% 52% 49% 53%;
 }
-.restaurant-page .menu-item-media .menu-serving-card img.menu-serving-picture {
+.restaurant-page .menu-item-media .menu-serving-card svg.menu-serving-picture {
   grid-row: 2;
   display: block;
   height: 100%;
   width: 100%;
   min-height: 0;
   max-height: 100%;
-  object-fit: contain;
   padding: 1px;
   box-sizing: border-box;
   filter: drop-shadow(0 2px 3px #2225);

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261204-darbar-text-only';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261225-hd-photo-quality';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
@@ -278,11 +278,7 @@
       const caption = dari ? 'تصویر نمونه' : 'Illustration';
       return `<span class="menu-image-presentation menu-image-illustration" data-menu-image-label>${caption}</span>`;
     }
-    const sourceLabel = dari ? 'منبع عکس' : 'Photo source';
-    const source = presentation.source_url
-      ? `<a class="menu-image-source" data-menu-image-label href="${escapeHtml(presentation.source_url)}" title="${escapeHtml(presentation.source_label || sourceLabel)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>`
-      : '';
-    return `<span class="menu-image-presentation menu-image-original" data-menu-image-label>${dari ? 'عکس رستورانت' : 'Restaurant photo'}</span>${source}`;
+    return `<span class="menu-image-presentation menu-image-original" data-menu-image-label>${dari ? 'عکس رستورانت' : 'Restaurant photo'}</span>`;
   }
 
   function servingCardMarkup(item, restaurant = {}, language = typeof lang === 'string' ? lang : 'en') {
@@ -292,7 +288,7 @@
     const status = dari ? 'شیوهٔ سرو تأیید نشده' : 'Serving not verified';
     const id = String(restaurant.id || '');
     const theme = SERVING_THEMES[id] ?? [...id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
-    return `<div class="menu-serving-card" data-theme="${theme}"><strong class="menu-serving-brand" title="${escapeHtml(brand)}" dir="auto">${escapeHtml(brand)}</strong><img class="menu-serving-picture" decoding="async" loading="lazy" src="${SERVING_REFERENCE}" alt="${escapeHtml(title)}: ${status}"><strong class="menu-serving-credit">Afghan Eats<span>${status}</span></strong></div>`;
+    return `<div class="menu-serving-card" data-theme="${theme}"><strong class="menu-serving-brand" title="${escapeHtml(brand)}" dir="auto">${escapeHtml(brand)}</strong><svg class="menu-serving-picture" viewBox="0 0 320 180" role="img" aria-label="${escapeHtml(title)}: ${escapeHtml(status)}" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="312" height="172" rx="24" fill="var(--serving-accent)" fill-opacity=".12"/><ellipse cx="160" cy="99" rx="106" ry="51" fill="#fbf8f1" stroke="var(--serving-accent)" stroke-width="7"/><ellipse cx="160" cy="94" rx="87" ry="36" fill="var(--serving-ink)" fill-opacity=".1" stroke="var(--serving-ink)" stroke-width="3"/><path d="M105 106c25 20 85 20 110 0" fill="none" stroke="var(--serving-accent)" stroke-width="5" stroke-linecap="round"/><circle cx="132" cy="83" r="5" fill="var(--serving-accent)"/><circle cx="159" cy="76" r="5" fill="var(--serving-accent)"/><circle cx="186" cy="84" r="5" fill="var(--serving-accent)"/></svg><strong class="menu-serving-credit">Afghan Eats<span>${status}</span></strong></div>`;
   }
 
   function withServingFallback(markup, item, restaurant) {
@@ -302,7 +298,7 @@
 
   function photoComingSoonMarkup(hidden = false, language = typeof lang === 'string' ? lang : 'en') {
     const dari = language === 'fa';
-    const status = dari ? 'عکس غذا به‌زودی' : 'Dish photo coming soon';
+    const status = dari ? 'عکس موجود نیست' : 'Photo unavailable';
     return `<div class="menu-dish-photo-soon media-fallback" data-photo-coming-soon${hidden ? ' hidden' : ''}>
       <svg aria-hidden="true" focusable="false" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 10h5l2-3h10l2 3h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/>
@@ -333,17 +329,14 @@
         servingCardMarkup(item, restaurant));
     }
     if (!showPhotoComingSoon && !textOnlyFallback) markup = withServingFallback(markup, item, restaurant);
-    if (!presentation) return markup;
-    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-', 'padehda-branded-', 'shah-branded-', 'maza-branded-', 'char-fasl-branded-', 'char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
-    const image = markup.replace('<img ', branded ? '<img data-menu-image-src="true" data-branded-cutout ' : '<img data-menu-image-src="true" ');
-    if (branded && presentation.kind === 'illustration') {
-      if (['char-fasl-ghalib-branded-', 'navid-branded-', 'mrburger-branded-handmade-', 'jumeirah-branded-evidence-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix))) {
-        const note = typeof lang === 'string' && lang === 'fa' ? 'تصویر ساخته‌شده با هوش مصنوعی' : 'AI-generated picture';
-        const choice = presentation.src.endsWith('/jumeirah-branded-evidence-mini-chicken-pizza.webp') ? (typeof lang === 'string' && lang === 'fa' ? ' · نوع مرغ' : ' · Chicken option shown') : '';
-        return image.replace('<div class="menu-item-copy">', '<div class="menu-item-copy"><small class="menu-generated-picture-note" data-generated-picture-note>' + note + choice + '</small>');
-      }
-      return image;
+    if (!presentation) {
+      return item?.image_url && !item?._menuSourceImageSuppressed
+        ? markup.replace('<img ', '<img data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden" ')
+        : markup;
     }
+    const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-', 'padehda-branded-', 'shah-branded-', 'maza-branded-', 'char-fasl-branded-', 'char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
+    const menuPhotoAttrs = 'data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden" ';
+    const image = markup.replace('<img ', branded ? `<img data-menu-image-src="true" data-branded-cutout ${menuPhotoAttrs}` : `<img data-menu-image-src="true" ${menuPhotoAttrs}`);
     return image
       .replace('</div><div class="menu-item-copy">', `${imageLabelMarkup(presentation)}</div><div class="menu-item-copy">`);
   }

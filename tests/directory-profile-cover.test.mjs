@@ -22,12 +22,12 @@ function harness(lang='en'){
 }
 const logo='https://photos.example/profile.webp',cover='https://photos.example/owner.webp',gallery='https://photos.example/gallery.webp';
 const shabha={id:'dee417e2-7c95-4b4a-8683-0034cec2dccc',name:'Shabha-ye Tehran Restaurant',logo_url:logo};
-for(const lang of ['en','fa'])test('a logo-only directory card gets the Afghan Eats temporary cover: '+lang,()=>{
+for(const lang of ['en','fa'])test('an empty directory card gets branded Afghan Eats art: '+lang,()=>{
  const e=harness(lang);
  const p=e.browseRestaurantMedia({id:'another-id',name:'Restaurant',logo_url:logo});
  assert.match(p,/ae-restaurant-profile-cover--card media-fallback">/);
- assert.match(p,lang==='en'?/New photo coming soon/:/عکس جدید به‌زودی اضافه می‌شود/);
- assert.doesNotMatch(p,/profile\.webp|Photo unavailable/);
+ assert.match(p,/Afghan Eats/);
+ assert.doesNotMatch(p,/coming soon|به‌زودی|Photo unavailable/i);
 });
 test('Shabha keeps its photo last behind any owner cover and gallery',()=>{
  const e=harness();
@@ -46,9 +46,10 @@ test('failed photos reveal the branded cover only after all available images fai
 });
 test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 2 \/ 1 !important;/);
- assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261205-directory-cover-3/);
- assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261205-directory-cover/);
- assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261204-search-policy"/);
+ assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261225-hd-photo-quality/);
+ assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-hd-photo-quality/);
+ assert.match(listing,/resilientRestaurantImageMarkup/);
+ assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-hd-photo-quality"/);
 });
 
 test('updated cover images are out of flow before and after loading',()=>{

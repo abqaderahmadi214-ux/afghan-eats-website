@@ -1,0 +1,199 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import vm from 'node:vm';
+
+const app = readFileSync('assets/app.js', 'utf8');
+const menuManifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
+
+function webpDimensions(buffer) {
+  assert.equal(buffer.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(buffer.toString('ascii', 8, 12), 'WEBP');
+  let offset = 12;
+  while (offset + 8 <= buffer.length) {
+    const chunk = buffer.toString('ascii', offset, offset + 4);
+    const size = buffer.readUInt32LE(offset + 4);
+    const data = offset + 8;
+    if (chunk === 'VP8X') {
+      return {
+        width: 1 + buffer[data + 4] + (buffer[data + 5] << 8) + (buffer[data + 6] << 16),
+        height: 1 + buffer[data + 7] + (buffer[data + 8] << 8) + (buffer[data + 9] << 16),
+      };
+    }
+    if (chunk === 'VP8L') {
+      const b1 = buffer[data + 1], b2 = buffer[data + 2], b3 = buffer[data + 3], b4 = buffer[data + 4];
+      return {
+        width: 1 + b1 + ((b2 & 0x3f) << 8),
+        height: 1 + ((b2 & 0xc0) >> 6) + (b3 << 2) + ((b4 & 0x0f) << 10),
+      };
+    }
+    if (chunk === 'VP8 ') {
+      return {
+        width: buffer.readUInt16LE(data + 6) & 0x3fff,
+        height: buffer.readUInt16LE(data + 8) & 0x3fff,
+      };
+    }
+    offset = data + size + (size % 2);
+  }
+  throw new Error('WebP frame dimensions were not found');
+}
+
+function jpegDimensions(buffer) {
+  assert.equal(buffer[0], 0xff);
+  assert.equal(buffer[1], 0xd8);
+  const startOfFrame = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+  for (let offset = 2; offset + 9 < buffer.length;) {
+    if (buffer[offset] !== 0xff) { offset++; continue; }
+    const marker = buffer[offset + 1];
+    if (marker === 0xd8 || marker === 0xd9 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      offset += 2;
+      continue;
+    }
+    if (offset + 4 > buffer.length) break;
+    const length = buffer.readUInt16BE(offset + 2);
+    if (startOfFrame.has(marker)) return {height: buffer.readUInt16BE(offset + 5), width: buffer.readUInt16BE(offset + 7)};
+    offset += 2 + length;
+  }
+  throw new Error('JPEG frame dimensions were not found');
+}
+
+function appContext() {
+  const start = app.indexOf('function safeMediaUrl(');
+  const end = app.indexOf('function restaurantCard(', start);
+  assert.ok(start >= 0 && end > start);
+  const context = {
+    URL,
+    location: {origin: 'https://afghaneats.net'},
+    esc: (value) => String(value ?? '').replaceAll('&', '&amp;').replaceAll('"', '&quot;'),
+    t: (key) => key === 'illustrative' ? 'Illustration' : key,
+    displayName: (row) => row.name,
+    document: {addEventListener() {}},
+    HTMLImageElement: class HTMLImageElement {},
+  };
+  vm.createContext(context);
+  vm.runInContext(app.slice(start, end), context);
+  return context;
+}
+
+test('all 28 selected menu illustrations exist as HD WebP assets and retain exact item mappings', () => {
+  const expected = [
+    ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'b5353674-0e4e-4211-9778-f35aa541a63d', 'Koobideh Kebab', '/assets/menu-item-images/hd/darbar-herat-restaurant-koobideh-kebab.webp'],
+    ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'ed8d8061-e1f2-4b72-ab15-0dbf7b96581a', 'Qabili Gosht', '/assets/menu-item-images/hd/darbar-herat-restaurant-qabili-gosht.webp'],
+    ['e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2', 'b5766be7-30f1-44fc-8769-da011c696f4d', 'Fried Chicken (2 pieces)', '/assets/menu-item-images/hd/food-box-restaurant-fried-chicken-2-pieces.webp'],
+    ['d273c5f8-d994-4f29-8f1b-fd36851d42d1', '7e9af416-4433-477d-bf54-94c1683149bb', 'Oven Qabili for Four', '/assets/menu-item-images/hd/mawlana-restaurant-oven-qabili-for-four.webp'],
+    ['8213b74f-3680-44c8-871a-783302bffbf5', '65c01db9-ff87-4f98-a1a0-f0e9db0d2159', 'Royal Burger (Special)', '/assets/menu-item-images/hd/parmis-restaurant-royal-burger-special.webp'],
+    ['8213b74f-3680-44c8-871a-783302bffbf5', 'e2d4cd38-0820-4a5d-89e9-fc8ef875e7a5', 'Local Platter', '/assets/menu-item-images/hd/parmis-restaurant-local-platter.webp'],
+    ['8213b74f-3680-44c8-871a-783302bffbf5', '0378a73c-490a-4347-8d73-18fdbf570661', 'Qabeli with Mahicha', '/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-mahicha.webp'],
+    ['8213b74f-3680-44c8-871a-783302bffbf5', 'e2e01ed5-9530-4a95-a01d-ad6811f8fd7e', 'Qabeli with Meat', '/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-meat.webp'],
+    ['1327d332-053d-4702-a5d7-05abd85fa73c', '5af4d500-4d3c-41ad-a0bd-157fe99cb6dd', 'Kebab Platter', '/assets/menu-item-images/hd/qoqnoos-restaurant-kebab-platter.webp'],
+    ['shah-restaurant-herat', 'shah-chicken-fingers', 'Chicken Fingers', '/assets/menu-item-images/hd/shah-restaurant-herat-chicken-fingers.webp'],
+    ['50-50-restaurant', 'fifty-coffee-glass-dessert', 'Coffee Glass Dessert', '/assets/menu-item-images/hd/50-50-restaurant-coffee-glass-dessert.webp'],
+    ['50-50-restaurant', 'fifty-pineapple-glass-dessert', 'Pineapple Glass Dessert', '/assets/menu-item-images/hd/50-50-restaurant-pineapple-glass-dessert.webp'],
+    ['50-50-restaurant', 'fifty-chocolate-glass-dessert', 'Chocolate Glass Dessert', '/assets/menu-item-images/hd/50-50-restaurant-chocolate-glass-dessert.webp'],
+    ['50-50-restaurant', 'fifty-banana-glass-dessert', 'Banana Glass Dessert', '/assets/menu-item-images/hd/50-50-restaurant-banana-glass-dessert.webp'],
+    ['lala-omid-fast-food', 'lala-mixed-pizza', 'Mixed Pizza', '/assets/menu-item-images/hd/lala-omid-mixed-pizza.webp'],
+    ['lala-omid-fast-food', 'lala-chicken-pizza', 'Chicken Pizza', '/assets/menu-item-images/hd/lala-omid-chicken-pizza.webp'],
+    ['lala-omid-fast-food', 'lala-chicken-bbq-pizza', 'Chicken BBQ Pizza', '/assets/menu-item-images/hd/lala-omid-chicken-bbq-pizza.webp'],
+    ['lala-omid-fast-food', 'lala-chicken-stroganoff-pizza', 'Chicken Stroganoff Pizza', '/assets/menu-item-images/hd/lala-omid-chicken-stroganoff-pizza.webp'],
+    ['lala-omid-fast-food', 'lala-pepperoni-pizza', 'Pepperoni Pizza', '/assets/menu-item-images/hd/lala-omid-pepperoni-pizza.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-special-cake', 'Jumeirah Special Cake', '/assets/menu-item-images/hd/jumeirah-fast-food-jumeirah-special-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-vanilla-cake', 'Vanilla Cake', '/assets/menu-item-images/hd/jumeirah-fast-food-vanilla-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-chocolate-cream-cake', 'Chocolate Cream Cake', '/assets/menu-item-images/hd/jumeirah-fast-food-chocolate-cream-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-nescafe-cake', 'Nescafe Cake', '/assets/menu-item-images/hd/jumeirah-fast-food-nescafe-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-chocolate-cake', 'Chocolate Cake', '/assets/menu-item-images/hd/jumeirah-fast-food-chocolate-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-sweet-cake', 'Sweet Cake', '/assets/menu-item-images/hd/jumeirah-fast-food-sweet-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-special-croissant', 'Special Croissant', '/assets/menu-item-images/hd/jumeirah-fast-food-special-croissant.webp'],
+    ['1327d332-053d-4702-a5d7-05abd85fa73c', '365dfac3-27ee-4fbc-b6bd-3b721f95e926', 'Rice Dishes', '/assets/menu-item-images/hd/qoqnoos-restaurant-rice-dishes.webp'],
+    ['50-50-restaurant', 'fifty-mango-glass-dessert', 'Mango Glass Dessert', '/assets/menu-item-images/hd/50-50-restaurant-mango-glass-dessert.webp'],
+  ];
+  const selected = [];
+  for (const [restaurantId, restaurant] of Object.entries(menuManifest.restaurants)) {
+    for (const [itemId, item] of Object.entries(restaurant.items || {})) {
+      if (!item.src?.startsWith('/assets/menu-item-images/hd/')) continue;
+      assert.equal(item.kind, 'illustration', `${restaurant.name} / ${item.item_name}`);
+      assert.equal(item.source_url, '', `${restaurant.name} / ${item.item_name}`);
+      assert.equal(item.source_label, '', `${restaurant.name} / ${item.item_name}`);
+      assert.equal(item.expected_image_path != null, true, `${restaurant.name} / ${item.item_name}`);
+      const file = `.${item.src}`;
+      const {width, height} = webpDimensions(readFileSync(file));
+      assert.ok((width >= 1280 && height >= 720) || (width >= 720 && height >= 1280), `${file}: ${width}x${height}`);
+      selected.push([restaurantId, itemId, item.item_name, item.src]);
+    }
+  }
+  assert.equal(selected.length, 28);
+  assert.equal(new Set(selected.map(([, , , src]) => src)).size, 28);
+  const byItemId = (a, b) => a[1].localeCompare(b[1]);
+  assert.deepEqual(selected.sort(byItemId), expected.sort(byItemId));
+});
+
+test('restaurant cover illustrations are exact-ID HD fallbacks and label only the chosen illustration', () => {
+  const ctx = appContext();
+  const id = 'char-fasl-restaurant';
+  const illustration = 'https://afghaneats.net/assets/restaurant-card-illustrations/char-fasl-restaurant.webp';
+  const row = {id, name: 'Char Fasl Restaurant', cover_image_url: 'https://restaurant.example/low.webp'};
+  const values = ctx.mediaCandidates(row);
+  assert.equal(values.at(-1), illustration);
+  const markup = ctx.browseRestaurantMedia(row);
+  assert.match(markup, /data-restaurant-photo="true" data-media-min-width="1280" data-media-min-height="720"/);
+  assert.match(markup, /data-restaurant-illustration-src="https:\/\/afghaneats\.net\/assets\/restaurant-card-illustrations\/char-fasl-restaurant\.webp"/);
+  assert.match(markup, /data-restaurant-image-label hidden>Illustration</);
+
+  const label = {hidden: true};
+  const image = new ctx.HTMLImageElement();
+  Object.assign(image, {
+    dataset: {restaurantPhoto: 'true', mediaMinWidth: '1280', mediaMinHeight: '720', restaurantIllustrationSrc: illustration},
+    naturalWidth: 2496,
+    naturalHeight: 1664,
+    currentSrc: illustration,
+    src: illustration,
+    parentElement: {querySelector: (selector) => selector === '[data-restaurant-image-label]' ? label : null},
+    style: {removeProperty() {}},
+  });
+  ctx.handleMediaLoad({target: image});
+  assert.equal(label.hidden, false);
+
+  image.currentSrc = 'https://restaurant.example/verified-hd.webp';
+  label.hidden = true;
+  ctx.handleMediaLoad({target: image});
+  assert.equal(label.hidden, true);
+});
+
+test('new restaurant cover illustrations resolve only for their exact live IDs', () => {
+  const ctx = appContext();
+  const expected = {
+    'a0af9735-5ea0-4dde-aa44-0c5fbb208c2b': '/assets/restaurant-card-illustrations/navid-restaurant.webp',
+    '9b3eed54-f239-4d6c-9cc9-9bf10bee3413': '/assets/restaurant-card-illustrations/padehda-restaurant.webp',
+    'd3008f38-f9a4-4b1c-b8d5-e39be529fb5f': '/assets/restaurant-card-illustrations/sar-ashpaz.webp',
+    'dee417e2-7c95-4b4a-8683-0034cec2dccc': '/assets/restaurant-card-illustrations/shabha-ye-tehran-restaurant.webp',
+    'f0c6fbb1-7e3c-4989-b745-feefa717cc2b': '/assets/restaurant-card-illustrations/uranus-restaurant.webp',
+  };
+  for (const [id, src] of Object.entries(expected)) assert.equal(ctx.restaurantIllustrationSrc({id}), src, id);
+});
+
+test('restaurant and menu images below the HD gate stay hidden rather than enlarged', () => {
+  const ctx = appContext();
+  for (const type of ['restaurantPhoto', 'menuPhoto']) {
+    const image = new ctx.HTMLImageElement();
+    Object.assign(image, {
+      dataset: {[type]: 'true', mediaMinWidth: '1280', mediaMinHeight: '720'},
+      naturalWidth: 420,
+      naturalHeight: 348,
+      hidden: false,
+      style: {removeProperty() {}},
+    });
+    ctx.handleMediaLoad({target: image});
+    assert.equal(image.dataset.aeHdVerified, undefined);
+    assert.equal(image.hidden, true);
+  }
+});
+
+test('restaurant-card illustration manifest files are all present and HD', () => {
+  const root = 'assets/restaurant-card-illustrations';
+  const files = readdirSync(root).filter((name) => name.endsWith('.webp'));
+  assert.equal(files.length, 16);
+  for (const name of files) {
+    const {width, height} = webpDimensions(readFileSync(join(root, name)));
+    assert.ok((width >= 1280 && height >= 720) || (width >= 720 && height >= 1280), `${name}: ${width}x${height}`);
+  }
+});

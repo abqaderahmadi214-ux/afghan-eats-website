@@ -14,11 +14,14 @@ const harness = (lang='en') => {
  ].join('\n'),ctx);
  return ctx;
 };
-test('empty profile displays localized, text-readable cover in card and hero',()=>{
+test('empty profile displays branded art without a coming-soon promise',()=>{
  const en=harness(),fa=harness('fa');
  assert.match(en.browseRestaurantMedia({}),/^<div class="ae-restaurant-profile-cover ae-restaurant-profile-cover--card media-fallback">/);
- assert.match(en.browseRestaurantMedia({}),/Afghan Eats.*New photo coming soon/);
- assert.match(fa.restaurantProfileCover('hero',false),/--hero media-fallback".*lang="fa" dir="rtl">عکس جدید به‌زودی اضافه می‌شود/);
+ assert.match(en.browseRestaurantMedia({}),/<svg class="ae-restaurant-profile-art" viewBox="0 0 1120 630"/);
+ assert.match(en.browseRestaurantMedia({}),/Afghan Eats/);
+ assert.equal(en.browseRestaurantMedia({}).includes('restaurant-profile-coming-soon-v1.webp'),false);
+ assert.match(fa.restaurantProfileCover('hero',false),/--hero media-fallback.*Afghan Eats/);
+ assert.doesNotMatch(en.browseRestaurantMedia({})+fa.restaurantProfileCover('hero',false),/coming soon|به‌زودی/i);
  assert.match(app,/heroPlaceholder=restaurantProfileCover\('hero',Boolean\(image\)\)/);
 });
 test('existing cover, restaurant logo and gallery keep their existing precedence and fallback',()=>{
@@ -42,13 +45,34 @@ test('photo failure keeps the genuine-source retry before showing the temporary 
  assert.equal(element.hidden,true);
  assert.equal(fallback.hidden,false);
 });
+test('restaurant photos require HD source dimensions and never upscale a small source',()=>{
+ const e=harness();
+ const fallback={hidden:true,classList:{contains:c=>c==='media-fallback'}};
+ const low=vm.runInContext('new HTMLImageElement()',e);
+ Object.assign(low,{hasAttribute:()=>true,dataset:{restaurantPhoto:'true',mediaMinWidth:'1280',mediaMinHeight:'720',mediaFallbacks:'["https://photos.example/large.webp"]'},nextElementSibling:fallback,src:'https://photos.example/small.webp',naturalWidth:960,naturalHeight:750});
+ e.handleMediaLoad({target:low});
+ assert.equal(low.src,'https://photos.example/large.webp');
+ assert.equal(low.hidden,undefined);
+ low.naturalWidth=1920;low.naturalHeight=1080;
+ e.handleMediaLoad({target:low});
+ assert.equal(low.dataset.aeHdVerified,'true');
+ const portrait=vm.runInContext('new HTMLImageElement()',e),portraitFallback={hidden:true,classList:{contains:c=>c==='media-fallback'}};
+ Object.assign(portrait,{hasAttribute:()=>true,dataset:{restaurantPhoto:'true',mediaMinWidth:'1280',mediaMinHeight:'720',mediaFallbacks:'[]'},nextElementSibling:portraitFallback,naturalWidth:675,naturalHeight:1200});
+ e.handleMediaLoad({target:portrait});
+ assert.equal(portrait.hidden,true);
+ assert.equal(portraitFallback.hidden,false);
+});
 test('homepage, public directory and restaurant page load the art independently of menu images',()=>{
  const css=read('../assets/restaurant-profile-cover.css');
- assert.match(css,/restaurant-profile-coming-soon-v1\.webp/);
+ assert.equal(css.includes('restaurant-profile-coming-soon-v1.webp'),false);
+ assert.match(css,/\.ae-restaurant-profile-art/);
+ assert.match(css,/radial-gradient/);
+ assert.equal(app.includes('restaurant-profile-coming-soon-v1.webp'),false);
  assert.doesNotMatch(css,/\.menu-item/);
+ assert.match(css,/restaurant-image > img\[hidden\]/);
  for(const file of ['index.html','restaurants.html','restaurant.html']){
    const page=read('../'+file);
    assert.match(page,/restaurant-profile-cover\.css\?v=/);
-   assert.match(page,/assets\/app\.js\?v=20261204-profile-cover/);
+   assert.match(page,/assets\/app\.js\?v=20261225-hd-photo-quality/);
  }
 });

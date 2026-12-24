@@ -268,26 +268,8 @@
           notice.textContent = lang === 'fa'
             ? 'پیش‌نمایش منو · فقط مرور. سفارش فعال نیست.'
             : 'Menu preview · browse only. Ordering is not active.';
-          if (detail.querySelector('[data-branded-cutout]')) {
-            notice.textContent += lang === 'fa'
-              ? ' تصاویر این منو با هوش مصنوعی ساخته شده‌اند.'
-              : ' This menu uses AI-generated dish images.';
-          }
           detail.prepend(notice);
         }
-      }
-      const menuContent = document.querySelector('#menuContent');
-      if (!window.currentRestaurant?._browse_menu_preview && menuContent?.querySelector('[data-branded-cutout]') && !menuContent.querySelector('.menu-image-note')) {
-        const note = document.createElement('p');
-        note.className = 'menu-image-note';
-        const mixedParmis = menuContent.querySelector('img[data-branded-cutout][src*="/parmis-"]');
-        note.textContent = mixedParmis
-          ? (lang === 'fa' ? 'برخی تصاویر غذاها با هوش مصنوعی ساخته شده‌اند.' : 'Some dish images are AI-generated.')
-          : lang === 'fa'
-          ? 'تصاویر این منو با هوش مصنوعی ساخته شده‌اند.'
-          : 'This menu uses AI-generated dish images.';
-        const menu = menuContent.querySelector('.directory-menu-browser') || menuContent;
-        menu.prepend(note);
       }
       return result;
     } finally {

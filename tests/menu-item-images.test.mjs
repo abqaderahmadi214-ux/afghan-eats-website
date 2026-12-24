@@ -143,12 +143,14 @@ test('new live rows with no image receive a relevant local illustration, with no
   assert.equal(item.price, 250);
 });
 
-test('manifest kind controls photo attribution and bilingual image labels', () => {
+test('manifest kind controls image labels while source metadata remains in the data', () => {
   const original = applyMenuItemImages({items: [{id: 'item-exact', name: 'Kabuli Pulao', image_url: poster}]}, 'restaurant-exact', mapping());
   assert.equal(original.items[0].image_url, photo);
   assert.equal(original.items[0]._menuImagePresentation.kind, 'original');
+  assert.equal(original.items[0]._menuImagePresentation.source_url, 'https://example.com/dish');
+  assert.equal(original.items[0]._menuImagePresentation.source_label, 'Restaurant Instagram');
   assert.match(imageLabelMarkup(original.items[0]._menuImagePresentation), />Restaurant photo</);
-  assert.match(imageLabelMarkup(original.items[0]._menuImagePresentation), /https:\/\/example\.com\/dish/);
+  assert.doesNotMatch(imageLabelMarkup(original.items[0]._menuImagePresentation), /Photo source|https:\/\/example\.com\/dish/);
   const illustration = applyMenuItemImages({items: [{id: 'item-exact', name: 'Kabuli Pulao', image_url: poster}]}, 'restaurant-exact', mapping({kind: 'illustration'}));
   const presentation = illustration.items[0]._menuImagePresentation;
   const dari = imageLabelMarkup(presentation, 'fa');
@@ -316,9 +318,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 12, illustration: 1047});
+  assert.deepEqual(kinds, {original: 1, illustration: 1058});
   assert.equal(testedMissingImages, 562);
-  assert.equal(checkedAssets.size, 888);
+  assert.equal(checkedAssets.size, 891);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -358,29 +360,44 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
   }
 });
 
-test('Parmis has dish-specific images and uses a menu-level disclosure for branded cutouts', async () => {
+test('Parmis branded cutouts use the neutral bilingual Illustration label and the HD gate', async () => {
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const id = '8213b74f-3680-44c8-871a-783302bffbf5';
   const entries = Object.entries(manifest.restaurants[id].items);
   const generated = entries.filter(([, entry]) => entry.kind === 'illustration');
-  assert.equal(generated.length, 83);
+  assert.equal(generated.length, 87);
+  const hd = generated.filter(([, entry]) => entry.src.startsWith('/assets/menu-item-images/hd/'));
+  assert.equal(hd.length, 4);
   assert.equal(new Set(generated.map(([, entry]) => entry.src)).size, generated.length);
   for (const [, entry] of generated) {
-    assert.match(entry.src, /^\/assets\/menu-item-images\/parmis-.*\.webp$/);
+    assert.match(entry.src, /^\/assets\/menu-item-images\/(?:hd\/)?parmis-.*\.webp$/);
   }
 
-  const [itemId, sample] = generated[0];
+  const [itemId, sample] = generated.find(([, entry]) => !entry.src.startsWith('/assets/menu-item-images/hd/'));
   const menu = {items: [{id: itemId, name: sample.item_name, image_url: null}]};
   const ctx = rendererContext({menu, fetchImpl: async () => ({ok: true, json: async () => manifest})});
   const result = await ctx.getMenu({id});
   assert.equal(result.items[0].image_url, sample.src);
-  assert.match(ctx.publicMenuItemMarkup(result.items[0]), /data-branded-cutout/);
-  assert.doesNotMatch(ctx.publicMenuItemMarkup(result.items[0]), />Illustration</);
+  const english = ctx.publicMenuItemMarkup(result.items[0]);
+  assert.match(english, /data-branded-cutout/);
+  assert.match(english, /data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden"/);
+  assert.match(english, />Illustration</);
+  assert.doesNotMatch(english, /AI-generated|Chicken option shown/);
   ctx.lang = 'fa';
-  assert.doesNotMatch(ctx.publicMenuItemMarkup(result.items[0]), />تصویر نمونه</);
+  const dari = ctx.publicMenuItemMarkup(result.items[0]);
+  assert.match(dari, />تصویر نمونه</);
+  assert.doesNotMatch(dari, /هوش مصنوعی/);
+
+  const [hdItemId, hdSample] = hd[0];
+  const hdMenu = {items: [{id: hdItemId, name: hdSample.item_name, image_url: null}]};
+  const hdCtx = rendererContext({menu: hdMenu, fetchImpl: async () => ({ok: true, json: async () => manifest})});
+  const hdResult = await hdCtx.getMenu({id});
+  const hdMarkup = hdCtx.publicMenuItemMarkup(hdResult.items[0]);
+  assert.match(hdMarkup, /data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720"/);
+  assert.doesNotMatch(hdMarkup, /data-branded-cutout/);
 });
 
-test('Shah keeps exact 74-item baseline, verified photo attribution, and bilingual illustration labels', async () => {
+test('Shah keeps exact 74-item baseline and uses bilingual Illustration labels for displayed imagery', async () => {
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const expected = JSON.parse(readFileSync('tests/fixtures/shah-menu-items.json', 'utf8'));
   const restaurant = manifest.restaurants['shah-restaurant-herat'];
@@ -391,14 +408,11 @@ test('Shah keeps exact 74-item baseline, verified photo attribution, and bilingu
     const entry = restaurant.items[item.id];
     assert.equal(entry.item_name, item.name);
     assert.equal(entry.expected_image_path, imagePath(item.image_url));
+    assert.equal(entry.kind, 'illustration');
+    assert.equal(entry.source_url, '');
+    assert.equal(entry.source_label, item.id === 'shah-chicken-fingers' ? '' : 'AI-generated illustration; not an actual restaurant photo');
     if (item.id === 'shah-chicken-fingers') {
-      assert.equal(entry.kind, 'original');
-      assert.equal(entry.source_url, 'https://www.instagram.com/reel/DayAk_hiF0T/');
-      assert.match(entry.source_label, /Shah Restaurant official Instagram/);
-    } else {
-      assert.equal(entry.kind, 'illustration');
-      assert.equal(entry.source_url, '');
-      assert.equal(entry.source_label, 'AI-generated illustration; not an actual restaurant photo');
+      assert.equal(entry.src, '/assets/menu-item-images/hd/shah-restaurant-herat-chicken-fingers.webp');
     }
   }
 
@@ -479,7 +493,8 @@ test('Darbar keeps all 80 live items with 55 distinct branded images and holds e
   assert.equal(images.length, 55);
   assert.equal(new Set(images.map(image => image.src)).size, 55);
   assert.equal(rows.filter(row => row.pending_recipe_review).length, 8);
-  assert.equal(rows.filter(row => row.kind === 'original').length, 2);
+  assert.equal(rows.filter(row => row.kind === 'original').length, 0);
+  assert.equal(rows.filter(({src}) => src.startsWith('/assets/menu-item-images/hd/darbar-herat-restaurant-')).length, 2);
   assert.equal(audit.restaurants.find(restaurant => restaurant.id === id)
     .items.filter(item => item.image_state === 'preserved-live-photo').length, 15);
   const uploaded = {id: '5da53ac4-ad9a-49a2-bda9-3328fe355e63', name: 'Negin Dar Kebab', image_url: '/uploads/updated-owner-photo.webp'};
@@ -554,7 +569,7 @@ test('Lala Omid maps 16 original assets with seven held dish images and never ov
  const ready=Object.values(mapped).filter(entry=>!entry.pending_recipe_review);
  assert.equal(ready.length,16);
  assert.equal(new Set(ready.map(entry=>entry.src)).size,16);
- assert(ready.every(entry=>entry.src.startsWith('/assets/menu-item-images/lala-omid-branded-')));
+ assert(ready.every(entry=>/^\/assets\/menu-item-images\/(?:hd\/)?lala-omid-.*\.webp$/.test(entry.src)));
  assert.equal(directory.items.filter(item=>item.image_url?.includes('mizbanapp')).length,5);
  assert.deepEqual(Object.keys(mapped).filter(key=>mapped[key].pending_recipe_review).sort(), ["lala-extra-special-pizza","lala-four-seasons-pizza","lala-mixed-pizza","lala-soup","lala-special-burger","lala-special-fries","lala-special-pasta"]);
  for (const item of directory.items) {
@@ -573,11 +588,11 @@ test('Jumeirah replaces or neutralizes seven exact delivery-app images, not a ne
  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
  const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id==='jumeirah-fast-food-herat');
  const actual=applyMenuItemImages(directory,'jumeirah-fast-food-herat',manifest);
- const changed=actual.items.filter((item,i)=>item!==directory.items[i] && directory.items[i].image_url);
- assert.equal(actual.items.length,56);
- assert.equal(changed.length,7);
- assert.equal(changed.filter(item=>item._menuImagePresentation.pendingReview).length,2);
- assert.equal(changed.filter(item=>item.image_url.startsWith('/assets/menu-item-images/jumeirah-branded-')).length,5);
+  const changed=actual.items.filter((item,i)=>item!==directory.items[i] && directory.items[i].image_url);
+  assert.equal(actual.items.length,56);
+  assert.equal(changed.length,7);
+  assert.equal(changed.filter(item=>item._menuImagePresentation.pendingReview).length,2);
+  assert.equal(changed.filter(item=>item.image_url.startsWith('/assets/menu-item-images/hd/jumeirah-fast-food-')).length,7);
  for(const row of changed) {
    const original={...row,image_url:'/uploads/reviewed-owner.webp'};
    assert.strictEqual(applyMenuItemImages({items:[original]},'jumeirah-fast-food-herat',manifest).items[0],original);
@@ -589,14 +604,14 @@ test('Serving art names the restaurant and does not claim a verified dish photo'
  const restaurant={id:'jumeirah-fast-food-herat',name:'Jumeirah & Afghan',name_dari:'فست‌فود جمیرا'};
  const en=servingCardMarkup(item,restaurant,'en');
  const fa=servingCardMarkup(item,restaurant,'fa');
- assert.match(en,/serving-reference[.]webp/);
+ assert.match(en,/class="menu-serving-picture"[^>]*viewBox="0 0 320 180" role="img" aria-label="Special &lt;platter&gt;: Serving not verified"/);
+ assert.doesNotMatch(en,/<img|serving-reference[.]webp/);
  assert.match(en,/Special &lt;platter&gt;: Serving not verified/);
  assert.match(en,/Jumeirah &amp; Afghan/);
  assert.match(fa,/فست‌فود جمیرا/);
  assert.match(fa,/شیوهٔ سرو تأیید نشده/);
  assert.match(fa,/Afghan Eats/);
  assert.doesNotMatch(en,/Illustration|Restaurant photo/);
- assert(existsSync('assets/menu-item-images/serving-reference.webp'));
 });
 
 test('The 23 individually pictured Jumeirah teas, juices and shakes preserve menu fields and future photos', () => {
@@ -649,7 +664,7 @@ test('Jumeirah links every reviewed food card and keeps unverified servings neut
   const id='jumeirah-fast-food-herat';
   const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
   const directory=JSON.parse(readFileSync('data/public-herat-directory.json','utf8')).find(x=>x.restaurant.id===id);
-  const food={"jumeirah-special-croissant":"jumeirah-branded-evidence-special-croissant.webp","jumeirah-mini-pizza":"jumeirah-branded-evidence-mini-chicken-pizza.webp","jumeirah-ashak":"jumeirah-branded-ashak.webp","jumeirah-cheese-pasta":"jumeirah-branded-cheese-pasta.webp","jumeirah-cheeseburger":"jumeirah-branded-cheeseburger.webp","jumeirah-chicken-pizza":"jumeirah-branded-chicken-pizza.webp","jumeirah-double-cheeseburger":"jumeirah-branded-double-cheeseburger.webp","jumeirah-double-pack":"jumeirah-branded-double-pack.webp","jumeirah-hot-dog":"jumeirah-branded-hot-dog.webp","jumeirah-indian-momos":"jumeirah-branded-indian-momos.webp","jumeirah-lebanese-shawarma":"jumeirah-branded-lebanese-shawarma.webp","jumeirah-mushroom-burger":"jumeirah-branded-mushroom-burger.webp","jumeirah-plain-burger":"jumeirah-branded-plain-burger.webp","jumeirah-plain-zinger":"jumeirah-branded-plain-zinger.webp","jumeirah-sausage-sandwich":"jumeirah-branded-sausage-sandwich.webp","jumeirah-single-pack":"jumeirah-branded-single-pack.webp","jumeirah-special-pack":"jumeirah-branded-special-pack.webp","jumeirah-steak-pizza":"jumeirah-branded-steak-pizza.webp","jumeirah-triple-pack":"jumeirah-branded-triple-pack.webp","jumeirah-vegetable-pizza":"jumeirah-branded-vegetable-pizza.webp","jumeirah-vip-tea":"jumeirah-branded-vip-tea.webp"};
+  const food={"jumeirah-special-croissant":"hd/jumeirah-fast-food-special-croissant.webp","jumeirah-mini-pizza":"jumeirah-branded-evidence-mini-chicken-pizza.webp","jumeirah-ashak":"jumeirah-branded-ashak.webp","jumeirah-cheese-pasta":"jumeirah-branded-cheese-pasta.webp","jumeirah-cheeseburger":"jumeirah-branded-cheeseburger.webp","jumeirah-chicken-pizza":"jumeirah-branded-chicken-pizza.webp","jumeirah-double-cheeseburger":"jumeirah-branded-double-cheeseburger.webp","jumeirah-double-pack":"jumeirah-branded-double-pack.webp","jumeirah-hot-dog":"jumeirah-branded-hot-dog.webp","jumeirah-indian-momos":"jumeirah-branded-indian-momos.webp","jumeirah-lebanese-shawarma":"jumeirah-branded-lebanese-shawarma.webp","jumeirah-mushroom-burger":"jumeirah-branded-mushroom-burger.webp","jumeirah-plain-burger":"jumeirah-branded-plain-burger.webp","jumeirah-plain-zinger":"jumeirah-branded-plain-zinger.webp","jumeirah-sausage-sandwich":"jumeirah-branded-sausage-sandwich.webp","jumeirah-single-pack":"jumeirah-branded-single-pack.webp","jumeirah-special-pack":"jumeirah-branded-special-pack.webp","jumeirah-steak-pizza":"jumeirah-branded-steak-pizza.webp","jumeirah-triple-pack":"jumeirah-branded-triple-pack.webp","jumeirah-vegetable-pizza":"jumeirah-branded-vegetable-pizza.webp","jumeirah-vip-tea":"jumeirah-branded-vip-tea.webp"};
   const held=new Set(["jumeirah-special-mantu","jumeirah-special-burger","jumeirah-wrapped-burger","jumeirah-special-zinger","jumeirah-special-pizza","jumeirah-cold-sandwich"]);
   const live=applyMenuItemImages(directory,id,manifest);
   assert.equal(live.items.length,56);
@@ -686,9 +701,11 @@ test('Jumeirah omits placeholder art and keeps all menu copy in English and Dari
     const cards=menu.items.map(item=>ctx.publicMenuItemMarkup(item));
     assert.equal(cards.length,56);
     assert.equal(cards.filter(html=>html.includes('data-menu-text-only')).length,8);
-    assert.equal(cards.filter(html=>html.includes('data-branded-cutout')).length,48);
-    assert.equal(cards.filter(html=>html.includes('data-generated-picture-note')).length,2);
-    assert.equal(cards.filter(html=>html.includes(language==='fa'?'نوع مرغ':'Chicken option shown')).length,1);
+    assert.equal(cards.filter(html=>html.includes('data-menu-photo="true"')).length,48);
+    assert.equal(cards.filter(html=>html.includes('data-branded-cutout')).length,43);
+    assert.equal(cards.filter(html=>html.includes('src="/assets/menu-item-images/hd/jumeirah-fast-food-') && html.includes('data-menu-photo="true"')).length,5);
+    assert.equal(cards.filter(html=>html.includes('data-generated-picture-note')).length,0);
+    assert.equal(cards.filter(html=>html.includes(language==='fa'?'نوع مرغ':'Chicken option shown')).length,0);
     assert(cards.every(html=>!html.includes('menu-serving-card')&&!html.includes('data-serving-fallback')));
     for (const [i,item] of menu.items.entries()) {
       if(!item._menuImagePresentation.pendingReview)continue;
@@ -766,7 +783,7 @@ test('Mr Burger exact media baselines, unique images, text-only dishes, and owne
   const cards=result.items.map(item=>ctx.publicMenuItemMarkup(item));
   assert.equal(cards.filter(x=>x.includes('data-menu-text-only')).length,15);
   assert.equal(cards.filter(x=>x.includes('data-branded-cutout')).length,35);
-  assert.equal(cards.filter(x=>x.includes('data-generated-picture-note')).length,2);
+  assert.equal(cards.filter(x=>x.includes('data-generated-picture-note')).length,0);
   assert(cards.every(x=>!x.includes('menu-serving-card')));
  }
 });
