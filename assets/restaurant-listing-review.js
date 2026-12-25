@@ -220,7 +220,8 @@
     window.browseRestaurantMedia = function (restaurant) {
       if (!document.body.classList.contains('restaurants-page')) return originalMedia ? originalMedia(restaurant) : '';
       const name = typeof displayName === 'function' ? displayName(restaurant) : (restaurant?.name || 'Restaurant');
-      const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : []), restaurant?.logo_url].filter(Boolean);
+      const hostedLogo = typeof renderHostedRestaurantLogo === 'function' ? renderHostedRestaurantLogo(restaurant) : '';
+      const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : []), restaurant?.logo_url, hostedLogo].filter(Boolean);
       const illustration = typeof restaurantIllustrationSrc === 'function' ? restaurantIllustrationSrc(restaurant) : '';
       if (illustration) sources.push(illustration);
       const image = typeof resilientRestaurantImageMarkup === 'function' ? resilientRestaurantImageMarkup(sources, name, undefined, illustration) : (typeof resilientImageMarkup === 'function' ? resilientImageMarkup(sources, name) : '');
@@ -238,7 +239,8 @@
       const html = originalCard.call(this, restaurant);
       if (!document.body.classList.contains('restaurants-page')) return html;
       let result = html;
-      const logoUrl = typeof safeMediaUrl === 'function' ? safeMediaUrl(restaurant?.logo_url) : '';
+      const hostedLogo = typeof renderHostedRestaurantLogo === 'function' ? renderHostedRestaurantLogo(restaurant) : '';
+      const logoUrl = hostedLogo || (typeof safeMediaUrl === 'function' ? safeMediaUrl(restaurant?.logo_url) : '');
       const logo = logoUrl ? `<span class="ae-card-logo" aria-hidden="true"><img src="${esc(logoUrl)}" alt="" loading="lazy" decoding="async" data-media-fallbacks="[]"></span>` : '';
       if (logo) result = result.replace(/(<div class="restaurant-image">[\s\S]*?)(<\/div><div class="restaurant-body">)/, `$1${logo}$2`);
       result = result.replace('<h3>', '<h3 dir="auto">').replace('<div class="tagline">', '<div class="tagline" dir="auto">');

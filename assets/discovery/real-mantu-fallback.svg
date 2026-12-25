@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Mantu">
+  <rect width="400" height="400" fill="#f3ead9"/>
+  <g fill="none" stroke="#b98a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="200" cy="252" rx="128" ry="34"/>
+    <path d="M96 252h208"/>
+    <path d="M128 238c10-30 34-46 72-46s62 16 72 46"/>
+    <path d="M160 214c6-16 20-24 40-24s34 8 40 24"/>
+    <path d="M200 118v26m-38 8c8-14 22-20 38-20s30 6 38 20"/>
+  </g>
+  <circle cx="200" cy="200" r="168" fill="none" stroke="#d9c9a3" stroke-width="3"/>
+</svg>

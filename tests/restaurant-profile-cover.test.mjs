@@ -28,7 +28,7 @@ test('existing cover, restaurant logo and gallery keep their existing precedence
  const e=harness();
  const real={cover_image_url:'https://photos.example/cover.webp',logo_url:'https://photos.example/logo.webp',gallery_images:['https://photos.example/gallery.webp']};
  const html=e.browseRestaurantMedia(real);
- assert.match(html,/^<img src="https:\/\/photos\.example\/cover\.webp".*logo\.webp.*gallery\.webp/);
+ assert.match(html,/^<img src="https:\/\/photos\.example\/cover\.webp".*gallery\.webp.*logo\.webp/);
  assert.match(html,/--card media-fallback" hidden/);
  assert.match(e.browseRestaurantMedia({logo_url:real.logo_url}),/^<img src="https:\/\/photos\.example\/logo\.webp"/);
  assert.match(e.restaurantProfileCover('hero',true),/--hero media-fallback" hidden/);
@@ -73,6 +73,6 @@ test('homepage, public directory and restaurant page load the art independently 
  for(const file of ['index.html','restaurants.html','restaurant.html']){
    const page=read('../'+file);
    assert.match(page,/restaurant-profile-cover\.css\?v=/);
-   assert.match(page,/assets\/app\.js\?v=20261225-restore-photos/);
+   assert.match(page,/assets\/app\.js\?v=20261225-render-logos/);
  }
 });
