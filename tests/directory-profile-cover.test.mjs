@@ -67,12 +67,18 @@ test('hosted logos replace exactly the broken objects, in all card and profile s
  const other=e.browseRestaurantMedia({id:'f0c6fbb1-7e3c-4989-b745-feefa717cc2b',name:'Restaurant',logo_url:freshFirebase});
  assert.doesNotMatch(other,/restaurant-logos\//);
 });
-test('homepage dish circles use neutral category fallbacks until a verified HD restaurant photo exists',()=>{
+test('homepage dish circles use the available HD image and retain neutral fallbacks for other categories',()=>{
  const home=read('../index.html');
- for(const src of ['category-kebab-fallback.svg','category-qabuli-fallback.svg','category-pizza-fallback.svg','category-karahi-fallback.svg','category-burger-fallback.svg','category-doner-fallback.svg','real-mantu-fallback.svg','real-ice-cream-fallback.svg']){
+ for(const src of ['category-kebab-fallback.svg','category-qabuli-hd.webp','category-pizza-fallback.svg','category-karahi-fallback.svg','category-burger-fallback.svg','category-doner-fallback.svg','real-mantu-fallback.svg','real-ice-cream-fallback.svg']){
   assert.ok(home.includes('/assets/discovery/'+src),src);
   assert.ok(readFileSync(new URL('../assets/discovery/'+src,import.meta.url)).length>0,src);
  }
+ const qabuli=readFileSync(new URL('../assets/discovery/category-qabuli-hd.webp',import.meta.url));
+ assert.equal(qabuli.toString('ascii',0,4),'RIFF');
+ assert.equal(qabuli.toString('ascii',8,16),'WEBPVP8 ');
+ assert.ok((qabuli.readUInt16LE(26)&0x3fff)>=1280);
+ assert.ok((qabuli.readUInt16LE(28)&0x3fff)>=1280);
+ assert.match(home,/<a href="\/restaurants\?q=Qabuli" data-query-fa="قابلی"><img src="\/assets\/discovery\/category-qabuli-hd\.webp"/);
  for(const old of ['grilled-meat-kebab.webp','qabuli-rice.webp','mantu-dumplings.webp','generic-pizza.webp','turkish-doner.webp','ice-cream.webp','real-kebab.webp','real-qabuli.webp','real-pizza.webp','real-karahi.webp','real-burger.webp','real-doner.webp']) assert.ok(!home.includes('/assets/discovery/'+old),old);
 });
 test('directory loads current cover styles without changing dish search',()=>{
