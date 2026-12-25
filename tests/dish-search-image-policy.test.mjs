@@ -26,7 +26,8 @@ test('empty API uses exact seed cake text-only and croissant overlay', async()=>
  assert.match(c.result.innerHTML,/Jumeirah Special Cake/);
  assert.match(c.result.innerHTML,/؋ 120/);
  assert.match(c.result.innerHTML,/restaurant\.html\?id=jumeirah-fast-food-herat/);
- assert.doesNotMatch(c.result.innerHTML,/<img|mizban/i);
+ assert.match(c.result.innerHTML,/jumeirah-fast-food-jumeirah-special-cake\.webp/);
+ assert.doesNotMatch(c.result.innerHTML,/mizban/i);
  const p=setup('Special Croissant',{lang:'fa'});
  await p.context.AfghanEatsDishSearch.runSearch();
  assert.match(p.result.innerHTML,/jumeirah-fast-food-special-croissant\.webp/);
@@ -49,7 +50,7 @@ test('failed manifest and missing policy do not leak raw app pictures or generic
   assert.match(x.result.innerHTML,/Special Croissant/);
   assert.doesNotMatch(x.result.innerHTML,/<img|mizban/i);
  }
- for(const image_url of ['https://tr.loqma.delivery/dish/x.webp','//mizbanapp.com/dish/x.webp','/assets/menu-item-images/serving-reference.webp','javascript:alert(1)']){
+ for(const image_url of ['https://tr.loqma.delivery/dish/x.webp','//mizbanapp.com/dish/x.webp','/assets/menu-item-images/hd/serving-reference.webp','javascript:alert(1)']){
   const row={...cake,image_url,restaurant_id:venue.restaurant.id}, x=setup('Jumeirah Special Cake',{api:[row]});
   await x.context.AfghanEatsDishSearch.runSearch(); assert.doesNotMatch(x.result.innerHTML,/<img/i);
  }

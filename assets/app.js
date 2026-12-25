@@ -91,7 +91,13 @@ const RENDER_HOSTED_RESTAURANT_LOGOS=Object.freeze({
  'e388bc40-04b3-4da7-8d20-35559f65d923':['56a488bc-532d-4eb3-826c-1ddce11d3682.jpg','/assets/restaurant-logos/mahtab-restaurant.jpg']
 });
 function renderHostedRestaurantLogo(r){const hosted=RENDER_HOSTED_RESTAURANT_LOGOS[String(r?.id||'')];if(!hosted)return'';try{const u=new URL(String(r?.logo_url||''));return u.hostname==='firebasestorage.googleapis.com'&&decodeURIComponent(u.pathname).endsWith('/restaurant_logo/'+hosted[0])?hosted[1]:''}catch{return''}}
-function mediaCandidates(r){const gallery=Array.isArray(r?.gallery_images)?r.gallery_images:[];return[r?.cover_image_url,...gallery,renderHostedRestaurantLogo(r)||r?.logo_url,restaurantIllustrationSrc(r)].map(safeMediaUrl).filter((value,index,list)=>value&&list.indexOf(value)===index)}
+function renderHostedRestaurantLogo(r){const hosted=RENDER_HOSTED_RESTAURANT_LOGOS[String(r?.id||'')];if(!hosted)return'';try{const u=new URL(String(r?.logo_url||''));return u.hostname==='firebasestorage.googleapis.com'&&decodeURIComponent(u.pathname).endsWith('/restaurant_logo/'+hosted[0])?hosted[1]:''}catch{return''}}
+const RENDER_HOSTED_RESTAURANT_COVERS=Object.freeze({
+ 'd273c5f8-d994-4f29-8f1b-fd36851d42d1':['1368888688737337.jpg','/assets/restaurant-covers/mawlana-restaurant-cover.webp'],
+ '8213b74f-3680-44c8-871a-783302bffbf5':['02841c8e-67cf-4f50-9e82-a73b77b30011.webp','/assets/restaurant-covers/parmis-restaurant-cover.webp']
+});
+function renderHostedRestaurantCover(r){const hosted=RENDER_HOSTED_RESTAURANT_COVERS[String(r?.id||'')];if(!hosted)return'';try{const u=new URL(String(r?.cover_image_url||''),location.origin);return decodeURIComponent(u.pathname).endsWith(hosted[0])?hosted[1]:''}catch{return''}}
+function mediaCandidates(r){const gallery=Array.isArray(r?.gallery_images)?r.gallery_images:[];return[renderHostedRestaurantCover(r)||r?.cover_image_url,...gallery,renderHostedRestaurantLogo(r)||r?.logo_url,restaurantIllustrationSrc(r)].map(safeMediaUrl).filter((value,index,list)=>value&&list.indexOf(value)===index)}
 function imageFor(r){return mediaCandidates(r)[0]||''}function usesIllustrativeImage(r){return Boolean(restaurantIllustrationSrc(r))}
 function resilientImageMarkup(values,alt,attributes='loading="lazy" decoding="async" referrerpolicy="no-referrer"'){const sources=(Array.isArray(values)?values:[values]).map(safeMediaUrl).filter((value,index,list)=>value&&list.indexOf(value)===index);if(!sources.length)return'';return`<img src="${esc(sources[0])}" alt="${esc(alt)}" ${attributes} data-media-fallbacks="${esc(JSON.stringify(sources.slice(1)))}">`}
 function resilientRestaurantImageMarkup(values,alt,attributes='loading="lazy" decoding="async" referrerpolicy="no-referrer"',illustrationSrc=''){const markup=resilientImageMarkup(values,alt,`${attributes} data-restaurant-photo="true"`);return illustrationSrc?markup.replace('<img ',`<img data-restaurant-illustration-src="${esc(safeMediaUrl(illustrationSrc))}" `):markup}

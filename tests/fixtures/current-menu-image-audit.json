@@ -117,6 +117,156 @@
           "name": "Cheeseburger",
           "image_state": "replaced-reference",
           "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-special-pizza",
+          "name": "Special Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-vegetable-pizza",
+          "name": "Vegetable Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-margherita-pizza",
+          "name": "Margherita Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-roast-beef-pizza",
+          "name": "Roast Beef Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-chicken-mushroom-pizza",
+          "name": "Chicken & Mushroom Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-four-seasons-pizza",
+          "name": "Four Seasons Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-party-pizza",
+          "name": "Special Four Seasons Party Pizza",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-fish-burger",
+          "name": "Fish Burger Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-chicken-burger",
+          "name": "Chicken Burger Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-special-sandwich",
+          "name": "Special Four Seasons Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-zinger",
+          "name": "Zinger Burger Sandwich",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-koobideh",
+          "name": "Plain Koobideh Kebab",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-special-koobideh",
+          "name": "Special Koobideh Kebab",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-chopan",
+          "name": "Chopan Kebab",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-shishlik",
+          "name": "Shishlik Kebab",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-simple-qabili",
+          "name": "Simple Qabili",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-kofteh-rice",
+          "name": "Kofteh Rice",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-ghormeh-rice",
+          "name": "Rice with Ghormeh Sabzi",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-two-person-platter",
+          "name": "Special Two-Person Platter",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-three-person-platter",
+          "name": "Special Three-Person Platter",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-four-person-platter",
+          "name": "Special Four-Person Platter",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-five-person-platter",
+          "name": "Five-Person Platter",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-caesar-salad",
+          "name": "Caesar Salad",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-special-salad",
+          "name": "Special Salad",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
+        },
+        {
+          "id": "charfasl-green-tea",
+          "name": "Green Tea",
+          "image_state": "missing",
+          "presentation_kind": "illustration"
         }
       ]
     },
@@ -5094,25 +5244,25 @@
         {
           "id": "shah-special-pizza",
           "name": "Shah Special Pizza",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-digi-2",
           "name": "Digi Kebab - Two Pieces",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-arabic-tray-5",
           "name": "Shah Special Arabic Tray - 5 People",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chalo-meat",
           "name": "Shah Special Meat Chalo",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5124,37 +5274,37 @@
         {
           "id": "shah-special-salad",
           "name": "Shah Special Salad",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-whole-lamb-shinwari",
           "name": "Whole Lamb Shinwari",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-seasonal-salad",
           "name": "Seasonal Salad",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-mixed-pizza",
           "name": "Shah Mixed Pizza",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-digi-1",
           "name": "Digi Kebab - One Piece",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-arabic-tray-4",
           "name": "Shah Arabic Tray - 4 People",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5166,7 +5316,7 @@
         {
           "id": "shah-chalo-mahiche",
           "name": "Shah Special Lamb Shank Chalo",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5178,79 +5328,79 @@
         {
           "id": "shah-arabic-tray-3",
           "name": "Shah Arabic Tray - 3 People",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-lamb-ribs-tandoori",
           "name": "Tandoori Lamb Ribs",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-meat-pizza",
           "name": "Meat Pizza",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-meat-pasta",
           "name": "Meat Pasta",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-special-soup",
           "name": "Shah Special Soup",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chalo-neck",
           "name": "Shah Special Lamb Neck Chalo",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-shishlik",
           "name": "Shishlik Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chalo-akbar-chicken",
           "name": "Special Akbar Chicken Chalo",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chicken-pizza",
           "name": "Chicken Pizza",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chopan-lamb",
           "name": "Chopan Lamb Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chicken-pasta",
           "name": "Chicken Pasta",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-mahiche-kebab",
           "name": "Lamb Shank Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-tea",
           "name": "Tea",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5268,49 +5418,49 @@
         {
           "id": "shah-lamb-karahi",
           "name": "Shinwari Lamb Karahi",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-poshti",
           "name": "Poshti Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-cheese-pasta",
           "name": "Cheese Pasta",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-diet-pizza",
           "name": "Diet Pizza",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chalo-koobideh",
           "name": "Special Koobideh Chalo",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chalo-chicken",
           "name": "Special Chicken Chalo",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-fried-chips",
           "name": "Fried Chips",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-special-sandwich",
           "name": "Shah Special Sandwich",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5322,25 +5472,25 @@
         {
           "id": "shah-senkhi",
           "name": "Sikhi Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chicken-karahi",
           "name": "Shinwari Chicken Karahi",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-special-chicken-kebab",
           "name": "Special Chicken Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-special-beef-burger",
           "name": "Special Russian Burger",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5358,19 +5508,19 @@
         {
           "id": "shah-cheese-chips",
           "name": "Cheese Chips",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-lamb-rosh",
           "name": "Lamb Rosh Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-fried-fillet",
           "name": "Fried Chicken Fillet",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5388,19 +5538,19 @@
         {
           "id": "shah-green-beef",
           "name": "Green Beef Sandwich",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-fastfood-tray-4",
           "name": "Shah Special Fast Food Tray - 4 People",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chicken-kebab",
           "name": "Chicken Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5412,49 +5562,49 @@
         {
           "id": "shah-tandoori-fish",
           "name": "Tandoori Fish",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-special-koobideh",
           "name": "Special Koobideh Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-green-chicken",
           "name": "Green Chicken Sandwich",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-kentucky",
           "name": "Kentucky Fried Chicken",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-fastfood-tray-2",
           "name": "Shah Special Fast Food Tray - 2 People",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chicken-fingers",
           "name": "Chicken Fingers",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-plain-koobideh",
           "name": "Plain Koobideh Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-chicken-sandwich",
           "name": "Chicken Sandwich",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5466,7 +5616,7 @@
         {
           "id": "shah-negin-koobideh",
           "name": "Negin Koobideh Kebab",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5478,13 +5628,13 @@
         {
           "id": "shah-shawarma",
           "name": "Shawarma Sandwich",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-fried-chicken",
           "name": "Fried Chicken",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
@@ -5496,19 +5646,19 @@
         {
           "id": "shah-special-cheeseburger",
           "name": "Shah Special Cheeseburger",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-special-zinger",
           "name": "Shah Special Zinger",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
           "id": "shah-wings-pachin",
           "name": "Wings & Pachin",
-          "image_state": "missing",
+          "image_state": "replaced-reference",
           "presentation_kind": "illustration"
         },
         {
