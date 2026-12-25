@@ -162,7 +162,8 @@ test('restaurant cover illustrations are exact-ID HD fallbacks without image lab
   const values = ctx.mediaCandidates(row);
   assert.equal(values.at(-1), illustration);
   const markup = ctx.browseRestaurantMedia(row);
-  assert.match(markup, /data-restaurant-photo="true" data-media-min-width="1280" data-media-min-height="720"/);
+  assert.match(markup, /data-restaurant-photo="true"/);
+  assert.doesNotMatch(markup, /data-media-min-width|data-media-min-height|visibility:hidden/);
   assert.match(markup, /data-restaurant-illustration-src="https:\/\/afghaneats\.net\/assets\/restaurant-card-illustrations\/char-fasl-restaurant\.webp"/);
   assert.doesNotMatch(markup, /data-restaurant-image-label/);
   assert.doesNotMatch(markup, />Illustration</);
@@ -199,20 +200,20 @@ test('new restaurant cover illustrations resolve only for their exact live IDs',
   for (const [id, src] of Object.entries(expected)) assert.equal(ctx.restaurantIllustrationSrc({id}), src, id);
 });
 
-test('restaurant and menu images below the HD gate stay hidden rather than enlarged', () => {
+test('restaurant and menu images display after loading at any size', () => {
   const ctx = appContext();
   for (const type of ['restaurantPhoto', 'menuPhoto']) {
     const image = new ctx.HTMLImageElement();
     Object.assign(image, {
-      dataset: {[type]: 'true', mediaMinWidth: '1280', mediaMinHeight: '720'},
+      dataset: {[type]: 'true'},
       naturalWidth: 420,
       naturalHeight: 348,
       hidden: false,
       style: {removeProperty() {}},
     });
     ctx.handleMediaLoad({target: image});
-    assert.equal(image.dataset.aeHdVerified, undefined);
-    assert.equal(image.hidden, true);
+    assert.equal(image.dataset.aeHdVerified, 'true');
+    assert.equal(image.hidden, false);
   }
 });
 

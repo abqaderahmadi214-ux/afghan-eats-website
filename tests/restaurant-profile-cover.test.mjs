@@ -45,22 +45,22 @@ test('photo failure keeps the genuine-source retry before showing the temporary 
  assert.equal(element.hidden,true);
  assert.equal(fallback.hidden,false);
 });
-test('restaurant photos require HD source dimensions and never upscale a small source',()=>{
+test('restaurant photos display after loading at any size; only load errors advance to the next candidate',()=>{
  const e=harness();
  const fallback={hidden:true,classList:{contains:c=>c==='media-fallback'}};
  const low=vm.runInContext('new HTMLImageElement()',e);
- Object.assign(low,{hasAttribute:()=>true,dataset:{restaurantPhoto:'true',mediaMinWidth:'1280',mediaMinHeight:'720',mediaFallbacks:'["https://photos.example/large.webp"]'},nextElementSibling:fallback,src:'https://photos.example/small.webp',naturalWidth:960,naturalHeight:750});
+ Object.assign(low,{hasAttribute:()=>true,dataset:{restaurantPhoto:'true',mediaFallbacks:'["https://photos.example/large.webp"]'},nextElementSibling:fallback,src:'https://photos.example/small.webp',naturalWidth:960,naturalHeight:750,hidden:false,style:{removeProperty(){}}});
  e.handleMediaLoad({target:low});
- assert.equal(low.src,'https://photos.example/large.webp');
- assert.equal(low.hidden,undefined);
- low.naturalWidth=1920;low.naturalHeight=1080;
- e.handleMediaLoad({target:low});
+ assert.equal(low.src,'https://photos.example/small.webp');
+ assert.equal(low.hidden,false);
  assert.equal(low.dataset.aeHdVerified,'true');
+ assert.equal(fallback.hidden,true);
  const portrait=vm.runInContext('new HTMLImageElement()',e),portraitFallback={hidden:true,classList:{contains:c=>c==='media-fallback'}};
- Object.assign(portrait,{hasAttribute:()=>true,dataset:{restaurantPhoto:'true',mediaMinWidth:'1280',mediaMinHeight:'720',mediaFallbacks:'[]'},nextElementSibling:portraitFallback,naturalWidth:675,naturalHeight:1200});
+ Object.assign(portrait,{hasAttribute:()=>true,dataset:{restaurantPhoto:'true',mediaFallbacks:'[]'},nextElementSibling:portraitFallback,naturalWidth:675,naturalHeight:1200,hidden:false,style:{removeProperty(){}}});
  e.handleMediaLoad({target:portrait});
- assert.equal(portrait.hidden,true);
- assert.equal(portraitFallback.hidden,false);
+ assert.equal(portrait.hidden,false);
+ assert.equal(portrait.dataset.aeHdVerified,'true');
+ assert.equal(portraitFallback.hidden,true);
 });
 test('homepage, public directory and restaurant page load the art independently of menu images',()=>{
  const css=read('../assets/restaurant-profile-cover.css');
@@ -73,6 +73,6 @@ test('homepage, public directory and restaurant page load the art independently 
  for(const file of ['index.html','restaurants.html','restaurant.html']){
    const page=read('../'+file);
    assert.match(page,/restaurant-profile-cover\.css\?v=/);
-   assert.match(page,/assets\/app\.js\?v=20261225-remove-menu-labels/);
+   assert.match(page,/assets\/app\.js\?v=20261225-restore-photos/);
  }
 });

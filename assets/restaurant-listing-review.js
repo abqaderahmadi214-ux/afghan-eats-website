@@ -220,12 +220,7 @@
     window.browseRestaurantMedia = function (restaurant) {
       if (!document.body.classList.contains('restaurants-page')) return originalMedia ? originalMedia(restaurant) : '';
       const name = typeof displayName === 'function' ? displayName(restaurant) : (restaurant?.name || 'Restaurant');
-      const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : [])].filter(Boolean);
-      // This listing's profile already uses its existing high-resolution image.
-      // Keep newer owner covers and galleries ahead of that existing fallback.
-      if (String(restaurant?.id || '') === 'dee417e2-7c95-4b4a-8683-0034cec2dccc' && restaurant?.logo_url) {
-        sources.push(restaurant.logo_url);
-      }
+      const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : []), restaurant?.logo_url].filter(Boolean);
       const illustration = typeof restaurantIllustrationSrc === 'function' ? restaurantIllustrationSrc(restaurant) : '';
       if (illustration) sources.push(illustration);
       const image = typeof resilientRestaurantImageMarkup === 'function' ? resilientRestaurantImageMarkup(sources, name, undefined, illustration) : (typeof resilientImageMarkup === 'function' ? resilientImageMarkup(sources, name) : '');

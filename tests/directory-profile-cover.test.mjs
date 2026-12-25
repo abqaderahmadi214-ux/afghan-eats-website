@@ -22,20 +22,21 @@ function harness(lang='en'){
 }
 const logo='https://photos.example/profile.webp',cover='https://photos.example/owner.webp',gallery='https://photos.example/gallery.webp';
 const shabha={id:'dee417e2-7c95-4b4a-8683-0034cec2dccc',name:'Shabha-ye Tehran Restaurant',logo_url:logo};
-for(const lang of ['en','fa'])test('an empty directory card gets branded Afghan Eats art: '+lang,()=>{
+for(const lang of ['en','fa'])test('a card with only a logo shows that logo, with branded art kept as the error fallback: '+lang,()=>{
  const e=harness(lang);
  const p=e.browseRestaurantMedia({id:'another-id',name:'Restaurant',logo_url:logo});
- assert.match(p,/ae-restaurant-profile-cover--card media-fallback">/);
+ assert.match(p,/^<img[^>]*\ssrc="https:\/\/photos\.example\/profile\.webp"/);
+ assert.match(p,/--card media-fallback" hidden/);
  assert.match(p,/Afghan Eats/);
  assert.doesNotMatch(p,/coming soon|به‌زودی|Photo unavailable/i);
 });
-test('Shabha keeps its photo last behind any owner cover and gallery',()=>{
+test('every restaurant logo is a candidate behind its cover and gallery',()=>{
  const e=harness();
- assert.match(e.browseRestaurantMedia(shabha),/^<img [^>]*\ssrc="https:\/\/photos\.example\/profile\.webp"/);
+ assert.match(e.browseRestaurantMedia(shabha),/^<img[^>]*\ssrc="https:\/\/photos\.example\/profile\.webp"/);
  const p=e.browseRestaurantMedia({...shabha,cover_image_url:cover,gallery_images:[gallery]});
  assert.match(p,/^<img [^>]*\ssrc="[^"]*owner\.webp".*gallery\.webp.*profile\.webp/);
  assert.match(p,/--card media-fallback" hidden/);
- assert.match(e.browseRestaurantMedia({...shabha,id:'different-id'}),/^<div /);
+ assert.match(e.browseRestaurantMedia({...shabha,id:'different-id'}),/^<img[^>]*\ssrc="https:\/\/photos\.example\/profile\.webp"/);
 });
 test('failed photos reveal the branded cover only after all available images fail',()=>{
  const e=harness(), fallback={hidden:true,classList:{contains:()=>true}};
@@ -47,9 +48,9 @@ test('failed photos reveal the branded cover only after all available images fai
 test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 2 \/ 1 !important;/);
  assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261225-hd-photo-quality/);
- assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-remove-menu-labels/);
+ assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-restore-photos/);
  assert.match(listing,/resilientRestaurantImageMarkup/);
- assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-remove-menu-labels"/);
+ assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-restore-photos"/);
 });
 
 test('updated cover images are out of flow before and after loading',()=>{

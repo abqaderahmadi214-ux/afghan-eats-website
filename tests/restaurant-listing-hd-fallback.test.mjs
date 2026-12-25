@@ -62,8 +62,6 @@ function simulateLoadedImage(context, markup, dimensions, label) {
   Object.assign(img, {
     dataset: {
       restaurantPhoto: 'true',
-      mediaMinWidth: '1280',
-      mediaMinHeight: '720',
       restaurantIllustrationSrc: attribute(tag, 'data-restaurant-illustration-src'),
       mediaFallbacks: fallbackJson,
     },
@@ -83,7 +81,7 @@ const mappedRestaurants = [
     id: 'dee417e2-7c95-4b4a-8683-0034cec2dccc',
     name: 'Shabha-ye Tehran',
     illustration: '/assets/restaurant-card-illustrations/shabha-ye-tehran-restaurant.webp',
-    // A live image URL that does not meet the app's 1280x720 HD gate.
+    // A live cover photo that previously displayed before the size gate.
     cover_image_url: 'https://photos.example/shabha-low-resolution.webp',
   },
   {
@@ -96,7 +94,7 @@ const mappedRestaurants = [
   },
 ];
 
-test('mapped production IDs retain their exact HD cover as a fallback and label only that illustration', () => {
+test('mapped production IDs retain their exact HD cover as a fallback without any image label', () => {
   const context = appAndListingHarness();
   const charFaslSeed = fallbackDirectory.find(restaurant => restaurant.slug === 'char-fasl-restaurant');
   assert.equal(charFaslSeed?.name, 'Char Fasl Restaurant', 'the repository directory metadata should identify the slug used with Char Fasl’s live UUID');
@@ -116,16 +114,18 @@ test('mapped production IDs retain their exact HD cover as a fallback and label 
 
     const candidates = JSON.parse(attribute(image, 'data-media-fallbacks') || '[]');
     if (restaurant.cover_image_url) {
-      assert.equal(attribute(image, 'src'), restaurant.cover_image_url, 'keep the existing image first while its dimensions are checked');
-      assert.ok(candidates.includes(expectedUrl), `${restaurant.name} low-resolution source must fall through to its own HD cover`);
+      assert.equal(attribute(image, 'src'), restaurant.cover_image_url, 'keep the existing cover photo first');
+      assert.ok(candidates.includes(expectedUrl), `${restaurant.name} must retain its own HD cover as an error fallback`);
       const label = {hidden: true};
-      const low = simulateLoadedImage(context, markup, {width: 640, height: 480}, label);
-      assert.equal(low.src, expectedUrl, `${restaurant.name} must advance to its exact HD cover after the inadequate source is loaded`);
-      low.currentSrc = expectedUrl;
-      low.naturalWidth = 1920;
-      low.naturalHeight = 1280;
-      context.handleMediaLoad({target: low});
+      const loadedCover = simulateLoadedImage(context, markup, {width: 640, height: 480}, label);
+      assert.equal(loadedCover.src, restaurant.cover_image_url, `${restaurant.name} cover must display after loading without a size gate`);
+      assert.equal(loadedCover.dataset.aeHdVerified, 'true');
       assert.equal(label.hidden, true, `${restaurant.name} should not show an illustration label once displayed`);
+      loadedCover.currentSrc = expectedUrl;
+      loadedCover.naturalWidth = 1920;
+      loadedCover.naturalHeight = 1280;
+      context.handleMediaLoad({target: loadedCover});
+      assert.equal(label.hidden, true, `${restaurant.name} should not show an illustration label for its HD cover`);
     } else {
       assert.equal(attribute(image, 'src'), expectedUrl, `${restaurant.name} with no original image should start on its exact HD cover`);
       assert.deepEqual(candidates, [], `${restaurant.name} should not have unrelated guessed fallbacks`);

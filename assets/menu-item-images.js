@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261225-remove-menu-labels';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261225-restore-photos';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
@@ -325,11 +325,11 @@
     if (!showPhotoComingSoon && !textOnlyFallback) markup = withServingFallback(markup, item, restaurant);
     if (!presentation) {
       return item?.image_url && !item?._menuSourceImageSuppressed
-        ? markup.replace('<img ', '<img data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden" ')
+        ? markup.replace('<img ', '<img data-menu-photo="true" ')
         : markup;
     }
     const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-', 'padehda-branded-', 'shah-branded-', 'maza-branded-', 'char-fasl-branded-', 'char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
-    const menuPhotoAttrs = 'data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden" ';
+    const menuPhotoAttrs = 'data-menu-photo="true" ';
     const image = markup.replace('<img ', branded ? `<img data-menu-image-src="true" data-branded-cutout ${menuPhotoAttrs}` : `<img data-menu-image-src="true" ${menuPhotoAttrs}`);
     return image;
   }

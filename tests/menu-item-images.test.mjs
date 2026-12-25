@@ -362,7 +362,7 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
   }
 });
 
-test('Parmis branded cutouts render without image labels and keep the HD gate', async () => {
+test('Parmis branded cutouts render without image labels and display without a size gate', async () => {
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const id = '8213b74f-3680-44c8-871a-783302bffbf5';
   const entries = Object.entries(manifest.restaurants[id].items);
@@ -382,7 +382,8 @@ test('Parmis branded cutouts render without image labels and keep the HD gate', 
   assert.equal(result.items[0].image_url, sample.src);
   const english = ctx.publicMenuItemMarkup(result.items[0]);
   assert.match(english, /data-branded-cutout/);
-  assert.match(english, /data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden"/);
+  assert.match(english, /data-menu-photo="true"/);
+  assert.doesNotMatch(english, /data-media-min-width|data-media-min-height|visibility:hidden/);
   assert.doesNotMatch(english, />Illustration</);
   assert.doesNotMatch(english, /data-menu-image-label/);
   assert.doesNotMatch(english, /AI-generated|Chicken option shown/);
@@ -397,7 +398,8 @@ test('Parmis branded cutouts render without image labels and keep the HD gate', 
   const hdCtx = rendererContext({menu: hdMenu, fetchImpl: async () => ({ok: true, json: async () => manifest})});
   const hdResult = await hdCtx.getMenu({id});
   const hdMarkup = hdCtx.publicMenuItemMarkup(hdResult.items[0]);
-  assert.match(hdMarkup, /data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720"/);
+  assert.match(hdMarkup, /data-menu-photo="true"/);
+  assert.doesNotMatch(hdMarkup, /data-media-min-width|data-media-min-height|visibility:hidden/);
   assert.doesNotMatch(hdMarkup, /data-branded-cutout/);
 });
 
