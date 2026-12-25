@@ -47,9 +47,9 @@ test('failed photos reveal the branded cover only after all available images fai
 test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 2 \/ 1 !important;/);
  assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261225-hd-photo-quality/);
- assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-hd-cover-fallback/);
+ assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-remove-menu-labels/);
  assert.match(listing,/resilientRestaurantImageMarkup/);
- assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-orange-glass-dessert-hd"/);
+ assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-remove-menu-labels"/);
 });
 
 test('updated cover images are out of flow before and after loading',()=>{

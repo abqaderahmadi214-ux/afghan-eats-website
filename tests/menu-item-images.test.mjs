@@ -149,17 +149,17 @@ test('manifest kind controls image labels while source metadata remains in the d
   assert.equal(original.items[0]._menuImagePresentation.kind, 'original');
   assert.equal(original.items[0]._menuImagePresentation.source_url, 'https://example.com/dish');
   assert.equal(original.items[0]._menuImagePresentation.source_label, 'Restaurant Instagram');
-  assert.match(imageLabelMarkup(original.items[0]._menuImagePresentation), />Restaurant photo</);
+  assert.equal(imageLabelMarkup(original.items[0]._menuImagePresentation), '');
   assert.doesNotMatch(imageLabelMarkup(original.items[0]._menuImagePresentation), /Photo source|https:\/\/example\.com\/dish/);
   const illustration = applyMenuItemImages({items: [{id: 'item-exact', name: 'Kabuli Pulao', image_url: poster}]}, 'restaurant-exact', mapping({kind: 'illustration'}));
   const presentation = illustration.items[0]._menuImagePresentation;
   const dari = imageLabelMarkup(presentation, 'fa');
-  assert.match(dari, />تصویر نمونه</);
+  assert.equal(dari, '');
   assert.doesNotMatch(dari, /Illustration/);
   const label = imageLabelMarkup(presentation, 'en');
-  assert.doesNotMatch(label, /تصویر نمونه/);
-  assert.match(label, />Illustration</);
-  assert.equal((label.match(/data-menu-image-label/g) || []).length, 1);
+  assert.equal(label, '');
+  assert.doesNotMatch(label, /تصویر نمونه|Illustration|data-menu-image-label/);
+  assert.equal((label.match(/data-menu-image-label/g) || []).length, 0);
 });
 
 test('dish illustration classifier selects specific food assets and a safe fallback', () => {
@@ -176,7 +176,7 @@ test('failed mapped image leaves a useful card and hides its image labels', asyn
   const markup = ctx.menuItemMarkup(item, {id: 'restaurant-exact'});
   assert.match(markup, /data-menu-image-src/);
   assert.match(markup, /premium-menu-placeholder media-fallback/);
-  assert.match(markup, /data-menu-image-label/);
+  assert.doesNotMatch(markup, /data-menu-image-label/);
   let hidden = false;
   const event = {target: {
     hasAttribute: (name) => name === 'data-menu-image-src',
@@ -194,7 +194,8 @@ test('replaced-image provenance is suppressed only in markup, never in live item
   const markup = ctx.menuItemMarkup(menu.items[0], {id: 'restaurant-exact'});
   assert.doesNotMatch(markup, /original menu page, not an individual dish photo/i);
   assert.match(markup, /A fragrant rice dish/);
-  assert.match(markup, />Illustration</);
+  assert.doesNotMatch(markup, />Illustration</);
+  assert.doesNotMatch(markup, /data-menu-image-label/);
   assert.equal(original.description, 'The image is the original menu page, not an individual dish photo. A fragrant rice dish.');
 });
 
@@ -222,7 +223,8 @@ test('manifest failure still hides a known menu poster and uses an illustration 
   assert.equal(result.items[0].is_available, false);
   assert.equal(result.items[0].price, 300);
   assert.equal(item.image_url, poster);
-  assert.match(ctx.publicMenuItemMarkup(result.items[0]), />Illustration</);
+  assert.doesNotMatch(ctx.publicMenuItemMarkup(result.items[0]), />Illustration</);
+  assert.doesNotMatch(ctx.publicMenuItemMarkup(result.items[0]), /data-menu-image-label/);
   assert.match(ctx.publicMenuItemMarkup(result.items[0]), /1 kg/);
   assert.doesNotMatch(ctx.publicMenuItemMarkup(result.items[0]), /original menu page/);
 });
@@ -351,8 +353,8 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
     assert.equal(entry.source_url, '');
     assert.equal(entry.source_label, 'AI-generated illustration; not an actual restaurant photo');
     const label = imageLabelMarkup({kind: entry.kind, source_url: entry.source_url, source_label: entry.source_label});
-    assert.match(label, />Illustration</);
-    assert.equal((label.match(/data-menu-image-label/g) || []).length, 1);
+    assert.equal(label, '');
+    assert.equal((label.match(/data-menu-image-label/g) || []).length, 0);
   }
   for (const filename of removedPosterFiles) {
     assert.equal(existsSync(`assets/menu-item-images/${filename}`), false);
@@ -360,7 +362,7 @@ test('promotional poster assets are replaced by relevant labeled illustrations',
   }
 });
 
-test('Parmis branded cutouts use the neutral bilingual Illustration label and the HD gate', async () => {
+test('Parmis branded cutouts render without image labels and keep the HD gate', async () => {
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const id = '8213b74f-3680-44c8-871a-783302bffbf5';
   const entries = Object.entries(manifest.restaurants[id].items);
@@ -381,11 +383,13 @@ test('Parmis branded cutouts use the neutral bilingual Illustration label and th
   const english = ctx.publicMenuItemMarkup(result.items[0]);
   assert.match(english, /data-branded-cutout/);
   assert.match(english, /data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden"/);
-  assert.match(english, />Illustration</);
+  assert.doesNotMatch(english, />Illustration</);
+  assert.doesNotMatch(english, /data-menu-image-label/);
   assert.doesNotMatch(english, /AI-generated|Chicken option shown/);
   ctx.lang = 'fa';
   const dari = ctx.publicMenuItemMarkup(result.items[0]);
-  assert.match(dari, />تصویر نمونه</);
+  assert.doesNotMatch(dari, />تصویر نمونه</);
+  assert.doesNotMatch(dari, /data-menu-image-label/);
   assert.doesNotMatch(dari, /هوش مصنوعی/);
 
   const [hdItemId, hdSample] = hd[0];
@@ -397,7 +401,7 @@ test('Parmis branded cutouts use the neutral bilingual Illustration label and th
   assert.doesNotMatch(hdMarkup, /data-branded-cutout/);
 });
 
-test('Shah keeps exact 74-item baseline and uses bilingual Illustration labels for displayed imagery', async () => {
+test('Shah keeps exact 74-item baseline and renders displayed imagery without labels', async () => {
   const manifest = JSON.parse(readFileSync('data/menu-item-images.json', 'utf8'));
   const expected = JSON.parse(readFileSync('tests/fixtures/shah-menu-items.json', 'utf8'));
   const restaurant = manifest.restaurants['shah-restaurant-herat'];
@@ -434,8 +438,8 @@ test('Shah keeps exact 74-item baseline and uses bilingual Illustration labels f
     assert.equal(item.price, 321);
   }
   const label = imageLabelMarkup(decorated.items.find((item) => item._menuImagePresentation.kind === 'illustration')._menuImagePresentation);
-  assert.match(label, />Illustration</);
-  assert.equal((label.match(/data-menu-image-label/g) || []).length, 1);
+  assert.equal(label, '');
+  assert.equal((label.match(/data-menu-image-label/g) || []).length, 0);
 });
 
 test('Shah mappings leave renamed items and changed owner photos untouched', () => {

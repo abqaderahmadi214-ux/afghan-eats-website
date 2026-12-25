@@ -50,7 +50,7 @@
       subtitle: cuisine || text('Discover this restaurant on Afghan Eats','این رستورانت را در افغان ایتس ببینید'),
       href: `/restaurant.html?id=${encodeURIComponent(r.id || '')}`,
       cta: text('View restaurant','دیدن رستورانت'),
-      source: real ? '' : text('Illustrative food image','تصویر نمونه غذا'),
+      source: '',
       priority: real ? 10 : 30
     };
   }

@@ -229,7 +229,7 @@
       const illustration = typeof restaurantIllustrationSrc === 'function' ? restaurantIllustrationSrc(restaurant) : '';
       if (illustration) sources.push(illustration);
       const image = typeof resilientRestaurantImageMarkup === 'function' ? resilientRestaurantImageMarkup(sources, name, undefined, illustration) : (typeof resilientImageMarkup === 'function' ? resilientImageMarkup(sources, name) : '');
-      const illustrationLabel = image && illustration ? `<span class="image-note" data-restaurant-image-label hidden>${esc(copy('Illustration', 'تصویر نمونه'))}</span>` : '';
+      const illustrationLabel = '';
       if (typeof restaurantProfileCover === 'function') {
         return `${image}${restaurantProfileCover('card', Boolean(image))}${illustrationLabel}`;
       }

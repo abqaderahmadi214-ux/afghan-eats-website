@@ -111,7 +111,8 @@ test('mapped production IDs retain their exact HD cover as a fallback and label 
     const image = firstImageTag(markup);
     assert.ok(image, `${restaurant.name} should have an image candidate`);
     assert.equal(attribute(image, 'data-restaurant-illustration-src'), expectedUrl, `${restaurant.name} must carry its exact mapped illustration identity`);
-    assert.match(markup, /data-restaurant-image-label hidden>Illustration<\/span>/, `${restaurant.name} should use the neutral illustration label`);
+    assert.doesNotMatch(markup, /data-restaurant-image-label/, `${restaurant.name} should render without an illustration label`);
+    assert.doesNotMatch(markup, />Illustration<\/span>/, `${restaurant.name} should render without an illustration badge`);
 
     const candidates = JSON.parse(attribute(image, 'data-media-fallbacks') || '[]');
     if (restaurant.cover_image_url) {
@@ -124,14 +125,14 @@ test('mapped production IDs retain their exact HD cover as a fallback and label 
       low.naturalWidth = 1920;
       low.naturalHeight = 1280;
       context.handleMediaLoad({target: low});
-      assert.equal(label.hidden, false, `${restaurant.name} should label the chosen illustration once it is displayed`);
+      assert.equal(label.hidden, true, `${restaurant.name} should not show an illustration label once displayed`);
     } else {
       assert.equal(attribute(image, 'src'), expectedUrl, `${restaurant.name} with no original image should start on its exact HD cover`);
       assert.deepEqual(candidates, [], `${restaurant.name} should not have unrelated guessed fallbacks`);
       const label = {hidden: true};
       const loaded = simulateLoadedImage(context, markup, {width: 1920, height: 1280}, label);
       assert.equal(loaded.dataset.aeHdVerified, 'true');
-      assert.equal(label.hidden, false, `${restaurant.name} should label its displayed HD illustration`);
+      assert.equal(label.hidden, true, `${restaurant.name} should not show an illustration label for its displayed HD cover`);
     }
   }
 });

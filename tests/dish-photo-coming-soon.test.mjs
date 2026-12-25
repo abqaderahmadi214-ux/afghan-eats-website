@@ -54,11 +54,13 @@ test('illustration images also receive the HD gate and neutral bilingual label',
  const item={...row,image_url:asset,_menuImagePresentation:{kind:'illustration',src:asset,source_url:'',source_label:'local provenance'}};
  const english=e.publicMenuItemMarkup(item);
  assert.match(english,/data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden"/);
- assert.match(english,/>Illustration</);
+ assert.doesNotMatch(english,/>Illustration</);
+assert.doesNotMatch(english,/data-menu-image-label/);
  assert.doesNotMatch(english,/AI-generated|Photo source|local provenance/);
  e.lang='fa';
  const dari=e.publicMenuItemMarkup(item);
- assert.match(dari,/>تصویر نمونه</);
+ assert.doesNotMatch(dari,/>تصویر نمونه</);
+assert.doesNotMatch(dari,/data-menu-image-label/);
  assert.doesNotMatch(dari,/هوش مصنوعی|منبع عکس/);
 });
 test('public menu previews keep browse-only wording without AI or photo-source disclosure',()=>{
@@ -88,6 +90,6 @@ test('browser search stays unchanged; decoration is only enabled on menu details
  const e=setup('en',false,true);
  assert.doesNotMatch(e.publicMenuItemMarkup(row),/data-photo-coming-soon/);
  assert.equal(e.AfghanEatsSearchDishImages.safe('https://mizbanapp.com/sample.webp'),'');
- assert.match(read('../restaurant.html'),/data-dish-photo-coming-soon src="\/assets\/menu-item-images\.js\?v=20261225-orange-glass-dessert-hd"/);
+ assert.match(read('../restaurant.html'),/data-dish-photo-coming-soon src="\/assets\/menu-item-images\.js\?v=20261225-remove-menu-labels"/);
  assert.match(read('../assets/menu-item-images.css'),/menu-dish-photo-soon\[hidden\] \{ display: none !important/);
 });

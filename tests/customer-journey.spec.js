@@ -254,8 +254,8 @@ test('photo-free dishes receive bilingual local illustrations without remote ima
   await expect(menuCards).toHaveCount(2);
   const menuImages=page.locator('.menu-item-media img');
   await expect(menuImages).toHaveCount(2);
-  await expect(page.locator('.menu-image-illustration')).toHaveCount(2);
-  await expect(menuCards.first().locator('[data-menu-image-label]')).toHaveText('Illustration');
+  await expect(page.locator('.menu-image-illustration')).toHaveCount(0);
+  await expect(menuCards.first().locator('[data-menu-image-label]')).toHaveCount(0);
   const pageOrigin=new URL(page.url()).origin;
   for(const image of await menuImages.all()){
     const imageUrl=new URL(await image.evaluate(node=>node.src));
@@ -474,7 +474,8 @@ test('public Herat directory listings retain sourced menus when no live catalog 
   await expect(page.locator('.directory-detail a[href^="tel:"]')).toHaveCount(3);
   await expect(page.locator('.directory-contact-list a[target="_blank"]')).toHaveCount(0);
   await expect(page.locator('.directory-menu-head a[target="_blank"]')).toHaveCount(0);
-  await expect(page.locator('.directory-detail')).toContainText('Items and prices below were copied from a public restaurant source.');
+  await expect(page.locator('.directory-detail')).not.toContainText('copied from a public restaurant source');
+  await expect(page.locator('.directory-detail')).toContainText('These items and prices are shown for discovery only');
   await expect(page.locator('.directory-detail')).toContainText('Public menu');
   await expect(page.locator('.directory-detail')).toContainText('Jumeirah Special Burger');
   await expect(page.locator('.directory-detail')).toContainText('؋ 200');

@@ -154,7 +154,7 @@ test('Orange Glass Dessert uses its exact HD mapping without changing menu facts
   assert.equal(mapped._menuImagePresentation.source_label, '');
 });
 
-test('restaurant cover illustrations are exact-ID HD fallbacks and label only the chosen illustration', () => {
+test('restaurant cover illustrations are exact-ID HD fallbacks without image labels', () => {
   const ctx = appContext();
   const id = 'char-fasl-restaurant';
   const illustration = 'https://afghaneats.net/assets/restaurant-card-illustrations/char-fasl-restaurant.webp';
@@ -164,7 +164,8 @@ test('restaurant cover illustrations are exact-ID HD fallbacks and label only th
   const markup = ctx.browseRestaurantMedia(row);
   assert.match(markup, /data-restaurant-photo="true" data-media-min-width="1280" data-media-min-height="720"/);
   assert.match(markup, /data-restaurant-illustration-src="https:\/\/afghaneats\.net\/assets\/restaurant-card-illustrations\/char-fasl-restaurant\.webp"/);
-  assert.match(markup, /data-restaurant-image-label hidden>Illustration</);
+  assert.doesNotMatch(markup, /data-restaurant-image-label/);
+  assert.doesNotMatch(markup, />Illustration</);
 
   const label = {hidden: true};
   const image = new ctx.HTMLImageElement();
@@ -178,10 +179,10 @@ test('restaurant cover illustrations are exact-ID HD fallbacks and label only th
     style: {removeProperty() {}},
   });
   ctx.handleMediaLoad({target: image});
-  assert.equal(label.hidden, false);
+  assert.equal(image.dataset.aeHdVerified, 'true');
+  assert.equal(label.hidden, true);
 
   image.currentSrc = 'https://restaurant.example/verified-hd.webp';
-  label.hidden = true;
   ctx.handleMediaLoad({target: image});
   assert.equal(label.hidden, true);
 });

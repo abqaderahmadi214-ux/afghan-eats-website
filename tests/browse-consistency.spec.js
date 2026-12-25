@@ -183,8 +183,9 @@ test('confirmed dish details render only for restaurant-confirmed items and pric
   });
 
   await page.goto('/restaurant.html?id=confirmed-kitchen');
-  await expect(page.locator('.price-confirmation.confirmed')).toContainText('Price confirmed by restaurant');
-  await expect(page.locator('.price-confirmation.confirmed')).toContainText('Price checked: Dec 1, 2026');
+  await expect(page.locator('.price-confirmation')).toHaveCount(0);
+  await expect(page.locator('#menuContent')).not.toContainText('Price confirmed by restaurant');
+  await expect(page.locator('#menuContent')).not.toContainText('Price checked');
   await expect(page.locator('.dish-confirmed-details')).toContainText('Confirmed by restaurant');
   await expect(page.locator('.dish-confirmed-details')).toContainText('Portion');
   await expect(page.locator('.dish-confirmed-details')).toContainText('Included sides');
@@ -192,8 +193,9 @@ test('confirmed dish details render only for restaurant-confirmed items and pric
   await expect(page.locator('.dish-confirmed-details')).toContainText('Allergens');
 
   await page.goto('/restaurant.html?id=unconfirmed-kitchen');
-  await expect(page.locator('.price-confirmation.reference')).toContainText('Reference price — not confirmed by restaurant');
-  await expect(page.locator('.price-confirmation.reference')).toContainText('Price checked: Sep 6, 2026');
+  await expect(page.locator('.price-confirmation')).toHaveCount(0);
+  await expect(page.locator('#menuContent')).not.toContainText('Reference price');
+  await expect(page.locator('#menuContent')).not.toContainText('Price checked');
   await expect(page.locator('.dish-confirmed-details')).toHaveCount(0);
   await expect(page.locator('#menuContent')).not.toContainText('Included sides');
   await expect(page.locator('#menuContent')).not.toContainText('Allergens');

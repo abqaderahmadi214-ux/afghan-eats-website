@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261225-orange-glass-dessert-hd';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261225-remove-menu-labels';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
@@ -272,13 +272,7 @@
   }
 
   function imageLabelMarkup(presentation, language = typeof lang === 'string' ? lang : 'en') {
-    if (!presentation) return '';
-    const dari = language === 'fa';
-    if (presentation.kind === 'illustration') {
-      const caption = dari ? 'تصویر نمونه' : 'Illustration';
-      return `<span class="menu-image-presentation menu-image-illustration" data-menu-image-label>${caption}</span>`;
-    }
-    return `<span class="menu-image-presentation menu-image-original" data-menu-image-label>${dari ? 'عکس رستورانت' : 'Restaurant photo'}</span>`;
+    return '';
   }
 
   function servingCardMarkup(item, restaurant = {}, language = typeof lang === 'string' ? lang : 'en') {
@@ -337,8 +331,7 @@
     const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-', 'padehda-branded-', 'shah-branded-', 'maza-branded-', 'char-fasl-branded-', 'char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const menuPhotoAttrs = 'data-menu-photo="true" data-media-min-width="1280" data-media-min-height="720" style="visibility:hidden" ';
     const image = markup.replace('<img ', branded ? `<img data-menu-image-src="true" data-branded-cutout ${menuPhotoAttrs}` : `<img data-menu-image-src="true" ${menuPhotoAttrs}`);
-    return image
-      .replace('</div><div class="menu-item-copy">', `${imageLabelMarkup(presentation)}</div><div class="menu-item-copy">`);
+    return image;
   }
 
   function itemForImageRender(item) {

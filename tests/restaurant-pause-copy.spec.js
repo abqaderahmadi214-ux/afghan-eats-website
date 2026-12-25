@@ -73,8 +73,9 @@ test('global ordering pause replaces only positive restaurant status copy and re
   await expect(page.locator('.store-badges .status-pill')).toHaveText(['Confirmed partner','Ordering not active']);
   await expect(page.locator('.menu-item .add-btn')).toHaveCount(0);
   await expectNoOrderPrompts(page);
-  await expect(page.locator('.browse-only-notice')).toContainText('reference prices from public sources');
-  await expect(page.locator('.price-confirmation.reference').first()).toContainText('Reference price — not confirmed by restaurant');
+  await expect(page.locator('.browse-only-notice')).not.toContainText('reference prices from public sources');
+  await expect(page.locator('.price-confirmation')).toHaveCount(0);
+  await expect(page.locator('#menuContent')).not.toContainText('Reference price');
   expect(await page.evaluate(() => window.currentRestaurant?._availability?.acceptingNow)).not.toBe(true);
   expect(await page.evaluate(() => window.currentRestaurant?.is_open)).toBe(true);
 
