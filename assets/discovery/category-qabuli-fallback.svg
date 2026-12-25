@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Qabuli palaw">
+  <rect width="400" height="400" fill="#f3ead9"/>
+  <g fill="none" stroke="#b98a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="200" cy="268" rx="136" ry="32"/>
+    <path d="M64 268h272"/>
+    <path d="M104 252c14-52 50-84 96-84s82 32 96 84"/>
+    <path d="M150 216c16-20 30-28 50-28s34 8 50 28"/>
+    <path d="M176 238c8-10 16-14 24-14s16 4 24 14"/>
+  </g>
+  <circle cx="200" cy="200" r="168" fill="none" stroke="#d9c9a3" stroke-width="3"/>
+</svg>

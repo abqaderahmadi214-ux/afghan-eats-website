@@ -45,30 +45,40 @@ test('failed photos reveal the branded cover only after all available images fai
  e.handleMediaError({target:img}); assert.equal(img.src,gallery);assert.equal(fallback.hidden,true);
  e.handleMediaError({target:img});assert.equal(img.hidden,true);assert.equal(fallback.hidden,false);
 });
-test('Render-hosted original logos replace only the unreachable Firebase logo for exact restaurant IDs',()=>{
- const e=harness(), firebase='https://firebasestorage.googleapis.com/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurant_logo%2Fgone.jpg?alt=media';
- for(const [id,file] of [['1327d332-053d-4702-a5d7-05abd85fa73c','qoqnoos-restaurant.jpg'],['e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2','food-box-restaurant.jpg'],['d273c5f8-d994-4f29-8f1b-fd36851d42d1','mawlana-restaurant.jpg'],['8213b74f-3680-44c8-871a-783302bffbf5','parmis-restaurant.jpg'],['e388bc40-04b3-4da7-8d20-35559f65d923','mahtab-restaurant.jpg']]){
-  const p=e.browseRestaurantMedia({id,name:'Restaurant',logo_url:firebase});
-  assert.ok(p.includes('https://afghaneats.net/assets/restaurant-logos/'+file),id+' -> '+file);
+test('hosted logos replace exactly the broken objects, in all card and profile sources',()=>{
+ const e=harness();
+ e.safeQuoteMeta=()=>'';
+ const url=(id,object)=>'https://firebasestorage.googleapis.com/v0/b/balmy-cirrus-410322.firebasestorage.app/o/'+encodeURIComponent('restaurants/'+id+'/restaurant_logo/'+object)+'?alt=media';
+ for(const [id,object,file] of [['1327d332-053d-4702-a5d7-05abd85fa73c','74cd3e3f-8ae9-4aa9-bffd-ad8e655e0914.jpg','qoqnoos-restaurant.jpg'],['e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2','6dbf0b35-f919-4cd8-abed-43e0221e2fd0.jpg','food-box-restaurant.jpg'],['d273c5f8-d994-4f29-8f1b-fd36851d42d1','a77fec30-12f1-4eff-82e3-5c4283e73d87.webp','mawlana-restaurant.jpg'],['8213b74f-3680-44c8-871a-783302bffbf5','811077e4-815e-4b63-a570-ae02a0500300.jpg','parmis-restaurant.jpg'],['e388bc40-04b3-4da7-8d20-35559f65d923','56a488bc-532d-4eb3-826c-1ddce11d3682.jpg','mahtab-restaurant.jpg']]){
+  const restaurant={id,name:'Restaurant',logo_url:url(id,object)};
+  const p=e.browseRestaurantMedia(restaurant);
+  assert.match(p,/^<img[^>]*\ssrc="https:\/\/afghaneats\.net\/assets\/restaurant-logos\//);
+  assert.ok(p.includes('/assets/restaurant-logos/'+file),id+' -> '+file);
+  assert.doesNotMatch(p,/firebasestorage/);
+  assert.doesNotMatch(e.restaurantCard(restaurant),/firebasestorage/);
+  assert.ok(e.restaurantCard(restaurant).includes('/assets/restaurant-logos/'+file));
+  assert.ok(e.mediaCandidates(restaurant)[0].includes('/assets/restaurant-logos/'+file));
   assert.ok(readFileSync(new URL('../assets/restaurant-logos/'+file,import.meta.url)).length>0,file);
  }
  const reachable=e.browseRestaurantMedia({id:'1327d332-053d-4702-a5d7-05abd85fa73c',name:'Restaurant',logo_url:logo});
  assert.match(reachable,/^<img[^>]*\ssrc="https:\/\/photos\.example\/profile\.webp"/);
- const other=e.browseRestaurantMedia({id:'f0c6fbb1-7e3c-4989-b745-feefa717cc2b',name:'Restaurant',logo_url:firebase});
+ const freshFirebase=url('1327d332-053d-4702-a5d7-05abd85fa73c','new-logo.jpg');
+ assert.equal(e.renderHostedRestaurantLogo({id:'1327d332-053d-4702-a5d7-05abd85fa73c',logo_url:freshFirebase}),'');
+ const other=e.browseRestaurantMedia({id:'f0c6fbb1-7e3c-4989-b745-feefa717cc2b',name:'Restaurant',logo_url:freshFirebase});
  assert.doesNotMatch(other,/restaurant-logos\//);
 });
-test('homepage dish circles use real listed-restaurant photos, with neutral fallbacks where no real photo exists',()=>{
+test('homepage dish circles use neutral category fallbacks until a verified HD restaurant photo exists',()=>{
  const home=read('../index.html');
- for(const src of ['real-kebab.webp','real-qabuli.webp','real-pizza.webp','real-karahi.webp','real-burger.webp','real-doner.webp','real-mantu-fallback.svg','real-ice-cream-fallback.svg']){
+ for(const src of ['category-kebab-fallback.svg','category-qabuli-fallback.svg','category-pizza-fallback.svg','category-karahi-fallback.svg','category-burger-fallback.svg','category-doner-fallback.svg','real-mantu-fallback.svg','real-ice-cream-fallback.svg']){
   assert.ok(home.includes('/assets/discovery/'+src),src);
   assert.ok(readFileSync(new URL('../assets/discovery/'+src,import.meta.url)).length>0,src);
  }
- for(const old of ['grilled-meat-kebab.webp','qabuli-rice.webp','mantu-dumplings.webp','generic-pizza.webp','turkish-doner.webp','ice-cream.webp']) assert.ok(!home.includes('/assets/discovery/'+old),old);
+ for(const old of ['grilled-meat-kebab.webp','qabuli-rice.webp','mantu-dumplings.webp','generic-pizza.webp','turkish-doner.webp','ice-cream.webp','real-kebab.webp','real-qabuli.webp','real-pizza.webp','real-karahi.webp','real-burger.webp','real-doner.webp']) assert.ok(!home.includes('/assets/discovery/'+old),old);
 });
 test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 2 \/ 1 !important;/);
  assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261225-hd-photo-quality/);
- assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-render-logos/);
+ assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-logo-object-match/);
  assert.match(listing,/resilientRestaurantImageMarkup/);
  assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-mawlana-sar-dast"/);
 });

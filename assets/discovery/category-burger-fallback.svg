@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Burgers">
+  <rect width="400" height="400" fill="#f3ead9"/>
+  <g fill="none" stroke="#b98a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 208c0-44 32-72 72-72s72 28 72 72"/>
+    <path d="M116 208h168"/>
+    <path d="M122 232h156"/>
+    <path d="M132 256c24 14 44 14 68 0s44-14 68 0"/>
+    <path d="M128 280h144c0 22-16 36-40 36h-64c-24 0-40-14-40-36Z"/>
+  </g>
+  <circle cx="200" cy="200" r="168" fill="none" stroke="#d9c9a3" stroke-width="3"/>
+</svg>

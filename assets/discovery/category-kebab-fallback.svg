@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kebab">
+  <rect width="400" height="400" fill="#f3ead9"/>
+  <g fill="none" stroke="#b98a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 282 282 118"/>
+    <path d="M150 250c-26 4-38-8-34-34 26-4 38 8 34 34Z"/>
+    <path d="M196 204c-26 4-38-8-34-34 26-4 38 8 34 34Z"/>
+    <path d="M242 158c-26 4-38-8-34-34 26-4 38 8 34 34Z"/>
+    <path d="M282 118c8-14 22-20 34-16"/>
+  </g>
+  <circle cx="200" cy="200" r="168" fill="none" stroke="#d9c9a3" stroke-width="3"/>
+</svg>

@@ -221,7 +221,7 @@
       if (!document.body.classList.contains('restaurants-page')) return originalMedia ? originalMedia(restaurant) : '';
       const name = typeof displayName === 'function' ? displayName(restaurant) : (restaurant?.name || 'Restaurant');
       const hostedLogo = typeof renderHostedRestaurantLogo === 'function' ? renderHostedRestaurantLogo(restaurant) : '';
-      const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : []), restaurant?.logo_url, hostedLogo].filter(Boolean);
+      const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : []), hostedLogo || restaurant?.logo_url].filter(Boolean);
       const illustration = typeof restaurantIllustrationSrc === 'function' ? restaurantIllustrationSrc(restaurant) : '';
       if (illustration) sources.push(illustration);
       const image = typeof resilientRestaurantImageMarkup === 'function' ? resilientRestaurantImageMarkup(sources, name, undefined, illustration) : (typeof resilientImageMarkup === 'function' ? resilientImageMarkup(sources, name) : '');

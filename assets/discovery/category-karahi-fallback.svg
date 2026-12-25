@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Karahi">
+  <rect width="400" height="400" fill="#f3ead9"/>
+  <g fill="none" stroke="#b98a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 206h184c0 52-40 88-92 88s-92-36-92-88Z"/>
+    <path d="M108 206c-22-4-34-16-36-34"/>
+    <path d="M292 206c22-4 34-16 36-34"/>
+    <path d="M164 168c0-16 12-20 12-34m24 34c0-16 12-20 12-34m24 34c0-16 12-20 12-34"/>
+  </g>
+  <circle cx="200" cy="200" r="168" fill="none" stroke="#d9c9a3" stroke-width="3"/>
+</svg>

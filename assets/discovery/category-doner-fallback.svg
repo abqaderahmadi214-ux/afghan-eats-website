@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Doner">
+  <rect width="400" height="400" fill="#f3ead9"/>
+  <g fill="none" stroke="#b98a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 96v176"/>
+    <path d="M158 128h84l-14 56h-56l-14-56Z"/>
+    <path d="M172 184h56l-12 48h-32l-12-48Z"/>
+    <path d="M184 232h32l-16 40-16-40Z"/>
+    <path d="M150 296h100"/>
+    <path d="M200 272v24"/>
+  </g>
+  <circle cx="200" cy="200" r="168" fill="none" stroke="#d9c9a3" stroke-width="3"/>
+</svg>
