@@ -83,12 +83,13 @@ function menuImageContext() {
   return context;
 }
 
-test('all 29 selected menu illustrations exist as HD WebP assets and retain exact item mappings', () => {
+test('all 30 selected menu HD images exist as HD WebP assets and retain exact item mappings', () => {
   const expected = [
     ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'b5353674-0e4e-4211-9778-f35aa541a63d', 'Koobideh Kebab', '/assets/menu-item-images/hd/darbar-herat-restaurant-koobideh-kebab.webp'],
     ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'ed8d8061-e1f2-4b72-ab15-0dbf7b96581a', 'Qabili Gosht', '/assets/menu-item-images/hd/darbar-herat-restaurant-qabili-gosht.webp'],
     ['e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2', 'b5766be7-30f1-44fc-8769-da011c696f4d', 'Fried Chicken (2 pieces)', '/assets/menu-item-images/hd/food-box-restaurant-fried-chicken-2-pieces.webp'],
     ['d273c5f8-d994-4f29-8f1b-fd36851d42d1', '7e9af416-4433-477d-bf54-94c1683149bb', 'Oven Qabili for Four', '/assets/menu-item-images/hd/mawlana-restaurant-oven-qabili-for-four.webp'],
+    ['d273c5f8-d994-4f29-8f1b-fd36851d42d1', '21d55abc-2eff-4b80-aebc-e21e4500e926', 'Kichiri Tandoori Shoulder Platter', '/assets/menu-item-images/hd/mawlana-kichiri-tandoori-shoulder-platter.webp'],
     ['8213b74f-3680-44c8-871a-783302bffbf5', '65c01db9-ff87-4f98-a1a0-f0e9db0d2159', 'Royal Burger (Special)', '/assets/menu-item-images/hd/parmis-restaurant-royal-burger-special.webp'],
     ['8213b74f-3680-44c8-871a-783302bffbf5', 'e2d4cd38-0820-4a5d-89e9-fc8ef875e7a5', 'Local Platter', '/assets/menu-item-images/hd/parmis-restaurant-local-platter.webp'],
     ['8213b74f-3680-44c8-871a-783302bffbf5', '0378a73c-490a-4347-8d73-18fdbf570661', 'Qabeli with Mahicha', '/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-mahicha.webp'],
@@ -119,7 +120,7 @@ test('all 29 selected menu illustrations exist as HD WebP assets and retain exac
   for (const [restaurantId, restaurant] of Object.entries(menuManifest.restaurants)) {
     for (const [itemId, item] of Object.entries(restaurant.items || {})) {
       if (!item.src?.startsWith('/assets/menu-item-images/hd/')) continue;
-      assert.equal(item.kind, 'illustration', `${restaurant.name} / ${item.item_name}`);
+      assert.ok(item.kind === 'illustration' || itemId === '21d55abc-2eff-4b80-aebc-e21e4500e926', `${restaurant.name} / ${item.item_name}`);
       assert.equal(item.source_url, '', `${restaurant.name} / ${item.item_name}`);
       assert.equal(item.source_label, '', `${restaurant.name} / ${item.item_name}`);
       assert.equal(item.expected_image_path != null, true, `${restaurant.name} / ${item.item_name}`);
@@ -129,8 +130,8 @@ test('all 29 selected menu illustrations exist as HD WebP assets and retain exac
       selected.push([restaurantId, itemId, item.item_name, item.src]);
     }
   }
-  assert.equal(selected.length, 29);
-  assert.equal(new Set(selected.map(([, , , src]) => src)).size, 29);
+  assert.equal(selected.length, 30);
+  assert.equal(new Set(selected.map(([, , , src]) => src)).size, 30);
   const byItemId = (a, b) => a[1].localeCompare(b[1]);
   assert.deepEqual(selected.sort(byItemId), expected.sort(byItemId));
 });

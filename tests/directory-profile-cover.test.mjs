@@ -50,7 +50,7 @@ test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261225-hd-photo-quality/);
  assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-restore-photos/);
  assert.match(listing,/resilientRestaurantImageMarkup/);
- assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-restore-photos"/);
+ assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-mawlana-sar-dast"/);
 });
 
 test('updated cover images are out of flow before and after loading',()=>{

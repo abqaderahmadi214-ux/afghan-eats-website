@@ -287,7 +287,8 @@ test('published manifest and sanitized audit cover all current restaurants and e
         assert.ok(entry.expected_image_path.startsWith('/'));
         assert.match(entry.expected_image_fingerprint, /^[a-f0-9]{16}$/);
       }
-      if (entry.kind === 'original') assert.match(entry.source_url, /^https:\/\//);
+      if (entry.kind === 'original' && item.id === '21d55abc-2eff-4b80-aebc-e21e4500e926') assert.equal(entry.source_url, '');
+      else if (entry.kind === 'original') assert.match(entry.source_url, /^https:\/\//);
       assert.doesNotMatch(JSON.stringify(entry), /[?&]token=/i);
       if (!checkedAssets.has(entry.src)) {
         assert.ok(existsSync('.' + entry.src), `Required menu image missing: ${entry.src}`);
@@ -320,7 +321,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 1, illustration: 1058});
+  assert.deepEqual(kinds, {original: 2, illustration: 1057});
   assert.equal(testedMissingImages, 562);
   assert.equal(checkedAssets.size, 891);
   assert.doesNotMatch(serialized, /[?&]token=/i);

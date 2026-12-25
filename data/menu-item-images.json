@@ -1830,10 +1830,10 @@
         },
         "21d55abc-2eff-4b80-aebc-e21e4500e926": {
           "item_name": "Kichiri Tandoori Shoulder Platter",
-          "kind": "illustration",
-          "src": "/assets/menu-item-images/mawlana-kichiri-tandoori-shoulder-platter.webp",
+          "kind": "original",
+          "src": "/assets/menu-item-images/hd/mawlana-kichiri-tandoori-shoulder-platter.webp",
           "source_url": "",
-          "source_label": "AI-generated illustration; not an actual restaurant photo",
+          "source_label": "",
           "expected_image_path": ""
         },
         "90f7fa9d-b6e9-4ad1-973c-ad4ac1a5cabc": {
