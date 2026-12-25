@@ -10,6 +10,7 @@ const restaurant = {
   category_primary: 'Afghan',
   address: 'Herat',
   city: 'Herat',
+  phone: '+93700000000',
   has_delivery: true,
   has_takeaway: true,
   delivery_time_min: 25,
