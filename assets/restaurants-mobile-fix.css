@@ -32,7 +32,7 @@ body.restaurants-page{
 }
 
 @media(max-width:760px){
-  body.restaurants-page{padding-bottom:64px!important}
+  body.restaurants-page{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 
   /* Compact one-row mobile header. Account stays available in the bottom navigation. */
   .restaurants-page .header{overflow:visible}
@@ -228,11 +228,14 @@ body.restaurants-page{
     width:100%!important;
     height:clamp(185px,54vw,225px)!important;
   }
+  .restaurants-page .restaurant-image{
+    background:#f3ead9!important;
+  }
   .restaurants-page .restaurant-image img{
     width:100%!important;
     max-width:100%!important;
     height:100%!important;
-    object-fit:cover!important;
+    object-fit:contain!important;
   }
   .restaurants-page .browse-restaurant-card .restaurant-body,
   .restaurants-page .restaurant-card .restaurant-body{

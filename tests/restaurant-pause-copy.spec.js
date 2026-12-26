@@ -67,7 +67,7 @@ test('global ordering pause replaces only positive restaurant status copy and re
   const merchantState = page.locator('#aeMerchantBanner .ae-merchant-banner');
   const pauseNotice = page.locator('#aeOrderingPauseContext');
   await expect(pauseNotice).toContainText('New orders are temporarily paused site-wide. A restaurant being open does not mean Afghan Eats is accepting orders');
-  await expect(pauseNotice).toContainText('ثبت سفارش جدید در سراسر سایت موقتاً متوقف است.');
+  await expect(pauseNotice).not.toContainText('ثبت سفارش جدید در سراسر سایت موقتاً متوقف است.');
   await expect(page.locator('#aePlatformStatus')).toHaveCount(0);
   await expect(merchantBanner).toBeHidden();
   await expect(page.locator('.cart-panel')).toBeHidden();
@@ -94,7 +94,7 @@ test('global ordering pause replaces only positive restaurant status copy and re
   await page.evaluate(() => localStorage.setItem('ae_lang', 'fa'));
   await page.reload();
   await expect(pauseNotice).toContainText('ثبت سفارش جدید در سراسر سایت موقتاً متوقف است. باز بودن رستورانت به معنی پذیرش سفارش از سوی افغان ایتس نیست — می‌توانید منوها را ببینید.');
-  await expect(pauseNotice).toContainText('New orders are temporarily paused site-wide.');
+  await expect(pauseNotice).not.toContainText('New orders are temporarily paused site-wide.');
   await expect(merchantBanner).toBeHidden();
   await expect(page.locator('.store-meta-line')).toHaveCount(0);
   await expect(page.locator('.store-badges .status-pill')).toHaveText(['همکار تأییدشده']);

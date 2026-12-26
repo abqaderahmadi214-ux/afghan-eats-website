@@ -467,7 +467,7 @@ test('public Herat directory listings retain sourced menus when no live catalog 
   const listing=page.locator('.restaurant-card').first();
   await expect(listing).toContainText('Jumeirah Fast Food');
   await expect(listing).toContainText('Public listing');
-  await expect(listing).toContainText('Ordering not active');
+  await expect(listing).not.toContainText('Ordering not active');
   await expect(listing.locator('img')).toHaveAttribute('src',/Jumeirah%20Fast%20Food/);
   await listing.click();
   await expect(page.locator('.directory-detail')).toContainText('Jumeirah Fast Food');
@@ -764,7 +764,7 @@ test('all 13 approved active restaurants appear as clearly browse-only directory
   for (const restaurant of approvedBrowseRestaurants) {
     await expect(page.getByRole('heading', { name: restaurant.name, exact: true })).toBeVisible();
   }
-  await expect(page.locator('.restaurant-card .browse-card-meta').first()).toContainText('Ordering not active');
+  await expect(page.locator('.restaurant-card .browse-card-meta').first()).not.toContainText('Ordering not active');
   await expect(page.locator('.restaurant-card .status-pill')).toHaveCount(13);
   await expect(page.locator('.restaurant-card .add-btn')).toHaveCount(0);
 });

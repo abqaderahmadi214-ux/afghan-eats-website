@@ -269,9 +269,9 @@
 
   function safeQuoteMeta(restaurant) {
     if (typeof isOrderableRestaurant === 'function' && !isOrderableRestaurant(restaurant)) {
-      return copy('Ordering not active', 'سفارش فعال نیست');
+      return '';
     }
-    const pausePrefix = orderingIsAvailable() ? '' : copy('Ordering not active', 'سفارش فعال نیست');
+    const pausePrefix = '';
     const quote = restaurant?._deliveryQuote || null;
     const pickup = typeof mode !== 'undefined' ? mode === 'pickup' : localStorage.getItem('ae_mode') === 'pickup';
     const pieces = [];
@@ -773,7 +773,7 @@
     const discoveryLink = container.querySelector('.discovery-link');
     const resultsHeading = document.createElement('div');
     resultsHeading.className = 'restaurant-results-heading';
-    resultsHeading.innerHTML = `<div><h2><span class="en-copy">All restaurants</span><span class="fa-copy">همهٔ رستورانت‌ها</span></h2><p><span class="en-copy">Open a restaurant to see its menu.</span><span class="fa-copy">برای دیدن مینو، رستورانت را باز کنید.</span></p></div>`;
+    resultsHeading.innerHTML = `<div><h2><span class="en-copy">All restaurants</span><span class="fa-copy">همهٔ رستورانت‌ها</span></h2><p><span class="en-copy">Open a restaurant to see its menu.</span><span class="fa-copy">برای دیدن منو، رستورانت را باز کنید.</span></p></div>`;
 
     const feeContext = document.createElement('p');
     feeContext.className = 'ae-fee-context';

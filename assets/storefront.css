@@ -451,7 +451,7 @@
   .premium-home .ae-join-card h3 { font-size: 20px; }
   .premium-home .footer { padding-top: 36px; }
   .premium-home .mobile-nav { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
-  .premium-home { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  .premium-home { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
   .premium-home .container { width: min(100% - 26px, 1160px); }

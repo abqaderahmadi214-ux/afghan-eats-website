@@ -36,7 +36,7 @@ for (const [lang, width] of [['fa', 320], ['en', 320], ['fa', 390], ['en', 390],
     expect(await page.locator('#search').evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('#aeOrderingPauseContext')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
     await expect(page.locator('#aeAreaDisclosure summary')).toBeVisible();
     await expect(page.locator('#aeLocationArea')).toBeHidden();
-    await expect(page.locator('.header .ae-cart')).toBeHidden();
+    await expect(page.locator('.header .ae-cart')).toBeVisible();
     await expect(page.locator('.header .ae-cart')).not.toHaveAttribute('href', '/checkout');
     await expect(page.locator('#restaurantGrid .restaurant-card').first()).toBeVisible();
     expect(await page.locator('.ae-secondary-quotes').evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.ae-listing-footer')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
