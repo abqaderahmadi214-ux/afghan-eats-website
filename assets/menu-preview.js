@@ -228,15 +228,7 @@
     }
   };
 
-  const originalPublicMenuItemMarkup = publicMenuItemMarkup;
-  publicMenuItemMarkup = function publicMenuItemMarkupWithAvailability(item, restaurant) {
-    const markup = originalPublicMenuItemMarkup(item, restaurant);
-    if (item?.is_available !== false) return markup;
-    const unavailable = lang === 'fa' ? 'فعلاً ناموجود' : 'Temporarily unavailable';
-    return markup
-      .replace('class="menu-item public-menu-item premium-menu-card"', 'class="menu-item public-menu-item premium-menu-card menu-item-unavailable"')
-      .replace('</div></article>', `<span class="ae-soldout">${esc(unavailable)}</span></div></article>`);
-  };
+  // publicMenuItemMarkup now renders availability (sold-out label) itself.
 
   const originalInitRestaurantPage = initRestaurantPage;
   initRestaurantPage = async function initRestaurantPageWithBrowseNotice(...args) {
@@ -259,18 +251,6 @@
       && (liveIds.has(String(restaurant?.id || '')) || hasPublicMenuItems(restaurant)));
     try {
       const result = await originalInitRestaurantPage(...args);
-      if (window.currentRestaurant?._browse_menu_preview) {
-        const detail = document.querySelector('#menuContent .directory-detail');
-        if (detail && !detail.querySelector('.menu-preview-browse-only')) {
-          const notice = document.createElement('div');
-          notice.className = 'menu-preview-browse-only';
-          notice.setAttribute('role', 'status');
-          notice.textContent = lang === 'fa'
-            ? 'پیش‌نمایش منو · فقط مرور. سفارش فعال نیست.'
-            : 'Menu preview · browse only. Ordering is not active.';
-          detail.prepend(notice);
-        }
-      }
       return result;
     } finally {
       restaurants = unfilteredRows;

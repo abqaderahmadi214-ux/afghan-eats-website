@@ -142,7 +142,7 @@ test('all manifest menu images exist as HD WebP assets, with the 30 restaurant-s
     }
   }
   assert.equal(hdEntries, 1083);
-  assert.equal(checked.size, 101);
+  assert.equal(checked.size, 102);
 });
 
 test('hosted HD covers replace the broken Mawlana and Parmis cover URLs', () => {

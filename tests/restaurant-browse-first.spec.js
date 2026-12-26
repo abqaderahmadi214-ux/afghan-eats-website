@@ -67,7 +67,8 @@ for (const [lang, width] of [['fa', 320], ['en', 320], ['fa', 390], ['en', 390],
     await expect(page.locator('#menuContent')).toContainText(lang === 'fa' ? 'چکن فینگر' : 'Chicken Fingers', { timeout: 20000 });
     const menuText = await page.locator('#menuContent').innerText();
     expect(menuText).toMatch(lang === 'fa' ? /افغانی/ : /؋\s*150/);
-    await expect(page.locator('.add-btn')).toHaveCount(0);
+    await expect(page.locator('.browse-add-btn').first()).toBeVisible();
+    await expect(page.locator('.browse-add-btn').first()).toHaveAttribute('aria-disabled','true');
     expect(calls).not.toContain('orders.place');
   });
 }

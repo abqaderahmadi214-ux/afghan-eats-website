@@ -113,7 +113,8 @@ test('dish link finds a later category, filters bilingually and recovers a full 
   await expect(page.locator('.menu-finder p')).toContainText('No dishes');
   await page.locator('.menu-finder button').click();
   await expect(page.locator('.menu-category-option:visible')).toHaveCount(2);
-  await expect(page.locator('.add-btn:visible')).toHaveCount(0);
+  await expect(page.locator('.browse-add-btn:visible').first()).toBeVisible();
+  await expect(page.locator('.add-btn:not(.browse-add-btn):visible')).toHaveCount(0);
 });
 
 test('city context keeps the paused homepage neutral and Dari Mantu finds the English-only item', async ({page}) => {

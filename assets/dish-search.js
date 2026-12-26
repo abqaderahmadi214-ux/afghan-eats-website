@@ -51,7 +51,7 @@
     const name = fa && dish.nameDari ? dish.nameDari : dish.name;
     const restaurantName = fa && dish.restaurantNameDari ? dish.restaurantNameDari : dish.restaurantName;
     const media = dish.image
-      ? `<div class="smart-card-media"><img src="${esc(dish.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></div>`
+      ? `<div class="smart-card-media ae-food-frame"><img src="${esc(dish.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></div>`
       : '';
     const price = dish.price > 0 ? (fa ? `${dish.price.toLocaleString('fa-AF')} افغانی` : `؋ ${dish.price.toLocaleString('en-US')}`) : (fa ? 'قیمت هنگام سفارش' : 'Price at restaurant');
 

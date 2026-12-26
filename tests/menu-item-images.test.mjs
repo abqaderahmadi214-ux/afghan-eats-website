@@ -199,12 +199,15 @@ test('replaced-image provenance is suppressed only in markup, never in live item
   assert.equal(original.description, 'The image is the original menu page, not an individual dish photo. A fragrant rice dish.');
 });
 
-test('unavailable browse menu items stay browse-only with no Add button or cart controls', async () => {
+test('unavailable browse menu items stay browse-only with a visible disabled browse button and no cart controls', async () => {
   const ctx = rendererContext();
   const browse = await ctx.getMenu({id: 'restaurant-exact', _browse_menu_preview: true});
   const unavailable = {...browse.items[0], is_available: false};
   const publicMarkup = ctx.publicMenuItemMarkup(unavailable);
-  assert.doesNotMatch(publicMarkup, /<button|Add|openItem/);
+  assert.match(publicMarkup, /browse-add-btn/);
+  assert.match(publicMarkup, /aria-disabled="true"/);
+  assert.match(publicMarkup, /data-ordering-paused="true"/);
+  assert.doesNotMatch(publicMarkup, /onclick="openItem/);
   assert.match(publicMarkup, /menu-item-unavailable/);
   assert.doesNotMatch(publicMarkup, /cart|checkout/i);
   const regularMarkup = ctx.menuItemMarkup(unavailable, {id: 'restaurant-exact'});
@@ -323,7 +326,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   }
   assert.deepEqual(kinds, {original: 2, illustration: 1082});
   assert.equal(testedMissingImages, 531);
-  assert.equal(checkedAssets.size, 101);
+  assert.equal(checkedAssets.size, 102);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 

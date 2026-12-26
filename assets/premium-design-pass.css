@@ -177,19 +177,6 @@
 .ae-premium .directory-primary-actions {
   margin-top: 4px;
 }
-.ae-premium .directory-primary-actions::before {
-  content: "Ordering is not enabled through Afghan Eats yet. You can contact the restaurant directly.";
-  flex: 0 0 100%;
-  display: block;
-  margin-bottom: 4px;
-  color: #66736d;
-  font-size: 12px;
-  line-height: 1.55;
-}
-.ae-premium.rtl .directory-primary-actions::before {
-  content: "سفارش از طریق افغان ایتس هنوز فعال نیست. می‌توانید مستقیماً با رستورانت تماس بگیرید.";
-  text-align: right;
-}
 
 /* Menu cards: uniform height, consistent spacing, calmer price-pending state */
 .ae-premium .menu-card-grid,

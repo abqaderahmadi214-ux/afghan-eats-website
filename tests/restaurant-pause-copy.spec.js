@@ -71,10 +71,12 @@ test('global ordering pause replaces only positive restaurant status copy and re
   await expect(page.locator('#aePlatformStatus')).toHaveCount(0);
   await expect(merchantBanner).toBeHidden();
   await expect(page.locator('.cart-panel')).toBeHidden();
-  await expect(page.locator('.store-badges .status-pill')).toHaveText(['Confirmed partner','Ordering not active']);
-  await expect(page.locator('.menu-item .add-btn')).toHaveCount(0);
+  await expect(page.locator('.store-badges .status-pill')).toHaveText(['Confirmed partner']);
+  await expect(page.locator('.menu-item .add-btn')).toHaveCount(1);
+  await expect(page.locator('.menu-item .add-btn')).toBeVisible();
+  await expect(page.locator('.menu-item .browse-add-btn')).toHaveAttribute('aria-disabled','true');
   await expectNoOrderPrompts(page);
-  await expect(page.locator('.browse-only-notice')).not.toContainText('reference prices from public sources');
+  await expect(page.locator('.browse-only-notice')).toHaveCount(0);
   await expect(page.locator('.price-confirmation')).toHaveCount(0);
   await expect(page.locator('#menuContent')).not.toContainText('Reference price');
   expect(await page.evaluate(() => window.currentRestaurant?._availability?.acceptingNow)).not.toBe(true);
@@ -95,7 +97,7 @@ test('global ordering pause replaces only positive restaurant status copy and re
   await expect(pauseNotice).toContainText('New orders are temporarily paused site-wide.');
   await expect(merchantBanner).toBeHidden();
   await expect(page.locator('.store-meta-line')).toHaveCount(0);
-  await expect(page.locator('.store-badges .status-pill')).toHaveText(['همکار تأییدشده','سفارش فعال نیست']);
+  await expect(page.locator('.store-badges .status-pill')).toHaveText(['همکار تأییدشده']);
 });
 
 test('a failed status check can be retried without losing the saved basket or posting orders', async ({ page }) => {
@@ -121,7 +123,8 @@ test('a failed status check can be retried without losing the saved basket or po
   await expect(notice).toContainText('Ordering availability could not be confirmed');
   await expect(page.locator('.menu-item')).toContainText('Kebab');
   await expectNoOrderPrompts(page);
-  await expect(page.locator('.menu-item .add-btn')).toBeHidden();
+  await expect(page.locator('.menu-item .add-btn')).toBeVisible();
+  await expect(page.locator('.menu-item .add-btn')).toBeDisabled();
   statusAvailable = true;
   await notice.getByRole('button', { name: 'Retry' }).click();
   await expect(notice).toHaveCount(0);

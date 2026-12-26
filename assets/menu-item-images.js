@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261226-hd-photos';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261226-dish-template';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
@@ -180,6 +180,7 @@
       [/chicken leg|leg piece|ران مرغ/, 'hd/chicken-leg.webp'],
       [/whole chicken|chargha|چرغه|مرغ کامل/, 'hd/whole-chicken.webp'],
       [/chicken fillet|\bfillet\b|فیله مرغ/, 'hd/chicken-fillet.webp'],
+      [/spiral|حلزونی/, 'hd/darbar-herat-spiral-joojeh.webp'],
       [/joojeh|chicken kebab|chicken kabab|کباب مرغ|جوجه کباب/, 'hd/chicken-kebab.webp'],
       [/popcorn chicken|nugget|ناگت/, 'hd/chicken-nuggets.webp'],
       [/\bchicken\b|مرغ/, 'hd/chicken-leg.webp'],

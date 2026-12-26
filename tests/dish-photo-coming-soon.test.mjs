@@ -17,7 +17,7 @@ function setup(lang,active=true,search=false){
  ctx.window=ctx;ctx.currentRestaurant={id:'darbar-herat',name:'Darbar'};
  vm.createContext(ctx);
  vm.runInContext([between('function safeMediaUrl(','function trustedRating('),
-   between('function publicMenuItemMarkup(','function menuItemMarkup('),script].join('\n'),ctx);
+   between('function browseAddButton(','function menuItemMarkup('),script].join('\n'),ctx);
  return ctx;
 }
 for(const lang of ['en','fa'])test('blank and pending dishes show neutral image-unavailable copy in '+lang,()=>{
@@ -67,8 +67,10 @@ assert.doesNotMatch(dari,/data-menu-image-label/);
 });
 test('public menu previews keep browse-only wording without AI or photo-source disclosure',()=>{
  const preview=read('../assets/menu-preview.js');
- assert.match(preview,/Menu preview · browse only\. Ordering is not active\./);
- assert.match(preview,/پیش‌نمایش منو · فقط مرور\. سفارش فعال نیست\./);
+ // The duplicate preview notice was removed: the single platform pause
+ // notice (#aeOrderingPauseContext) is the one notice on preview pages.
+ assert.doesNotMatch(preview,/menu-preview-browse-only/);
+ assert.match(read('../assets/platform-status.js'),/#aeOrderingPauseContext|aeOrderingPauseContext/);
  assert.doesNotMatch(preview,/AI-generated|AI generated|هوش مصنوعی|منبع عکس|Photo source/i);
 });
 test('a real menu photo displays after loading at any size and its neutral fallback stays hidden',()=>{
