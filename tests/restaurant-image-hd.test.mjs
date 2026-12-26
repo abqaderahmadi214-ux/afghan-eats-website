@@ -85,35 +85,35 @@ function menuImageContext() {
 
 test('all manifest menu images exist as HD WebP assets, with the 30 restaurant-specific mappings retained', () => {
   const retained = [
-    ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'b5353674-0e4e-4211-9778-f35aa541a63d', '/assets/menu-item-images/hd/darbar-herat-restaurant-koobideh-kebab.webp'],
-    ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'ed8d8061-e1f2-4b72-ab15-0dbf7b96581a', '/assets/menu-item-images/hd/darbar-herat-restaurant-qabili-gosht.webp'],
-    ['e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2', 'b5766be7-30f1-44fc-8769-da011c696f4d', '/assets/menu-item-images/hd/food-box-restaurant-fried-chicken-2-pieces.webp'],
-    ['d273c5f8-d994-4f29-8f1b-fd36851d42d1', '7e9af416-4433-477d-bf54-94c1683149bb', '/assets/menu-item-images/hd/mawlana-restaurant-oven-qabili-for-four.webp'],
-    ['d273c5f8-d994-4f29-8f1b-fd36851d42d1', '21d55abc-2eff-4b80-aebc-e21e4500e926', '/assets/menu-item-images/hd/mawlana-kichiri-tandoori-shoulder-platter.webp'],
-    ['8213b74f-3680-44c8-871a-783302bffbf5', '65c01db9-ff87-4f98-a1a0-f0e9db0d2159', '/assets/menu-item-images/hd/parmis-restaurant-royal-burger-special.webp'],
-    ['8213b74f-3680-44c8-871a-783302bffbf5', 'e2d4cd38-0820-4a5d-89e9-fc8ef875e7a5', '/assets/menu-item-images/hd/parmis-restaurant-local-platter.webp'],
-    ['8213b74f-3680-44c8-871a-783302bffbf5', '0378a73c-490a-4347-8d73-18fdbf570661', '/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-mahicha.webp'],
-    ['8213b74f-3680-44c8-871a-783302bffbf5', 'e2e01ed5-9530-4a95-a01d-ad6811f8fd7e', '/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-meat.webp'],
-    ['1327d332-053d-4702-a5d7-05abd85fa73c', '5af4d500-4d3c-41ad-a0bd-157fe99cb6dd', '/assets/menu-item-images/hd/qoqnoos-restaurant-kebab-platter.webp'],
-    ['50-50-restaurant', 'fifty-coffee-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-coffee-glass-dessert.webp'],
-    ['50-50-restaurant', 'fifty-pineapple-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-pineapple-glass-dessert.webp'],
-    ['50-50-restaurant', 'fifty-chocolate-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-chocolate-glass-dessert.webp'],
-    ['50-50-restaurant', 'fifty-banana-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-banana-glass-dessert.webp'],
-    ['lala-omid-fast-food', 'lala-mixed-pizza', '/assets/menu-item-images/hd/lala-omid-mixed-pizza.webp'],
-    ['lala-omid-fast-food', 'lala-chicken-pizza', '/assets/menu-item-images/hd/lala-omid-chicken-pizza.webp'],
-    ['lala-omid-fast-food', 'lala-chicken-bbq-pizza', '/assets/menu-item-images/hd/lala-omid-chicken-bbq-pizza.webp'],
-    ['lala-omid-fast-food', 'lala-chicken-stroganoff-pizza', '/assets/menu-item-images/hd/lala-omid-chicken-stroganoff-pizza.webp'],
-    ['lala-omid-fast-food', 'lala-pepperoni-pizza', '/assets/menu-item-images/hd/lala-omid-pepperoni-pizza.webp'],
-    ['jumeirah-fast-food-herat', 'jumeirah-special-cake', '/assets/menu-item-images/hd/jumeirah-fast-food-jumeirah-special-cake.webp'],
-    ['jumeirah-fast-food-herat', 'jumeirah-vanilla-cake', '/assets/menu-item-images/hd/jumeirah-fast-food-vanilla-cake.webp'],
-    ['jumeirah-fast-food-herat', 'jumeirah-chocolate-cream-cake', '/assets/menu-item-images/hd/jumeirah-fast-food-chocolate-cream-cake.webp'],
-    ['jumeirah-fast-food-herat', 'jumeirah-nescafe-cake', '/assets/menu-item-images/hd/jumeirah-fast-food-nescafe-cake.webp'],
-    ['jumeirah-fast-food-herat', 'jumeirah-chocolate-cake', '/assets/menu-item-images/hd/jumeirah-fast-food-chocolate-cake.webp'],
-    ['jumeirah-fast-food-herat', 'jumeirah-sweet-cake', '/assets/menu-item-images/hd/jumeirah-fast-food-sweet-cake.webp'],
-    ['jumeirah-fast-food-herat', 'jumeirah-special-croissant', '/assets/menu-item-images/hd/jumeirah-fast-food-special-croissant.webp'],
-    ['1327d332-053d-4702-a5d7-05abd85fa73c', '365dfac3-27ee-4fbc-b6bd-3b721f95e926', '/assets/menu-item-images/hd/qoqnoos-restaurant-rice-dishes.webp'],
-    ['50-50-restaurant', 'fifty-mango-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-mango-glass-dessert.webp'],
-    ['50-50-restaurant', 'fifty-orange-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-orange-glass-dessert.webp'],
+    ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'b5353674-0e4e-4211-9778-f35aa541a63d', '/assets/menu-item-images/templated/darbar/darbar-herat-restaurant-koobideh-kebab.webp'],
+    ['d6003f47-34b0-4b36-9aa9-d7b684da3fd1', 'ed8d8061-e1f2-4b72-ab15-0dbf7b96581a', '/assets/menu-item-images/templated/darbar/darbar-herat-restaurant-qabili-gosht.webp'],
+    ['e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2', 'b5766be7-30f1-44fc-8769-da011c696f4d', '/assets/menu-item-images/templated/generic/food-box-restaurant-fried-chicken-2-pieces.webp'],
+    ['d273c5f8-d994-4f29-8f1b-fd36851d42d1', '7e9af416-4433-477d-bf54-94c1683149bb', '/assets/menu-item-images/templated/generic/mawlana-restaurant-oven-qabili-for-four.webp'],
+    ['d273c5f8-d994-4f29-8f1b-fd36851d42d1', '21d55abc-2eff-4b80-aebc-e21e4500e926', '/assets/menu-item-images/templated/generic/mawlana-kichiri-tandoori-shoulder-platter.webp'],
+    ['8213b74f-3680-44c8-871a-783302bffbf5', '65c01db9-ff87-4f98-a1a0-f0e9db0d2159', '/assets/menu-item-images/templated/generic/parmis-restaurant-royal-burger-special.webp'],
+    ['8213b74f-3680-44c8-871a-783302bffbf5', 'e2d4cd38-0820-4a5d-89e9-fc8ef875e7a5', '/assets/menu-item-images/templated/generic/parmis-restaurant-local-platter.webp'],
+    ['8213b74f-3680-44c8-871a-783302bffbf5', '0378a73c-490a-4347-8d73-18fdbf570661', '/assets/menu-item-images/templated/generic/parmis-restaurant-qabeli-with-mahicha.webp'],
+    ['8213b74f-3680-44c8-871a-783302bffbf5', 'e2e01ed5-9530-4a95-a01d-ad6811f8fd7e', '/assets/menu-item-images/templated/generic/parmis-restaurant-qabeli-with-meat.webp'],
+    ['1327d332-053d-4702-a5d7-05abd85fa73c', '5af4d500-4d3c-41ad-a0bd-157fe99cb6dd', '/assets/menu-item-images/templated/generic/qoqnoos-restaurant-kebab-platter.webp'],
+    ['50-50-restaurant', 'fifty-coffee-glass-dessert', '/assets/menu-item-images/templated/generic/50-50-restaurant-coffee-glass-dessert.webp'],
+    ['50-50-restaurant', 'fifty-pineapple-glass-dessert', '/assets/menu-item-images/templated/generic/50-50-restaurant-pineapple-glass-dessert.webp'],
+    ['50-50-restaurant', 'fifty-chocolate-glass-dessert', '/assets/menu-item-images/templated/generic/50-50-restaurant-chocolate-glass-dessert.webp'],
+    ['50-50-restaurant', 'fifty-banana-glass-dessert', '/assets/menu-item-images/templated/generic/50-50-restaurant-banana-glass-dessert.webp'],
+    ['lala-omid-fast-food', 'lala-mixed-pizza', '/assets/menu-item-images/templated/generic/lala-omid-mixed-pizza.webp'],
+    ['lala-omid-fast-food', 'lala-chicken-pizza', '/assets/menu-item-images/templated/generic/lala-omid-chicken-pizza.webp'],
+    ['lala-omid-fast-food', 'lala-chicken-bbq-pizza', '/assets/menu-item-images/templated/generic/lala-omid-chicken-bbq-pizza.webp'],
+    ['lala-omid-fast-food', 'lala-chicken-stroganoff-pizza', '/assets/menu-item-images/templated/generic/lala-omid-chicken-stroganoff-pizza.webp'],
+    ['lala-omid-fast-food', 'lala-pepperoni-pizza', '/assets/menu-item-images/templated/generic/lala-omid-pepperoni-pizza.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-special-cake', '/assets/menu-item-images/templated/generic/jumeirah-fast-food-jumeirah-special-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-vanilla-cake', '/assets/menu-item-images/templated/generic/jumeirah-fast-food-vanilla-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-chocolate-cream-cake', '/assets/menu-item-images/templated/generic/jumeirah-fast-food-chocolate-cream-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-nescafe-cake', '/assets/menu-item-images/templated/generic/jumeirah-fast-food-nescafe-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-chocolate-cake', '/assets/menu-item-images/templated/generic/jumeirah-fast-food-chocolate-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-sweet-cake', '/assets/menu-item-images/templated/generic/jumeirah-fast-food-sweet-cake.webp'],
+    ['jumeirah-fast-food-herat', 'jumeirah-special-croissant', '/assets/menu-item-images/templated/generic/jumeirah-fast-food-special-croissant.webp'],
+    ['1327d332-053d-4702-a5d7-05abd85fa73c', '365dfac3-27ee-4fbc-b6bd-3b721f95e926', '/assets/menu-item-images/templated/generic/qoqnoos-restaurant-rice-dishes.webp'],
+    ['50-50-restaurant', 'fifty-mango-glass-dessert', '/assets/menu-item-images/templated/generic/50-50-restaurant-mango-glass-dessert.webp'],
+    ['50-50-restaurant', 'fifty-orange-glass-dessert', '/assets/menu-item-images/templated/generic/50-50-restaurant-orange-glass-dessert.webp'],
   ];
   for (const [restaurantId, itemId, src] of retained) {
     assert.equal(menuManifest.restaurants[restaurantId]?.items?.[itemId]?.src, src, `${restaurantId} / ${itemId}`);
@@ -121,18 +121,22 @@ test('all manifest menu images exist as HD WebP assets, with the 30 restaurant-s
   // Authentic restaurant originals restored exactly as previously published
   // (owner directive: original photo + original graphic template intact,
   // even where the source file itself is below HD size). HD dimension
-  // assertions apply to generated hd/ archetypes and hosted covers.
-  const lowResAllowlist = new Set(['/assets/menu-item-images/parmis-qabeli-with-mahicha-photo.webp']);
+  // assertions apply to templated 1600x1200 derivatives and hosted covers.
+  // The 32 already-branded originals (Shah 1700x1275 / Darbar 1700x1335)
+  // are HD-sized and also pass.
+  const lowResAllowlist = new Set();
   const checked = new Set();
   let hdEntries = 0;
   for (const [restaurantId, restaurant] of Object.entries(menuManifest.restaurants)) {
     for (const [itemId, item] of Object.entries(restaurant.items || {})) {
       assert.equal(item.pending_recipe_review, undefined, `${restaurant.name} / ${item.item_name}`);
-      if (item.src?.startsWith('/assets/menu-item-images/hd/')) {
+      if (item.src?.startsWith('/assets/menu-item-images/templated/')) {
         hdEntries += 1;
-        assert.ok(item.kind === 'illustration' || itemId === '21d55abc-2eff-4b80-aebc-e21e4500e926', `${restaurant.name} / ${item.item_name}`);
-        assert.equal(item.source_url, '', `${restaurant.name} / ${item.item_name}`);
-        assert.equal(item.source_label, '', `${restaurant.name} / ${item.item_name}`);
+        assert.ok(['illustration', 'original'].includes(item.kind), `${restaurant.name} / ${item.item_name}`);
+        if (item.kind === 'illustration') {
+          assert.equal(item.source_url, '', `${restaurant.name} / ${item.item_name}`);
+          assert.equal(item.source_label, '', `${restaurant.name} / ${item.item_name}`);
+        }
       }
       if (!item.src || checked.has(item.src)) continue;
       checked.add(item.src);
@@ -144,8 +148,8 @@ test('all manifest menu images exist as HD WebP assets, with the 30 restaurant-s
       }
     }
   }
-  assert.equal(hdEntries, 972);
-  assert.equal(checked.size, 225);
+  assert.equal(hdEntries, 1067);
+  assert.equal(checked.size, 254);
 });
 
 test('hosted HD covers replace the broken Mawlana and Parmis cover URLs', () => {
@@ -170,7 +174,7 @@ test('Orange Glass Dessert uses its exact HD mapping without changing menu facts
     image_url: '',
   };
   const mapped = ctx.applyMenuItemImages({items: [item]}, '50-50-restaurant', menuManifest).items[0];
-  assert.equal(mapped.image_url, '/assets/menu-item-images/hd/50-50-restaurant-orange-glass-dessert.webp');
+  assert.equal(mapped.image_url, '/assets/menu-item-images/templated/generic/50-50-restaurant-orange-glass-dessert.webp');
   assert.equal(mapped.name, item.name);
   assert.equal(mapped.description, item.description);
   assert.equal(mapped.price, item.price);

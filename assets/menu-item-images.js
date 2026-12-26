@@ -1,11 +1,11 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261226-restore-originals';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261226-templated';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
-  const SERVING_REFERENCE = '/assets/menu-item-images/hd/serving-reference.webp';
+  const SERVING_REFERENCE = '/assets/menu-item-images/templated/generic/serving-reference.webp';
   const SERVING_THEMES = {
     'd6003f47-34b0-4b36-9aa9-d7b684da3fd1': 0,
     'fe1d445c-0f51-4236-93f5-d552a94badcf': 1,
@@ -161,70 +161,70 @@
     const text = [item?.name, item?.name_dari, item?.description, item?.description_dari, category?.name, category?.name_dari]
       .filter(Boolean).join(' ').toLowerCase();
     const rules = [
-      [/pizza|پیتزا/, 'hd/pizza.webp'],
-      [/lahmacun|lahmajoun/, 'hd/lahmacun.webp'],
-      [/pide|پیده/, 'hd/pide.webp'],
-      [/döner|doner|دونر|shawarma|شاورما/, 'hd/shawarma-doner.webp'],
-      [/black burger|بلک برگر/, 'hd/black-burger.webp'],
-      [/double burger|دبل برگر/, 'hd/double-burger.webp'],
-      [/zinger burger|زینگر برگر/, 'hd/zinger-burger.webp'],
-      [/burger|برگر/, 'hd/burger.webp'],
-      [/biryani|بریانی/, 'hd/biryani.webp'],
-      [/qabuli|qabeli|qabili|palaw|pulao|pulaw|pilaf|قابلی|پلو/, 'hd/qabuli-palaw.webp'],
-      [/kichiri|khichdi|kichri|کیچری|کیچیری/, 'hd/kichiri-rice.webp'],
-      [/plain rice|برنج ساده|کته/, 'hd/plain-rice.webp'],
-      [/rice|برنج|چلو|پلو/, 'hd/chelo-gosht.webp'],
-      [/mantu|مانتی|منتو|ashak|آشک/, 'hd/mantu-ashak.webp'],
-      [/fried chicken|مرغ سوخاری|مرغ سرخ شده/, 'hd/fried-chicken.webp'],
-      [/chicken wings|\bwings\b|بال مرغ/, 'hd/chicken-wings.webp'],
-      [/chicken leg|leg piece|ران مرغ/, 'hd/chicken-leg.webp'],
-      [/whole chicken|chargha|چرغه|مرغ کامل/, 'hd/whole-chicken.webp'],
-      [/chicken fillet|\bfillet\b|فیله مرغ/, 'hd/chicken-fillet.webp'],
-      [/spiral|حلزونی/, 'hd/darbar-herat-spiral-joojeh.webp'],
-      [/joojeh|chicken kebab|chicken kabab|کباب مرغ|جوجه کباب/, 'hd/chicken-kebab.webp'],
-      [/popcorn chicken|nugget|ناگت/, 'hd/chicken-nuggets.webp'],
-      [/\bchicken\b|مرغ/, 'hd/chicken-leg.webp'],
-      [/koobideh|kubideh|کوبیده/, 'hd/koobideh-kebab.webp'],
-      [/shishlik|shish kebab|شیشلیک/, 'hd/shishlik-kebab.webp'],
-      [/offal|jigar|جگر|قلوه/, 'hd/mixed-kebab.webp'],
-      [/kebab|kabob|kabab|کباب/, 'hd/mixed-kebab.webp'],
-      [/lamb shank|lamb neck|mahicha|maicha|shank|ماهیچه|گردن گوسفند|دست گوسفند/, 'hd/lamb-shank.webp'],
-      [/karahi|qorma|stew|qeymeh|qeema|قورمه|قیمه|کاری/, 'hd/karahi-stew.webp'],
-      [/pot kebab|pot kabab|کباب دیگی/, 'hd/digi-kebab.webp'],
-      [/\bsteak\b|استیک/, 'hd/steak.webp'],
-      [/\bfish\b|ماهی/, 'hd/fish-dish.webp'],
-      [/sandwich|ساندویچ/, 'hd/sandwich.webp'],
-      [/wrap|\broll\b|رول/, 'hd/wrap-roll.webp'],
-      [/pasta|پاستا|ماکارونی/, 'hd/pasta.webp'],
-      [/samosa|سمبوسه/, 'hd/samosa.webp'],
-      [/fries|french fries|chips|چپس|سیب زمینی سرخ کرده/, 'hd/fries.webp'],
-      [/soup|shorwa|ash soup|سوپ|شوربا|آش/, 'hd/soup.webp'],
-      [/salad|سالاد/, 'hd/salad.webp'],
-      [/doogh|دوش|دوغ/, 'hd/doogh.webp'],
-      [/yogurt|ماست/, 'hd/yogurt.webp'],
-      [/tea|coffee|chai|چای|قهوه/, 'hd/tea.webp'],
-      [/juice|smoothie|shake|شیک|آبمیوه|آب میوه/, 'hd/juice-shake.webp'],
-      [/cola|pepsi|soda|water|نوشابه|آب معدنی|نوشیدنی/, 'hd/cold-drink.webp'],
-      [/ice cream|icecream|بستنی/, 'hd/ice-cream.webp'],
-      [/cake|pastry|کیک|شیرینی/, 'hd/cake.webp'],
-      [/firni|rice pudding|pudding|فرنی|شیربرنج/, 'hd/firni-pudding.webp'],
-      [/fruit|میوه/, 'hd/fruit.webp'],
-      [/breakfast|صبحانه/, 'hd/breakfast-egg.webp'],
-      [/egg|omelette|omelet|تخم مرغ|املت/, 'hd/breakfast-egg.webp'],
-      [/whole roast sheep|roast sheep|lamb shinwari|گوسفند بریان/, 'hd/whole-roast-sheep.webp'],
-      [/tray|platter|sharing|family|arabic|سینی|بشقاب مخصوص/, 'hd/sharing-platter.webp'],
+      [/pizza|پیتزا/, 'templated/generic/pizza.webp'],
+      [/lahmacun|lahmajoun/, 'templated/generic/lahmacun.webp'],
+      [/pide|پیده/, 'templated/generic/pide.webp'],
+      [/döner|doner|دونر|shawarma|شاورما/, 'templated/generic/shawarma-doner.webp'],
+      [/black burger|بلک برگر/, 'templated/generic/black-burger.webp'],
+      [/double burger|دبل برگر/, 'templated/generic/double-burger.webp'],
+      [/zinger burger|زینگر برگر/, 'templated/generic/zinger-burger.webp'],
+      [/burger|برگر/, 'templated/generic/burger.webp'],
+      [/biryani|بریانی/, 'templated/generic/biryani.webp'],
+      [/qabuli|qabeli|qabili|palaw|pulao|pulaw|pilaf|قابلی|پلو/, 'templated/generic/qabuli-palaw.webp'],
+      [/kichiri|khichdi|kichri|کیچری|کیچیری/, 'templated/generic/kichiri-rice.webp'],
+      [/plain rice|برنج ساده|کته/, 'templated/generic/plain-rice.webp'],
+      [/rice|برنج|چلو|پلو/, 'templated/generic/chelo-gosht.webp'],
+      [/mantu|مانتی|منتو|ashak|آشک/, 'templated/generic/mantu-ashak.webp'],
+      [/fried chicken|مرغ سوخاری|مرغ سرخ شده/, 'templated/generic/fried-chicken.webp'],
+      [/chicken wings|\bwings\b|بال مرغ/, 'templated/generic/chicken-wings.webp'],
+      [/chicken leg|leg piece|ران مرغ/, 'templated/generic/chicken-leg.webp'],
+      [/whole chicken|chargha|چرغه|مرغ کامل/, 'templated/generic/whole-chicken.webp'],
+      [/chicken fillet|\bfillet\b|فیله مرغ/, 'templated/generic/chicken-fillet.webp'],
+      [/spiral|حلزونی/, 'templated/generic/darbar-herat-spiral-joojeh.webp'],
+      [/joojeh|chicken kebab|chicken kabab|کباب مرغ|جوجه کباب/, 'templated/generic/chicken-kebab.webp'],
+      [/popcorn chicken|nugget|ناگت/, 'templated/generic/chicken-nuggets.webp'],
+      [/\bchicken\b|مرغ/, 'templated/generic/chicken-leg.webp'],
+      [/koobideh|kubideh|کوبیده/, 'templated/generic/koobideh-kebab.webp'],
+      [/shishlik|shish kebab|شیشلیک/, 'templated/generic/shishlik-kebab.webp'],
+      [/offal|jigar|جگر|قلوه/, 'templated/generic/mixed-kebab.webp'],
+      [/kebab|kabob|kabab|کباب/, 'templated/generic/mixed-kebab.webp'],
+      [/lamb shank|lamb neck|mahicha|maicha|shank|ماهیچه|گردن گوسفند|دست گوسفند/, 'templated/generic/lamb-shank.webp'],
+      [/karahi|qorma|stew|qeymeh|qeema|قورمه|قیمه|کاری/, 'templated/generic/karahi-stew.webp'],
+      [/pot kebab|pot kabab|کباب دیگی/, 'templated/generic/digi-kebab.webp'],
+      [/\bsteak\b|استیک/, 'templated/generic/steak.webp'],
+      [/\bfish\b|ماهی/, 'templated/generic/fish-dish.webp'],
+      [/sandwich|ساندویچ/, 'templated/generic/sandwich.webp'],
+      [/wrap|\broll\b|رول/, 'templated/generic/wrap-roll.webp'],
+      [/pasta|پاستا|ماکارونی/, 'templated/generic/pasta.webp'],
+      [/samosa|سمبوسه/, 'templated/generic/samosa.webp'],
+      [/fries|french fries|chips|چپس|سیب زمینی سرخ کرده/, 'templated/generic/fries.webp'],
+      [/soup|shorwa|ash soup|سوپ|شوربا|آش/, 'templated/generic/soup.webp'],
+      [/salad|سالاد/, 'templated/generic/salad.webp'],
+      [/doogh|دوش|دوغ/, 'templated/generic/doogh.webp'],
+      [/yogurt|ماست/, 'templated/generic/yogurt.webp'],
+      [/tea|coffee|chai|چای|قهوه/, 'templated/generic/tea.webp'],
+      [/juice|smoothie|shake|شیک|آبمیوه|آب میوه/, 'templated/generic/juice-shake.webp'],
+      [/cola|pepsi|soda|water|نوشابه|آب معدنی|نوشیدنی/, 'templated/generic/cold-drink.webp'],
+      [/ice cream|icecream|بستنی/, 'templated/generic/ice-cream.webp'],
+      [/cake|pastry|کیک|شیرینی/, 'templated/generic/cake.webp'],
+      [/firni|rice pudding|pudding|فرنی|شیربرنج/, 'templated/generic/firni-pudding.webp'],
+      [/fruit|میوه/, 'templated/generic/fruit.webp'],
+      [/breakfast|صبحانه/, 'templated/generic/breakfast-egg.webp'],
+      [/egg|omelette|omelet|تخم مرغ|املت/, 'templated/generic/breakfast-egg.webp'],
+      [/whole roast sheep|roast sheep|lamb shinwari|گوسفند بریان/, 'templated/generic/whole-roast-sheep.webp'],
+      [/tray|platter|sharing|family|arabic|سینی|بشقاب مخصوص/, 'templated/generic/sharing-platter.webp'],
     ];
     for (const [pattern, asset] of rules) if (pattern.test(text)) return ASSET_PREFIX + asset;
     const categoryText = `${category?.name || ''} ${category?.name_dari || ''}`.toLowerCase();
-    if (/beverage|drink|نوشیدنی|چای/.test(categoryText)) return ASSET_PREFIX + 'hd/cold-drink.webp';
-    if (/dessert|sweet|دسر|شیرینی/.test(categoryText)) return ASSET_PREFIX + 'hd/cake.webp';
-    if (/pizza|پیتزا/.test(categoryText)) return ASSET_PREFIX + 'hd/pizza.webp';
-    if (/burger|برگر/.test(categoryText)) return ASSET_PREFIX + 'hd/burger.webp';
-    if (/rice|پلو|برنج|بریانی/.test(categoryText)) return ASSET_PREFIX + 'hd/qabuli-palaw.webp';
-    if (/kebab|kabob|kabab|کباب/.test(categoryText)) return ASSET_PREFIX + 'hd/mixed-kebab.webp';
-    if (/salad|سالاد/.test(categoryText)) return ASSET_PREFIX + 'hd/salad.webp';
-    if (/breakfast|صبحانه/.test(categoryText)) return ASSET_PREFIX + 'hd/breakfast-egg.webp';
-    return ASSET_PREFIX + 'hd/karahi-stew.webp';
+    if (/beverage|drink|نوشیدنی|چای/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/cold-drink.webp';
+    if (/dessert|sweet|دسر|شیرینی/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/cake.webp';
+    if (/pizza|پیتزا/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/pizza.webp';
+    if (/burger|برگر/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/burger.webp';
+    if (/rice|پلو|برنج|بریانی/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/qabuli-palaw.webp';
+    if (/kebab|kabob|kabab|کباب/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/mixed-kebab.webp';
+    if (/salad|سالاد/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/salad.webp';
+    if (/breakfast|صبحانه/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/breakfast-egg.webp';
+    return ASSET_PREFIX + 'templated/generic/karahi-stew.webp';
   }
 
   function isDeliveryAppDishImage(value) {

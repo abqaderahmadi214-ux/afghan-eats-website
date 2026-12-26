@@ -50,7 +50,7 @@ test('failed manifest and missing policy do not leak raw app pictures or generic
   assert.match(x.result.innerHTML,/Special Croissant/);
   assert.doesNotMatch(x.result.innerHTML,/<img|mizban/i);
  }
- for(const image_url of ['https://tr.loqma.delivery/dish/x.webp','//mizbanapp.com/dish/x.webp','/assets/menu-item-images/hd/serving-reference.webp','javascript:alert(1)']){
+ for(const image_url of ['https://tr.loqma.delivery/dish/x.webp','//mizbanapp.com/dish/x.webp','/assets/menu-item-images/templated/generic/serving-reference.webp','javascript:alert(1)']){
   const row={...cake,image_url,restaurant_id:venue.restaurant.id}, x=setup('Jumeirah Special Cake',{api:[row]});
   await x.context.AfghanEatsDishSearch.runSearch(); assert.doesNotMatch(x.result.innerHTML,/<img/i);
  }
