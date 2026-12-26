@@ -59,6 +59,14 @@
     }
   }
 
+  function isDeadFirebaseImageUrl(value) {
+    try {
+      return new URL(String(value || '')).hostname === 'firebasestorage.googleapis.com';
+    } catch {
+      return false;
+    }
+  }
+
   function matchesImageBaseline(item, mapping) {
     if (Object.prototype.hasOwnProperty.call(mapping, 'expected_image_url')
       && normalizedImageUrl(item.image_url) !== normalizedImageUrl(mapping.expected_image_url)) return false;
@@ -146,6 +154,10 @@
     let changed = false;
     const items = menu.items.map((item) => {
       if (!item?.image_url || item._menuImagePresentation) return item;
+      if (isDeadFirebaseImageUrl(item.image_url)) {
+        changed = true;
+        return { ...item, image_url: '', _menuSourceImageSuppressed: true, _deadFirebaseDishImageSuppressed: true };
+      }
       const mapping = manifest?.restaurants?.[String(restaurantId ?? '')]?.items?.[String(item.id)];
       if (mapping && !matchesImageBaseline(item, mapping)) return item;
       const text = [item.description, item.description_dari].filter(Boolean).join(' ');
@@ -243,6 +255,7 @@
     let changed = false;
     const items = menu.items.map((item) => {
       if (!item || typeof item !== 'object') return item;
+      if (item._deadFirebaseDishImageSuppressed) return item;
       // Healthy reviewed mappings win above. Never resurrect an older app dish picture
       // when a mapping fails to load or the original URL no longer matches its baseline.
       if (isDeliveryAppDishImage(item.image_url)) {
@@ -366,7 +379,7 @@
   }
 
   function safeSearchImage(value) {
-    if (!value || isDeliveryAppDishImage(value) || imagePath(value) === SERVING_REFERENCE) return '';
+    if (!value || isDeliveryAppDishImage(value) || isDeadFirebaseImageUrl(value) || imagePath(value) === SERVING_REFERENCE) return '';
     const src = String(value);
     const rootRelative = src.startsWith('/') && !src.startsWith('//') && !src.includes('\\');
     return rootRelative || validImageSrc(src) ? src : '';
@@ -394,7 +407,7 @@
   globalThis.hideMenuImageBadgeOnError = hideMenuImageBadgeOnError;
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-      applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc,
+      applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc, isDeadFirebaseImageUrl, suppressMenuReferenceImages,
       imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup,
     };
   }

@@ -17,6 +17,7 @@ function setup(lang,active=true,search=false){
  ctx.window=ctx;ctx.currentRestaurant={id:'darbar-herat',name:'Darbar'};
  vm.createContext(ctx);
  vm.runInContext([between('function safeMediaUrl(','function trustedRating('),
+   between("const PRICE_PENDING_FIELD_VISIT_EN=",'function dishConfirmedDetailsMarkup('),
    between('function browseAddButton(','function menuItemMarkup('),script].join('\n'),ctx);
  return ctx;
 }

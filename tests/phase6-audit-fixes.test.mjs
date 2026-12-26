@@ -147,3 +147,50 @@ test('768w renditions exist for manifest dish photos and card illustrations', ()
   assert.match(app, /renditionSrcset/);
   assert.match(app, /768w/);
 });
+
+test('dead Firebase dish photos are suppressed in code without mapping to generic photos', async () => {
+  const {createRequire} = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const {suppressMenuReferenceImages, fillMissingMenuIllustrations, isDeadFirebaseImageUrl} = require('../assets/menu-item-images.js');
+  const dead = 'https://firebasestorage.googleapis.com/v0/b/balmy-cirrus-410322.firebasestorage.app/o/restaurants%2F8213b74f-3680-44c8-871a-783302bffbf5%2Fmenu_item%2F92f0ccd3-ca6e-4739-b4b5-4dfb57e729f8.webp?alt=media&token=x';
+  assert.equal(isDeadFirebaseImageUrl(dead), true);
+  assert.equal(isDeadFirebaseImageUrl('/assets/menu-item-images/x.webp'), false);
+  const item = {id: 'unmapped-dish', name: 'Unmapped Dish', description: 'Grilled dish', price: 250, image_url: dead};
+  const suppressed = suppressMenuReferenceImages({items: [item]}, '8213b74f-3680-44c8-871a-783302bffbf5', null);
+  assert.equal(suppressed.items[0].image_url, '');
+  assert.equal(suppressed.items[0]._menuSourceImageSuppressed, true);
+  assert.equal(suppressed.items[0].price, 250);
+  assert.equal(suppressed.items[0].description, 'Grilled dish');
+  assert.equal(item.image_url, dead, 'live item data must not be mutated');
+  const filled = fillMissingMenuIllustrations(suppressed);
+  assert.strictEqual(filled.items[0], suppressed.items[0], 'suppressed dead-Firebase dish must stay on the neutral placeholder, not a generic illustration');
+  assert.equal(filled.items[0].image_url, '');
+  assert.equal(filled.items[0]._menuImagePresentation, undefined);
+  const src = read('assets/menu-item-images.js');
+  assert.match(src, /firebasestorage\.googleapis\.com/);
+  assert.match(src, /_deadFirebaseDishImageSuppressed/);
+  assert.match(app, /!isDeadFirebaseMediaUrl\(value\)/, 'resilient markup must not emit dead Firebase img sources');
+});
+
+test('Darbar price-pending field-visit note is shown in Dari in Dari mode only', () => {
+  const ctx = vm.createContext({lang: 'fa', URL, location: {origin: 'https://afghaneats.net'}});
+  const start = app.indexOf("const PRICE_PENDING_FIELD_VISIT_EN=");
+  const end = app.indexOf('function dishConfirmedDetailsMarkup(', start);
+  assert.ok(start >= 0 && end > start);
+  vm.runInContext([
+    app.slice(start, end),
+    'globalThis.__t = {displayItemDescription, displayItemDescriptionIsTranslatedFallback};'
+  ].join('\n'), ctx);
+  const pending = {description: 'Price to be confirmed via field visit.', description_dari: null};
+  assert.equal(ctx.__t.displayItemDescription(pending), 'قیمت پس از بررسی حضوری تأیید می‌شود.');
+  assert.equal(ctx.__t.displayItemDescriptionIsTranslatedFallback(pending), true);
+  assert.equal(ctx.__t.displayItemDescription({...pending, description_dari: 'توضیح دری موجود'}), 'توضیح دری موجود');
+  assert.equal(ctx.__t.displayItemDescription({description: 'Grilled kebab with rice'}), 'Grilled kebab with rice');
+  assert.equal(ctx.__t.displayItemDescriptionIsTranslatedFallback({description: 'Grilled kebab with rice'}), false);
+  const en = vm.createContext({lang: 'en', URL, location: {origin: 'https://afghaneats.net'}});
+  vm.runInContext([app.slice(start, end), ';globalThis.__t = displayItemDescription;'].join('\n'), en);
+  assert.equal(en.__t(pending), 'Price to be confirmed via field visit.');
+  assert.match(app, /desc=displayItemDescription\(it\)/);
+  assert.equal((app.match(/desc=displayItemDescription\(it\)/g) || []).length, 2);
+  assert.doesNotMatch(read('data/menu-item-images.json'), /قیمت پس از بررسی حضوری تأیید می‌شود/);
+});
