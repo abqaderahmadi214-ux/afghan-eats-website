@@ -239,3 +239,6 @@ body.ae-premium.rtl{font-family:Vazirmatn,Tahoma,Arial,sans-serif;letter-spacing
 .ae-premium .footer-legal{align-items:center}
 
 .ae-premium.rtl .ae-cuisine-all .ae-icon{transform:scaleX(-1)}
+
+/* Phase 6: footer links meet minimum touch-target size */
+.ae-premium .footer a,.ae-premium .footer-bottom a{display:inline-flex;align-items:center;min-height:28px;padding:4px 2px}

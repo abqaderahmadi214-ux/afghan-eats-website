@@ -7,7 +7,7 @@ const app = read('../assets/app.js');
 const between = (start,end) => app.slice(app.indexOf(start), app.indexOf(end,app.indexOf(start)));
 const harness = (lang='en') => {
  const ctx = vm.createContext({lang,URL,location:{origin:'https://afghaneats.net'},HTMLImageElement:class {},document:{addEventListener(){}},
-   esc:x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')});
+   esc:x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),displayName:r=>r?.name||'Afghan Eats'});
  vm.runInContext([
    between('function safeMediaUrl(','function trustedRating('),
    between('function restaurantProfileCover(','function restaurantCard(')
@@ -37,7 +37,7 @@ test('photo failure keeps the genuine-source retry before showing the temporary 
  const e=harness();
  const fallback={hidden:true,classList:{contains:c=>c==='media-fallback'}};
  const element=vm.runInContext('new HTMLImageElement()',e);
- Object.assign(element,{hasAttribute:()=>true,dataset:{mediaFallbacks:'["https://photos.example/gallery.webp"]'},nextElementSibling:fallback});
+ Object.assign(element,{hasAttribute:()=>true,removeAttribute(){delete this.srcset},dataset:{mediaFallbacks:'["https://photos.example/gallery.webp"]'},nextElementSibling:fallback});
  e.handleMediaError({target:element});
  assert.equal(element.src,'https://photos.example/gallery.webp');
  assert.equal(fallback.hidden,true);

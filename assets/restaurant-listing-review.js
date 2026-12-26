@@ -221,7 +221,9 @@
       if (!document.body.classList.contains('restaurants-page')) return originalMedia ? originalMedia(restaurant) : '';
       const name = typeof displayName === 'function' ? displayName(restaurant) : (restaurant?.name || 'Restaurant');
       const hostedLogo = typeof renderHostedRestaurantLogo === 'function' ? renderHostedRestaurantLogo(restaurant) : '';
-      const sources = [restaurant?.cover_image_url, ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images : []), hostedLogo || restaurant?.logo_url].filter(Boolean);
+      const hostedCover = typeof renderHostedRestaurantCover === 'function' ? renderHostedRestaurantCover(restaurant) : '';
+      const dead = typeof isDeadFirebaseMediaUrl === 'function' ? isDeadFirebaseMediaUrl : u => { try { return new URL(String(u || '')).hostname === 'firebasestorage.googleapis.com'; } catch { return false; } };
+      const sources = [hostedCover || (dead(restaurant?.cover_image_url) ? '' : restaurant?.cover_image_url), ...(Array.isArray(restaurant?.gallery_images) ? restaurant.gallery_images.filter(u => !dead(u)) : []), hostedLogo || (dead(restaurant?.logo_url) ? '' : restaurant?.logo_url)].filter(Boolean);
       const illustration = typeof restaurantIllustrationSrc === 'function' ? restaurantIllustrationSrc(restaurant) : '';
       if (illustration) sources.push(illustration);
       const image = typeof resilientRestaurantImageMarkup === 'function' ? resilientRestaurantImageMarkup(sources, name, undefined, illustration) : (typeof resilientImageMarkup === 'function' ? resilientImageMarkup(sources, name) : '');
@@ -240,7 +242,7 @@
       if (!document.body.classList.contains('restaurants-page')) return html;
       let result = html;
       const hostedLogo = typeof renderHostedRestaurantLogo === 'function' ? renderHostedRestaurantLogo(restaurant) : '';
-      const logoUrl = hostedLogo || (typeof safeMediaUrl === 'function' ? safeMediaUrl(restaurant?.logo_url) : '');
+      const logoUrl = hostedLogo || (typeof isDeadFirebaseMediaUrl === 'function' && isDeadFirebaseMediaUrl(restaurant?.logo_url) ? '' : (typeof safeMediaUrl === 'function' ? safeMediaUrl(restaurant?.logo_url) : ''));
       const logo = logoUrl ? `<span class="ae-card-logo" aria-hidden="true"><img src="${esc(logoUrl)}" alt="" loading="lazy" decoding="async" data-media-fallbacks="[]"></span>` : '';
       if (logo) result = result.replace(/(<div class="restaurant-image">[\s\S]*?)(<\/div><div class="restaurant-body">)/, `$1${logo}$2`);
       result = result.replace('<h3>', '<h3 dir="auto">').replace('<div class="tagline">', '<div class="tagline" dir="auto">');

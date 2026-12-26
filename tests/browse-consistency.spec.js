@@ -100,8 +100,8 @@ test('dish search discloses the full result count and loads more dishes', async 
     listing_mode: 'directory',
     verification_status: 'public_seeded',
     partnership_status: 'prospect',
-    public_menu_item_count: 1,
-    _items: [{ id: 'local-item', name: 'Kebab', price: 100, is_available: true }]
+    public_menu_item_count: 15,
+    _items: Array.from({ length: 15 }, (_, index) => ({ id: `local-item-${index + 1}`, name: `Kebab ${index + 1}`, price: 100 + index, is_available: true }))
   };
   const dishes = Array.from({ length: 15 }, (_, index) => ({
     id: `dish-${index + 1}`,

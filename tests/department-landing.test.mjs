@@ -21,7 +21,10 @@ test('each department has a complete bilingual, image-led landing page that rema
     assert.match(page, /به‌زودی/);
     if (slug === 'groceries') {
       assert.match(page, /Check whether grocery applications are available/);
-      assert.equal((page.match(/<li class="department-plan-card">/g) || []).length, 4);
+      assert.match(page, /Browsing is not open yet/);
+      assert.match(page, /There are no approved public shop listings in this department yet/);
+      assert.match(page, /no retail order can be placed here/);
+      assert.equal((page.match(/<article class="department-plan-card"/g) || []).length, 4);
     } else {
       assert.match(page, /No public shops are listed yet/);
       assert.match(page, /no retail order can be placed here/);

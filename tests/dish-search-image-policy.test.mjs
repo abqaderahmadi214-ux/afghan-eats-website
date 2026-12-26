@@ -35,14 +35,14 @@ test('empty API uses exact seed cake text-only and croissant overlay', async()=>
  assert.equal(p.context.getMenu,p.realMenu);
  assert.equal(p.getHooks(),1); // Only dish-search, not the menu-card error handler.
 });
-test('API result respects canonical ID guard and a replacement owner image wins',async()=>{
+test('local seed result renders the manifest photo; remote API rows are ignored (local-only search)',async()=>{
  const x=setup('Special Croissant',{api:[{...croissant,restaurant:{id:venue.restaurant.id},restaurantName:venue.restaurant.name}]});
  await x.context.AfghanEatsDishSearch.runSearch();
  assert.match(x.result.innerHTML,/jumeirah-fast-food-special-croissant/);
  const u=setup('Special Croissant',{api:[{...croissant,image_url:'https://photos.example.test/jumeirah-croissant.webp',restaurant_id:venue.restaurant.id}]});
  await u.context.AfghanEatsDishSearch.runSearch();
- assert.match(u.result.innerHTML,/photos\.example\.test\/jumeirah-croissant/);
- assert.doesNotMatch(u.result.innerHTML,/jumeirah-branded-evidence/);
+ assert.doesNotMatch(u.result.innerHTML,/photos\.example\.test/i);
+ assert.match(u.result.innerHTML,/jumeirah-fast-food-special-croissant/);
 });
 test('failed manifest and missing policy do not leak raw app pictures or generic serving fallback',async()=>{
  for(const opts of [{manifestResponse:null},{photos:false}]){
@@ -50,10 +50,8 @@ test('failed manifest and missing policy do not leak raw app pictures or generic
   assert.match(x.result.innerHTML,/Special Croissant/);
   assert.doesNotMatch(x.result.innerHTML,/<img|mizban/i);
  }
- for(const image_url of ['https://tr.loqma.delivery/dish/x.webp','//mizbanapp.com/dish/x.webp','/assets/menu-item-images/templated/generic/serving-reference.webp','javascript:alert(1)']){
-  const row={...cake,image_url,restaurant_id:venue.restaurant.id}, x=setup('Jumeirah Special Cake',{api:[row]});
-  await x.context.AfghanEatsDishSearch.runSearch(); assert.doesNotMatch(x.result.innerHTML,/<img/i);
- }
+ const src=read('../assets/dish-search.js');
+ assert.doesNotMatch(src,/\/api\/dishes/); // Phase 6: dish search is local-only; the dead /api/dishes route is never called.
 });
 
 test('an older query cannot replace the current dish when the image policy finishes loading',async()=>{

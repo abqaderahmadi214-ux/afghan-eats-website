@@ -25,6 +25,7 @@
     if (!value) return '';
     try {
       const u = new URL(String(value), location.origin);
+      if (u.hostname === 'firebasestorage.googleapis.com') return '';
       return u.protocol === 'https:' || u.origin === location.origin ? u.href : '';
     } catch { return ''; }
   }

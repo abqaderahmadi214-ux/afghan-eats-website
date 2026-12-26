@@ -10,7 +10,7 @@ const photo='https://restaurant.example/photo.webp';
 const near='<div class="menu-dish-photo-soon media-fallback" data-photo-coming-soon';
 const originalAlt='https://restaurant.example/alternate.webp';
 function setup(lang,active=true,search=false){
- const ctx={lang,URL,AbortController,setTimeout,clearTimeout,queueMicrotask,HTMLImageElement:class {},
+ const ctx={lang,URL,AbortController,setTimeout,clearTimeout,queueMicrotask,HTMLImageElement:class {removeAttribute(n){delete this[n]}},
    location:{origin:'https://afghaneats.net'},document:{currentScript:{hasAttribute:k=>k==='data-dish-photo-coming-soon'?active:k==='data-search-menu-images'&&search},addEventListener(){}},
    esc:s=>String(s),publicMenuPrice:i=>'؋ '+i.price,restaurantConfirmsItem:()=>false,priceConfirmationMarkup:()=>'',dishConfirmedDetailsMarkup:()=>'',
    menuItemMarkup(i){return ctx.publicMenuItemMarkup(i);}};

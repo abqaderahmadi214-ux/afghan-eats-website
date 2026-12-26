@@ -50,10 +50,13 @@
     const fa = currentLanguage() === 'fa';
     const name = fa && dish.nameDari ? dish.nameDari : dish.name;
     const restaurantName = fa && dish.restaurantNameDari ? dish.restaurantNameDari : dish.restaurantName;
-    const media = dish.image
-      ? `<div class="smart-card-media ae-food-frame"><img src="${esc(dish.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></div>`
+    const srcset = dish.image && dish.image.startsWith('/assets/menu-item-images/') && dish.image.endsWith('.webp')
+      ? ` srcset="${esc(dish.image.replace(/\.webp$/, '-768.webp'))} 768w, ${esc(dish.image)} 1600w" sizes="(max-width:640px) 100vw, 50vw"`
       : '';
-    const price = dish.price > 0 ? (fa ? `${dish.price.toLocaleString('fa-AF')} افغانی` : `؋ ${dish.price.toLocaleString('en-US')}`) : (fa ? 'قیمت هنگام سفارش' : 'Price at restaurant');
+    const media = dish.image
+      ? `<div class="smart-card-media ae-food-frame"><img src="${esc(dish.image)}"${srcset} alt="${esc(name)}" loading="lazy" decoding="async"></div>`
+      : '';
+    const price = dish.price > 0 ? (fa ? `${dish.price.toLocaleString('fa-AF')} افغانی` : `؋ ${dish.price.toLocaleString('en-US')}`) : (fa ? 'قیمت در حال تأیید است' : 'Price needs confirmation');
 
     const target = dish.id ? '&amp;dish=' + encodeURIComponent(dish.id) : '&amp;find=' + encodeURIComponent(name);
     return `<a class="smart-card dish-result-card" href="/restaurant.html?id=${encodeURIComponent(dish.restaurantId)}${target}">
@@ -147,23 +150,6 @@
     return results;
   }
 
-  async function fetchDishResults(query, signal) {
-    const base = String(window.AFGHAN_EATS_CONFIG?.apiBaseUrl || '').replace(/\/$/, '');
-    if (!base) throw new Error('Dish API is not configured');
-
-    const response = await fetch(`${base}/api/dishes?q=${encodeURIComponent(query)}`, {
-      headers: { Accept: 'application/json' },
-      signal
-    });
-    if (!response.ok) throw new Error(`Dish search unavailable (${response.status})`);
-    const data = await response.json();
-    if (Array.isArray(data)) return data;
-    if (Array.isArray(data?.dishes)) return data.dishes;
-    if (Array.isArray(data?.items)) return data.items;
-    if (Array.isArray(data?.results)) return data.results;
-    return [];
-  }
-
   async function renderSafeResults(items, query, requestId, input) {
     const rows = (Array.isArray(items) ? items : []).filter(raw => {
       const dish = normalizeDish(raw);
@@ -216,22 +202,12 @@
     };
     const alt = alternateTerm(query);
     try {
-      let results = await fetchDishResults(aeNormalizeDiscoveryText(query), controller.signal);
-      if (!current()) return;
-      if (!results.length && typeof loadData === 'function' && typeof restaurants !== 'undefined' && !restaurants.length) {
+      if (typeof loadData === 'function' && typeof restaurants !== 'undefined' && !restaurants.length) {
         await loadData();
         if (!current()) return;
       }
-      results = eligible(results);
-      if (!results.length) results = localDishMatches(query);
-      if (!results.length && alt) {
-        results = localDishMatches(alt);
-        if (!results.length) {
-          const translated = await fetchDishResults(alt, controller.signal);
-          if (!current()) return;
-          results = eligible(translated);
-        }
-      }
+      let results = eligible(localDishMatches(query));
+      if (!results.length && alt) results = eligible(localDishMatches(alt));
       await renderSafeResults(results, query, requestId, input);
     } catch (error) {
       if (error?.name === 'AbortError' || !current()) return;

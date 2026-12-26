@@ -39,7 +39,7 @@
       gateSummary.textContent=text(`${known} of 6 department gates verified · ${openCount} open · remaining unverified`,`وضعیت ${known} از ۶ دروازه تأیید شد · ${openCount} باز · بقیه تأییدنشده`);
       gateSummary.dataset.state='unknown';
     } else if (openCount) {
-      gateSummary.textContent=openCount===ids.length?text('All 6 application gates are open','دروازهٔ درخواست هر ۶ بخش باز است'):text(`${openCount} of 6 application gates are open · only departments with a confirmed open gate accept submissions`,`${openCount} دروازه از ۶ دروازه باز است · فقط بخش‌های دارای دروازهٔ بازشده درخواست می‌پذیرند`);
+      gateSummary.textContent=openCount===ids.length?text('All 6 application gates are open · public listings and ordering are not open yet','دروازهٔ درخواست هر ۶ بخش باز است · فهرست عمومی و سفارش‌دهی هنوز باز نیست'):text(`${openCount} of 6 application gates are open · only departments with a confirmed open gate accept submissions`,`${openCount} دروازه از ۶ دروازه باز است · فقط بخش‌های دارای دروازهٔ بازشده درخواست می‌پذیرند`);
       gateSummary.dataset.state='open';
     } else {
       gateSummary.textContent=text('All 6 department application gates closed','دروازهٔ درخواست هر شش بخش بسته است');
@@ -90,7 +90,7 @@
       else if (gateStatus==='error') gateHeadline.textContent=text('Department availability could not be verified','دسترسی بخش‌ها تأیید نشد');
       else if (!complete) gateHeadline.textContent=text(`Availability confirmed for ${known} of 6 departments · ${openCount} open`,`دسترسی ${known} از ۶ بخش تأیید شد · ${openCount} باز`);
       else if (!openCount) gateHeadline.textContent=text('Applications are closed for all six departments','درخواست‌ها برای هر شش بخش بسته است');
-      else if (openCount===ids.length) gateHeadline.textContent=text('Applications are open for all six departments','درخواست‌ها برای هر شش بخش باز است');
+      else if (openCount===ids.length) gateHeadline.textContent=text('Applications are open for all six departments · public listings and ordering are not open yet','درخواست‌ها برای هر شش بخش باز است · فهرست عمومی و سفارش‌دهی هنوز باز نیست');
       else gateHeadline.textContent=text(`Applications are open for ${openCount} of 6 departments`,`درخواست‌ها برای ${openCount} از ۶ بخش باز است`);
     }
 

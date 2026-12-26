@@ -6,7 +6,7 @@ const read=x=>readFileSync(new URL(x,import.meta.url),'utf8');
 const app=read('../assets/app.js'), listing=read('../assets/restaurant-listing-review.js');
 const part=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
 function harness(lang='en'){
- const context={lang,URL,location:{origin:'https://afghaneats.net'},HTMLImageElement:class {},
+ const context={lang,URL,location:{origin:'https://afghaneats.net'},HTMLImageElement:class {removeAttribute(n){delete this[n]}},
     document:{addEventListener(){},body:{classList:{contains:()=>true}}}, esc:x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),
     restaurantCard:r=>'<article><div class="restaurant-image">'+context.browseRestaurantMedia(r)+'</div><div class="restaurant-body"><h3>'+r.name+'</h3></div></article>',
     copy:(en,fa)=>lang==='fa'?fa:en};

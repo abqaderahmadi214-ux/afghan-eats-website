@@ -129,6 +129,11 @@
       "type": "rewrite",
       "source": "/discover",
       "destination": "/discover.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/status",
+      "destination": "/status.html"
     }
   ],
   "headers": [

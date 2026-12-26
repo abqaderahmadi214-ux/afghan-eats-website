@@ -50,15 +50,17 @@ test('organizations page contains the verified service facts, support types, pro
   assert.match(page, /href="\/organizations\/" aria-current="page"/);
 });
 
-test('quote contact uses the existing mailbox and opens an email template rather than submitting a web form', () => {
+test('quote contact uses the existing mailbox, the email button, and a mailto-compose web form', () => {
   assert.match(page, /mailto:support@afghaneats\.net\?subject=Organizational%20food%20service%20quote&amp;body=Organization%3A/);
   assert.match(page, /support@afghaneats\.net/);
   assert.match(page, /attach your RFQ/i);
-  assert.match(page, /Your email app opens with a request template/i);
-  assert.match(page, /no web form is submitted/i);
+  assert.match(page, /opens your email app with your details filled in/i);
+  assert.match(page, /<form id="ae-org-rfq-form"/);
+  assert.match(page, /mailto:support@afghaneats\.net\?subject=/);
+  assert.doesNotMatch(page, /no web form is submitted/i);
   assert.match(page, /does not publish standard organizational payment or invoicing terms/i);
   assert.match(page, /quote-validity period, payment method and due date/i);
-  assert.doesNotMatch(page, /<form\b/i);
+  assert.doesNotMatch(page, /trust\.supportCreate|action="https?:\/\//i);
 });
 
 test('existing restaurant-partner application remains linked and no duplicated organization page is added', () => {

@@ -57,7 +57,11 @@
     if(!isRestaurants())return;
     mountSkeleton('#restaurantGrid');
     const input=document.querySelector('#search');if(input){input.placeholder=copy('Search restaurants, items, and categories','رستورانت‌ها، غذاها و دسته‌بندی‌ها را جستجو کنید');input.setAttribute('aria-label',copy('Search restaurants, items, and categories','جستجوی رستورانت‌ها، غذاها و دسته‌بندی‌ها'))}
-    const rating=document.querySelector('#sort option[value="rating"]');if(rating)rating.textContent=copy('Reviews','دیدگاه‌ها');
+    const rating=document.querySelector('#sort option[value="rating"]');
+    const hasTrustedRating=list.some(r=>typeof trustedRating==='function'&&trustedRating(r));
+    const hasQuote=list.some(r=>r?._deliveryQuote&&r._deliveryQuote.source!=='pickup'&&r._deliveryQuote.fulfillment!=='pickup');
+    if(rating){rating.disabled=!hasTrustedRating;rating.textContent=hasTrustedRating?copy('Reviews','دیدگاه‌ها'):copy('Reviews — Coming soon','دیدگاه‌ها — به‌زودی')}
+    for(const value of ['fastest','min-order','fee']){const opt=document.querySelector('#sort option[value="'+value+'"]');if(opt)opt.disabled=!hasQuote}
     const grid=document.querySelector('#restaurantGrid');if(grid)new MutationObserver(refreshRestaurantFilters).observe(grid,{childList:true,subtree:true});
     refreshRestaurantFilters();
   }
@@ -68,7 +72,7 @@
     const r=getCurrentRestaurant(),title=document.querySelector('#storeHero .store-title');if(!r||!title)return;
     updateListingLabels(title);
     const feeLine=[...title.querySelectorAll('p')].find(p=>p.textContent.trim().startsWith('★'));
-    if(feeLine){const rating=Number(r.rating??r.external_rating??0),desired=`${rating?`★ ${rating.toFixed(1)} · `:''}${deliveryFeeText(r)}`;if(feeLine.textContent.trim()!==desired)feeLine.textContent=desired}
+    if(feeLine){const rawRating=Number(r.rating??r.external_rating??0),sourced=Boolean(String(r.source_label||r.public_menu_source_label||'').trim()),trusted=Number(r.total_reviews||0)>0,rating=rawRating>0&&(trusted||sourced)?rawRating:0,desired=`${rating?`★ ${rating.toFixed(1)} · `:''}${deliveryFeeText(r)}`;if(feeLine.textContent.trim()!==desired)feeLine.textContent=desired}
   }
 
   function syncCartState(){

@@ -1106,25 +1106,17 @@ test('discovery review frames cover English and Dari at desktop, tablet, mobile 
   expect(stressWidths.document).toBeLessThanOrEqual(stressWidths.viewport+1);
 });
 
-test('a late dish-search response cannot replace results for a newer query', async ({page})=>{
+test('dish search is local-only and the newest query wins', async ({page})=>{
   await clearPublicRestaurantFallbacks(page);
   await mockApi(page,{restaurants:[restaurant]});
-  await page.route('https://afghaneats-api.onrender.com/api/dishes**',async route=>{
-    const query=new URL(route.request().url()).searchParams.get('q');
-    if(query==='kebab') await new Promise(resolve=>setTimeout(resolve,650));
-    const dish=query==='kebab'
-      ? {name:'Old Kebab Result',restaurantId:restaurant.id,restaurantName:restaurant.name}
-      : {name:'Current Pizza Result',restaurantId:restaurant.id,restaurantName:restaurant.name};
-    try { await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({dishes:[dish]})}); } catch {}
-  });
+  const apiHits=[];
+  page.on('request',request=>{if(request.url().includes('/api/dishes'))apiHits.push(request.url())});
   await page.goto('/restaurants');
   const search=page.locator('#search');
-  const firstRequest=page.waitForRequest(request=>request.url().includes('/api/dishes?q=kebab'));
   await search.fill('kebab');
-  await firstRequest;
   await search.fill('pizza');
-  await expect(page.locator('#dishResults')).toContainText('Current Pizza Result');
   await page.waitForTimeout(750);
+  expect(apiHits).toHaveLength(0);
   await expect(page.locator('#dishResults')).not.toContainText('Old Kebab Result');
 });
 

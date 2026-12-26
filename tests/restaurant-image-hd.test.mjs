@@ -248,8 +248,10 @@ test('restaurant and menu images display after loading at any size', () => {
 
 test('restaurant-card illustration manifest files are all present and HD', () => {
   const root = 'assets/restaurant-card-illustrations';
-  const files = readdirSync(root).filter((name) => name.endsWith('.webp'));
+  const allFiles = readdirSync(root).filter((name) => name.endsWith('.webp'));
+  const files = allFiles.filter((name) => !name.endsWith('-768.webp'));
   assert.equal(files.length, 16);
+  assert.equal(allFiles.filter((name) => name.endsWith('-768.webp')).length, 16); // Phase 6 mobile renditions
   for (const name of files) {
     const {width, height} = webpDimensions(readFileSync(join(root, name)));
     assert.ok((width >= 1280 && height >= 720) || (width >= 720 && height >= 1280), `${name}: ${width}x${height}`);
