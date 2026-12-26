@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261226-dish-template';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261226-restore-originals';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;

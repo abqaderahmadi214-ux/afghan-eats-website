@@ -362,7 +362,7 @@
           "id": "bfea3332-f145-4f54-a15e-e624ea3d239d",
           "name": "Three-Person Tray",
           "image_state": "replaced-menu-image",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "267a4375-9293-41bb-8d7a-851ea1f6229e",
@@ -373,38 +373,38 @@
         {
           "id": "f43a3d3b-593e-4290-9bb8-dac98e5a5459",
           "name": "Chelo Gardan",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "7dd699a6-b09e-41c7-bf19-52a8b6946e11",
           "name": "Qabeli Palaw",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "da22364d-a74b-4d97-8c94-72c66724475b",
           "name": "Special Gardan",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "1e9de247-f9ac-4110-a985-b4c2e1b6a6e7",
           "name": "Shishlik Kebab",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "b5523a4c-3839-42d8-88ba-bf4cde10ea39",
           "name": "Pushti Kebab",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "10fa3ba2-6639-479b-bec7-4688a8311443",
           "name": "Mahicha Kebab",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "5c2198b0-16df-4da7-bf56-7afa544797b4",
@@ -499,8 +499,8 @@
         {
           "id": "8fd12406-4b06-43c4-990e-28d4cefadeea",
           "name": "Special Chalo Mahicha",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "fdb7cd55-b1fa-426c-b943-b3574ccb44fa",
@@ -541,8 +541,8 @@
         {
           "id": "8b365e11-ae5f-4acf-85ae-8381031148c8",
           "name": "Chalo Koobideh",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "c2b903df-7be6-443b-8e31-a7fef41daeff",
@@ -590,19 +590,19 @@
           "id": "80e8b030-ad68-4a37-a126-200a9b35abcd",
           "name": "Two-Person Tray",
           "image_state": "replaced-menu-image",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "288ed8d7-32a4-4e71-8f00-9fd715cc9c3d",
           "name": "Darbar Special Five-Person Tray",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "a7915646-58f9-4ecc-a289-087f63062b95",
           "name": "Darbar Special Four-Person Tray",
           "image_state": "replaced-menu-image",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "61acd725-a7b4-49a7-a501-b03752c8e431",
@@ -655,14 +655,14 @@
         {
           "id": "cd766a34-3e41-4ed8-9ed3-70a0b3501890",
           "name": "Cheeseburger",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "6a5d52b5-7fca-4b31-abe8-17f4504ff54d",
           "name": "Zinger Burger",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "92b339a8-fec5-440e-9d19-a799cdc976b4",
@@ -727,14 +727,14 @@
         {
           "id": "80aabd08-48f5-4759-a9a1-bb786f62fa8b",
           "name": "Roulette",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "41c0af55-3621-428a-85ef-0e256f85b84a",
           "name": "Turkish Lahmacun",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "a04176b8-68ba-440c-8a86-937ba7301dd9",
@@ -751,8 +751,8 @@
         {
           "id": "eed3f155-89fd-473a-b31c-54fd2a9547bf",
           "name": "Chicken Fly",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "d97afce4-e9bd-4bfc-9449-87c19c830710",
@@ -793,8 +793,8 @@
         {
           "id": "b03e2ea3-a31d-460c-a860-ae6a8f013bef",
           "name": "Cheese Pasta",
-          "image_state": "preserved-live-photo",
-          "presentation_kind": "live"
+          "image_state": "restored-original-photo",
+          "presentation_kind": "original"
         },
         {
           "id": "26bcb368-5f36-421f-bba9-ad08d9a6f6ea",
@@ -2203,301 +2203,301 @@
           "id": "4ae57c8d-1a43-4dcf-b7bf-336a9620e02a",
           "name": "Big Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "7803577f-c60c-4c80-93a6-7d822500ab1e",
           "name": "Chili Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "4259f273-9d0e-483c-9d16-f953734366e9",
           "name": "Mac Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "1535dc92-3e22-4a50-a3ea-0766e54c82b6",
           "name": "Cheese Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "201ae57f-5f28-4dc2-ac8d-9f4346eb348b",
           "name": "Chicken Fillet — Small Portion",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "4c1752d3-4387-4b59-8c22-1430740a6ece",
           "name": "Simple Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "7b6fcaa9-dbcb-44a3-81c7-6b00b2baee07",
           "name": "Special Mini Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "bd8f9767-e6f1-4cc0-98e7-3fc968d3639d",
           "name": "Simple Mini Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "2164dc00-5315-4eb7-a6b2-fe27192e0420",
           "name": "Plain Fries — Appetizer",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "f7261737-6e35-4a20-be0c-451b9f65e91a",
           "name": "Black Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "ab499638-f7e9-46e0-a21f-aa9a15a96ac7",
           "name": "Double Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "b30bb771-12dc-45f1-bcae-2352ce983a41",
           "name": "Special Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "71fff8a2-bb78-4843-b0de-9b991e55e815",
           "name": "Royal Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "06edbd27-28f2-4412-9c3c-14947489d625",
           "name": "Special Mushroom Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "72081b09-d05b-4617-b50b-58dfc40ad4b6",
           "name": "Spicy Chili Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "806a15e0-081e-4b05-b4ff-52bbb8bb31f2",
           "name": "Natural Burger — Business Class",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "7bbaf6f5-b110-4c66-bcf7-ed0a99af87e2",
           "name": "Chicken Fillet — Large Portion",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "029b7ce4-ad8a-421b-b28b-c5366e55d136",
           "name": "Black Burger — VIP",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "a74c93d2-5341-4560-b405-20ce44044fb3",
           "name": "Special Burger — VIP",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "e2514d74-a79e-4170-87c5-3815f7bf5764",
           "name": "Royal Burger — VIP",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "f2dc1c0b-66af-4eb8-ba62-e9cb316cb8fd",
           "name": "Mushroom Burger — VIP",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "fd79ff10-e2e9-41f3-a69d-30a2e202bc39",
           "name": "Zinger Burger — VIP",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "e0d9d297-590e-42c4-bb27-9cbd9b6a4b14",
           "name": "Grill Burger — VIP",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "a2baa209-3fb7-48d6-b368-b7589f1db3cd",
           "name": "Mr Special Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "21ba1e6d-debb-4192-9fca-4cb3e859d95a",
           "name": "Mr Special Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "18a1b729-09b9-4d68-81d7-a708f4826260",
           "name": "Mushroom & Meat Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "b8cbf9d5-3329-40fa-97f8-480e041f5b02",
           "name": "Mushroom & Meat Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "83495c4d-ca10-4043-8cba-aae26e062f54",
           "name": "Mushroom & Meat Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "1b8fc087-f34f-48da-b758-54029fa791ea",
           "name": "Tuna Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "0470d656-5f7b-4789-8576-57d94d1ccc27",
           "name": "Tuna Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "ad147e46-e488-4f98-8f08-5f7945b2dd0e",
           "name": "Tuna Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "a9654aeb-09d9-4ada-a3d1-55cf13bedf64",
           "name": "Roast Beef Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "3f5900b0-4888-4403-ad6b-f933b0a198a8",
           "name": "Roast Beef Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "c7e9b1ab-45ef-45d4-9994-3437a336d6a1",
           "name": "Alfredo Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "8e38bbc5-135f-4532-8c08-0bbe027590a5",
           "name": "Alfredo Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "bcd12eb3-246a-42f7-93e0-88232a7f47cd",
           "name": "Pepperoni Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "e474c52e-b670-402e-a0cc-850681f530cd",
           "name": "Bacon Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "881d7668-1b16-41bd-8481-d8e86257780b",
           "name": "Bacon Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "5909af55-cc03-4c19-ab8a-cd71c3934434",
           "name": "Barbecue Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "b5caf2cd-203a-47c0-bd3b-2130f30ef4ed",
           "name": "Vegetable Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "a85ecf6a-1e59-4245-859c-d0ce44925182",
           "name": "Vegetable Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "1dd703f7-74a3-4e03-958d-044d8832049e",
           "name": "Roast Beef Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "72ae50ce-b30a-45a6-823b-d0e6affb9008",
           "name": "Alfredo Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "6a51fd8c-601a-4b58-bf20-aaeb74fc0599",
           "name": "Pepperoni Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "eaee63cd-6150-4d16-ab64-9d1792558633",
           "name": "Pepperoni Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "c0a7ecb0-d876-410b-908a-57ff2ee1a668",
           "name": "Barbecue Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "03ed8647-12a5-49e4-bf89-cdb7bb2286a7",
           "name": "Barbecue Pizza — Large",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "7ae08dc6-74d7-436d-b85e-e37417bac5e6",
           "name": "Vegetable Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "eb837ec1-fae5-4f16-8356-deea49eb57ff",
           "name": "Mr Special Pizza — Small",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "ea6519e8-d19c-42ed-b9d2-3edc00f2568b",
           "name": "Bacon Pizza — Medium",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         }
       ]
     },
@@ -5245,25 +5245,25 @@
           "id": "shah-special-pizza",
           "name": "Shah Special Pizza",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-digi-2",
           "name": "Digi Kebab - Two Pieces",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-arabic-tray-5",
           "name": "Shah Special Arabic Tray - 5 People",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chalo-meat",
           "name": "Shah Special Meat Chalo",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-special-roll",
@@ -5275,49 +5275,49 @@
           "id": "shah-special-salad",
           "name": "Shah Special Salad",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-whole-lamb-shinwari",
           "name": "Whole Lamb Shinwari",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-seasonal-salad",
           "name": "Seasonal Salad",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-mixed-pizza",
           "name": "Shah Mixed Pizza",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-digi-1",
           "name": "Digi Kebab - One Piece",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-arabic-tray-4",
           "name": "Shah Arabic Tray - 4 People",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-lamb-shoulder-tandoori",
           "name": "Tandoori Lamb Shoulder",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chalo-mahiche",
           "name": "Shah Special Lamb Shank Chalo",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-lahmacun",
@@ -5329,79 +5329,79 @@
           "id": "shah-arabic-tray-3",
           "name": "Shah Arabic Tray - 3 People",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-lamb-ribs-tandoori",
           "name": "Tandoori Lamb Ribs",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-meat-pizza",
           "name": "Meat Pizza",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-meat-pasta",
           "name": "Meat Pasta",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-special-soup",
           "name": "Shah Special Soup",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chalo-neck",
           "name": "Shah Special Lamb Neck Chalo",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-shishlik",
           "name": "Shishlik Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chalo-akbar-chicken",
           "name": "Special Akbar Chicken Chalo",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chicken-pizza",
           "name": "Chicken Pizza",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chopan-lamb",
           "name": "Chopan Lamb Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chicken-pasta",
           "name": "Chicken Pasta",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-mahiche-kebab",
           "name": "Lamb Shank Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-tea",
           "name": "Tea",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-arabic-tray-2",
@@ -5419,49 +5419,49 @@
           "id": "shah-lamb-karahi",
           "name": "Shinwari Lamb Karahi",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-poshti",
           "name": "Poshti Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-cheese-pasta",
           "name": "Cheese Pasta",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-diet-pizza",
           "name": "Diet Pizza",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chalo-koobideh",
           "name": "Special Koobideh Chalo",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chalo-chicken",
           "name": "Special Chicken Chalo",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-fried-chips",
           "name": "Fried Chips",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-special-sandwich",
           "name": "Shah Special Sandwich",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-kebab-tray-4",
@@ -5473,25 +5473,25 @@
           "id": "shah-senkhi",
           "name": "Sikhi Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chicken-karahi",
           "name": "Shinwari Chicken Karahi",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-special-chicken-kebab",
           "name": "Special Chicken Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-special-beef-burger",
           "name": "Special Russian Burger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-qabili-5",
@@ -5509,25 +5509,25 @@
           "id": "shah-cheese-chips",
           "name": "Cheese Chips",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-lamb-rosh",
           "name": "Lamb Rosh Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-fried-fillet",
           "name": "Fried Chicken Fillet",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-tandoori-chicken",
           "name": "Tandoori Chicken",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-qabili-4",
@@ -5539,19 +5539,19 @@
           "id": "shah-green-beef",
           "name": "Green Beef Sandwich",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-fastfood-tray-4",
           "name": "Shah Special Fast Food Tray - 4 People",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chicken-kebab",
           "name": "Chicken Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-qabili-3",
@@ -5563,49 +5563,49 @@
           "id": "shah-tandoori-fish",
           "name": "Tandoori Fish",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-special-koobideh",
           "name": "Special Koobideh Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-green-chicken",
           "name": "Green Chicken Sandwich",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-kentucky",
           "name": "Kentucky Fried Chicken",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-fastfood-tray-2",
           "name": "Shah Special Fast Food Tray - 2 People",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chicken-fingers",
           "name": "Chicken Fingers",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-plain-koobideh",
           "name": "Plain Koobideh Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-chicken-sandwich",
           "name": "Chicken Sandwich",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-qabili-2",
@@ -5617,7 +5617,7 @@
           "id": "shah-negin-koobideh",
           "name": "Negin Koobideh Kebab",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-qabili-neck",
@@ -5629,13 +5629,13 @@
           "id": "shah-shawarma",
           "name": "Shawarma Sandwich",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-fried-chicken",
           "name": "Fried Chicken",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-qabili-mahiche",
@@ -5647,19 +5647,19 @@
           "id": "shah-special-cheeseburger",
           "name": "Shah Special Cheeseburger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-special-zinger",
           "name": "Shah Special Zinger",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-wings-pachin",
           "name": "Wings & Pachin",
           "image_state": "replaced-reference",
-          "presentation_kind": "illustration"
+          "presentation_kind": "original"
         },
         {
           "id": "shah-qabili-lamb",

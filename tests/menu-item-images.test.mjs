@@ -254,7 +254,7 @@ test('published manifest and sanitized audit cover all current restaurants and e
   const auditItems = audit.restaurants.flatMap((restaurant) => restaurant.items.map((item) => ({...item, restaurantId: restaurant.id})));
   assert.equal(auditItems.length, 1119);
   const states = auditItems.reduce((acc, item) => (acc[item.image_state] = (acc[item.image_state] || 0) + 1, acc), {});
-  assert.deepEqual(states, {missing: 531, 'replaced-menu-image': 303, 'preserved-live-photo': 35, 'replaced-reference': 233, 'replaced-directory-photo': 17});
+  assert.deepEqual(states, {missing: 531, 'replaced-menu-image': 303, 'preserved-live-photo': 20, 'replaced-reference': 233, 'replaced-directory-photo': 17, 'restored-original-photo': 15});
   const kinds = {original: 0, illustration: 0};
   const checkedAssets = new Set();
   let testedMissingImages = 0;
@@ -288,10 +288,18 @@ test('published manifest and sanitized audit cover all current restaurants and e
         testedMissingImages += 1;
       } else {
         assert.ok(entry.expected_image_path.startsWith('/'));
-        assert.match(entry.expected_image_fingerprint, /^[a-f0-9]{16}$/);
+        // Restored-original entries added for previously preserved live photos
+        // carry only the media path baseline (no fingerprint in the old audit).
+        if (item.image_state === 'restored-original-photo') {
+          assert.equal(Object.prototype.hasOwnProperty.call(entry, 'expected_image_fingerprint'), false);
+        } else {
+          assert.match(entry.expected_image_fingerprint, /^[a-f0-9]{16}$/);
+        }
       }
-      if (entry.kind === 'original' && item.id === '21d55abc-2eff-4b80-aebc-e21e4500e926') assert.equal(entry.source_url, '');
-      else if (entry.kind === 'original') assert.match(entry.source_url, /^https:\/\//);
+      // Restored authentic originals are hosted locally with no public source text,
+      // except the pre-existing Parmis owner photo which keeps its source URL.
+      if (entry.kind === 'original' && item.id === 'parmis-qabeli-lamb') assert.match(entry.source_url, /^https:\/\//);
+      else if (entry.kind === 'original') assert.equal(entry.source_url, '');
       assert.doesNotMatch(JSON.stringify(entry), /[?&]token=/i);
       if (!checkedAssets.has(entry.src)) {
         assert.ok(existsSync('.' + entry.src), `Required menu image missing: ${entry.src}`);
@@ -324,9 +332,9 @@ test('published manifest and sanitized audit cover all current restaurants and e
       });
     }
   }
-  assert.deepEqual(kinds, {original: 2, illustration: 1082});
+  assert.deepEqual(kinds, {original: 128, illustration: 971});
   assert.equal(testedMissingImages, 531);
-  assert.equal(checkedAssets.size, 102);
+  assert.equal(checkedAssets.size, 225);
   assert.doesNotMatch(serialized, /[?&]token=/i);
 });
 
@@ -418,11 +426,12 @@ test('Shah keeps exact 74-item baseline and renders displayed imagery without la
     const entry = restaurant.items[item.id];
     assert.equal(entry.item_name, item.name);
     assert.equal(entry.expected_image_path, imagePath(item.image_url));
-    assert.equal(entry.kind, 'illustration');
+    assert.ok(['original', 'illustration'].includes(entry.kind));
     assert.equal(entry.source_url, '');
     assert.equal(entry.source_label, '');
     if (item.id === 'shah-chicken-fingers') {
-      assert.equal(entry.src, '/assets/menu-item-images/hd/shah-restaurant-herat-chicken-fingers.webp');
+      assert.equal(entry.kind, 'original');
+      assert.equal(entry.src, '/assets/menu-item-images/originals/shah-restaurant-herat--shah-chicken-fingers.webp');
     }
   }
 
@@ -443,7 +452,7 @@ test('Shah keeps exact 74-item baseline and renders displayed imagery without la
     assert.equal(item.is_popular, true);
     assert.equal(item.price, 321);
   }
-  const label = imageLabelMarkup(decorated.items.find((item) => item._menuImagePresentation.kind === 'illustration')._menuImagePresentation);
+  const label = imageLabelMarkup(decorated.items.find((item) => item._menuImagePresentation.kind)._menuImagePresentation);
   assert.equal(label, '');
   assert.equal((label.match(/data-menu-image-label/g) || []).length, 0);
 });
@@ -499,16 +508,18 @@ test('Darbar keeps its manifest items with HD pictures and no held recipes', () 
   const id = 'd6003f47-34b0-4b36-9aa9-d7b684da3fd1';
   const rows = Object.values(manifest.restaurants[id].items);
   assert.equal(audit.restaurants.find(restaurant => restaurant.id === id).items.length, 80);
-  assert.equal(rows.length, 65);
+  assert.equal(rows.length, 80);
   assert.equal(rows.filter(row => row.pending_recipe_review).length, 0);
-  assert.equal(rows.filter(row => row.kind === 'original').length, 0);
+  // 18 Darbar dishes now show their authentic restored originals (incl. the
+  // 15 previously preserved live photos, now hosted locally); the rest keep HD archetypes.
+  assert.equal(rows.filter(row => row.kind === 'original').length, 18);
   assert.equal(rows.filter(({src}) => src.startsWith('/assets/menu-item-images/hd/darbar-herat-restaurant-')).length, 2);
   for (const row of rows) {
-    assert.ok(row.src.startsWith('/assets/menu-item-images/hd/'), row.src);
+    assert.ok(row.src.startsWith('/assets/menu-item-images/hd/') || row.src.startsWith('/assets/menu-item-images/originals/'), row.src);
     assert.ok(existsSync('.' + row.src), row.src);
   }
   assert.equal(audit.restaurants.find(restaurant => restaurant.id === id)
-    .items.filter(item => item.image_state === 'preserved-live-photo').length, 15);
+    .items.filter(item => item.image_state === 'restored-original-photo').length, 15);
   const uploaded = {id: '5da53ac4-ad9a-49a2-bda9-3328fe355e63', name: 'Negin Dar Kebab', image_url: '/uploads/updated-owner-photo.webp'};
   assert.strictEqual(applyMenuItemImages({items: [uploaded]}, id, manifest).items[0], uploaded);
 });
@@ -753,13 +764,13 @@ test('Mr Burger exact media baselines, unique images, text-only dishes, and owne
    assert.equal(image_url,entry.src);
    assert.equal(_menuImagePresentation.pendingReview,Boolean(entry.pending_recipe_review));
    assert.equal(imageFingerprint(oldImage),entry.expected_image_fingerprint);
-   assert.ok(entry.src.startsWith('/assets/menu-item-images/hd/'), entry.src);
+   assert.ok(entry.kind === 'original' && entry.src.startsWith('/assets/menu-item-images/originals/'), entry.src);
    assert.ok(existsSync('.' + entry.src), entry.src);
    shown.add(entry.src);
    const updated={...before,image_url:'https://afghaneats-api.onrender.com/media/restaurant/new-owner-file'};
    assert.strictEqual(applyMenuItemImages({items:[updated]},id,manifest).items[0],updated);
  }
- assert.equal(shown.size,3);
+ assert.equal(shown.size,50);
  for(const language of ['en','fa']){
   ctx.lang=language;
   const cards=result.items.map(item=>ctx.publicMenuItemMarkup(item));
@@ -815,7 +826,17 @@ test('Shah replaces only reviewed references and missing images for newly brande
  const manifest=JSON.parse(readFileSync('data/menu-item-images.json','utf8')),id='shah-restaurant-herat',m=manifest.restaurants[id].items;
  const entries=[["shah-lamb-shoulder-tandoori","tandoori-lamb-shoulder","reviewed-mismatched-reference"],["shah-tandoori-chicken","whole-tandoori-chicken","reviewed-mismatched-reference"],["shah-qabili-neck","qabili-lamb-neck","blank"],["shah-qabili-mahiche","qabili-lamb-shank","blank"],["shah-kichiri-neck","kichiri-lamb-neck","blank"],["shah-kichiri-mahiche","kichiri-lamb-shank","blank"]];
  for(const [key,slug,guard] of entries){
-   const entry=m[key];assert.ok(entry.src.startsWith('/assets/menu-item-images/hd/'), entry.src);
+   const entry=m[key];
+   // Tandoori lamb shoulder / tandoori chicken now show their authentic restored
+   // originals; the other reviewed dishes keep correct HD archetypes.
+   if(key==='shah-lamb-shoulder-tandoori'||key==='shah-tandoori-chicken'){
+     assert.equal(entry.kind,'original');assert.ok(entry.src.startsWith('/assets/menu-item-images/originals/'),entry.src);
+     assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
+     const owner={id:key,name:entry.item_name,image_url:'/uploads/new-shah-owner-photo.webp'};
+     assert.strictEqual(applyMenuItemImages({items:[owner]}, id, manifest).items[0],owner);
+     continue;
+   }
+   assert.ok(entry.src.startsWith('/assets/menu-item-images/hd/'), entry.src);
    assert.equal(entry.kind,'illustration');assert.equal(entry.source_url,'');assert.ok(existsSync('.'+entry.src));
    if(guard==='blank')assert.equal(entry.expected_image_path,'');
    else {assert(entry.expected_image_path.startsWith('/media/restaurant/'));assert.match(entry.expected_image_fingerprint,/^[a-f0-9]{16}$/);}

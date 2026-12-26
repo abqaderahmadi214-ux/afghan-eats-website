@@ -23,11 +23,14 @@
 .ae-food-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* Full original photo/template always visible — never crop edges, logos or
+     restaurant graphic template borders. Cream frame letterboxes taller or
+     wider originals so card heights stay uniform. */
+  object-fit: contain;
   object-position: center;
   display: block;
 }
-/* Branded cutout images (transparent) keep the whole dish visible. */
+/* Branded cutout images (transparent) also keep the whole dish visible. */
 .ae-food-frame img[data-branded-cutout] { object-fit: contain; }
 .ae-food-frame .media-fallback,
 .ae-food-frame .menu-photo-placeholder {
@@ -46,7 +49,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: auto;
   min-height: 0;
   overflow: hidden;
   border-radius: 16px;
@@ -55,18 +58,27 @@
 .ae-dish-card .menu-item-copy {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
+  padding-top: 10px;
+  padding-bottom: 12px;
 }
+.ae-dish-card .menu-item-copy h3,
+.ae-dish-card .menu-item-copy .menu-item-title { margin-top: 0; }
 .menu-card-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: auto;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 0;
 }
 .menu-card-foot .menu-price { margin-top: 0; }
+/* Compact rows: cards size to their own content, no stretched white gaps */
+.restaurant-page .menu-card-grid,
+.restaurant-page .directory-menu-grid,
+.menu-card-grid,
+.directory-menu-grid { align-items: start; }
 
 /* Visible "+" on every card, including while ordering is paused (browse-only) */
 .ae-dish-card .add-btn {
@@ -183,7 +195,7 @@
     flex-direction: column;
     grid-template-columns: none !important;
     min-height: 0 !important;
-    height: 100%;
+    height: auto !important;
   }
   .restaurant-page .ae-dish-card .menu-item-media.ae-food-frame {
     width: 100% !important;
@@ -192,5 +204,5 @@
     aspect-ratio: 4 / 3;
   }
   .restaurant-page .menu-card-grid,
-  .restaurant-page .directory-menu-grid { align-items: stretch; }
+  .restaurant-page .directory-menu-grid { align-items: start; }
 }

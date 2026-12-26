@@ -95,7 +95,6 @@ test('all manifest menu images exist as HD WebP assets, with the 30 restaurant-s
     ['8213b74f-3680-44c8-871a-783302bffbf5', '0378a73c-490a-4347-8d73-18fdbf570661', '/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-mahicha.webp'],
     ['8213b74f-3680-44c8-871a-783302bffbf5', 'e2e01ed5-9530-4a95-a01d-ad6811f8fd7e', '/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-meat.webp'],
     ['1327d332-053d-4702-a5d7-05abd85fa73c', '5af4d500-4d3c-41ad-a0bd-157fe99cb6dd', '/assets/menu-item-images/hd/qoqnoos-restaurant-kebab-platter.webp'],
-    ['shah-restaurant-herat', 'shah-chicken-fingers', '/assets/menu-item-images/hd/shah-restaurant-herat-chicken-fingers.webp'],
     ['50-50-restaurant', 'fifty-coffee-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-coffee-glass-dessert.webp'],
     ['50-50-restaurant', 'fifty-pineapple-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-pineapple-glass-dessert.webp'],
     ['50-50-restaurant', 'fifty-chocolate-glass-dessert', '/assets/menu-item-images/hd/50-50-restaurant-chocolate-glass-dessert.webp'],
@@ -119,7 +118,10 @@ test('all manifest menu images exist as HD WebP assets, with the 30 restaurant-s
   for (const [restaurantId, itemId, src] of retained) {
     assert.equal(menuManifest.restaurants[restaurantId]?.items?.[itemId]?.src, src, `${restaurantId} / ${itemId}`);
   }
-  // The single authentic owner photo kept at its original resolution.
+  // Authentic restaurant originals restored exactly as previously published
+  // (owner directive: original photo + original graphic template intact,
+  // even where the source file itself is below HD size). HD dimension
+  // assertions apply to generated hd/ archetypes and hosted covers.
   const lowResAllowlist = new Set(['/assets/menu-item-images/parmis-qabeli-with-mahicha-photo.webp']);
   const checked = new Set();
   let hdEntries = 0;
@@ -136,13 +138,14 @@ test('all manifest menu images exist as HD WebP assets, with the 30 restaurant-s
       checked.add(item.src);
       const file = `.${item.src}`;
       const {width, height} = webpDimensions(readFileSync(file));
-      if (!lowResAllowlist.has(item.src)) {
+      const isRestoredOriginal = item.kind === 'original' && item.src.startsWith('/assets/menu-item-images/originals/');
+      if (!lowResAllowlist.has(item.src) && !isRestoredOriginal) {
         assert.ok((width >= 1280 && height >= 720) || (width >= 720 && height >= 1280), `${file}: ${width}x${height}`);
       }
     }
   }
-  assert.equal(hdEntries, 1083);
-  assert.equal(checked.size, 102);
+  assert.equal(hdEntries, 972);
+  assert.equal(checked.size, 225);
 });
 
 test('hosted HD covers replace the broken Mawlana and Parmis cover URLs', () => {
