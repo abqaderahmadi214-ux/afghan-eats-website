@@ -98,7 +98,8 @@
 }
 .browse-add-btn:focus-visible { outline: 3px solid #f4b43f; outline-offset: 2px; }
 /* platform-status disables browse buttons while paused; keep the + clearly visible */
-.ae-premium .browse-add-btn:disabled { opacity: 1; color: #ffffff; background: #0d4a3a; }
+.ae-premium .browse-add-btn:disabled { opacity: 1 !important; color: #ffffff !important; background: #0d4a3a !important; }
+.browse-add-btn { color: #ffffff !important; background: #0d4a3a !important; }
 
 /* Browse-only "+" feedback toast */
 .ae-browse-add-notice {
