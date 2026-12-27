@@ -100,12 +100,12 @@ window.AFGHAN_EATS_CONFIG = {
 function aeRoutePath() { const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/'; return path !== '/' && !/\.[a-z0-9]+$/.test(path) ? `${path}.html` : path; }
 
 (function prepareCustomerLocale(){const fa=localStorage.getItem('ae_lang')==='fa';document.documentElement.lang=fa?'fa':'en';document.documentElement.dir=fa?'rtl':'ltr';document.documentElement.dataset.aeLocaleReady='1'})();
-(function loadAccessibilityV39(){const script=document.createElement('script');script.src='/assets/accessibility.js';script.async=true;script.dataset.aeAccessibilityV39='1';document.head.appendChild(script)})();
+(function loadAccessibilityV39(){const script=document.createElement('script');script.src='/assets/accessibility.js?v=20261227-audit';script.async=true;script.dataset.aeAccessibilityV39='1';document.head.appendChild(script)})();
 (function loadMerchantOperations(){const path=aeRoutePath(),owner=path.endsWith('/owner.html')||path==='/owner',customer=path==='/'||path.endsWith('/index.html')||path.endsWith('/restaurants.html')||path.endsWith('/restaurant.html')||path.endsWith('/checkout.html'),src=owner?'/assets/merchant-owner.js':customer?'/assets/merchant.js?v=20261224-browse-consistency':'';if(!src)return;const script=document.createElement('script');script.src=src;script.async=true;script.dataset.aeMerchantModule='1';document.head.appendChild(script)})();
 (function loadDispatchIntelligence(){const path=aeRoutePath(),enabled=path.endsWith('/operations.html')||path.endsWith('/owner.html')||path.endsWith('/rider-portal.html')||path==='/operations'||path==='/owner'||path==='/rider-portal';if(!enabled)return;const script=document.createElement('script');script.src='/assets/dispatch.js';script.async=true;script.dataset.aeDispatchModule='1';document.head.appendChild(script)})();
 (function loadLastMilePrecision(){const path=aeRoutePath(),enabled=path.endsWith('/operations.html')||path.endsWith('/rider-portal.html')||path.endsWith('/order.html')||path==='/operations'||path==='/rider-portal'||path==='/order';if(!enabled)return;const script=document.createElement('script');script.src='/assets/lastmile.js';script.async=true;script.dataset.aeLastMileModule='1';document.head.appendChild(script)})();
 (function loadMarketplaceIntegrity(){const path=aeRoutePath();if(!(path.endsWith('/operations.html')||path==='/operations'))return;const script=document.createElement('script');script.src='/assets/integrity.js';script.async=true;script.dataset.aeIntegrityModule='1';document.head.appendChild(script)})();
-(function loadPlatformStatus(){const script=document.createElement('script');script.src='/assets/platform-status.js?v=20261224-browse-consistency';script.async=true;script.dataset.aePlatformStatus='1';document.head.appendChild(script)})();
+(function loadPlatformStatus(){const script=document.createElement('script');script.src='/assets/platform-status.js?v=20261227-audit';script.async=true;script.dataset.aePlatformStatus='1';document.head.appendChild(script)})();
 (function loadCityContext(){const script=document.createElement('script');script.src='/assets/cities.js?v=20260913-final';script.async=true;script.dataset.aeCityModule='1';document.head.appendChild(script)})();
 (function loadMerchantQuality(){const path=aeRoutePath(),enabled=path==='/'||path.endsWith('/index.html')||path.endsWith('/restaurants.html')||path.endsWith('/operations.html')||path.endsWith('/owner.html')||path==='/operations'||path==='/owner';if(!enabled)return;const script=document.createElement('script');script.src='/assets/quality.js';script.async=true;script.dataset.aeMerchantQuality='1';document.head.appendChild(script)})();
 (function loadCatalogStudio(){const path=aeRoutePath(),enabled=path.endsWith('/restaurant.html')||path.endsWith('/checkout.html')||path.endsWith('/owner.html')||path==='/restaurant'||path==='/checkout'||path==='/owner';if(!enabled)return;const script=document.createElement('script');script.src='/assets/catalog.js';script.async=true;script.dataset.aeCatalogModule='1';document.head.appendChild(script)})();
@@ -168,3 +168,41 @@ document.addEventListener('DOMContentLoaded', () => {
   message.textContent = document.documentElement.lang === 'fa' ? 'از این دستگاه خارج شدید. قطع نشست در سرور تأیید نشد؛ هنگام اتصال دوباره رمز خود را تغییر دهید اگر نشست مشکوک است.' : 'Signed out on this device. Server sign-out could not be confirmed. If you suspect account access, change your password after reconnecting.';
   document.querySelector('main')?.prepend(message);
 });
+
+/* Guest-order PII trim: cap locally persisted orders, expire old entries, and
+   strip name/address/notes/email from stored copies. The most recent order
+   keeps its phone so /order tracking autofill still works; older orders need
+   the phone typed manually. Reorder only needs items/restaurant/total. */
+(function pruneGuestOrderPii(){
+  var MAX_ORDERS=5, MAX_AGE_MS=90*24*60*60*1000, now=Date.now();
+  var STRIP=['customerName','customer_name','name','customerAddress','customer_address','address','deliveryAddress','delivery_address','customerNote','customer_note','notes','note','customerEmail','customer_email','email'];
+  function clean(order,keepPhone){
+    if(!order||typeof order!=='object')return order;
+    var copy={};Object.keys(order).forEach(function(k){copy[k]=order[k]});
+    STRIP.forEach(function(k){delete copy[k]});
+    if(!keepPhone){delete copy.customerPhone;delete copy.customer_phone;delete copy.phone}
+    return copy;
+  }
+  function fresh(order){
+    var raw=order&&(order.createdAt||order.created_at||order.placedAt||order.placed_at);
+    var ts=raw?Date.parse(raw):NaN;
+    return isNaN(ts)||(now-ts)<=MAX_AGE_MS;
+  }
+  try{
+    var rawOrders=localStorage.getItem('ae_orders');
+    if(rawOrders){
+      var orders=JSON.parse(rawOrders);
+      if(Array.isArray(orders)){
+        var kept=orders.filter(fresh).slice(0,MAX_ORDERS).map(function(o,i){return clean(o,i===0)});
+        var next=JSON.stringify(kept);
+        if(next!==rawOrders)localStorage.setItem('ae_orders',next);
+      }
+    }
+    var rawLast=localStorage.getItem('ae_last_order');
+    if(rawLast){
+      var last=JSON.parse(rawLast);
+      if(last&&!fresh(last))localStorage.removeItem('ae_last_order');
+      else if(last){var nextLast=JSON.stringify(clean(last,true));if(nextLast!==rawLast)localStorage.setItem('ae_last_order',nextLast)}
+    }
+  }catch(e){}
+})();
