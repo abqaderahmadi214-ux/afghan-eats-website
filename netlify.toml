@@ -28,7 +28,7 @@
     
     Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
     
-    Strict-Transport-Security = "max-age=31536000"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     
     X-Permitted-Cross-Domain-Policies = "none"
     
@@ -79,15 +79,6 @@
     Cache-Control = "no-cache, max-age=0, must-revalidate"
     
 
-
-[[headers]]
-
-  for = "/service-worker.js"
-  
-  [headers.values]
-  
-    Cache-Control = "no-store, max-age=0"
-    
 
 
 [[headers]]
