@@ -21,13 +21,13 @@ test('availability stays pending while loading, then accurately describes all-op
   await expect(page.locator('#interest-message')).toContainText('Checking department availability');
   await expect(page.locator('#application-fields [name="businessName"]')).toBeDisabled();
   releaseGate();
-  await expect(page.locator('#gate-headline')).toHaveText('Applications are open for all six departments');
+  await expect(page.locator('#gate-headline')).toHaveText('Applications are open for all six departments · public listings and ordering are not open yet');
   await expect(page.locator('#interest-message')).toContainText('6 of 6 department application gates are open');
   await expect(page.locator('#application-fields [name="businessName"]')).toBeDisabled();
   await page.getByRole('button',{name:'Change language'}).click();
-  await expect(page.locator('#gate-headline')).toHaveText('درخواست‌ها برای هر شش بخش باز است');
+  await expect(page.locator('#gate-headline')).toHaveText('درخواست‌ها برای هر شش بخش باز است · فهرست عمومی و سفارش‌دهی هنوز باز نیست');
   await page.getByRole('button',{name:'Change language'}).click();
-  await expect(page.locator('#gate-headline')).toHaveText('Applications are open for all six departments');
+  await expect(page.locator('#gate-headline')).toHaveText('Applications are open for all six departments · public listings and ordering are not open yet');
   await page.locator('#departmentKey').selectOption('groceries');
   await expect(page.locator('#application-fields')).toBeEnabled();
   await expect(page.locator('#interest-message')).toContainText('The Groceries application gate is open');

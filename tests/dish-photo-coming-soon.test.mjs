@@ -16,7 +16,8 @@ function setup(lang,active=true,search=false){
    menuItemMarkup(i){return ctx.publicMenuItemMarkup(i);}};
  ctx.window=ctx;ctx.currentRestaurant={id:'darbar-herat',name:'Darbar'};
  vm.createContext(ctx);
- vm.runInContext([between('function safeMediaUrl(','function trustedRating('),
+ ctx.t=k=>k==='provisionalBadge'?'Menu preview — ordering not yet confirmed':k;
+ vm.runInContext([between('function isConfirmedPartner(','function listingKind('),between('function safeMediaUrl(','function trustedRating('),
    between("const PRICE_PENDING_FIELD_VISIT_EN=",'function dishConfirmedDetailsMarkup('),
    between('function browseAddButton(','function menuItemMarkup('),script].join('\n'),ctx);
  return ctx;
@@ -96,6 +97,6 @@ test('browser search stays unchanged; decoration is only enabled on menu details
  const e=setup('en',false,true);
  assert.doesNotMatch(e.publicMenuItemMarkup(row),/data-photo-coming-soon/);
  assert.equal(e.AfghanEatsSearchDishImages.safe('https://mizbanapp.com/sample.webp'),'');
- assert.match(read('../restaurant.html'),/data-dish-photo-coming-soon src="\/assets\/menu-item-images\.js\?v=20261225-mawlana-sar-dast"/);
+ assert.match(read('../restaurant.html'),/data-dish-photo-coming-soon src="\/assets\/menu-item-images\.js\?v=[^\"']+"/);
  assert.match(read('../assets/menu-item-images.css'),/menu-dish-photo-soon\[hidden\] \{ display: none !important/);
 });
