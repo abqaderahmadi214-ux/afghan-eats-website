@@ -247,7 +247,7 @@
       if (logo) result = result.replace(/(<div class="restaurant-image">[\s\S]*?)(<\/div><div class="restaurant-body">)/, `$1${logo}$2`);
       result = result.replace('<h3>', '<h3 dir="auto">').replace('<div class="tagline">', '<div class="tagline" dir="auto">');
       const directory = typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant);
-      const preview = Boolean(restaurant?.menu_preview_only && !isVerifiedListing(restaurant));
+      const preview = Boolean(isProvisionalRow(restaurant) || (restaurant?.menu_preview_only && !isVerifiedListing(restaurant)));
       const rating = typeof trustedRating === 'function' ? trustedRating(restaurant) : null;
       if (!directory && !preview) {
         result = result.replace(/<div class="browse-card-meta"[^>]*>[\s\S]*?<\/div>/, `<div class="browse-card-meta" dir="auto">${esc(safeQuoteMeta(restaurant))}</div>`);
@@ -343,7 +343,12 @@
     }
   }
 
+  function isProvisionalRow(row) {
+    if (typeof isProvisionalListing === 'function') return isProvisionalListing(row);
+    return row?.is_provisional === true || row?.is_verified_listing === false;
+  }
   function isVerifiedListing(row){
+    if (row?.is_provisional === true) return false;
     if (typeof row?.is_verified_listing === 'boolean') return row.is_verified_listing;
     return ['field_verified', 'owner_confirmed'].includes(row?.verification_status) || ['active_partner', 'approved'].includes(row?.partnership_status);
   }
@@ -405,7 +410,7 @@
       let routeId = '';
       try { routeId = new URL(link.href, location.origin).searchParams.get('id') || ''; } catch {}
       const restaurant = rows.find(row => [row?.id, row?.slug, row?.public_slug].some(value => String(value || '') === String(routeId)));
-      if (!restaurant || (typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant)) || (restaurant?.menu_preview_only && !isVerifiedListing(restaurant))) return;
+      if (!restaurant || (typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant)) || isProvisionalRow(restaurant) || (restaurant?.menu_preview_only && !isVerifiedListing(restaurant))) return;
       meta.textContent = safeQuoteMeta(restaurant);
       meta.dir = 'auto';
     });
@@ -415,7 +420,7 @@
     return (typeof isCustomerVisibleRestaurant !== 'function' || isCustomerVisibleRestaurant(restaurant)) &&
       (typeof modeEligible !== 'function' || modeEligible(restaurant)) &&
       !(typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant)) &&
-      !(restaurant?.menu_preview_only && !isVerifiedListing(restaurant));
+      !isProvisionalRow(restaurant) && !(restaurant?.menu_preview_only && !isVerifiedListing(restaurant));
   }
 
   function renderFeaturedShelf(shelf, before) {

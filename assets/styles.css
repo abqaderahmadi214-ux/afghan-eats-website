@@ -70,3 +70,7 @@ body{background:linear-gradient(180deg,#fff 0%,#fff 64%,#fcfdfb 100%)}
   font-size: .78rem;
   font-weight: 700;
 }
+/* Provisional (menu-preview) badge: text-labelled, wraps, RTL-safe. */
+.ae-provisional-badge{display:inline-flex;max-width:100%;white-space:normal;line-height:1.45;text-align:start;overflow-wrap:anywhere}
+.restaurant-card .ae-provisional-badge{margin-top:8px}
+.store-badges .ae-provisional-badge{margin-top:0}

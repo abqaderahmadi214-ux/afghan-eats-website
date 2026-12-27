@@ -1,4 +1,12 @@
 (() => {
+  function currentListingBlocksOrdering() {
+    return typeof currentRestaurant !== 'undefined' && currentRestaurant
+      && typeof isOrderableRestaurant === 'function' && !isOrderableRestaurant(currentRestaurant);
+  }
+  function clearOrderControls() {
+    document.getElementById('restaurantOrderControls')?.replaceChildren();
+    document.getElementById('restaurantMobileBasketControl')?.replaceChildren();
+  }
   function restoreOrderableCartPanel() {
     if (document.body.dataset.orderingAvailable !== 'true' || typeof currentRestaurant === 'undefined' || typeof isOrderableRestaurant !== 'function' || !isOrderableRestaurant(currentRestaurant)) return;
     document.querySelector('.cart-panel')?.classList.remove('hidden');
@@ -8,7 +16,7 @@
     const desktop = document.getElementById('restaurantOrderControls');
     const mobile = document.getElementById('restaurantMobileBasketControl');
     if (!desktop || !mobile) return;
-    const enabled = event?.detail?.status?.orderingEnabled === true && document.body.dataset.orderingAvailable === 'true';
+    const enabled = event?.detail?.status?.orderingEnabled === true && document.body.dataset.orderingAvailable === 'true' && !currentListingBlocksOrdering();
     if (!enabled) {
       desktop.replaceChildren();
       mobile.replaceChildren();
@@ -29,5 +37,5 @@
   }
 
   document.addEventListener('ae:platformstatus', syncRestaurantOrderControls);
-  document.addEventListener('ae:restaurant-ready', restoreOrderableCartPanel);
+  document.addEventListener('ae:restaurant-ready', () => { if (currentListingBlocksOrdering()) clearOrderControls(); restoreOrderableCartPanel(); });
 })();
