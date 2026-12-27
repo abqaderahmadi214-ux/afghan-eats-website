@@ -32,7 +32,9 @@ function appAndListingHarness() {
   const helperStart = appSource.indexOf('function safeMediaUrl(');
   const helperEnd = appSource.indexOf('function restaurantCard(', helperStart);
   assert.ok(helperStart >= 0 && helperEnd > helperStart, 'production restaurant media helpers should be present');
-  vm.runInContext(appSource.slice(helperStart, helperEnd), context, {filename: 'assets/app.js'});
+  const provisionalStart = appSource.indexOf('function isConfirmedPartner(');
+  const provisionalEnd = appSource.indexOf('function listingKind(', provisionalStart);
+  vm.runInContext(appSource.slice(provisionalStart, provisionalEnd) + appSource.slice(helperStart, helperEnd), context, {filename: 'assets/app.js'});
 
   // A minimal card shell lets the actual listing wrapper replace media and
   // decorate the card, while its media implementation is the app helper above.
@@ -40,7 +42,9 @@ function appAndListingHarness() {
   const listingStart = listingSource.indexOf('  function patchListingCardRendering() {');
   const listingEnd = listingSource.indexOf('  function deliveryQuoteFor(', listingStart);
   assert.ok(listingStart >= 0 && listingEnd > listingStart, 'production listing card override should be present');
-  vm.runInContext(`${listingSource.slice(listingStart, listingEnd)}\npatchListingCardRendering();`, context, {filename: 'assets/restaurant-listing-review.js'});
+  const rowStart = listingSource.indexOf('  function isProvisionalRow(');
+  const rowEnd = listingSource.indexOf('  function updateFilterAvailability(', rowStart);
+  vm.runInContext(`${listingSource.slice(rowStart, rowEnd)}${listingSource.slice(listingStart, listingEnd)}\npatchListingCardRendering();`, context, {filename: 'assets/restaurant-listing-review.js'});
   return context;
 }
 

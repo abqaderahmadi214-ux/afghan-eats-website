@@ -43,6 +43,7 @@ async function mockApi(page,{deliveryUnavailable=false,orderingEnabled=false,res
     else if(path.endsWith('/merchant.publicMenuAvailability'))data=[];
     else if(path.endsWith('/cities.publicCatalog'))data=[];
     else if(path.endsWith('/discovery.trending'))data=[];
+    else if(path.endsWith('/operations.claimableRestaurants')){const input=JSON.parse(new URL(route.request().url()).searchParams.get('input')||'{"json":{}}').json||{};data=restaurantRows.filter(r=>!input.id||r.id===input.id).filter(r=>!input.search||r.name.toLowerCase().includes(String(input.search).toLowerCase())).map(r=>({...r,claimable:true}));}
     else if(path.endsWith('/operations.applyRestaurantClaim'))data={success:true,duplicate:false,reference:'AEC-20260811-TEST01',status:'pending',restaurantName:directoryListing.name,emailVerified:false,verificationEmailSent:true};
     else if(path.endsWith('/operations.restaurantClaimStatus'))data={reference:'AEC-20260811-TEST01',status:'pending',restaurant_name:directoryListing.name};
     await route.fulfill({status:200,contentType:'application/json',body:trpc(data)});
@@ -765,7 +766,8 @@ test('all 13 approved active restaurants appear as clearly browse-only directory
     await expect(page.getByRole('heading', { name: restaurant.name, exact: true })).toBeVisible();
   }
   await expect(page.locator('.restaurant-card .browse-card-meta').first()).not.toContainText('Ordering not active');
-  await expect(page.locator('.restaurant-card .status-pill')).toHaveCount(13);
+  await expect(page.locator('.restaurant-card .ae-provisional-badge')).toHaveCount(13);
+  await expect(page.locator('.restaurant-card .ae-provisional-badge').first()).toContainText('Menu preview — ordering not yet confirmed');
   await expect(page.locator('.restaurant-card .add-btn')).toHaveCount(0);
 });
 

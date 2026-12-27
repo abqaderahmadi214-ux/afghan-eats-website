@@ -8,6 +8,7 @@ async function localOnly(page, lang) {
 for (const lang of ['en', 'fa']) {
   test(`public onboarding forms fit a 360px phone in ${lang}`, async ({ page }) => {
     await localOnly(page, lang);
+    await page.route('**/api/trpc/operations.claimableRestaurants?**', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ result: { data: { json: [{ id: '50-50-restaurant', name: '50/50 Restaurant', address: 'Herat', status: 'active', claimable: true }] } } }) }));
     await page.setViewportSize({ width: 360, height: 800 });
     for (const [route, selector] of [
       ['/claim?restaurant=50-50-restaurant', '#restaurantClaimForm'],

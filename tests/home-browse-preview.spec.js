@@ -243,7 +243,7 @@ test('public browse-only restaurant menus stay visible while all ordering paths 
   await page.goto(`/restaurant.html?id=${restaurant.id}`);
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
   await expect(page.locator('#menuContent')).toContainText('Kabuli Pulao');
-  await expect(page.locator('#menuContent')).toContainText('Menu preview · browse only');
+  await expect(page.locator('#menuContent')).toContainText('Menu preview — ordering not yet confirmed');
   await expect(page.locator('.ae-cart')).toHaveAttribute('aria-disabled', 'true');
   expect(orderRequests).toHaveLength(0);
 });

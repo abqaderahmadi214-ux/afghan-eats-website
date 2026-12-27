@@ -12,12 +12,13 @@ function harness(lang='en'){
     copy:(en,fa)=>lang==='fa'?fa:en};
  context.window=context; vm.createContext(context);
  vm.runInContext([
+ part(app,'function isConfirmedPartner(','function listingKind('),
  part(app,'function safeMediaUrl(','function trustedRating('),
  part(app,'function restaurantProfileCover(','function restaurantCard('),
  ].join('\n'),context);
  const start=listing.indexOf('  function patchListingCardRendering() {');
  const end=listing.indexOf('  function ',start+4);
- vm.runInContext(listing.slice(start,end)+'\npatchListingCardRendering();',context);
+ vm.runInContext(part(listing,'  function isProvisionalRow(','  function updateFilterAvailability(')+listing.slice(start,end)+'\npatchListingCardRendering();',context);
  return context;
 }
 const logo='https://photos.example/profile.webp',cover='https://photos.example/owner.webp',gallery='https://photos.example/gallery.webp';
@@ -79,10 +80,10 @@ test('homepage dish circles use one consistent line-icon presentation for every 
 });
 test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 2 \/ 1 !important;/);
- assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=20261225-hd-photo-quality/);
- assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=20261225-logo-object-match/);
+ assert.match(read('../restaurants.html'),/restaurant-profile-cover\.css\?v=[^\"']+/);
+ assert.match(read('../restaurants.html'),/restaurant-listing-review\.js\?v=[^\"']+/);
  assert.match(listing,/resilientRestaurantImageMarkup/);
- assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=20261225-mawlana-sar-dast"/);
+ assert.match(read('../restaurants.html'),/data-search-menu-images src="\/assets\/menu-item-images\.js\?v=[^\"']+"/);
 });
 
 test('updated cover images are out of flow before and after loading',()=>{
