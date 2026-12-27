@@ -23,6 +23,80 @@ window.AFGHAN_EATS_CONFIG = {
   googleMapsApiKey: '__GMAPS_KEY__'
 };
 
+/* Deploy-preview hardening: hostnames under *.netlify.app are browse-only builds.
+   They keep the public catalog API for visual QA, but must never place orders
+   against the production API. A bilingual banner is shown, the checkout submit
+   button stays disabled with an explanatory note, and placeOrder() is
+   neutralised as a safety net (e.g. keyboard form submission). */
+(function configurePreviewMode(){
+  var host='';
+  try{host=String(window.location.hostname||'').toLowerCase();}catch(e){}
+  var isPreview=/(^|\.)netlify\.app$/.test(host);
+  var cfg=window.AFGHAN_EATS_CONFIG||(window.AFGHAN_EATS_CONFIG={});
+  cfg.previewMode=isPreview;
+  cfg.orderSubmissionEnabled=!isPreview;
+  if(!isPreview)return;
+  function isFa(){try{return localStorage.getItem('ae_lang')==='fa';}catch(e){return false;}}
+  function blockedMessage(){return isFa()?'ثبت سفارش در نسخه‌ی پیش‌نمایش غیرفعال است. برای ثبت سفارش واقعی از afghaneats.net استفاده کنید.':'Order placement is disabled in this preview build. Please place real orders from afghaneats.net.';}
+  function injectPreviewBanner(){
+    if(!document.body||document.getElementById('ae-preview-banner'))return;
+    var el=document.createElement('div');
+    el.id='ae-preview-banner';
+    el.setAttribute('role','status');
+    el.style.cssText='background:#f6c445;color:#402c00;text-align:center;font-weight:700;font-size:13px;line-height:1.5;padding:8px 12px;border-bottom:1px solid #e0a92e;';
+    el.innerHTML='<span class="en-copy">Preview build &mdash; browsing only. Order placement is disabled.</span><span class="fa-copy">نسخه‌ی پیش‌نمایش &mdash; فقط مشاهده. ثبت سفارش غیرفعال است.</span>';
+    document.body.insertBefore(el,document.body.firstChild);
+  }
+  function lockPreviewCheckout(){
+    var form=document.querySelector('form[onsubmit*="placeOrder"]');
+    if(!form)return false;
+    var btn=form.querySelector('button[type=submit]');
+    if(btn){btn.disabled=true;btn.setAttribute('aria-disabled','true');btn.title=blockedMessage();}
+    var note=document.getElementById('ae-preview-order-note');
+    if(!note){
+      note=document.createElement('div');
+      note.id='ae-preview-order-note';
+      note.className='notice';
+      note.style.marginTop='12px';
+      var anchor=document.getElementById('orderSubmitState')||btn;
+      if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(note,anchor.nextSibling);
+      else form.appendChild(note);
+    }
+    note.textContent=blockedMessage();
+    return true;
+  }
+  function showBlockedError(){
+    lockPreviewCheckout();
+    var er=document.getElementById('checkoutError');
+    if(er){er.textContent=blockedMessage();er.classList.remove('hidden');if(er.scrollIntoView)er.scrollIntoView({block:'center'});}
+  }
+  document.addEventListener('DOMContentLoaded',function(){injectPreviewBanner();lockPreviewCheckout();});
+  window.addEventListener('load',function(){
+    try{
+      /* Neutralise placeOrder() even if the form is submitted via keyboard. */
+      if(typeof window.placeOrder==='function'){
+        window.placeOrder=function(event){
+          if(event&&event.preventDefault)event.preventDefault();
+          showBlockedError();
+          return false;
+        };
+      }
+      /* Keep the submit button disabled even when checkout scripts re-sync it. */
+      if(typeof window.syncCheckoutButton==='function'){
+        var origSync=window.syncCheckoutButton;
+        window.syncCheckoutButton=function(){
+          origSync();
+          var b=document.querySelector('form[onsubmit*="placeOrder"] button[type=submit]');
+          if(b)b.disabled=true;
+        };
+        window.syncCheckoutButton();
+      } else {
+        lockPreviewCheckout();
+      }
+    }catch(e){}
+  });
+})();
+
 function aeRoutePath() { const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/'; return path !== '/' && !/\.[a-z0-9]+$/.test(path) ? `${path}.html` : path; }
 
 (function prepareCustomerLocale(){const fa=localStorage.getItem('ae_lang')==='fa';document.documentElement.lang=fa?'fa':'en';document.documentElement.dir=fa?'rtl':'ltr';document.documentElement.dataset.aeLocaleReady='1'})();
