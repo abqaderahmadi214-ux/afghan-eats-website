@@ -16,6 +16,16 @@
       "destination": "https://afghan-eats-admin.onrender.com/"
     },
     {
+      "type": "redirect",
+      "source": "/tracking",
+      "destination": "/account"
+    },
+    {
+      "type": "redirect",
+      "source": "/login",
+      "destination": "/account"
+    },
+    {
       "type": "rewrite",
       "source": "/restaurants",
       "destination": "/restaurants.html"

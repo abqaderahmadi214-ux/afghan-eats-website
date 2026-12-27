@@ -29,3 +29,6 @@
 
 /discover /discover.html 200
 /status /status.html 200
+
+/tracking /account 301
+/login /account 301
