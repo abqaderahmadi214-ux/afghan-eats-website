@@ -58,32 +58,67 @@ function claimPublicUrl(value) {
   } catch { return ''; }
 }
 
+function claimSelectRestaurant(form, summary, restaurant) {
+  AECLAIM.restaurant = restaurant;
+  form.elements.restaurantId.value = restaurant.id;
+  form.classList.remove('hidden');
+  const name = restaurant.name_dari && typeof lang !== 'undefined' && lang === 'fa' ? restaurant.name_dari : restaurant.name;
+  const address = (typeof lang !== 'undefined' && lang === 'fa' && restaurant.address_dari) || restaurant.address;
+  const hidden = restaurant.status === 'inactive'
+    ? `<p>${claimEsc(claimText('This listing is currently hidden while it is completed. Claiming it does not publish it — Afghan Eats verifies ownership first, then helps you complete it.', 'این فهرست فعلاً پنهان است تا تکمیل شود. درخواست مالکیت آن را نشر نمی‌کند؛ افغان ایتس نخست مالکیت را تأیید می‌کند و سپس در تکمیل آن کمک می‌کند.'))}</p>` : '';
+  summary.className = 'claim-summary';
+  summary.innerHTML = `<span class="directory-kicker">${claimEsc(claimText('Selected listing', 'فهرست انتخاب‌شده'))}</span><h2>${claimEsc(name)}</h2><p>📍 ${claimEsc(address || claimText('Address being confirmed', 'آدرس در حال تأیید است'))}</p>${hidden}`;
+  document.title = claimText(`Claim ${restaurant.name} | Afghan Eats`, `درخواست مالکیت ${restaurant.name_dari || restaurant.name} | Afghan Eats`);
+}
+
 async function initRestaurantClaim() {
   const form = document.getElementById('restaurantClaimForm');
   if (!form) return;
   const id = new URLSearchParams(location.search).get('restaurant') || '';
   const summary = document.getElementById('claimRestaurantSummary');
+  // Every restaurant is claimable — active, provisional, or hidden/inactive.
+  // Resolve through the claim lookup (public list hides inactive listings).
   try {
-    if (typeof loadData === 'function') await loadData();
-    const catalogue = () => typeof restaurants !== 'undefined' ? restaurants : (window.restaurants || []);
-    let restaurant = catalogue().find(item => String(item.id) === id);
-    if (!restaurant && typeof refreshLiveRestaurants === 'function') {
-      await refreshLiveRestaurants([]);
-      restaurant = catalogue().find(item => String(item.id) === id);
+    if (id) {
+      const found = await claimQuery('operations.claimableRestaurants', { id });
+      const restaurant = Array.isArray(found) ? found[0] : null;
+      if (restaurant && restaurant.claimable) { claimSelectRestaurant(form, summary, restaurant); return; }
+      if (restaurant && !restaurant.claimable) throw new Error(claimText('This restaurant already has a verified owner. If that is wrong, contact Afghan Eats support.', 'این رستورانت قبلاً مالک تأییدشده دارد. اگر اشتباه است، با پشتیبانی افغان ایتس تماس بگیرید.'));
     }
-    if (!restaurant || restaurant.listing_mode !== 'directory') throw new Error(claimText('This public restaurant listing is not available for claiming.', 'این فهرست عمومی برای درخواست مالکیت در دسترس نیست.'));
-    AECLAIM.restaurant = restaurant;
-    form.elements.restaurantId.value = restaurant.id;
-    const name = typeof displayName === 'function' ? displayName(restaurant) : restaurant.name;
-    const address = typeof restaurantAddress === 'function' ? restaurantAddress(restaurant) : restaurant.address;
-    const source = claimPublicUrl(restaurant.source_url);
-    summary.innerHTML = `<span class="directory-kicker">${claimEsc(claimText('Selected listing', 'فهرست انتخاب‌شده'))}</span><h2>${claimEsc(name)}</h2><p>📍 ${claimEsc(address || claimText('Address being confirmed', 'آدرس در حال تأیید است'))}</p>${source ? `<a href="${claimEsc(source)}" target="_blank" rel="noopener noreferrer">${claimEsc(claimText('View the public source used for this listing', 'مشاهده منبع عمومی این فهرست'))}</a>` : ''}`;
-    document.title = claimText(`Claim ${restaurant.name} | Afghan Eats`, `درخواست مالکیت ${restaurant.name_dari || restaurant.name} | Afghan Eats`);
   } catch (error) {
-    summary.className = 'notice error';
-    summary.textContent = error.message;
-    form.classList.add('hidden');
+    if (/already has a verified owner|مالک تأییدشده/.test(error.message)) {
+      summary.className = 'notice error'; summary.textContent = error.message; form.classList.add('hidden'); return;
+    }
+    // Lookup unavailable (older API): fall through to the picker.
   }
+  form.classList.add('hidden');
+  summary.className = 'claim-summary';
+  summary.innerHTML = `<h2>${claimEsc(claimText('Find your restaurant', 'رستورانت خود را پیدا کنید'))}</h2><p>${claimEsc(claimText('Search by name — every Afghan Eats listing can be claimed by its owner, including hidden and menu-preview listings.', 'به نام جستجو کنید — هر فهرست افغان ایتس، از جمله فهرست‌های پنهان و پیش‌نمایش منو، توسط مالکش قابل درخواست است.'))}</p><label class="field"><span>${claimEsc(claimText('Restaurant name', 'نام رستورانت'))}</span><input id="claimSearchInput" type="search" autocomplete="off" placeholder="${claimEsc(claimText('Start typing…', 'شروع به تایپ کنید…'))}"></label><div id="claimSearchResults" aria-live="polite"></div>`;
+  const input = document.getElementById('claimSearchInput');
+  const results = document.getElementById('claimSearchResults');
+  let timer = null;
+  const render = async () => {
+    const q = input.value.trim();
+    try {
+      const found = await claimQuery('operations.claimableRestaurants', q ? { search: q } : {});
+      const list = Array.isArray(found) ? found : [];
+      results.innerHTML = list.length ? list.map(item => {
+        const label = claimEsc(item.name) + (item.name_dari ? ` · ${claimEsc(item.name_dari)}` : '');
+        const state = item.status === 'inactive' ? claimText('hidden — claim to complete it', 'پنهان — برای تکمیل درخواست دهید') : item.is_provisional ? claimText('menu preview', 'پیش‌نمایش منو') : claimText('listed', 'فهرست‌شده');
+        return item.claimable
+          ? `<button type="button" class="btn btn-light" data-claim-pick="${claimEsc(item.id)}" style="display:block;width:100%;text-align:start;margin-top:8px">${label} <small>(${claimEsc(state)})</small></button>`
+          : `<p class="muted" style="margin-top:8px">${label} — ${claimEsc(claimText('already has a verified owner', 'مالک تأییدشده دارد'))}</p>`;
+      }).join('') : `<p class="muted">${claimEsc(claimText('No restaurant matches that name yet. Check the spelling, or contact Afghan Eats to add your restaurant.', 'رستورانتی با این نام پیدا نشد. املا را بررسی کنید یا برای افزودن رستورانت با افغان ایتس تماس بگیرید.'))}</p>`;
+      results.querySelectorAll('[data-claim-pick]').forEach(button => button.addEventListener('click', () => {
+        const picked = list.find(item => String(item.id) === button.dataset.claimPick);
+        if (picked) claimSelectRestaurant(form, summary, picked);
+      }));
+    } catch {
+      results.innerHTML = `<p class="muted">${claimEsc(claimText('Search is unavailable right now. Please try again shortly.', 'جستجو فعلاً در دسترس نیست. کمی بعد دوباره کوشش کنید.'))}</p>`;
+    }
+  };
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 300); });
+  render();
 }
 
 window.submitRestaurantClaim = async function submitRestaurantClaim(event) {
@@ -176,12 +211,20 @@ function renderRestaurantClaims(items) {
 
 window.reviewRestaurantClaim = async function reviewRestaurantClaim(id, status) {
   const card = document.querySelector(`[data-claim-id="${CSS.escape(id)}"]`), verifiedPhone = card?.querySelector('[data-claim-phone]')?.value || '', adminNotes = card?.querySelector('[data-claim-notes]')?.value || '';
-  if (status === 'approved') {
+  const claimItem = (AECLAIM.claims || []).find(item => String(item.id) === String(id));
+  const hasPublished = claimItem ? claimNumbers(claimItem).length > 0 : true;
+  let verificationMethod = status === 'approved' ? 'published_phone_call' : undefined;
+  if (status === 'approved' && hasPublished) {
     if (!verifiedPhone) { alert('Call and select a published restaurant number before approval.'); return; }
     if (!confirm('Confirm that you personally verified this owner or manager by calling the selected published restaurant number.')) return;
   }
+  if (status === 'approved' && !hasPublished) {
+    verificationMethod = 'document_review';
+    if (!adminNotes || adminNotes.trim().length < 20) { alert('No published number exists for this listing. Record in Admin notes (20+ characters) how you verified ownership (documents seen / in-person visit) before approving.'); return; }
+    if (!confirm('Confirm you verified this owner by document review / in person, as recorded in the admin notes.')) return;
+  }
   try {
-    await opsMutation('operations.adminReviewRestaurantClaim', { id, status, adminNotes, verificationMethod: status === 'approved' ? 'published_phone_call' : undefined, verifiedPhone: status === 'approved' ? verifiedPhone : undefined }, true);
+    await opsMutation('operations.adminReviewRestaurantClaim', { id, status, adminNotes, verificationMethod, verifiedPhone: status === 'approved' && hasPublished ? verifiedPhone : undefined }, true);
     await loadRestaurantClaims();
   } catch (error) { alert(error.message); }
 };
