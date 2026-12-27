@@ -247,7 +247,7 @@
       if (logo) result = result.replace(/(<div class="restaurant-image">[\s\S]*?)(<\/div><div class="restaurant-body">)/, `$1${logo}$2`);
       result = result.replace('<h3>', '<h3 dir="auto">').replace('<div class="tagline">', '<div class="tagline" dir="auto">');
       const directory = typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant);
-      const preview = Boolean(restaurant?.menu_preview_only && !['owner_confirmed', 'field_verified'].includes(restaurant?.verification_status));
+      const preview = Boolean(restaurant?.menu_preview_only && !isVerifiedListing(restaurant));
       const rating = typeof trustedRating === 'function' ? trustedRating(restaurant) : null;
       if (!directory && !preview) {
         result = result.replace(/<div class="browse-card-meta"[^>]*>[\s\S]*?<\/div>/, `<div class="browse-card-meta" dir="auto">${esc(safeQuoteMeta(restaurant))}</div>`);
@@ -343,12 +343,16 @@
     }
   }
 
+  function isVerifiedListing(row){
+    if (typeof row?.is_verified_listing === 'boolean') return row.is_verified_listing;
+    return ['field_verified', 'owner_confirmed'].includes(row?.verification_status) || ['active_partner', 'approved'].includes(row?.partnership_status);
+  }
   function updateFilterAvailability() {
     const rows = getRows().filter(row => typeof isCustomerVisibleRestaurant !== 'function' || isCustomerVisibleRestaurant(row));
     const openSupported = rows.length > 0 && rows.every(row => typeof row?.is_open === 'boolean');
     const openButton = document.querySelector('#restaurantFilterRail [data-filter="open"]');
     if (openButton) openButton.hidden = !openSupported;
-    const verifiedSupported = rows.some(row => ['field_verified', 'owner_confirmed'].includes(row?.verification_status) || ['active_partner', 'approved'].includes(row?.partnership_status));
+    const verifiedSupported = rows.some(row => isVerifiedListing(row));
     const verifiedButton = document.querySelector('#restaurantFilterRail [data-filter="verified"]');
     if (verifiedButton) verifiedButton.hidden = !verifiedSupported;
   }
@@ -401,7 +405,7 @@
       let routeId = '';
       try { routeId = new URL(link.href, location.origin).searchParams.get('id') || ''; } catch {}
       const restaurant = rows.find(row => [row?.id, row?.slug, row?.public_slug].some(value => String(value || '') === String(routeId)));
-      if (!restaurant || (typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant)) || (restaurant?.menu_preview_only && !['owner_confirmed', 'field_verified'].includes(restaurant?.verification_status))) return;
+      if (!restaurant || (typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant)) || (restaurant?.menu_preview_only && !isVerifiedListing(restaurant))) return;
       meta.textContent = safeQuoteMeta(restaurant);
       meta.dir = 'auto';
     });
@@ -411,7 +415,7 @@
     return (typeof isCustomerVisibleRestaurant !== 'function' || isCustomerVisibleRestaurant(restaurant)) &&
       (typeof modeEligible !== 'function' || modeEligible(restaurant)) &&
       !(typeof isDirectoryListing === 'function' && isDirectoryListing(restaurant)) &&
-      !(restaurant?.menu_preview_only && !['owner_confirmed', 'field_verified'].includes(restaurant?.verification_status));
+      !(restaurant?.menu_preview_only && !isVerifiedListing(restaurant));
   }
 
   function renderFeaturedShelf(shelf, before) {
@@ -458,7 +462,7 @@
     for (const filter of filters) {
       if (filter === 'open') rows = rows.filter(row => !(typeof isDirectoryListing === 'function' && isDirectoryListing(row)) && (row?.is_open ?? row?.status === 'active'));
       if (filter === 'favorites') rows = rows.filter(row => typeof isFav === 'function' && isFav(row?.id));
-      if (filter === 'verified') rows = rows.filter(row => ['field_verified', 'owner_confirmed'].includes(row?.verification_status) || ['active_partner', 'approved'].includes(row?.partnership_status));
+      if (filter === 'verified') rows = rows.filter(row => isVerifiedListing(row));
     }
     return rows;
   }

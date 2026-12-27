@@ -211,7 +211,7 @@
   restaurantCard = function restaurantCardWithBrowseOnlyLabel(restaurant) {
     if (isHiddenListing(restaurant) || (isDirectoryListing(restaurant) && !hasPublicMenuItems(restaurant))) return '';
     if (!restaurant?._browse_menu_preview) return originalRestaurantCard(restaurant);
-    const safeDisplayRow = { ...restaurant, verification_status: 'public_seeded', partnership_status: 'prospect' };
+    const safeDisplayRow = { ...restaurant, is_verified_listing: false, verification_status: 'public_seeded', partnership_status: 'prospect' };
     return originalRestaurantCard(safeDisplayRow);
   };
 

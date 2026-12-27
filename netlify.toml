@@ -87,7 +87,7 @@
   
   [headers.values]
   
-    Cache-Control = "public, max-age=300, must-revalidate"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
     
 
 
