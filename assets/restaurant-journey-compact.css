@@ -1,0 +1,160 @@
+/* Restaurant detail: one compact, fully visible identity header; menu-first flow.
+   Scoped to this page, preserving actual menu photos and ordering controls. */
+.restaurant-page #storeHero:has(.store-hero) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  background: transparent;
+  padding-block: 18px 0;
+}
+.restaurant-page #storeHero .store-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
+  grid-template-areas: "photo identity";
+  align-items: stretch;
+  width: min(1280px, calc(100% - 48px)) !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #103e34;
+  box-shadow: 0 10px 32px #183e3412;
+}
+.restaurant-page #storeHero .store-hero > img,
+.restaurant-page #storeHero .store-hero > .ae-restaurant-profile-cover--hero {
+  grid-area: photo;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: clamp(190px, 21vw, 272px) !important;
+  min-height: 0 !important;
+  max-height: 272px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center;
+  background: #183e34;
+  border-radius: 0;
+}
+.restaurant-page #storeHero .store-hero > .ae-restaurant-profile-cover--hero[hidden],
+.restaurant-page #storeHero .store-hero > img[hidden] { display: none !important; }
+.restaurant-page #storeHero .store-hero > .store-overlay {
+  grid-area: identity;
+  position: static !important;
+  inset: auto !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px clamp(22px, 4vw, 48px) !important;
+  background: #103e34 !important;
+  min-width: 0;
+  color: #fff;
+}
+.restaurant-page #storeHero .store-title {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: start !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #fff !important;
+}
+.restaurant-page #storeHero .store-title h1 {
+  color: #fff !important;
+  max-width: 100% !important;
+  font-size: clamp(1.7rem, 3vw, 2.5rem) !important;
+  line-height: 1.27 !important;
+  overflow-wrap: anywhere;
+  margin: 0 0 7px !important;
+}
+.restaurant-page #storeHero .store-title p,
+.restaurant-page #storeHero .store-title .store-meta-line {
+  margin: 3px 0 0 !important;
+  color: #e1eee9 !important;
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.restaurant-page #storeHero .store-badges {
+  position: static !important;
+  inset: auto !important;
+  margin: 0 0 9px !important;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.restaurant-page #storeHero .store-badges:empty { display: none; }
+.restaurant-page #storeHero .store-badges > * {
+  max-width: 100%;
+  position: static !important;
+  white-space: normal;
+}
+.restaurant-page main.section {
+  padding-block-start: 16px !important;
+}
+.restaurant-page main.section > .menu-layout.directory-layout,
+.restaurant-page.rtl main.section > .menu-layout.directory-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: "menu" !important;
+  gap: 0 !important;
+  max-width: 1280px !important;
+  width: min(1280px, calc(100% - 48px)) !important;
+}
+.restaurant-page .directory-layout #menuContent { width: 100%; max-width: none !important; }
+.restaurant-page .directory-detail-v2 {
+  padding: clamp(14px, 2vw, 22px) !important;
+  border-radius: 18px;
+}
+.restaurant-page .directory-summary {
+  gap: 12px !important;
+  align-items: center;
+}
+.restaurant-page .directory-public-menu {
+  margin-top: 12px !important;
+  padding-top: 14px !important;
+}
+.restaurant-page .directory-menu-head {
+  margin-bottom: 10px !important;
+}
+.restaurant-page .directory-menu-head h2 { margin: 0 0 3px !important; }
+.restaurant-page #menuContent .menu-finder { margin: 0 0 12px; }
+.restaurant-page .directory-category-browser { gap: clamp(12px, 2vw, 28px) !important; }
+@media (min-width: 1180px) {
+  .restaurant-page .directory-category-browser .directory-menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .restaurant-page #storeHero:has(.store-hero) { padding-block-start: 10px; }
+  .restaurant-page #storeHero .store-hero {
+    width: calc(100% - 24px) !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "identity";
+    border-radius: 17px;
+  }
+  .restaurant-page #storeHero .store-hero > img,
+  .restaurant-page #storeHero .store-hero > .ae-restaurant-profile-cover--hero {
+    height: clamp(148px, 42vw, 203px) !important;
+    max-height: 203px !important;
+  }
+  .restaurant-page #storeHero .store-hero > .store-overlay {
+    padding: 13px 15px 16px !important;
+  }
+  .restaurant-page #storeHero .store-title h1 { font-size: clamp(1.35rem, 5.8vw, 1.85rem) !important; }
+  .restaurant-page #storeHero .store-title p { font-size: .81rem; }
+  .restaurant-page #storeHero .store-badges { margin-bottom: 5px !important; }
+  .restaurant-page main.section > .menu-layout.directory-layout,
+  .restaurant-page.rtl main.section > .menu-layout.directory-layout {
+    width: calc(100% - 24px) !important;
+  }
+  .restaurant-page .directory-detail-v2 { padding: 13px !important; }
+  .restaurant-page .directory-primary-actions .btn { min-height: 38px; }
+}

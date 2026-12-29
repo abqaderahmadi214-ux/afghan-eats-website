@@ -1,0 +1,38 @@
+/* Consistent public customer account/history chrome. No changes to order data. */
+body.orders-page main.section { padding-block: 20px 56px !important; }
+body.orders-page .orders-container { max-width: 1100px; }
+body.orders-page .orders-head {
+  margin-bottom: 14px;
+  gap: 12px;
+  align-items: center;
+}
+body.orders-page .orders-head h1 { font-size: clamp(1.6rem,3vw,2.15rem); letter-spacing: 0; line-height:1.25; }
+body.orders-page .orders-head p { margin-top: 4px; font-size: .88rem; }
+body.orders-page .orders-head .btn { min-height: 42px; padding: 7px 14px; box-shadow:none; }
+body.orders-page .orders-member-card {
+  gap: 14px; margin-bottom: 14px; padding: 12px 16px; border-radius: 14px; box-shadow:none;
+}
+body.orders-page .orders-member-icon {
+  width: 32px; height:32px; border-radius:10px;
+  background:#edf5ef; color:#245f45;
+}
+body.orders-page .orders-member-copy { gap:9px; align-items:center; }
+body.orders-page .orders-member-copy p { margin-top:3px; }
+body.orders-page .orders-member-actions .btn { min-height:38px; box-shadow:none; padding:7px 12px; }
+body.orders-page .orders-list-section { padding: 14px 16px; border-radius:15px; }
+body.orders-page .orders-list-head { margin-bottom:10px; }
+body.orders-page .order-card { padding:12px; }
+body.orders-page .order-card-head b { overflow-wrap:anywhere; unicode-bidi:plaintext; }
+body.orders-page .order-card-actions .btn { min-height:36px; }
+body.orders-page:not([data-ordering-available=true]) [data-order-again] { display:none !important; }
+@media(max-width:760px){
+  body:is(.orders-page,.account-page,.help-page) main.section { padding-bottom:90px !important; }
+  body.orders-page main.section { padding-block-start:12px!important; }
+  body.orders-page .orders-head { flex-direction:row; align-items:center; gap:8px; }
+  body.orders-page .orders-head>div { min-width:0; }
+  body.orders-page .orders-head .btn { width:auto; flex:0 0 auto; max-width:42%; font-size:.76rem; padding:7px 9px; }
+  body.orders-page .orders-head p { font-size:.8rem; }
+  body.orders-page .orders-member-card { padding:10px 12px; gap:8px; }
+  body.orders-page .orders-list-section { padding:10px 12px; }
+  body.orders-page .orders-member-stats { flex-wrap:wrap; }
+}

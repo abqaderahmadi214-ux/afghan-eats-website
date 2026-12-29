@@ -265,6 +265,7 @@ jobs:
           node --check assets/discovery.js
           node tests/home-catalog-dec29-check.cjs
           node tests/food-category-dec29-check.cjs data/food-index-dec29.json
+          node tests/pause-cleanup-dec29-check.cjs
           node --test tests/directory-profile-cover.test.mjs
       - name: Install Chromium for the customer journey
         run: npx playwright install --with-deps chromium

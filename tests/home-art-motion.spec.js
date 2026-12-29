@@ -38,7 +38,7 @@ test('home features Herat food and keeps search available', async ({ page }) => 
   await expect(page.locator('#aeHomeSearch')).toBeVisible();
   await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
   await expect(page.locator('#aeOrderingPauseContext')).toContainText('paused');
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText(/you can still browse menus/i);
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText(/browse menus/i);
 
   for (const department of ['groceries', 'health-beauty', 'convenience', 'gifts', 'electronics', 'pet-supplies']) {
     const photo = page.locator(`#departments [data-department="${department}"]`).locator('img');

@@ -11,6 +11,11 @@ const window={addEventListener(){},dispatchEvent(){},AFGHAN_EATS_CONFIG:{}};
 const s=vm.createContext({URL,URLSearchParams,location,window,document,localStorage:storage,sessionStorage:storage,navigator:{},console,setTimeout,clearTimeout});
 const files=['assets/app.js','assets/advanced.js','assets/dish-search.js'];
 for(const filename of files)vm.runInContext(fs.readFileSync(filename,'utf8'),s,{filename});
+assert.equal(vm.runInContext('JSON.stringify(AE_PUBLIC_FOOD_INDEX)',s),JSON.stringify(idx));
+const data=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const review=fs.readFileSync('scripts/review-public-food-index.mjs','utf8');
+assert(review.includes('const rules='+data.rules+';'));
+assert(review.includes('const exclusions='+data.exclusions+';'));
 const bases=fixtureIds.map(id=>({id,name:id.replaceAll('-',' '),status:'active'}));
 const noise={id:'noise',name:'Kebab Pizza Place',status:'active',address_dari:'دوکان پیتزا و قابلی',cuisine_tags:['Kebab','Doner','Sweets'],_items:[{name:'Tea',description:'Perfect with ice cream'}]};
 s.fixture=[...bases,noise];
@@ -25,10 +30,11 @@ const evaluate=(q,c='',active='')=>{
  assert.deepEqual(sort(js),sort(rendered),q||c||active);
  return sort(rendered);
 };
-for(const [key,en,fa,n] of [['kebab','Kebab','کباب',15],['qabuli','Qabuli','قابلی',15],['mantu','Mantu','منتو',3],['pizza','Pizza','پیتزا',18],['karahi','Karahi','کرایی',7],['burger','Burger','برگر',17],['doner','Döner','دونر',2],['iceCream','Ice cream','بستنی',1],['sweets','Sweets','شیرینی',3]]){
+for(const [key,en,fa,n] of [['kebab','Kebab','کباب',15],['qabuli','Qabuli','قابلی',15],['mantu','Mantu','منتو',3],['pizza','Pizza','پیتزا',18],['karahi','Karahi','کرایی',7],['burger','Burger','برگر',17],['doner','Döner','دونر',2],['iceCream','Ice cream','بستنی',1],['sweets','Sweets','شیرینی',3],['chicken','Chicken mains','غذاهای مرغ',17],['soup','Soup','سوپ',2],['sandwich','Sandwiches','ساندویچ',9],['shawarma','Shawarma','شاورما',5],['biryani','Biryani','بریانی',7],['rice','Rice dishes','پلو و برنج',15],['drinks','Drinks','نوشیدنی‌ها',7],['pasta','Pasta','پاستا',6],['fries','Fries','چپس',10],['salad','Salads','سالاد',5],['ashak','Ashak','آشک',1]]){
   assert.equal(idx.ids[key].length,n,key);
   assert.deepEqual(evaluate(en),sort(idx.ids[key]));
   assert.deepEqual(evaluate(fa),sort(idx.ids[key]));
+  for(const c of [key,en,fa])assert.deepEqual(evaluate('',c,c),sort(idx.ids[key]),'category route/chip '+c);
 }
 for(const c of ['Sweets','sweets','شیرینی'])assert.deepEqual(evaluate('',c,'sweets'),sort(idx.ids.sweets));
 assert.deepEqual(evaluate('Kebab Pizza Place'),['noise'],'ordinary search retained');
@@ -40,9 +46,13 @@ mawlana._aePublishedMenuItems=[{name:'Rice',description:'Optional ice cream'},{n
 assert.deepEqual(evaluate('Ice cream'),[],'fresh complete public menu disproves stale match; ignore descriptions or hidden items');
 noise._aePublishedMenuItems=[{name:'Vanilla ice cream'}];
 assert.deepEqual(evaluate('بستنی'),['noise'],'new full menu supplies positive evidence');
+noise._aePublishedMenuItems=[{name:'Coffee Glass Dessert',name_dari:'دسر گیلاسی قهوه'},{name:'Chicken Pizza',name_dari:'پیتزای مرغ'},{name:'Chips & Cheese Burger',name_dari:'برگر چپس'},{name:'Tuna & Cheese Pizza',name_dari:'پیتزا تن و چی پلو'},{name:'Ashak',name_dari:'آشک'},{name:'Soup',hidden:true},{name:'Shawarma',status:'rejected'},{name:'Salad',description:'with pasta',deleted_at:'2026-01-01'}];
+for(const [q,key] of [['Drinks','drinks'],['Chicken mains','chicken'],['Fries','fries'],['Rice dishes','rice'],['Soup','soup'],['Shawarma','shawarma'],['Pasta','pasta'],['Salad','salad']])assert(!evaluate(q).includes('noise'),q+' negative title/visibility');
+assert(evaluate('Ashak').includes('noise'));
+noise._aePublishedMenuItems=[{name:'Vanilla ice cream'}];
 noise.partner_application_status='rejected';assert.deepEqual(evaluate('بستنی'),[],'current rejection overrides new dish truth');
 noise.partner_application_status='active';
 window.aeBrowseAreaSelected=()=>true;window.aeBrowseAreaFilter=rows=>rows.filter(r=>r.id!==noise.id);
 assert.deepEqual(evaluate('بستنی'),[],'existing area scope applies to both renderers');
 assert.equal(vm.runInContext('document.body.dataset?.orderingAvailable === "true"',s),false);
-console.log("18 exact bilingual query renders; 3 Sweets category aliases; ordinary search, hidden/rejected, freshness, area, and paused checks passed.");
+console.log("40 exact bilingual query renders; all category routes/chips; title exclusions; ordinary search, hidden/rejected, freshness, area, and paused checks passed.");

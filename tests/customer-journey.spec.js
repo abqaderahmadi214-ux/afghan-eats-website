@@ -69,6 +69,13 @@ async function mockApi(page,{deliveryUnavailable=false,orderingEnabled=false,res
   });
 }
 
+async function openDeliveryControls(page) {
+  const disclosure=page.locator('details.ae-secondary-quotes');
+  await expect(disclosure.locator('summary')).toBeVisible();
+  if (!await disclosure.getAttribute('open').then(value=>value!==null)) await disclosure.locator('summary').click();
+  await expect(disclosure).toHaveAttribute('open','');
+}
+
 async function stampFixtureLabel(page){
   await page.evaluate(()=>{
     document.getElementById('aeReviewFixtureLabel')?.remove();
@@ -101,6 +108,7 @@ test('homepage area browse to separate delivery quote dialog and mobile checkout
   await expect(card).toBeVisible();
   await expect(page.locator('.restaurant-card').filter({hasText:'Jumeirah Fast Food'})).toHaveCount(0);
 
+  await openDeliveryControls(page);
   await page.locator('#aeBrowseAreaTrigger').click();
   const deliveryDialog=page.locator('#aeBrowseAreaDialog');
   await expect(deliveryDialog).toBeVisible();
@@ -151,6 +159,7 @@ test('manual delivery address refreshes restaurant quotes without basket or orde
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
   const cartBefore=await page.evaluate(()=>localStorage.getItem('ae_cart'));
   await expect(page.locator('.restaurant-card').filter({hasText:'Herat Kitchen'}).first()).toBeVisible();
+  await openDeliveryControls(page);
   await page.locator('#aeBrowseAreaTrigger').click();
   const dialog=page.locator('#aeBrowseAreaDialog');
   await expect(dialog).toBeVisible();
@@ -203,6 +212,7 @@ test('an unavailable quote for a changed address cannot leave a previous fee vis
   await page.goto('/restaurants');
   const card=page.locator('.restaurant-card').filter({hasText:'Herat Kitchen'}).first();
   await expect(card).toContainText('AFN 60');
+  await openDeliveryControls(page);
   await page.locator('#aeBrowseAreaTrigger').click();
   await page.locator('#aeBrowseAreaInput').fill(newAddress);
   await page.locator('#aeBrowseAreaForm button[type="submit"]').click();
@@ -241,6 +251,7 @@ test('a changed address supersedes an in-flight quote for the previous address',
   },{address:oldAddress});
   await page.goto('/restaurants');
   await oldStarted;
+  await openDeliveryControls(page);
   await page.locator('#aeBrowseAreaTrigger').click();
   await page.locator('#aeBrowseAreaInput').fill(newAddress);
   await page.locator('#aeBrowseAreaForm button[type="submit"]').click();
@@ -645,6 +656,7 @@ test('saved checkout addresses can be reused without a client-invented promo dis
 test('an unavailable delivery address stays separate from area browsing and keeps public menus available', async ({page})=>{
   await mockApi(page,{orderingEnabled:true,deliveryUnavailable:true});
   await page.goto('/restaurants');
+  await openDeliveryControls(page);
   await page.locator('#aeBrowseAreaTrigger').click();
   const dialog=page.locator('#aeBrowseAreaDialog');
   await dialog.locator('#aeBrowseAreaInput').fill('Outside delivery area');
@@ -789,8 +801,12 @@ test('all 13 approved active restaurants appear as clearly browse-only directory
     await expect(page.getByRole('heading', { name: restaurant.name, exact: true })).toBeVisible();
   }
   await expect(page.locator('.restaurant-card .browse-card-meta').first()).not.toContainText('Ordering not active');
-  await expect(page.locator('.restaurant-card .ae-provisional-badge')).toHaveCount(13);
-  await expect(page.locator('.restaurant-card .ae-provisional-badge').first()).toContainText('Menu preview — ordering not yet confirmed');
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
+  await expect(page.locator('.restaurant-card .ae-provisional-badge, .restaurant-card .ae-card-listing-note')).toHaveCount(0);
+  await expect(page.locator('.restaurant-card .add-btn')).toHaveCount(0);
+  await page.evaluate(()=>renderPublicStatus({orderingEnabled:true,banner:null,incidents:[]}));
+  await expect(page.locator('.restaurant-card .ae-card-listing-note')).toHaveCount(13);
+  await expect(page.locator('.restaurant-card .ae-card-listing-note').first()).toHaveText('Menu preview');
   await expect(page.locator('.restaurant-card .add-btn')).toHaveCount(0);
 });
 
@@ -921,9 +937,13 @@ test('restaurant discovery shows only quoted delivery facts and keeps public men
   await expect(card.locator('.browse-card-meta')).not.toContainText('20–35');
   await expect(card.locator('.browse-card-meta')).not.toContainText('؋ 50');
   await expect(card.locator('.browse-card-reviews')).toContainText('No verified customer rating');
-  await expect(page.locator('.restaurant-filter-rail')).toBeVisible();
-  await expect(page.locator('#restaurantFilterRail [data-filter="open"]')).toBeVisible();
-  await expect(page.locator('#restaurantFilterRail [data-filter="verified"]')).toBeVisible();
+  await expect(page.locator('#restaurantFilterRail')).toBeHidden();
+  await page.locator('#aeMobileFilterOpen').click();
+  const filterDialog=page.locator('#aeMobileFiltersDialog');
+  await expect(filterDialog.locator('[data-stage-filter="open"]')).toBeVisible();
+  await expect(filterDialog.locator('[data-stage-filter="verified"]')).toBeVisible();
+  await filterDialog.locator('[data-dialog-close]').click();
+  await openDeliveryControls(page);
   await expect(page.locator('.restaurants-page .mode-tabs button').first()).toBeEnabled();
   await expect(page.locator('.restaurants-page .mode-tabs button[data-mode="pickup"]')).toBeEnabled();
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
@@ -931,26 +951,37 @@ test('restaurant discovery shows only quoted delivery facts and keeps public men
   await card.locator('.restaurant-card-link').click();
   await expect(page.locator('#menuContent')).toContainText('Kebab');
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
-  await expect(page.locator('.add-btn:not([disabled])')).toHaveCount(0);
+  await expect(page.locator('.add-btn:not([disabled]):not([aria-disabled="true"])')).toHaveCount(0);
 });
 
-test('desktop restaurant results start beside the filters in English and Dari', async ({page}) => {
+test('desktop restaurant results use full width and filter disclosure in English and Dari', async ({page}) => {
   await clearPublicRestaurantFallbacks(page);
   await mockApi(page, {restaurants: [restaurant]});
-  await page.setViewportSize({width: 1440, height: 1000});
-  for (const language of ['en', 'fa']) {
+  await page.setViewportSize({width:1440,height:1000});
+  for(const language of ['en','fa']){
     await page.goto('/restaurants');
-    await page.evaluate(value => localStorage.setItem('ae_lang', value), language);
+    await page.evaluate(value=>localStorage.setItem('ae_lang',value),language);
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('lang', language);
-    const rail = page.locator('#restaurantFilterRail');
-    const content = page.locator('.restaurant-discovery-content');
-    await expect(rail).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang',language);
+    await expect(page.locator('#restaurantFilterRail')).toBeHidden();
+    const content=page.locator('.restaurant-discovery-content');
     await expect(content.locator('.restaurant-card').first()).toBeVisible();
-    const [filters, results] = await Promise.all([rail.boundingBox(), content.boundingBox()]);
-    expect(Math.abs(filters.y - results.y)).toBeLessThanOrEqual(2);
-    if (language === 'fa') expect(filters.x).toBeGreaterThanOrEqual(results.x + results.width - 1);
-    else expect(filters.x + filters.width).toBeLessThanOrEqual(results.x + 1);
+    const [layout,results]=await Promise.all([page.locator('.restaurant-layout-review').boundingBox(),content.boundingBox()]);
+    expect(Math.abs(layout.width-results.width)).toBeLessThanOrEqual(2);
+    const trigger=page.locator('#aeMobileFilterOpen');
+    await trigger.focus();
+    await trigger.press('Enter');
+    await expect(trigger).toHaveAttribute('aria-expanded','true');
+    const dialog=page.locator('#aeMobileFiltersDialog');
+    await expect(dialog.locator('[data-stage-filter="open"]')).toBeVisible();
+    await dialog.locator('[data-stage-filter="open"]').click();
+    await expect(dialog.locator('#aeMobileFilterApply')).toBeEnabled();
+    await dialog.locator('#aeMobileFilterApply').click();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toHaveAttribute('aria-expanded','false');
+    await expect(page.locator('#aeFilterCount')).toHaveText('1');
+    await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
+    await expect(trigger).toBeFocused();
   }
 });
 
@@ -984,6 +1015,7 @@ test('mobile filters stage before applying and manual address quotes preserve th
   await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
   await expect(openFilter).toHaveClass(/active/);
 
+  await openDeliveryControls(page);
   await page.locator('#aeBrowseAreaTrigger').click();
   const areaDialog=page.locator('#aeBrowseAreaDialog');
   await expect(areaDialog).toContainText('check delivery fees and times');
@@ -1101,7 +1133,8 @@ test('discovery review frames cover English and Dari at desktop, tablet, mobile 
   await captureWidths('en');
   const captureAddressDialog=async(locale,label,width,height)=>{
     await page.setViewportSize({width,height});
-    await page.locator('#aeBrowseAreaTrigger').click();
+    await openDeliveryControls(page);
+  await page.locator('#aeBrowseAreaTrigger').click();
     const dialog=page.locator('#aeBrowseAreaDialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(locale==='fa'?'برای بررسی هزینه و زمان ارسال':'check delivery fees and times');
@@ -1280,7 +1313,10 @@ test('browser Back from a public menu restores discovery search and active filte
   await page.locator('#search').fill('kebab');
   await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
   const openFilter=page.locator('#restaurantFilterRail [data-filter="open"]');
-  await openFilter.click();
+  await page.locator('#aeMobileFilterOpen').click();
+  const filterDialog=page.locator('#aeMobileFiltersDialog');
+  await filterDialog.locator('[data-stage-filter="open"]').click();
+  await filterDialog.locator('#aeMobileFilterApply').click();
   await expect(openFilter).toHaveClass(/active/);
   await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
   await page.locator('#restaurantGrid .restaurant-card-link').click();
@@ -1340,11 +1376,10 @@ for (const locale of ['en','fa']) {
           const alignment=await page.locator('#search').evaluate(el=>getComputedStyle(el).textAlign);
           expect(['start',locale==='fa'?'right':'left']).toContain(alignment);
           if (width>=1001) {
-            const rail=await page.locator('.restaurant-filter-rail').boundingBox();
+            await expect(page.locator('#restaurantFilterRail')).toBeHidden();
+            const layout=await page.locator('.restaurant-layout-review').boundingBox();
             const content=await page.locator('.restaurant-discovery-content').boundingBox();
-            expect(rail).not.toBeNull();
-            expect(content).not.toBeNull();
-            expect(locale==='fa'?rail.x>=content.x+content.width:rail.x+rail.width<=content.x).toBe(true);
+            expect(Math.abs(layout.width-content.width)).toBeLessThanOrEqual(2);
           }
         }
         expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${route} ${locale} ${width}px document overflow`).toBeLessThanOrEqual(width);
@@ -1357,3 +1392,75 @@ for (const locale of ['en','fa']) {
     });
   }
 }
+
+
+
+test('restaurant listing exposes photo categories, compact filters and delivery disclosure', async ({page})=>{
+  await clearPublicRestaurantFallbacks(page);
+  await mockApi(page,{restaurants:[restaurant],orderingEnabled:false});
+  await page.setViewportSize({width:1280,height:900});
+  for(const locale of ['en','fa']){
+    await page.goto('/restaurants');
+    await page.evaluate(language=>localStorage.setItem('ae_lang',language),locale);
+    await page.reload();
+    const strip=page.locator('#aeRestaurantCategories');
+    await expect(strip.locator('button[data-dish-category]')).toHaveCount(20);
+    await expect(strip.locator('img')).toHaveCount(19);
+    const photoKeys=['afghan','kebab','qabuli','mantu','pizza','karahi','burger','doner','ice cream','sweets','chicken','soup','sandwich','shawarma','biryani','drinks','pasta','fries','salad'];
+    for(const key of photoKeys) {
+      const chip=strip.locator(`[data-dish-category="${key}"]`);
+      await expect(chip).toHaveCount(1);
+      await expect(chip.locator('img')).toHaveAttribute('alt','');
+      await expect.poll(()=>chip.locator('img').evaluate(img=>img.complete&&img.naturalWidth===256&&img.naturalHeight===256)).toBe(true);
+    }
+    const more=page.locator('.ae-category-more');
+    await expect(more).toHaveAttribute('aria-expanded','false');
+    await more.focus();
+    await more.press('Enter');
+    await expect(more).toHaveAttribute('aria-expanded','true');
+    await expect(strip).toHaveClass(/is-expanded/);
+    await strip.locator('[data-dish-category="sweets"]').click();
+    await expect(page).toHaveURL(/c=sweets/);
+    await expect(strip.locator('[data-dish-category="sweets"]')).toHaveAttribute('aria-pressed','true');
+    await strip.locator('[data-dish-category=""]').click();
+    expect(new URL(page.url()).searchParams.has('c')).toBe(false);
+    await more.click();
+    await expect(more).toHaveAttribute('aria-expanded','false');
+    await expect(page.locator('#restaurantFilterRail')).toBeHidden();
+    const summary=page.locator('details.ae-secondary-quotes summary');
+    await expect(summary).toBeVisible();
+    await expect(page.locator('#aeBrowseAreaTrigger')).toBeHidden();
+    await openDeliveryControls(page);
+    await expect(page.locator('#aeBrowseAreaTrigger')).toBeVisible();
+    await expect(page.locator('.mode-tabs button[data-mode="pickup"]')).toBeEnabled();
+    await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
+    await summary.click();
+    await expect(page.locator('#aeBrowseAreaTrigger')).toBeHidden();
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:width<768?844:900});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+test('expanded published category matches remain exact and map/list keeps selection', async ({page})=>{
+  const menuRow=(id,name,item,dari)=>({...directoryListing,id,slug:id,name,name_dari:name,public_menu_item_count:1,_items:[{id:id+'-item',name:item,name_dari:dari,is_available:true,price:120}]});
+  const shawarma=menuRow('fixture-shawarma','Shawarma fixture','Chicken Shawarma','شاورمای مرغ');
+  const sandwich=menuRow('fixture-sandwich','Sandwich fixture','Chicken Sandwich','ساندویچ مرغ');
+  const pizza=menuRow('fixture-pizza','Pizza fixture','Vegetable Pizza','پیتزای سبزیجات');
+  await clearPublicRestaurantFallbacks(page);
+  await mockApi(page,{restaurants:[shawarma,sandwich,pizza]});
+  await page.goto('/restaurants');
+  await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(3);
+  await page.locator('.ae-category-more').click();
+  await page.locator('[data-dish-category="shawarma"]').click();
+  await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
+  await expect(page.locator('#restaurantGrid .restaurant-card')).toContainText('Shawarma fixture');
+  await page.locator('[data-restaurant-view="map"]').click();
+  await expect(page.locator('#restaurantDiscoveryMapView')).toBeVisible();
+  await page.locator('[data-restaurant-view="list"]').click();
+  await expect(page.locator('[data-dish-category="shawarma"]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
+  await page.locator('[data-dish-category=""]').click();
+  await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(3);
+});

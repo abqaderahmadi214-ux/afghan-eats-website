@@ -38,7 +38,7 @@ test('paused home makes browsing primary and keeps the verified directory reacha
   await expect(page.locator('.ae-order-box')).toHaveCount(0);
   await expect(page.locator('#aeHomeAreaForm')).toBeVisible();
   await expect(page.locator('.ae-home-business-link[href="/organizations/"]')).toBeVisible();
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText(/you can still browse menus/i);
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText(/browse menus/i);
   await expect(page.locator('#homeRestaurants')).toHaveCount(1);
   await expect(page.getByRole('navigation', { name: 'Marketplace departments' })).toBeVisible();
   const departments = page.locator('#departments');
@@ -194,7 +194,7 @@ test('homepage search finds restaurants, menu items, and categories in both lang
   await expect(page.locator('#aeHomeSearch')).toHaveAttribute('placeholder', 'نام غذا یا رستورانت را بنویسید');
   await expect(page.locator('#aeHomeSearch')).toHaveAttribute('aria-label', 'جستجوی غذا یا رستورانت');
   await expect(page.locator('.ae-home-search button[type="submit"]')).toContainText('جستجو');
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('ثبت سفارش جدید در سراسر سایت موقتاً متوقف است');
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText('ثبت سفارش موقتاً متوقف است');
   await page.locator('#aeHomeSearch').fill('قابلی ویژه');
   await page.locator('.ae-home-search button[type="submit"]').click();
   await expect(page).toHaveURL(/\/restaurants\?q=/);
@@ -243,7 +243,7 @@ test('public browse-only restaurant menus stay visible while all ordering paths 
   await page.goto(`/restaurant.html?id=${restaurant.id}`);
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
   await expect(page.locator('#menuContent')).toContainText('Kabuli Pulao');
-  await expect(page.locator('#menuContent')).toContainText('Menu preview — ordering not yet confirmed');
+  await expect(page.locator('#storeHero')).toContainText('Menu preview — ordering not yet confirmed');
   await expect(page.locator('.ae-cart')).toHaveAttribute('aria-disabled', 'true');
   expect(orderRequests).toHaveLength(0);
 });

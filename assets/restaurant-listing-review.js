@@ -50,7 +50,7 @@
       dialog.className = 'ae-discovery-dialog ae-browse-area-dialog';
       dialog.setAttribute('aria-labelledby', 'aeBrowseAreaTitle');
       dialog.setAttribute('aria-describedby', 'aeBrowseAreaDescription');
-      dialog.innerHTML = `<form class="ae-dialog-card" id="aeBrowseAreaForm"><div class="ae-dialog-title-row"><span class="restaurant-page-kicker"><span class="en-copy">DELIVERY ADDRESS</span><span class="fa-copy">آدرس تحویل</span></span><button class="ae-dialog-close" type="button" aria-label="Close" data-dialog-close>×</button></div><h2 id="aeBrowseAreaTitle"><span class="en-copy">Enter a delivery address</span><span class="fa-copy">آدرس تحویل را وارد کنید</span></h2><p id="aeBrowseAreaDescription"><span class="en-copy">Enter a street or landmark to check delivery fees and times.</span><span class="fa-copy">برای بررسی هزینه و زمان ارسال، نام سرک یا یک نشانی نزدیک را بنویسید.</span></p><label for="aeBrowseAreaInput"><span class="en-copy">Full address, street or landmark</span><span class="fa-copy">آدرس کامل، سرک یا نشانی نزدیک</span></label><input id="aeBrowseAreaInput" name="deliveryAddress" autocomplete="street-address" minlength="5" maxlength="180" required placeholder="Street, area or landmark" data-ph-en="Street, area or landmark" data-ph-fa="سرک، ناحیه یا نشانی نزدیک" dir="auto"><p id="aeBrowseAreaStatus" class="ae-location-status" role="status" aria-live="polite" hidden></p><div class="ae-dialog-actions"><button class="btn btn-light" type="button" data-dialog-close><span class="en-copy">Cancel</span><span class="fa-copy">لغو</span></button><button class="btn btn-primary" type="submit"><span class="en-copy">Check delivery here</span><span class="fa-copy">بررسی ارسال به این نشانی</span></button></div></form>`;
+      dialog.innerHTML = `<form class="ae-dialog-card" id="aeBrowseAreaForm"><div class="ae-dialog-title-row"><span class="restaurant-page-kicker"><span class="en-copy">DELIVERY ADDRESS</span><span class="fa-copy">آدرس تحویل</span></span><button class="ae-dialog-close" type="button" aria-label="${copy('Close filters','بستن فیلترها')}" data-dialog-close>×</button></div><h2 id="aeBrowseAreaTitle"><span class="en-copy">Enter a delivery address</span><span class="fa-copy">آدرس تحویل را وارد کنید</span></h2><p id="aeBrowseAreaDescription"><span class="en-copy">Enter a street or landmark to check delivery fees and times.</span><span class="fa-copy">برای بررسی هزینه و زمان ارسال، نام سرک یا یک نشانی نزدیک را بنویسید.</span></p><label for="aeBrowseAreaInput"><span class="en-copy">Full address, street or landmark</span><span class="fa-copy">آدرس کامل، سرک یا نشانی نزدیک</span></label><input id="aeBrowseAreaInput" name="deliveryAddress" autocomplete="street-address" minlength="5" maxlength="180" required placeholder="Street, area or landmark" data-ph-en="Street, area or landmark" data-ph-fa="سرک، ناحیه یا نشانی نزدیک" dir="auto"><p id="aeBrowseAreaStatus" class="ae-location-status" role="status" aria-live="polite" hidden></p><div class="ae-dialog-actions"><button class="btn btn-light" type="button" data-dialog-close><span class="en-copy">Cancel</span><span class="fa-copy">لغو</span></button><button class="btn btn-primary" type="submit"><span class="en-copy">Check delivery here</span><span class="fa-copy">بررسی ارسال به این نشانی</span></button></div></form>`;
       document.body.append(dialog);
     }
     const form = dialog.querySelector('#aeBrowseAreaForm');
@@ -147,39 +147,66 @@
     anchor.insertAdjacentElement('afterend', note);
   }
 
-  function cuisineData() {
-    return [
-      { key: '', en: 'All cuisines', fa: 'همه دسته‌ها', markEn: 'All', markFa: 'همه' },
-      { key: 'afghan', en: 'Afghan', fa: 'افغانی' },
-      { key: 'rice-dishes', en: 'Qabili & rice', fa: 'قابلی و برنجی' },
-      { key: 'kebab', en: 'Kebab', fa: 'کباب' },
-      { key: 'pizza', en: 'Pizza', fa: 'پیتزا' },
-      { key: 'burgers', en: 'Burgers', fa: 'برگر' },
-      { key: 'desserts', en: 'Desserts', fa: 'دسر' }
+  function cuisineData(requestedCategory = '') {
+    const categories = [
+      { key: '', en: 'All', fa: 'همه', markEn: 'All', markFa: 'همه' },
+      { key: 'afghan', en: 'Afghan', fa: 'افغانی', photo: 'afghan' },
+      { key: 'kebab', en: 'Kebab', fa: 'کباب', photo: 'kebab' },
+      { key: 'qabuli', en: 'Qabili', fa: 'قابلی', photo: 'qabuli' },
+      { key: 'mantu', en: 'Mantu', fa: 'منتو', photo: 'mantu' },
+      { key: 'pizza', en: 'Pizza', fa: 'پیتزا', photo: 'pizza' },
+      { key: 'karahi', en: 'Karahi', fa: 'کرایی', photo: 'karahi' },
+      { key: 'burger', en: 'Burgers', fa: 'برگر', photo: 'burger' },
+      { key: 'doner', en: 'Döner', fa: 'دونر', photo: 'doner' },
+      { key: 'ice cream', en: 'Ice cream', fa: 'بستنی', photo: 'ice-cream' },
+      { key: 'sweets', en: 'Sweets', fa: 'شیرینی', photo: 'sweets' },
+      { key: 'chicken', en: 'Chicken mains', fa: 'غذاهای مرغ', photo: 'chicken' },
+      { key: 'soup', en: 'Soup', fa: 'سوپ', photo: 'soup' },
+      { key: 'sandwich', en: 'Sandwiches', fa: 'ساندویچ', photo: 'sandwich' },
+      { key: 'shawarma', en: 'Shawarma', fa: 'شاورما', photo: 'shawarma' },
+      { key: 'biryani', en: 'Biryani', fa: 'بریانی', photo: 'biryani' },
+      { key: 'drinks', en: 'Drinks', fa: 'نوشیدنی‌ها', photo: 'drinks' },
+      { key: 'pasta', en: 'Pasta', fa: 'پاستا', photo: 'pasta' },
+      { key: 'fries', en: 'Fries', fa: 'چپس', photo: 'fries' },
+      { key: 'salad', en: 'Salads', fa: 'سالاد', photo: 'salad' }
     ];
+    // Maintain older category links without adding redundant main tiles.
+    const legacy = [
+      {key:'rice-dishes', en:'Rice dishes',fa:'غذاهای برنجی',photo:'qabuli'},
+      {key:'burgers', en:'Burgers',fa:'برگر',photo:'burger'},
+      {key:'desserts', en:'Desserts',fa:'دسر',photo:'sweets'},
+      {key:'iftar', en:'Iftar',fa:'افطار'},
+      {key:'family-platter', en:'Family platter',fa:'سینی خانوادگی'},
+      {key:'catering', en:'Catering',fa:'کترینگ'}
+    ];
+    if (requestedCategory==='rice') legacy.push({key:'rice',en:'Rice dishes',fa:'غذاهای برنجی',photo:'qabuli'});
+    const selected=legacy.find(item=>item.key===requestedCategory);
+    if(selected) {
+      const same=categories.findIndex(item=>item.en===selected.en&&item.fa===selected.fa);
+      if(same>-1) categories[same]=selected;
+      else categories.push(selected);
+    }
+    return categories;
   }
 
-  function cuisineIconMarkup(key) {
-    const art = {
-      afghan: '<path d="M7 25h34c-2 9-8 14-17 14S9 34 7 25Z"/><path d="M12 21c3-5 7-7 12-7s9 2 12 7M16 11l-2-4m9 5V6m8 5 3-4"/>',
-      'rice-dishes': '<path d="M7 24h34c-2 10-8 15-17 15S9 34 7 24Z"/><path d="M12 19c4-5 8-7 12-7s8 2 12 7M17 8c-2 2-2 4 0 6m8-9c-2 2-2 4 0 6m8-3c-2 2-2 4 0 6"/>',
-      kebab: '<path d="M8 36 37 8M14 30l-5-5 5-5 5 5m7-7-5-5 5-5 5 5m1 17-5-5 5-5 5 5"/>',
-      pizza: '<path d="m9 10 30 4-17 27L9 10Z"/><path d="m10 10 29 4M20 20h.1m8 2h.1m-5 9h.1"/><circle cx="20" cy="20" r="2"/><circle cx="28" cy="22" r="2"/>',
-      burgers: '<path d="M8 19c1-8 7-12 16-12s15 4 16 12H8Zm-2 5h36v6H6zm4 10h28c-2 4-6 6-14 6s-12-2-14-6Z"/><path d="M16 14h.1m8-2h.1m8 2h.1"/>',
-      desserts: '<path d="M11 18h26l-3 20H14l-3-20Zm-2 0 15-9 15 9M18 13l5 5m9-9-2 9"/><circle cx="24" cy="26" r="3"/>'
-    };
-    return `<svg class="dish-category-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${art[key] || art.afghan}</svg>`;
+  function cuisinePhotoMarkup(item) {
+    if(!item.photo) return `<span class="dish-category-all">${esc(copy(item.markEn||item.en,item.markFa||item.fa))}</span>`;
+    return `<img src="/assets/discovery/category-photos/${esc(item.photo)}.webp" width="256" height="256" decoding="async" alt="">`;
   }
 
   function makeCuisineTiles(row) {
     if (!row || row.dataset.reviewTilesReady === 'true') return;
     row.dataset.reviewTilesReady = 'true';
     row.setAttribute('aria-label', copy('Browse by cuisine', 'جستجو بر اساس دسته'));
-    const requestedCategory = new URLSearchParams(location.search).get('c') || '';
-    const categories = cuisineData();
+    const requestedCategory = (new URLSearchParams(location.search).get('c') || '').trim().toLowerCase();
+    const categories = cuisineData(requestedCategory);
     const initialCategory = categories.find(item => item.key === requestedCategory)?.key || '';
     window.AE_DISH_CATEGORY = initialCategory;
-    row.innerHTML = categories.map(item => `<button class="dish-category-chip${item.key === initialCategory ? ' active' : ''}" type="button" data-dish-category="${esc(item.key)}" aria-pressed="${item.key === initialCategory ? 'true' : 'false'}"><span class="dish-category-image" aria-hidden="true">${item.key ? cuisineIconMarkup(item.key) : `<span class="dish-category-all"><span class="en-copy">${item.markEn}</span><span class="fa-copy">${item.markFa}</span></span>`}</span><strong><span class="en-copy">${item.en}</span><span class="fa-copy">${item.fa}</span></strong></button>`).join('');
+    row.innerHTML = categories.map(item => `<button class="dish-category-chip${item.key === initialCategory ? ' active' : ''}" type="button" data-dish-category="${esc(item.key)}" aria-pressed="${item.key === initialCategory ? 'true' : 'false'}"><span class="dish-category-image" aria-hidden="true">${cuisinePhotoMarkup(item)}</span><strong><span class="en-copy">${item.en}</span><span class="fa-copy">${item.fa}</span></strong></button>`).join('');
+    if (initialCategory) requestAnimationFrame(()=>{
+      const chosen=row.querySelector('.dish-category-chip.active');
+      if(chosen) chosen.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    });
     row.addEventListener('click', event => {
       const button = event.target.closest('[data-dish-category]');
       if (!button || !row.contains(button)) return;
@@ -190,10 +217,9 @@
       });
       window.AE_DISH_CATEGORY = button.dataset.dishCategory || '';
       const url = new URL(location.href);
-      if (url.searchParams.has('c') && url.searchParams.get('c') !== window.AE_DISH_CATEGORY) {
-        url.searchParams.delete('c');
-        history.replaceState(history.state, '', url);
-      }
+      if (window.AE_DISH_CATEGORY) url.searchParams.set('c', window.AE_DISH_CATEGORY);
+      else url.searchParams.delete('c');
+      history.replaceState(history.state, '', url);
       window.advancedRestaurantSearch?.();
       window.AfghanEatsDishSearch?.scheduleSearch?.();
       syncFilterState();
@@ -449,14 +475,19 @@
     let rows = getRows().filter(row => typeof isCustomerVisibleRestaurant !== 'function' || isCustomerVisibleRestaurant(row));
     rows = rows.filter(row => typeof modeEligible !== 'function' || modeEligible(row));
     rows = rows.filter(row => (typeof isDirectoryListing === 'function' && isDirectoryListing(row)) || !row?._deliveryUnavailable);
+    if (typeof window.aeBrowseAreaFilter === 'function') rows = window.aeBrowseAreaFilter(rows);
     const query = String(document.getElementById('search')?.value || new URLSearchParams(location.search).get('q') || '').trim().toLowerCase();
-    if (query) rows = rows.filter(row => {
+    const foodQuery = typeof aePublishedFoodKey === 'function' && aePublishedFoodKey(query);
+    if (foodQuery) rows = rows.filter(row=>aePublishedFoodMatch(row,foodQuery));
+    else if (query) rows = rows.filter(row => {
       const items = (row?._items || []).map(item => `${item?.name || ''} ${item?.name_dari || ''} ${item?.description || ''} ${item?.description_dari || ''}`).join(' ');
       const haystack = `${row?.name || ''} ${row?.name_dari || ''} ${row?.address || ''} ${row?.address_dari || ''} ${row?.district || ''} ${row?.neighborhood || ''} ${(row?.cuisine_tags || []).join(' ')} ${items}`.toLowerCase();
       return haystack.includes(query);
     });
     const category = window.AE_DISH_CATEGORY || '';
-    if (category) {
+    if (category && typeof aeMatchesCulturalCategory === 'function') {
+      rows = rows.filter(row=>aeMatchesCulturalCategory(row,category));
+    } else if (category) {
       const terms = window.AfghanEatsDishSearch?.categoryTerms?.[category] || [category];
       rows = rows.filter(row => {
         const items = (row?._items || []).map(item => `${item?.name || ''} ${item?.name_dari || ''} ${item?.description || ''} ${item?.description_dari || ''}`).join(' ');
@@ -801,9 +832,22 @@
 
     content.append(toolbar, activeChips);
     const deliveryInfo = container.querySelector('.ae-secondary-quotes');
-    if (deliveryInfo) deliveryInfo.append(service);
+    if (deliveryInfo) { deliveryInfo.append(service); toolbar.append(deliveryInfo); }
     else content.append(service);
-    if (categoryRow) content.append(categoryRow);
+    if (categoryRow) {
+      const section = document.createElement('section');
+      section.className='ae-listing-categories';
+      section.innerHTML='<div class="ae-listing-category-head"><h2><span class="en-copy">Browse by food</span><span class="fa-copy">جستجو بر اساس غذا</span></h2><button type="button" class="ae-category-more" aria-expanded="false" aria-controls="aeRestaurantCategories"><span class="en-copy">More categories</span><span class="fa-copy">دسته‌های بیشتر</span></button></div>';
+      categoryRow.id='aeRestaurantCategories';
+      section.append(categoryRow);
+      const more=section.querySelector('.ae-category-more');
+      more.addEventListener('click',()=>{
+        const expanded=categoryRow.classList.toggle('is-expanded');
+        more.setAttribute('aria-expanded',String(expanded));
+        more.innerHTML=expanded?'<span class="en-copy">Show less</span><span class="fa-copy">نمایش کمتر</span>':'<span class="en-copy">More categories</span><span class="fa-copy">دسته‌های بیشتر</span>';
+      });
+      content.insertBefore(section,toolbar);
+    }
     content.append(feeContext, shelf);
     if (mapView) content.append(mapView);
     if (dishResults) content.append(dishResults);
@@ -816,11 +860,9 @@
       summary.setAttribute('role', 'status');
       summary.setAttribute('aria-live', 'polite');
       summary.setAttribute('aria-atomic', 'true');
-      if (discoveryLink) discoveryLink.insertAdjacentElement('afterend', summary);
-      else (oldHeading || container.firstElementChild)?.insertAdjacentElement('afterend', summary);
+      resultsHeading.append(summary);
     }
-    if (summary?.parentElement === container) summary.insertAdjacentElement('afterend', layout);
-    else (discoveryLink || oldHeading)?.insertAdjacentElement('afterend', layout);
+    (discoveryLink || oldHeading)?.insertAdjacentElement('afterend', layout);
     bar.remove();
 
     buildMobileFilterDialog(rail, filterTrigger);
@@ -828,8 +870,7 @@
     const footer = document.createElement('footer');
     footer.className = 'ae-listing-footer';
     footer.innerHTML = `<a href="mailto:support@afghaneats.net">support@afghaneats.net</a><a href="/partner"><span class="en-copy">For restaurants</span><span class="fa-copy">برای رستورانت‌ها</span></a><a href="/organizations/"><span class="en-copy">For organizations</span><span class="fa-copy">برای سازمان‌ها</span></a><a href="/rider-portal"><span class="en-copy">Rider portal</span><span class="fa-copy">درگاه پیک</span></a><a href="/careers"><span class="en-copy">Careers</span><span class="fa-copy">فرصت‌های کاری</span></a><a href="/help"><span class="en-copy">Help</span><span class="fa-copy">راهنما</span></a><a href="/terms"><span class="en-copy">Terms</span><span class="fa-copy">شرایط</span></a><a href="/privacy"><span class="en-copy">Privacy</span><span class="fa-copy">حریم خصوصی</span></a><span class="ae-listing-copyright">© ${new Date().getFullYear()} Afghan Eats</span>`;
-    if (deliveryInfo) container.append(deliveryInfo, footer);
-    else layout.insertAdjacentElement('afterend', footer);
+    layout.insertAdjacentElement('afterend', footer);
 
     const backTop = document.createElement('button');
     backTop.type = 'button';
@@ -902,3 +943,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();
+
