@@ -1,5 +1,24 @@
 const { test, expect } = require('@playwright/test');
 
+async function expectLanguageSelector(page, language) {
+  const group = page.locator('.ae-language-switch');
+  const english = group.getByRole('button', { name: 'English', exact: true });
+  const dari = group.getByRole('button', { name: 'دری (افغانستان)', exact: true });
+  await expect(group).toHaveCount(1);
+  await expect(group.getByRole('button')).toHaveCount(2);
+  await expect(page.locator('button.lang')).toHaveCount(0);
+  await expect(english).toBeVisible();
+  await expect(dari).toBeVisible();
+  await expect(english).toHaveText('English');
+  await expect(dari).toHaveText('دری');
+  await expect(english).toHaveAttribute('aria-pressed', String(language === 'en'));
+  await expect(dari).toHaveAttribute('aria-pressed', String(language === 'fa'));
+  await expect(english.locator('svg.ae-language-flag')).toHaveCount(1);
+  await expect(dari.locator('svg.ae-language-flag')).toHaveCount(1);
+  return { english, dari };
+}
+
+
 async function stubPausedStatus(page) {
   await page.route('https://afghaneats-api.onrender.com/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').at(-1);
@@ -11,7 +30,7 @@ async function stubPausedStatus(page) {
           banner: null,
           incidents: []
         }
-      : {};
+      : ['restaurants.list','restaurants.listBrowsePreviews'].includes(path) ? [] : {};
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -38,7 +57,7 @@ test('premium home is search-first, keeps peer department choices, and switches 
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/you can still browse menus/i);
   await expect(page.locator('.ae-cart')).toHaveAttribute('aria-disabled', 'true');
   await expect(page.locator('.ae-order-box')).toHaveCount(0);
-  await expect(page.locator('.lang')).toHaveAccessibleName('Switch language to Dari');
+  await expectLanguageSelector(page, 'en');
 
   const departments = page.locator('#departments');
   await expect(departments).toBeVisible();
@@ -56,7 +75,7 @@ test('premium home is search-first, keeps peer department choices, and switches 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('#aeHomeAreaForm label .fa-copy')).toContainText('انتخاب ناحیه یا نشانی نزدیک');
-  await expect(page.locator('.lang')).toHaveAccessibleName('تغییر زبان به انگلیسی');
+  await expectLanguageSelector(page, 'fa');
   await expect(page.getByRole('navigation', { name: 'بخش‌های فروشگاه' })).toBeVisible();
   await expect(departments.locator('[data-department="restaurants"]')).toContainText('رستورانت‌ها');
   const comingSoonDari = [
@@ -75,30 +94,32 @@ test('premium home is search-first, keeps peer department choices, and switches 
     expect(scrollWidth, `no horizontal overflow at ${width}px`).toBeLessThanOrEqual(width);
   }
 
-  await page.locator('.lang').click();
+  await page.locator('.ae-language-switch').getByRole('button', { name: 'English', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  await expect(page.locator('.lang')).toHaveAccessibleName('Switch language to Dari');
+  await expectLanguageSelector(page, 'en');
 });
 
 test('shopping routes show the target language and keep accessible toggle names', async ({ page }) => {
   await stubPausedStatus(page);
   for (const route of ['/', '/restaurants', '/restaurant']) {
     await page.goto(route);
-    const button = page.locator('button.lang');
-    await expect(button).toBeVisible();
-    await expect(button).toHaveAccessibleName('Switch language to Dari');
-    await expect.poll(() => button.evaluate(element => getComputedStyle(element).fontSize)).not.toBe('0px');
-    await expect(button).toHaveText('دری');
-
-    await button.click();
+    const { english, dari } = await expectLanguageSelector(page, 'en');
+    await expect.poll(() => english.evaluate(element => getComputedStyle(element).fontSize)).not.toBe('0px');
+    await expect.poll(() => dari.evaluate(element => getComputedStyle(element).fontSize)).not.toBe('0px');
+    const routeBefore = new URL(page.url());
+    await dari.click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
-    await expect(button).toHaveAccessibleName('تغییر زبان به انگلیسی');
-    await expect(button).toHaveText('English');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expectLanguageSelector(page, 'fa');
+    expect(new URL(page.url()).pathname).toEqual(routeBefore.pathname);
+    expect(new URL(page.url()).search).toEqual(routeBefore.search);
 
-    await button.click();
+    await english.click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(button).toHaveAccessibleName('Switch language to Dari');
-    await expect(button).toHaveText('دری');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expectLanguageSelector(page, 'en');
+    expect(new URL(page.url()).pathname).toEqual(routeBefore.pathname);
+    expect(new URL(page.url()).search).toEqual(routeBefore.search);
   }
 });
 

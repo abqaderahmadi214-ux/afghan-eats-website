@@ -2,6 +2,25 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 
+async function expectLanguageSelector(page, language) {
+  const group = page.locator('.ae-language-switch');
+  const english = group.getByRole('button', { name: 'English', exact: true });
+  const dari = group.getByRole('button', { name: 'دری (افغانستان)', exact: true });
+  await expect(group).toHaveCount(1);
+  await expect(group.getByRole('button')).toHaveCount(2);
+  await expect(page.locator('button.lang')).toHaveCount(0);
+  await expect(english).toBeVisible();
+  await expect(dari).toBeVisible();
+  await expect(english).toHaveText('English');
+  await expect(dari).toHaveText('دری');
+  await expect(english).toHaveAttribute('aria-pressed', String(language === 'en'));
+  await expect(dari).toHaveAttribute('aria-pressed', String(language === 'fa'));
+  await expect(english.locator('svg.ae-language-flag')).toHaveCount(1);
+  await expect(dari.locator('svg.ae-language-flag')).toHaveCount(1);
+  return { english, dari };
+}
+
+
 const restaurant = {
   id:'test-restaurant',name:'Herat Kitchen',name_dari:'آشپزخانه هرات',description:'Afghan food',description_dari:'غذای افغانی',
   cuisine_tags:['Afghan','Kebab'],category_primary:'Afghan',address:'Gulha Circle, Herat',district:'Gulha',city:'Herat',
@@ -373,17 +392,17 @@ test('a late quote cannot replace the fee for the latest checkout address', asyn
 test('Dari customer chrome and discovery stay localized', async ({page})=>{
   await mockApi(page);
   await page.goto('/');
-  await expect(page.locator('.lang')).toHaveAccessibleName('Switch language to Dari');
+  await expectLanguageSelector(page, 'en');
   await page.evaluate(()=>{localStorage.setItem('ae_lang','fa');localStorage.setItem('ae_mode','pickup')});
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
-  await expect(page.locator('.lang')).toHaveAccessibleName('تغییر زبان به انگلیسی');
+  await expectLanguageSelector(page, 'fa');
   await page.goto('/restaurants');
   await expect(page.locator('.mode-tabs button[data-mode="pickup"]')).toContainText('دریافت حضوری');
   await expect(page.locator('.restaurant-card').first()).toContainText('آشپزخانه هرات');
   await expect(page.locator('.restaurant-card').first()).toContainText('افغانی');
   await expect(page.locator('#search')).toHaveAttribute('placeholder',/رستورانت/);
-  await expect(page.locator('.lang')).toHaveAccessibleName('تغییر زبان به انگلیسی');
+  await expectLanguageSelector(page, 'fa');
   await page.goto('/checkout');
   await expect(page.locator('.lang')).toHaveAccessibleName('تغییر زبان به انگلیسی');
 });
@@ -401,12 +420,16 @@ test('recommended discovery prioritizes orderable restaurants and hides test inv
 test('focused homepage omits duplicate restaurant cards while public menu browsing remains available', async ({page})=>{
   const preview={...restaurant,id:'preview-only',slug:'preview-only',name:'Preview Only Restaurant',verification_status:'public_seeded',menu_preview_only:true};
   const testListing={...restaurant,id:'test-row-uuid',slug:'test-one-resturant',name:'Test One Resturant',verification_status:'public_seeded'};
-  await mockApi(page,{restaurants:[preview,testListing,restaurant]});
+  await page.route('**/data/fallback-restaurants.json',route=>route.fulfill({json:[]}));
+  await page.route('**/data/public-herat-directory.json',route=>route.fulfill({json:[]}));
+  await mockApi(page,{restaurants:[preview,testListing,restaurant],menuPreviewRows:[{id:'preview-only',menu_item_count:1}]});
   await page.goto('/');
   await expect(page.locator('#aeHomeAreaForm')).toBeVisible();
   await expect(page.locator('#homeRestaurants')).toHaveCount(1);
-  await page.waitForTimeout(1200);
-  await expect(page.getByText('Preview Only Restaurant',{exact:true})).toHaveCount(0);
+  await expect(page.locator('#homeRestaurants')).not.toHaveAttribute('aria-busy','true');
+  await expect(page.locator('#homeRestaurants .restaurant-card').filter({hasText:'Preview Only Restaurant'})).toHaveCount(1);
+  await expect(page.locator('#homeRestaurants .restaurant-card').filter({hasText:'Herat Kitchen'})).toHaveCount(1);
+  expect(await page.locator('#homeRestaurants .restaurant-card').count()).toBeLessThanOrEqual(6);
   await expect(page.getByText('Test One Resturant',{exact:true})).toHaveCount(0);
   await page.goto('/restaurants');
   await expect(page.locator('.restaurant-card').filter({hasText:'Herat Kitchen'})).toBeVisible();
@@ -926,7 +949,8 @@ test('desktop restaurant results start beside the filters in English and Dari', 
     await expect(content.locator('.restaurant-card').first()).toBeVisible();
     const [filters, results] = await Promise.all([rail.boundingBox(), content.boundingBox()]);
     expect(Math.abs(filters.y - results.y)).toBeLessThanOrEqual(2);
-    expect(filters.x + filters.width).toBeLessThanOrEqual(results.x + 1);
+    if (language === 'fa') expect(filters.x).toBeGreaterThanOrEqual(results.x + results.width - 1);
+    else expect(filters.x + filters.width).toBeLessThanOrEqual(results.x + 1);
   }
 });
 
@@ -1249,11 +1273,9 @@ test('sparse and unavailable-area review frames are clearly named fixture states
 
 test('browser Back from a public menu restores discovery search and active filters', async ({page})=>{
   await clearPublicRestaurantFallbacks(page);
-  await mockApi(page,{restaurants:[restaurant,directoryListing]});
+  // A category match must be backed by an actual published menu, not the removed /api/dishes endpoint or a cuisine tag alone.
+  await mockApi(page,{restaurants:[{...restaurant,public_menu_item_count:menu.items.length,_items:menu.items,_categories:menu.categories},directoryListing]});
   await page.setViewportSize({width:1440,height:1000});
-  await page.route('https://afghaneats-api.onrender.com/api/dishes**',async route=>route.fulfill({
-    status:200,contentType:'application/json',body:JSON.stringify({dishes:[{name:'Kebab',restaurantId:restaurant.id,restaurantName:restaurant.name}]})
-  }));
   await page.goto('/restaurants');
   await page.locator('#search').fill('kebab');
   await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
@@ -1272,3 +1294,66 @@ test('browser Back from a public menu restores discovery search and active filte
   await expect(page.locator('#restaurantFilterRail [data-filter="open"]')).toHaveClass(/active/);
   await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
 });
+
+const premiumCategoryRoutes = [
+  ['Kebab','کباب','kebab'], ['Qabuli','قابلی','qabuli'], ['Mantu','منتو','mantu'],
+  ['Pizza','پیتزا','pizza'], ['Karahi','کرایی','karahi'], ['Burger','برگر','burger'],
+  ['Doner','دونر','doner'], ['Ice cream','بستنی','ice-cream']
+];
+for (const locale of ['en','fa']) {
+  for (const width of [320,390,768,1280]) {
+    test(`premium home and restaurant listing ${locale} ${width}px without overflow`, async ({page})=>{
+      const height = width >= 768 ? 900 : 844;
+      await page.setViewportSize({width,height});
+      await page.addInitScript(language=>localStorage.setItem('ae_lang',language),locale);
+      await mockApi(page,{restaurants:[restaurant],orderingEnabled:false});
+      for (const route of ['/','/restaurants']) {
+        await page.goto(route);
+        await expect(page.locator('html')).toHaveAttribute('lang',locale);
+        await expect(page.locator('html')).toHaveAttribute('dir',locale==='fa'?'rtl':'ltr');
+        await expectLanguageSelector(page,locale);
+        await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
+        await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
+        await expect(page.locator('.ae-cart')).toHaveAttribute('aria-disabled','true');
+        if (route==='/') {
+          await expect(page.locator('.herat-kicker')).toContainText(locale==='fa'?'افغانستان':'Made for Afghanistan');
+          await expect(page.locator('.ae-launch-coverage')).toBeVisible();
+          await expect(page.locator('.ae-launch-coverage')).toContainText(locale==='fa'?'فعلاً در هرات فعالیت داریم':'Starting in Herat, growing across Afghanistan.');
+          await expect(page.locator('.herat-table h1')).toContainText(locale==='fa'?'در نزدیکی شما':'near you?');
+          await expect(page.locator('#homeRestaurants .restaurant-card').first()).toBeVisible();
+          await expect(page.locator('#homeRestaurants')).not.toContainText(/No restaurants available yet|در حال حاضر رستورانتی موجود نیست/);
+          const links=page.locator('.dish-trail a');
+          await expect(links).toHaveCount(8);
+          for (const [en,fa,slug] of premiumCategoryRoutes) {
+            const link=page.locator('.dish-trail a').filter({has:page.locator(`img[src$="/${slug}.webp"]`)});
+            await expect(link).toHaveCount(1);
+            await expect(link.locator('img')).toHaveAttribute('alt','');
+            const url = new URL(await link.getAttribute('href'),page.url());
+            expect(url.pathname).toBe('/restaurants');
+            expect(url.searchParams.get('q')).toBe(locale==='fa'?fa:en);
+            await expect.poll(()=>link.locator('img').evaluate(image=>image.complete&&image.naturalWidth===256&&image.naturalHeight===256)).toBe(true);
+          }
+        } else {
+          await expect(page.locator('#restaurantGrid .restaurant-card').filter({hasText:locale==='fa'?'آشپزخانه هرات':'Herat Kitchen'})).toBeVisible();
+          await expect(page.locator('#search')).toBeVisible();
+          await expect(page.locator('#sort')).toBeVisible();
+          const alignment=await page.locator('#search').evaluate(el=>getComputedStyle(el).textAlign);
+          expect(['start',locale==='fa'?'right':'left']).toContain(alignment);
+          if (width>=1001) {
+            const rail=await page.locator('.restaurant-filter-rail').boundingBox();
+            const content=await page.locator('.restaurant-discovery-content').boundingBox();
+            expect(rail).not.toBeNull();
+            expect(content).not.toBeNull();
+            expect(locale==='fa'?rail.x>=content.x+content.width:rail.x+rail.width<=content.x).toBe(true);
+          }
+        }
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${route} ${locale} ${width}px document overflow`).toBeLessThanOrEqual(width);
+        if (width===390||width===1280) {
+          const root=path.join(__dirname,'../test-results/afghan-eats-ux');
+          fs.mkdirSync(root,{recursive:true});
+          await page.screenshot({path:path.join(root,`${route==='/'?'home':'restaurants'}-${locale}-${width}x${height}.png`),animations:'disabled'});
+        }
+      }
+    });
+  }
+}

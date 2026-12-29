@@ -38,8 +38,9 @@
 .restaurant-map-shell {
   display: grid;
   grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
-  min-height: 560px;
-  height: min(72vh, 720px);
+  min-height: 0;
+  height: auto;
+  align-items: start;
   overflow: hidden;
   border: 1px solid #dce4df;
   border-radius: 20px;
@@ -51,6 +52,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  max-height: 625px;
   border-inline-end: 1px solid #e2e8e4;
   background: #fbfcfb;
 }
@@ -108,91 +111,17 @@
 .restaurant-map-canvas-wrap {
   position: relative;
   min-width: 0;
-  background: #eef2ef;
+  background: #fff;
 }
 
 #restaurantDiscoveryMap {
   width: 100%;
-  height: 100%;
-  min-height: 560px;
-}
-
-.restaurant-map-status {
-  position: absolute;
-  inset-inline-start: 14px;
-  inset-block-end: 14px;
-  z-index: 4;
-  max-width: min(480px, calc(100% - 28px));
-  margin: 0;
-  padding: 9px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .94);
-  color: #4e5b54;
-  box-shadow: 0 4px 18px rgba(25, 45, 35, .12);
-  font-size: .85rem;
-  backdrop-filter: blur(8px);
-}
-
-.restaurant-map-status[data-state="error"] {
-  color: #8b2f24;
-  background: rgba(255, 244, 242, .96);
-}
-
-.restaurant-map-fallback {
-  display: grid;
-  min-height: 100%;
-  place-items: center;
-  align-content: center;
-  gap: 8px;
-  padding: 28px;
-  text-align: center;
-  color: #53615a;
-}
-
-.restaurant-map-fallback strong {
-  color: #25342c;
-  font-size: 1.05rem;
-}
-
-.restaurant-map-popup {
-  min-width: 220px;
-  max-width: 280px;
-  color: #1c2922;
-  font: 14px/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-.restaurant-map-popup h3 {
-  margin: 0 0 6px;
-  font-size: 1rem;
-}
-
-.restaurant-map-popup p {
-  margin: 4px 0;
-  color: #66736d;
-}
-
-.restaurant-map-popup a {
-  display: inline-flex;
-  margin-top: 8px;
-  padding: 8px 11px;
-  border-radius: 10px;
-  background: #173f2c;
-  color: #fff;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.ae-map-marker-label {
-  color: #173f2c !important;
-  background: rgba(255,255,255,.94);
-  border: 1px solid rgba(23,63,44,.16);
-  border-radius: 8px;
-  padding: 3px 6px;
-  transform: translateY(-32px);
-  box-shadow: 0 2px 8px rgba(31,58,45,.12);
-  font-weight: 800;
-  font-size: 11px;
-  white-space: nowrap;
+  height: clamp(355px, 53vh, 560px);
+  max-height: 560px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #eef2ef;
 }
 
 body.restaurant-map-mode .dish-category-row,
@@ -233,23 +162,127 @@ body.restaurant-map-mode #restaurantGrid {
   }
 
   .restaurant-map-shell {
-    display: block;
-    height: calc(100dvh - 185px);
-    min-height: 560px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "map" "panel";
     border-radius: 16px;
   }
 
+  .restaurant-map-canvas-wrap { grid-area: map; }
   .restaurant-map-panel {
-    display: none;
+    grid-area: panel;
+    border-inline-end: 0;
+    border-block-start: 1px solid #e2e8e4;
+    max-height: none;
   }
-
-  #restaurantDiscoveryMap {
-    min-height: 560px;
-    height: 100%;
-  }
-
-  .restaurant-map-status {
-    inset-block-end: 12px;
-    font-size: .8rem;
-  }
+  #restaurantDiscoveryMap { height: clamp(285px, 43vh, 390px); }
 }
+
+.ae-map-tiles,.ae-map-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  direction: ltr;
+}
+
+.ae-map-tiles img {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  max-width: none;
+  border: 0;
+  margin: 0;
+}
+
+.ae-restaurant-pin,
+.ae-map-controls button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #ccdacf;
+  background: #fff;
+  color: #153f2a;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+.ae-restaurant-pin {
+  position: absolute;
+  transform: translate(-50%, -60%);
+  pointer-events: auto;
+  border-radius: 50% 50% 50% 5px;
+  border: 2px solid #fff;
+  background: #173f2c;
+  color: #fff;
+  box-shadow: 0 1px 6px #132a2266;
+}
+
+.ae-restaurant-pin.active,
+.ae-restaurant-pin:focus-visible {
+  z-index: 2;
+  background: #fff;
+  border-color: #173f2c;
+  color: #173f2c;
+}
+
+.ae-restaurant-pin:focus-visible,
+.ae-map-controls button:focus-visible,
+.ae-map-select:focus-visible {
+  outline: 3px solid #9a5522;
+  outline-offset: 2px;
+}
+
+.ae-map-controls {
+  display: flex;
+  gap: 4px;
+  position: absolute;
+  inset-inline-end: 12px;
+  inset-block-start: 12px;
+}
+
+.ae-map-controls button { border-radius: 12px; }
+.ae-map-controls button:disabled { opacity: .6; cursor: default; }
+.ae-map-controls button[hidden], .ae-map-details[hidden], .ae-map-tiles img[hidden] { display: none; }
+
+.ae-map-credit {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  background: #fff;
+  color: #1d3f2d;
+  padding: 3px 6px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.ae-map-credit a, .ae-map-row-links a, .ae-map-more a {
+  color: #214c36;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.restaurant-map-status, .ae-map-details, .ae-map-more {
+  margin: 0;
+  padding: 10px 14px;
+  border-block-start: 1px solid #e2e8e4;
+  font-size: .9rem;
+}
+
+.ae-map-more span { display: block; padding-block-start: 4px; }
+.ae-map-details { background: #f1f6f2; }
+.ae-map-row-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-block-start: 5px; font-size: .84rem; }
+.restaurant-map-list-item { cursor: default; }
+.restaurant-map-list-item + .restaurant-map-list-item { border-block-start: 1px solid #e2e8e4; }
+.ae-map-select { padding: 0; min-height: 34px; font: inherit; font-weight: 800; background: transparent; color: #173f2c; border: 0; text-align: start; cursor: pointer; }
+.ae-map-select.active { text-decoration: underline; text-underline-offset: 3px; }
+
+.ae-osm-toggle { display: block; padding: 7px 14px; font-size: .87rem; border-block-start: 1px solid #e2e8e4; }
+.ae-osm-toggle input { margin-inline-end: 4px; }
+.ae-osm-discoveries { padding: 8px; margin-block-start: 10px; border-block-start: 1px solid #e2e8e4; }
+.ae-osm-discoveries[hidden] { display: none; }
+.ae-osm-discoveries h3 { margin: 2px 0 5px; font-size: 1rem; }
+.ae-osm-discoveries p { margin: 0 0 6px; color: #4e5b54; font-size: .84rem; }
+.ae-osm-pin { background: #254a78; }
+.ae-osm-pin.active, .ae-osm-pin:focus-visible { background: #fff; color: #254a78; border-color: #254a78; }

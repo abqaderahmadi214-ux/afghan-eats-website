@@ -1,0 +1,82 @@
+/* Scoped premium bilingual header and restaurant listing.
+   Leaves restaurant data, photographs, filters, order policy and map code untouched. */
+.ae-language-switch{display:inline-flex;align-items:center;gap:3px;min-width:0;padding:3px;background:#f0f5f1;border:1px solid #d8e4da;border-radius:12px;direction:ltr;flex:none}
+.ae-language-switch button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 10px;border:1px solid transparent;background:none;border-radius:9px;color:#254638;white-space:nowrap;cursor:pointer;font:inherit;font-size:.83rem;font-weight:750;}
+.ae-language-switch button[dir=rtl]{flex-direction:row-reverse}
+.ae-language-switch .ae-language-flag{display:block;width:22px;height:15px;flex:0 0 22px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.11);overflow:hidden}
+html[lang=en] .ae-language-switch button[data-ae-language=en],html[lang=fa] .ae-language-switch button[data-ae-language=fa]{background:#164e3c;color:#fff;box-shadow:0 2px 5px #143e3025;border-color:#164e3c;}
+.ae-language-switch button:hover:not([aria-pressed=true]){background:#fff;}
+.ae-language-switch button:focus-visible{outline:3px solid #bf7018;outline-offset:2px}
+@media(max-width:760px){
+  body:has(.ae-language-switch) header.header .nav{min-height:0!important;height:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions" "language language"!important;gap:6px 8px!important;padding-block:8px!important;align-items:center}
+  body:has(.ae-language-switch) header.header .nav>.brand{grid-area:brand!important;min-width:0}
+  body:has(.ae-language-switch) header.header .nav>.actions{display:contents!important}
+  body:has(.ae-language-switch) header.header .actions>.ae-account{grid-area:actions;justify-self:start;margin-inline-end:54px}
+  body:has(.ae-language-switch) header.header .actions>.ae-cart{grid-area:actions;justify-self:end}
+  body:has(.ae-language-switch) .ae-language-switch{grid-area:language;width:100%;box-sizing:border-box;justify-content:stretch}
+  body:has(.ae-language-switch) .ae-language-switch button{flex:1;min-height:38px;padding:3px 8px}
+}
+@media(min-width:761px) and (max-width:1040px){body:has(.ae-language-switch) header.header .nav{gap:10px} .ae-language-switch button{padding:5px 7px}}
+/* Lower the content's visual weight, preserve all explanatory ordering notices. */
+body.restaurants-page:not(.restaurant-map-mode) main.section.soft{padding-block-start:clamp(12px,2vw,25px)!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-page-head{padding:10px 0 12px!important;border-radius:0!important;background:transparent!important;border:0!important;margin:0 0 8px!important;box-shadow:none!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-page-head h1{color:#154936!important;font-size:clamp(1.65rem,3vw,2.25rem)!important;line-height:1.25!important;margin:2px 0 4px!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-page-head p{color:#50685b!important;font-size:.88rem!important;line-height:1.4!important;margin:0!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-page-kicker{color:#22664e!important;font-size:.73rem!important;letter-spacing:0!important}
+body.restaurants-page:not(.restaurant-map-mode) .ae-discovery-quick{margin-bottom:8px!important;align-items:center!important;gap:8px!important}
+body.restaurants-page:not(.restaurant-map-mode) #search{direction:inherit!important;text-align:start!important;padding-inline:0!important}
+html[dir=rtl] body.restaurants-page #search{direction:rtl!important;text-align:right!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-top-count{margin:3px 0 10px!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-layout-review{gap:16px!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar{margin:0 0 8px!important;gap:6px!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-sort-label select{min-height:44px!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-view-toggle button{min-height:44px!important}
+body.restaurants-page:not(.restaurant-map-mode) .dish-category-row{margin:4px 0 8px!important;padding:3px 2px 6px!important;gap:7px!important;scroll-padding-inline:3px}
+body.restaurants-page:not(.restaurant-map-mode) .dish-category-row .dish-category-chip{flex:0 0 90px!important;min-height:76px!important;gap:3px!important;padding:4px!important;background:#fff;border:1px solid #dce6dc!important;border-radius:12px!important;scroll-snap-align:start}
+body.restaurants-page:not(.restaurant-map-mode) .dish-category-row .dish-category-chip.active{border:2px solid #2e7b57!important;background:#f0f7f2;box-shadow:none!important}
+body.restaurants-page:not(.restaurant-map-mode) .dish-category-image{width:47px!important;height:40px!important;border-radius:8px!important}
+body.restaurants-page:not(.restaurant-map-mode) .dish-category-svg{width:27px!important;height:27px!important}
+body.restaurants-page:not(.restaurant-map-mode) .dish-category-chip strong{font-size:.71rem!important;line-height:1.2!important}
+body.restaurants-page:not(.restaurant-map-mode) .restaurant-results-heading{margin:10px 0 9px!important}
+body.restaurants-page:not(.restaurant-map-mode) #restaurantGrid .restaurant-card{align-self:stretch!important}
+@media(min-width:1001px){
+  body.restaurants-page:not(.restaurant-map-mode) .restaurant-layout-review{grid-template-columns:minmax(190px,215px) minmax(0,1fr)!important;direction:inherit!important}
+  body.restaurants-page:not(.restaurant-map-mode) .restaurant-filter-rail{grid-column:1!important;grid-row:1!important;position:sticky}
+  body.restaurants-page:not(.restaurant-map-mode) .restaurant-discovery-content{grid-column:2!important;grid-row:1!important}
+  body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar{grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important}
+  body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar>.restaurant-sort-label{grid-column:2!important}
+  body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar>.restaurant-view-toggle{grid-column:3!important}
+  body.restaurants-page:not(.restaurant-map-mode) #restaurantGrid .restaurant-card-link{height:100%;display:flex!important;flex-direction:column!important}
+  body.restaurants-page:not(.restaurant-map-mode) #restaurantGrid .restaurant-image{aspect-ratio:1.85!important;height:auto!important;min-height:0!important;max-height:none!important;flex:none}
+  body.restaurants-page:not(.restaurant-map-mode) #restaurantGrid .restaurant-body{flex:1;display:flex!important;flex-direction:column}
+}
+@media(max-width:600px){
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-page-head{padding:4px 0 5px!important}
+ body.restaurants-page:not(.restaurant-map-mode) .ae-discovery-quick{grid-template-columns:minmax(0,1fr) auto!important}
+ body.restaurants-page:not(.restaurant-map-mode) .ae-browse-area-disclosure summary{padding-inline:8px;font-size:.75rem;min-height:44px;max-width:100%}
+ body.restaurants-page:not(.restaurant-map-mode) .ae-browse-area-disclosure summary small{display:none}
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar{grid-template-columns:minmax(58px,1fr) minmax(128px,1.5fr) minmax(76px,1fr)!important;gap:4px!important}
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-sort-label{min-width:0!important;gap:3px!important}
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-sort-label select{min-width:0!important;max-width:100%!important;padding-inline:5px 15px!important}
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar .restaurant-view-toggle{min-width:0!important}
+ body.restaurants-page:not(.restaurant-map-mode) .dish-category-row .dish-category-chip{flex-basis:75px!important;min-height:68px!important}
+ body.restaurants-page:not(.restaurant-map-mode) #restaurantGrid .restaurant-card-link{min-height:134px!important}
+ body.restaurants-page:not(.restaurant-map-mode) #restaurantGrid .restaurant-card:is(.preview-card,.directory-card) .restaurant-card-link{display:grid!important;grid-template-columns:minmax(96px,31%) minmax(0,1fr)!important;min-height:134px!important}
+ body.restaurants-page:not(.restaurant-map-mode) #restaurantGrid .restaurant-card:is(.preview-card,.directory-card) .restaurant-image{height:100%!important;min-height:134px!important;max-height:none!important}
+}
+
+/* Keep sort and view controls together, rather than floating after an empty column. */
+@media(min-width:1001px) {
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar{display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap;gap:10px!important}
+}
+
+/* Nationwide identity, honest current coverage, and purpose-shot food category photos. */
+body.premium-home .hero-intro{margin-block-start:8px!important}
+body.premium-home .ae-launch-coverage{color:#fff1c9;font-size:clamp(.88rem,1.4vw,1.08rem);line-height:1.5;margin:8px 0 4px;font-weight:700}
+body.premium-home .dish-trail a{flex:1 0 88px;min-width:0}
+body.premium-home .dish-trail img{object-fit:cover;object-position:center;width:clamp(72px,7vw,104px);aspect-ratio:1;border:2px solid #fff;box-shadow:0 3px 12px #173e3222}
+@media(max-width:760px){
+ body.premium-home .ae-launch-coverage{grid-column:1/-1;grid-row:3;display:block!important;font-size:.78rem;line-height:1.4;margin:8px 0 4px}
+ body.premium-home .dish-trail a{flex-basis:76px}
+ body.premium-home .dish-trail img{width:70px}
+}

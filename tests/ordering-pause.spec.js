@@ -113,7 +113,15 @@ test('unknown status fails closed until verified, remains truthful in both langu
   await expect(page.locator('.ae-cart')).not.toHaveAttribute('href', '/checkout');
   await expect(page.locator('#aeHomeAreaForm')).toBeVisible();
   await expect(page.locator('#aeHomeSearch')).toBeVisible();
-  await expect(page.locator('.lang')).toBeEnabled();
+  const language = page.locator('.ae-language-switch');
+  await expect(language.getByRole('button')).toHaveCount(2);
+  await expect(language.getByRole('button', {name:'English', exact:true})).toBeVisible();
+  await expect(language.getByRole('button', {name:'English', exact:true})).toBeEnabled();
+  await expect(language.getByRole('button', {name:'English', exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(language.getByRole('button', {name:'دری (افغانستان)', exact:true})).toBeVisible();
+  await expect(language.getByRole('button', {name:'دری (افغانستان)', exact:true})).toBeEnabled();
+  await expect(language.getByRole('button', {name:'دری (افغانستان)', exact:true})).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('button.lang')).toHaveCount(0);
   await expect(page.locator('#aeHomeAreaForm')).toHaveAttribute('action', '/restaurants');
 
   await page.evaluate(() => { document.documentElement.lang = 'fa'; });

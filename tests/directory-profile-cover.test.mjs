@@ -68,15 +68,18 @@ test('hosted logos replace exactly the broken objects, in all card and profile s
  const other=e.browseRestaurantMedia({id:'f0c6fbb1-7e3c-4989-b745-feefa717cc2b',name:'Restaurant',logo_url:freshFirebase});
  assert.doesNotMatch(other,/restaurant-logos\//);
 });
-test('homepage dish circles use one consistent line-icon presentation for every category',()=>{
+test('homepage dish circles use eight consistent category-specific photoreal WebP assets',()=>{
  const home=read('../index.html');
- for(const src of ['category-kebab-fallback.svg','category-qabuli-fallback.svg','category-pizza-fallback.svg','category-karahi-fallback.svg','category-burger-fallback.svg','category-doner-fallback.svg','real-mantu-fallback.svg','real-ice-cream-fallback.svg']){
-  assert.ok(home.includes('/assets/discovery/'+src),src);
-  assert.ok(readFileSync(new URL('../assets/discovery/'+src,import.meta.url)).length>0,src);
+ const categories=[['Kebab','کباب','kebab'],['Qabuli','قابلی','qabuli'],['Mantu','منتو','mantu'],['Pizza','پیتزا','pizza'],['Karahi','کرایی','karahi'],['Burger','برگر','burger'],['Doner','دونر','doner'],['Ice%20cream','بستنی','ice-cream']];
+ for(const [query,dari,slug] of categories){
+  const src='category-photos/'+slug+'.webp';
+  assert.ok(home.includes('href="/restaurants?q='+query+'" data-query-fa="'+dari+'"><img src="/assets/discovery/'+src+'"'),slug);
+  const bytes=readFileSync(new URL('../assets/discovery/'+src,import.meta.url));
+  assert.equal(bytes.toString('ascii',0,4),'RIFF',slug);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP',slug);
+  assert.ok(bytes.length<35000,slug);
  }
- assert.ok(!home.includes('category-qabuli-hd.webp'));
- assert.match(home,/<a href="\/restaurants\?q=Qabuli" data-query-fa="قابلی"><img src="\/assets\/discovery\/category-qabuli-fallback\.svg"/);
- for(const old of ['grilled-meat-kebab.webp','qabuli-rice.webp','mantu-dumplings.webp','generic-pizza.webp','turkish-doner.webp','ice-cream.webp','real-kebab.webp','real-qabuli.webp','real-pizza.webp','real-karahi.webp','real-burger.webp','real-doner.webp']) assert.ok(!home.includes('/assets/discovery/'+old),old);
+ assert.match(home,/Starting in Herat, growing across Afghanistan/);
 });
 test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 2 \/ 1 !important;/);
@@ -92,3 +95,4 @@ test('updated cover images are out of flow before and after loading',()=>{
  assert.match(css,/\) > \.restaurant-image > img \{\s*position: absolute;\s*inset: 0;/);
  assert.match(css,/\) > \.restaurant-image > img\[hidden\] \{ display: none !important; \}/);
 });
+
