@@ -162,19 +162,15 @@ function applyCityOrdering() {
 function filterRestaurantsForSelectedCity() {
   if (!AECITY.context || typeof restaurants === 'undefined' || !Array.isArray(restaurants)) return false;
   const allowed = new Set(AECITY.context.restaurantIds || []);
-  if (!allowed.size) {
-    restaurants = [];
-  } else {
-    restaurants = restaurants.filter(r => allowed.has(r.id));
-  }
-  if (typeof renderRestaurantList === 'function') renderRestaurantList();
-  if (document.getElementById('homeRestaurants') && typeof renderCards === 'function') {
-    const home = restaurants.filter(r =>
-      (typeof isOrderableRestaurant === 'function' ? isOrderableRestaurant(r) : r.status === 'active') &&
-      (typeof modeEligible !== 'function' || modeEligible(r))
-    );
-    if (typeof compareRecommended === 'function') home.sort(compareRecommended);
-    renderCards('#homeRestaurants', home.slice(0, 6));
+  const scoped = restaurants.filter(r => allowed.has(r.id));
+  if (scoped.length === restaurants.length) return true;
+  restaurants = scoped;
+  // The city module must not replace the public browse catalogue with a list of
+  // orderable restaurants. The homepage and directory share the public renderer.
+  if (typeof renderRestaurantSurfaces === 'function') renderRestaurantSurfaces();
+  else {
+    if (typeof renderRestaurantList === 'function') renderRestaurantList();
+    if (typeof renderHomeRestaurantGrid === 'function') renderHomeRestaurantGrid();
   }
   return true;
 }

@@ -134,3 +134,38 @@ test('city context keeps the paused homepage neutral and Dari Mantu finds the En
   await dish.click();
   await expect(page.locator('[data-dish-id="jumeirah-special-mantu"]:visible').first()).toBeVisible();
 });
+
+
+test('late city context cannot overwrite paused public homepage menus with an orderable-only list', async ({ page }) => {
+  const inCity = {id:'city-browse-kitchen',name:'City Browse Kitchen',name_dari:'آشپزخانه شهر',status:'pending',listing_mode:'directory',partnership_status:'prospect',public_menu_item_count:1,is_open:false,has_delivery:false,has_takeaway:false};
+  const outsideCity = {...inCity,id:'outside-city-kitchen',name:'Outside City Kitchen'};
+  const city = {city_key:'herat',name_en:'Herat',name_dari:'هرات',ordering_enabled:true};
+  for (const file of ['fallback-restaurants.json','public-herat-directory.json','researched-herat-restaurants.json']) {
+    await page.route('**/data/'+file, route=>route.fulfill({json:[]}));
+  }
+  await page.route('https://afghaneats-api.onrender.com/**', async route => {
+    const endpoint = new URL(route.request().url()).pathname.split('/').pop();
+    let data = [];
+    if (endpoint==='platform.publicStatus') data=paused;
+    if (endpoint==='restaurants.list') data=[inCity,outsideCity];
+    if (endpoint==='cities.publicCatalog') data=[city];
+    if (endpoint==='cities.publicContext') {
+      // Production city assignment comes asynchronously, after the catalogue.
+      await new Promise(resolve=>setTimeout(resolve,800));
+      data={...city,restaurantIds:[inCity.id],areas:[]};
+    }
+    await route.fulfill({status:200,json:{result:{data:{json:data}}},headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  await page.goto('/');
+  const grid=page.locator('#homeRestaurants');
+  await expect(grid.locator('a[href*="city-browse-kitchen"]')).toHaveCount(1);
+  // The city interval actually ran and removed the out-of-city candidate.
+  await expect(grid.locator('a[href*="outside-city-kitchen"]')).toHaveCount(0);
+  await expect(grid.locator('.restaurant-card')).toHaveCount(1);
+  await expect(grid).not.toContainText(/No restaurants available yet|No restaurant menus are currently available|در حال حاضر رستورانتی موجود نیست/);
+  await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
+  await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
+  await page.getByRole('button',{name:'دری (افغانستان)',exact:true}).click();
+  await expect(grid.locator('a[href*="city-browse-kitchen"]')).toHaveCount(1);
+  await expect(grid).toContainText('آشپزخانه شهر');
+});
