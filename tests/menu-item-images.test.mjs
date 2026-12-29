@@ -351,3 +351,14 @@ test('representative photo notice is clear, bilingual and appears only once outs
   assert.doesNotMatch(localized[0],/<img/);
   ctx.addRepresentativePhotoNote({querySelector:()=>null,insertAdjacentHTML:()=>assert.fail('owner-only menu note')},[{_menuImagePresentation:{kind:'original'}}],'en');
 });
+
+test('restaurant menu cards use the exact reviewed image, not fabricated responsive variants',()=>{
+  const app=readFileSync('assets/app.js','utf8');
+  const source=app.match(/function renditionSrcset\(src\)\{[^\n]+\}/)[0];
+  const ctx={URL,location:{origin:'https://afghaneats.net'}};
+  vm.createContext(ctx);
+  vm.runInContext(source,ctx);
+  assert.equal(ctx.renditionSrcset('https://afghaneats.net/assets/menu-item-images/reviewed/parmis-poshti.webp'),'');
+  assert.equal(ctx.renditionSrcset('/assets/menu-item-images/shah/any.webp'),'');
+  assert.match(ctx.renditionSrcset('/assets/restaurant-card-illustrations/navid-restaurant.webp'),/-768\.webp/);
+});
