@@ -75,7 +75,7 @@
     const headerRow = header?.querySelector('.container.nav, .nav');
     if (!header || !utilityNav || !headerRow) return;
 
-    if (['/', '/restaurants', '/restaurant'].includes(normalizedPath(window.location.pathname))) {
+    if (['/', '/restaurants', '/restaurant'].includes(normalizedPath(window.location.pathname)) || document.querySelector('.department-peer-nav')) {
       document.body.classList.add('ae-food-journey');
       updateAccessibleLabels();
       new MutationObserver(updateAccessibleLabels).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});

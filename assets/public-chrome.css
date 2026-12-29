@@ -1,0 +1,10 @@
+[data-ae-public-language][hidden], [data-ae-original-language][hidden] {display:none!important}
+.ae-public-chrome-ready .dr-header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ae-public-chrome-ready .dr-head-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-width:0}
+.ae-public-chrome-ready .ae-org-header-contact {min-width:0}
+@media(max-width:760px){
+ .ae-public-chrome-ready header.header .nav > .actions > :not(.ae-language-switch):not(.ae-account):not(.ae-cart):not([hidden]) {grid-area:actions;justify-self:end;max-width:100%;}
+ .ae-public-chrome-ready .dr-head-actions {width:100%;}
+ .ae-public-chrome-ready .dr-head-actions .ae-language-switch {width:100%;order:2;}
+}
+html[lang="en"] .fa-copy,html[lang="fa"] .en-copy{display:none!important}

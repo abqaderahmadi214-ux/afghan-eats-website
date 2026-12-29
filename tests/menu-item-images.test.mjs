@@ -203,6 +203,7 @@ test('unavailable browse menu items stay browse-only with a visible disabled bro
   const ctx = rendererContext();
   const browse = await ctx.getMenu({id: 'restaurant-exact', _browse_menu_preview: true});
   const unavailable = {...browse.items[0], is_available: false};
+  ctx.AEPLATFORM = {status: {orderingEnabled: false}};
   const publicMarkup = ctx.publicMenuItemMarkup(unavailable);
   assert.match(publicMarkup, /browse-add-btn/);
   assert.match(publicMarkup, /aria-disabled="true"/);
@@ -210,6 +211,12 @@ test('unavailable browse menu items stay browse-only with a visible disabled bro
   assert.doesNotMatch(publicMarkup, /onclick="openItem/);
   assert.match(publicMarkup, /menu-item-unavailable/);
   assert.doesNotMatch(publicMarkup, /cart|checkout/i);
+  ctx.AEPLATFORM.status = {};
+  const unknown = ctx.publicMenuItemMarkup(unavailable);
+  assert.match(unknown, /aria-disabled="true"/);
+  assert.match(unknown, /data-browse-add/);
+  assert.match(unknown, /Ordering availability unconfirmed/);
+  assert.doesNotMatch(unknown, /data-ordering-paused|onclick="openItem|cart|checkout/i);
   const regularMarkup = ctx.menuItemMarkup(unavailable, {id: 'restaurant-exact'});
   assert.match(regularMarkup, /<button[^>]*disabled/);
   assert.match(regularMarkup, /Temporarily unavailable/);

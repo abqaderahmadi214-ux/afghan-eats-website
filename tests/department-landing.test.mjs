@@ -19,15 +19,20 @@ test('each department has a complete bilingual, image-led landing page that rema
     assert.match(page, new RegExp(`/assets/department-images/${slug}\\.jpg`), `${slug} uses its genuine category image`);
     assert.match(page, /Coming soon/);
     assert.match(page, /به‌زودی/);
-    if (slug === 'groceries') {
-      assert.match(page, /Check whether grocery applications are available/);
-      assert.match(page, /Browsing is not open yet/);
-      assert.match(page, /There are no approved public shop listings in this department yet/);
-      assert.match(page, /no retail order can be placed here/);
-      assert.equal((page.match(/<article class="department-plan-card"/g) || []).length, 4);
-    } else {
-      assert.match(page, /No public shops are listed yet/);
-      assert.match(page, /no retail order can be placed here/);
+    assert.match(page, /No public shops are listed yet/);
+    assert.match(page, /Browsing is not open yet/);
+    assert.match(page, /no retail order can be placed here/);
+    assert.equal((page.match(/<article class="department-plan-card"/g) || []).length, 4);
+    assert.equal((page.match(/class="department-hero"/g) || []).length, 1);
+    assert.equal((page.match(/class="department-no-shops"/g) || []).length, 1);
+    assert.doesNotMatch(page,/class="department-side-rail"/);
+    for (let i=1; i<=4; i++) {
+      const src=`assets/department-images/planned/${slug}-${i}.webp`;
+      assert.ok(page.includes('/'+src),src);
+      const bytes=readFileSync(new URL(src,root));
+      assert.equal(bytes.toString('ascii',0,4),'RIFF',src);
+      assert.equal(bytes.toString('ascii',8,12),'WEBP',src);
+      assert.ok(bytes.length<35000,src);
     }
     assert.match(page, /Check application availability/);
     assert.doesNotMatch(page, /Applications are open|Apply as a shop owner/i, `${slug} does not presume its application gate is open`);

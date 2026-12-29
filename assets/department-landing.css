@@ -195,3 +195,98 @@
 @media (prefers-reduced-motion: reduce) {
   .department-page .department-peer { transition: none; }
 }
+
+/* Shared department preview V2: one customer-first hierarchy, no fake shop UI. */
+.department-page{background:#f7f9f5}
+.department-page .department-main-shell{
+  width:min(1320px,94vw);padding-block-start:16px;padding-block-end:78px;
+}
+.department-page .department-hero{
+  grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:stretch;
+  gap:clamp(18px,3vw,36px);min-height:0;padding:clamp(20px,3vw,36px);
+  border-radius:24px;border:1px solid #1b5543;background:linear-gradient(130deg,#0d4234,#175d47);
+  box-shadow:none;
+}
+.department-page .department-hero-copy{justify-content:center;min-width:0;gap:0}
+.department-page .department-eyebrow{color:#f6ce83;margin:0 0 8px;font-size:.75rem;letter-spacing:.07em}
+.department-page .department-hero h1{color:#fff;margin:11px 0 0;font:900 clamp(2.0rem,4vw,3.55rem)/1.1 Georgia,serif;letter-spacing:-.025em}
+.department-page.rtl .department-hero h1{font-family:Vazirmatn,sans-serif;line-height:1.35;letter-spacing:0}
+.department-page .department-hero-status{margin:0;padding:5px 9px;background:#fff5dd;color:#785119;border-color:#f9d592;font-size:.74rem}
+.department-page .department-hero-lede{color:#e5f1e9;margin:9px 0 0;font-size:clamp(.92rem,1.4vw,1.05rem);line-height:1.65;max-width:52ch}
+.department-page .department-hero-actions{margin-top:18px;gap:9px;width:100%}
+.department-page .department-hero-actions .btn.btn-primary{
+ color:#173d31!important;background:#f5c66e!important;border:1px solid #f5c66e!important;box-shadow:none!important;
+ font-weight:850;white-space:normal;
+}
+.department-page .department-hero-actions .btn.btn-primary:hover{background:#ffda90!important}
+.department-page .department-hero-actions .department-text-link{color:#fff!important;text-decoration:underline;text-underline-offset:4px}
+.department-page .department-hero-photo{min-height:0;aspect-ratio:1.72;align-self:center;overflow:hidden;border-radius:17px;border:1px solid #ffffff45;box-shadow:none}
+.department-page .department-hero-photo img{height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center}
+.department-page .department-hero-photo figcaption{font-size:.68rem;padding:6px 8px;bottom:8px;inset-inline:8px;max-width:calc(100% - 16px);background:#fffdf6;color:#254d3b;border:none;border-radius:8px}
+.department-page .department-no-shops{
+ display:flex;align-items:center;gap:10px;margin:12px 0;padding:11px 15px;background:#fffaf0;border:1px solid #eadbb8;border-radius:13px;
+}
+.department-page .department-no-shops-icon{width:32px;height:32px;flex:0 0 32px;background:#f9e8bf;color:#76531f;border-radius:9px;}
+.department-page .department-no-shops h2{margin:0;font-size:.95rem;line-height:1.4;color:#634d23}
+.department-page .department-no-shops p{margin:3px 0 0;color:#6e624a;font-size:.8rem;line-height:1.45}
+.department-page .department-peer-nav{margin:0 0 10px;padding:0;border:0}
+.department-page .department-peer-row{gap:7px;padding:3px 2px 7px}
+.department-page .department-peer{flex:1 0 115px;min-width:0;min-height:92px;max-width:none;grid-template-rows:54px auto auto;gap:4px;padding:4px;border-radius:13px}
+.department-page .department-peer-art{width:68px;height:54px;border-radius:11px}
+.department-page .department-peer-name{font-size:.74rem;white-space:normal;text-wrap:balance;line-height:1.25}
+.department-page .department-peer-status{font-size:.65rem;min-height:17px}
+.department-page .department-browse-layout{display:block!important;margin:0!important;min-width:0}
+.department-page .department-browse-panel{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+.department-page .department-browse-head{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;padding:0;border:0}
+.department-page .department-browse-head h2{font-size:clamp(1.2rem,2.4vw,1.6rem);color:#184736;margin:0 0 2px}
+.department-page .department-browse-head .department-planned-title{display:block;margin:3px 0;font-size:.82rem;font-weight:500;color:#64756b;line-height:1.45;scroll-margin-top:115px}
+.department-page .department-plan-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;align-items:stretch}
+.department-page .department-plan-card{
+ display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;min-width:0;min-height:0;
+ border:1px solid #dae5d9;border-radius:15px;background:#fff;box-shadow:0 5px 15px #173e320a;
+}
+.department-page .department-plan-photo{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;object-position:center;display:block;background:#f1f2eb}
+.department-page .department-plan-info{padding:11px 13px;min-width:0;flex:1}
+.department-page .department-plan-info h3{color:#214d3b;font-size:clamp(.9rem,1.25vw,1.08rem);line-height:1.4;margin:0;overflow-wrap:anywhere;font-weight:850}
+.department-page .department-plan-info p{color:#617165;font-size:.72rem;line-height:1.4;margin:6px 0 0}
+.department-page .department-owner-callout{margin-top:16px;padding:clamp(16px,2.7vw,30px);border-radius:18px}
+.department-page .department-owner-callout p{font-size:.85rem}
+.department-page .department-footer{margin-top:18px;padding:16px 0}
+.department-page :is(a,button):focus-visible{outline:3px solid #ad6817;outline-offset:3px}
+.department-page .department-hero :is(a,button):focus-visible{outline-color:#ffce77}
+@media(max-width:900px) {
+ .department-page .department-hero{gap:18px;padding:22px}
+ .department-page .department-hero h1{font-size:clamp(1.8rem,4.8vw,2.6rem)}
+ .department-page .department-plan-grid{gap:10px}
+ .department-page .department-plan-info{padding:10px}
+}
+@media(max-width:700px) {
+ .department-page .department-main-shell{width:calc(100% - 24px);padding-block-start:9px}
+ .department-page .department-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:15px;border-radius:18px}
+ .department-page .department-hero h1{font-size:clamp(1.8rem,6.8vw,2.3rem);margin-top:7px}
+ .department-page .department-eyebrow{font-size:.68rem;margin-bottom:5px}
+ .department-page .department-hero-lede{font-size:.88rem;margin:6px 0 0}
+ .department-page .department-hero-actions{display:flex;flex-wrap:wrap;align-items:center;flex-direction:row;gap:7px;margin-top:9px}
+ .department-page .department-hero-actions .btn,.department-page .department-hero-actions .department-text-link{font-size:.8rem;padding-inline:9px;min-height:42px;white-space:normal;text-align:start}
+ .department-page .department-hero-photo{aspect-ratio:2.1;border-radius:11px}
+ .department-page .department-hero-photo img{min-height:0;max-height:none}
+ .department-page .department-no-shops{margin:8px 0;align-items:flex-start;gap:8px;padding:8px 9px}
+ .department-page .department-no-shops p{font-size:.73rem;line-height:1.45}
+ .department-page .department-no-shops h2{font-size:.85rem}
+ .department-page .department-no-shops-icon{flex-basis:26px;width:26px;height:26px}
+ .department-page .department-peer-row{gap:4px;padding:2px 2px 6px}
+ .department-page .department-peer{flex-basis:88px;min-height:87px;grid-template-rows:44px auto auto}
+ .department-page .department-peer-art{width:57px;height:44px;border-radius:8px}
+ .department-page .department-peer-name{font-size:.63rem}
+ .department-page .department-peer-status{font-size:.53rem}
+ .department-page .department-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .department-page .department-plan-photo{aspect-ratio:1.45}
+ .department-page .department-plan-info h3{font-size:.87rem}
+ .department-page .department-plan-info p{font-size:.68rem}
+ .department-page .department-owner-callout{gap:10px;padding:14px}
+ .department-page .department-owner-callout .btn{min-height:44px;width:100%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.department-page .department-hero *,.department-page .department-peer{transition:none!important}}
+/* A larger crop keeps tall products, flowers and packages recognizable. */
+.department-page .department-plan-photo{aspect-ratio:1.35}
+@media(max-width:700px){.department-page .department-plan-photo{aspect-ratio:1.22}}
