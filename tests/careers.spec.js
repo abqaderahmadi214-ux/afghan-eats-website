@@ -13,7 +13,7 @@ test('careers language uses the shared preference and header toggle without cras
  await page.addInitScript(()=>localStorage.setItem('ae_lang','fa'));
  await page.route('**/api/trpc/operations.publicCareerPositions*',r=>r.fulfill({json:{result:{data:{json:[job]}}}}));
  await page.goto('/careers');await expect(page.locator('.career-job-card h3')).toHaveText(job.title_dari);await expect(page.locator('body')).toHaveClass(/rtl/);
- await page.locator('.actions .lang').click();await expect(page.locator('.career-job-card h3')).toHaveText(job.title);await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await page.locator('.ae-language-switch [data-ae-language="en"]').click();await expect(page.locator('.career-job-card h3')).toHaveText(job.title);await expect(page.locator('html')).toHaveAttribute('lang','en');
 });
 test('careers can retry a failed request instead of staying on loading',async({page})=>{
  let calls=0;await page.route('**/api/trpc/operations.publicCareerPositions*',r=>++calls===1?r.fulfill({status:503,json:{error:{message:'Temporarily unavailable'}}}):r.fulfill({json:{result:{data:{json:[job]}}}}));

@@ -21,7 +21,7 @@ test('ordering pause is clear across customer paths without hiding restaurant re
 
   await page.goto('/');
   await expect(page.locator('#aePlatformStatus')).toHaveCount(0);
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('you can still browse menus');
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText('Browse menus');
   await expect(page.locator('#aePlatformStatus.ae-platform-pause-duplicate')).toBeHidden();
   await expect(page.locator('.ae-order-box')).toHaveCount(0);
   await expect(page.locator('#aeHomeAreaForm')).toBeVisible();
@@ -31,25 +31,29 @@ test('ordering pause is clear across customer paths without hiding restaurant re
   await expect(page.locator('.footer a[href="/partner"]')).toBeVisible();
 
   await page.goto('/restaurants');
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('New orders are temporarily paused');
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('you can still browse menus');
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText('Browse menus');
   await expect(page.locator('#aePlatformStatus')).toBeHidden();
   await expect(page.locator('.restaurants-page .mode-tabs button[data-mode="delivery"]')).toBeEnabled();
   await expect(page.locator('.restaurants-page .mode-tabs button[data-mode="pickup"]')).toBeEnabled();
+  await page.locator('details.ae-secondary-quotes summary').click();
+  await expect(page.locator('.restaurants-page .mode-tabs button[data-mode="pickup"]')).toBeVisible();
   await page.locator('.restaurants-page .mode-tabs button[data-mode="pickup"]').click();
   await expect(page.locator('.restaurants-page .mode-tabs button[data-mode="pickup"]')).toHaveClass(/active/);
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('New orders are temporarily paused');
+  await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
 
   await page.goto('/discover');
   await expect(page.locator('.discovery-intro > .btn-primary')).toHaveText('Browse Afghan Eats restaurant listings');
 
   await page.goto('/orders');
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('New orders are temporarily paused');
+  await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
+  await expect(page.locator('#aeOrderingPauseContext')).toHaveCount(0);
   await expect(page.locator('.orders-head > a .en-copy')).toHaveText('Browse restaurants');
   await expect(page.locator('#ordersMembership .orders-member-card.guest b')).toHaveText('Guest orders');
 
   await page.goto('/account');
-  await expect(page.locator('#aeOrderingPauseContext')).toContainText('New orders are temporarily paused');
+  await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
+  await expect(page.locator('#aeOrderingPauseContext')).toHaveCount(0);
   await expect(page.locator('.account-container')).toContainText('Track guest orders here or in your account');
 
   await page.evaluate(() => { localStorage.setItem('ae_mode', 'pickup'); localStorage.setItem('ae_cart', JSON.stringify([{ id: 'kebab', restaurantId: 'shah-restaurant-herat', restaurantName: 'Shah Restaurant Herat', name: 'Kebab', qty: 1, price: 250 }])); });

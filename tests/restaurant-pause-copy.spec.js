@@ -66,8 +66,8 @@ test('global ordering pause replaces only positive restaurant status copy and re
   const merchantBanner = page.locator('#aeMerchantBanner');
   const merchantState = page.locator('#aeMerchantBanner .ae-merchant-banner');
   const pauseNotice = page.locator('#aeOrderingPauseContext');
-  await expect(pauseNotice).toContainText('New orders are temporarily paused site-wide. A restaurant being open does not mean Afghan Eats is accepting orders');
-  await expect(pauseNotice).not.toContainText('ثبت سفارش جدید در سراسر سایت موقتاً متوقف است.');
+  await expect(pauseNotice).toContainText('Browse menus — new orders are temporarily paused.');
+  await expect(pauseNotice).not.toContainText('ثبت سفارش موقتاً متوقف است.');
   await expect(page.locator('#aePlatformStatus')).toHaveCount(0);
   await expect(merchantBanner).toBeHidden();
   await expect(page.locator('.cart-panel')).toBeHidden();
@@ -93,8 +93,8 @@ test('global ordering pause replaces only positive restaurant status copy and re
 
   await page.evaluate(() => localStorage.setItem('ae_lang', 'fa'));
   await page.reload();
-  await expect(pauseNotice).toContainText('ثبت سفارش جدید در سراسر سایت موقتاً متوقف است. باز بودن رستورانت به معنی پذیرش سفارش از سوی افغان ایتس نیست — می‌توانید منوها را ببینید.');
-  await expect(pauseNotice).not.toContainText('New orders are temporarily paused site-wide.');
+  await expect(pauseNotice).toContainText('منوها را ببینید — ثبت سفارش موقتاً متوقف است.');
+  await expect(pauseNotice).not.toContainText('Browse menus — new orders are temporarily paused.');
   await expect(merchantBanner).toBeHidden();
   await expect(page.locator('.store-meta-line')).toHaveCount(0);
   await expect(page.locator('.store-badges .status-pill')).toHaveText(['همکار تأییدشده']);
@@ -120,7 +120,7 @@ test('a failed status check can be retried without losing the saved basket or po
   });
   await page.goto('/restaurant.html?id=shah-restaurant-herat');
   const notice = page.locator('#aeOrderingPauseContext');
-  await expect(notice).toContainText('Ordering availability could not be confirmed');
+  await expect(notice).toContainText('ordering availability unconfirmed');
   await expect(page.locator('.menu-item')).toContainText('Kebab');
   await expectNoOrderPrompts(page);
   await expect(page.locator('.menu-item .add-btn')).toBeVisible();
@@ -135,7 +135,7 @@ test('a failed status check can be retried without losing the saved basket or po
     catRenderCart();
   });
   await page.evaluate(() => renderPublicStatus({ orderingEnabled: false }));
-  await expect(notice).toContainText('New orders are temporarily paused site-wide');
+  await expect(notice).toContainText('Browse menus — new orders are temporarily paused');
   await expectNoOrderPrompts(page);
   await expect(page.locator('.saved-basket-note')).toBeVisible();
   await expect(page.locator('#cartItems')).toContainText('Kebab');

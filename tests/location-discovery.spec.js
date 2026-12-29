@@ -189,6 +189,8 @@ test('location browsing form and read-only delivery quote dialog have separate i
   await expect(page.locator('#aeLocationBrowseForm')).toHaveCount(1);
   await expect(page.locator('#aeBrowseAreaForm')).toHaveCount(1);
   await expect(page.locator('#aeBrowseAreaDialog')).toBeHidden();
+  await page.locator('details.ae-secondary-quotes summary').click();
+  await expect(page.locator('#aeBrowseAreaTrigger')).toBeVisible();
   await page.locator('#aeBrowseAreaTrigger').click();
   const dialog = page.locator('#aeBrowseAreaDialog');
   await expect(dialog).toBeVisible();
@@ -199,3 +201,4 @@ test('location browsing form and read-only delivery quote dialog have separate i
   await expect(dialog).toContainText('check delivery fees and times');
   expect(quoteInputs).toHaveLength(0);
 });
+

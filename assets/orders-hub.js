@@ -23,6 +23,7 @@
     return tx(pair[0],pair[1]);
   }
   function reorderLocal(i){
+    if(typeof orderingAvailable!=='function'||!orderingAvailable())return;
     var o=localOrders()[i];
     if(!o||!Array.isArray(o.items))return;
     var rid=o.restaurantId||o.restaurant_id;
@@ -45,13 +46,13 @@
     var html='<article class="order-card"><div class="order-card-head"><div><b>'+esc(num)+'</b><div class="muted">'+esc(restaurant)+(when?' · '+esc(when):'')+'</div></div><span class="order-status">'+esc(statusLabel(o.status||'placed'))+'</span></div>';
     html+='<div class="order-card-meta"><span>'+tx('Total','مجموع')+': <b>'+moneyText(total)+'</b></span></div><div class="order-card-actions">';
     if(id)html+='<a class="btn btn-primary btn-sm" href="/order?id='+encodeURIComponent(id)+'">'+tx('Track order','پیگیری سفارش')+'</a>';
-    if(localIndex!=null)html+='<button class="btn btn-light btn-sm" type="button" onclick="reorderLocal('+localIndex+')">'+tx('Order again','سفارش دوباره')+'</button>';
+    if(localIndex!=null)html+='<button data-order-again class="btn btn-light btn-sm" type="button" onclick="reorderLocal('+localIndex+')">'+tx('Order again','سفارش دوباره')+'</button>';
     return html+'</div></article>';
   }
 
   function renderGuest(){
     var local=localOrders();
-    membership.innerHTML='<div class="orders-member-card guest"><div class="orders-member-copy"><span class="orders-member-icon">✓</span><div><b>'+tx('Guest orders','سفارش‌های مهمان')+'</b><p>'+tx('Orders placed on this device stay available here for tracking. Use your account to manage order history and saved addresses.','سفارش‌های این دستگاه برای پیگیری در دسترس می‌مانند. برای مدیریت سابقه سفارش و آدرس‌های ذخیره‌شده از حساب خود استفاده کنید.')+'</p><div class="orders-benefit-line">'+tx('Sign in for account-wide order history, saved addresses, rewards and eligible member offers.','برای سابقه سفارش در همه دستگاه‌ها، آدرس‌های ذخیره‌شده، امتیازها و پیشنهادهای واجد شرایط وارد شوید.')+'</div></div></div><div class="orders-member-actions"><a class="btn btn-light" href="/account?return=%2Forders&auth=login">'+tx('Sign in','ورود')+'</a><a class="btn btn-primary" href="/account?return=%2Forders&auth=register">'+tx('Create account','ساخت حساب')+'</a></div></div>';
+    membership.innerHTML='<div class="orders-member-card guest"><div class="orders-member-copy"><span class="orders-member-icon">✓</span><div><b>'+tx('Guest orders','سفارش‌های مهمان')+'</b><p>'+tx('Orders on this device stay available for tracking. Sign in to sync orders, addresses and rewards.','سفارش‌های این دستگاه برای پیگیری محفوظ است. برای همگام‌سازی سفارش‌ها، آدرس‌ها و امتیازها وارد شوید.')+'</p></div></div><div class="orders-member-actions"><a class="btn btn-light" href="/account?return=%2Forders&auth=login">'+tx('Sign in','ورود')+'</a><a class="btn btn-primary" href="/account?return=%2Forders&auth=register">'+tx('Create account','ساخت حساب')+'</a></div></div>';
     if(titleEl)titleEl.innerHTML=tx('Orders on this device','سفارش‌های این دستگاه');
     if(countEl)countEl.textContent=local.length+' '+tx('orders','سفارش');
     host.innerHTML=local.length?local.map(function(o,i){return card(o,i);}).join(''):'<div class="orders-empty"><b>'+tx('No orders yet','هنوز سفارشی ندارید')+'</b><p>'+tx('Your guest orders will appear here after checkout.','سفارش‌های مهمان شما پس از پرداخت در اینجا نمایش داده می‌شود.')+'</p></div>';

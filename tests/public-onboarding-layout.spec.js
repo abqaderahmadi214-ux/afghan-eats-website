@@ -33,7 +33,7 @@ test('careers keeps a retryable error after changing language', async ({ page })
   }));
   await page.goto('/careers', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'Openings are temporarily unavailable.' })).toBeVisible();
-  await page.locator('.actions .lang').click();
+  await page.locator('.ae-language-switch [data-ae-language="fa"]').click();
   await expect(page.locator('#career-retry')).toBeVisible();
   await expect(page.locator('#career-retry .fa-copy')).toBeVisible();
   await expect(page.locator('#career-jobs')).not.toContainText('fixture timeout');

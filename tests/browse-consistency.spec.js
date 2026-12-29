@@ -127,18 +127,23 @@ test('dish search discloses the full result count and loads more dishes', async 
 test('partner, onboarding and organization pages state what remains available during the pause', async ({ page }) => {
   await stubApi(page);
   await page.goto('/partner');
-  await expect(page.locator('.partner-availability-note')).toContainText('Consumer ordering and delivery are paused site-wide.');
-  await expect(page.locator('.partner-availability-note')).toContainText('Restaurant applications, onboarding review and approved-partner portal activation remain open.');
-  await expect(page.locator('.partner-availability-note')).toContainText('درخواست همکاری رستورانت‌ها');
+  await expect(page.locator('.flow-status')).toBeVisible();
+  await expect(page.locator('.flow-status')).toContainText('Consumer orders and delivery are paused in Herat.');
+  await expect(page.locator('.flow-status')).toContainText('Applications, onboarding review and approved partner access remain open.');
+  await expect(page.locator('.flow-status')).toContainText('درخواست همکاری رستورانت‌ها');
 
   await page.goto('/partner-onboarding');
-  await expect(page.locator('body')).toContainText('Restaurant applications and onboarding review remain open');
-  await expect(page.locator('body')).toContainText('Live order receiving starts when ordering resumes.');
+  await expect(page.locator('.flow-status')).toBeVisible();
+  await expect(page.locator('.flow-status')).toContainText('Applications, onboarding review and approved partner access remain open.');
+  await expect(page.locator('.flow-status')).toContainText('Live orders resume only when ordering reopens.');
+  await expect(page.locator('.flow-status')).toContainText('سفارش‌گیری و تحویل مشتریان موقتاً متوقف است.');
 
   await page.goto('/organizations/index.html');
-  await expect(page.locator('body')).toContainText('Organizational RFQs and quote requests remain open by email at support@afghaneats.net.');
-  await expect(page.locator('body')).toContainText('RFQ intake stays open while consumer ordering is paused.');
-  await expect(page.locator('body')).toContainText('دریافت RFQ در زمان توقف سفارش مشتریان باز است.');
+  await expect(page.locator('.flow-status')).toBeVisible();
+  await expect(page.locator('.flow-status')).toContainText('RFQ intake stays open by email.');
+  await expect(page.locator('.flow-status')).toContainText('Consumer orders and delivery are paused; program delivery requires resumed ordering and confirmed capacity.');
+  await expect(page.locator('.flow-status')).toContainText('دریافت درخواست نرخ از طریق ایمیل باز است.');
+  await expect(page.locator('a[href="mailto:support@afghaneats.net"]').first()).toBeVisible();
 });
 
 test('confirmed dish details render only for restaurant-confirmed items and prices show their check status', async ({ page }) => {

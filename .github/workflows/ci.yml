@@ -21,6 +21,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check assets/app.js
+          node --check assets/public-chrome.js
           node --check assets/menu-preview.js
           node --check assets/restaurant-discovery-map.js
           node --check assets/advanced.js
@@ -265,6 +266,7 @@ jobs:
           node --check assets/discovery.js
           node tests/home-catalog-dec29-check.cjs
           node tests/food-category-dec29-check.cjs data/food-index-dec29.json
+          node tests/pause-cleanup-dec29-check.cjs
           node --test tests/directory-profile-cover.test.mjs
       - name: Install Chromium for the customer journey
         run: npx playwright install --with-deps chromium
@@ -275,7 +277,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: storefront-ux-mock-screens
-          path: test-results/afghan-eats-ux/
+          path: |
+            test-results/afghan-eats-ux/
+            test-results/afghan-eats-departments/
           if-no-files-found: ignore
           retention-days: 3
       - name: Verify Control Center MFA browser journey
