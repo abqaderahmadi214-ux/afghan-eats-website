@@ -124,3 +124,27 @@ html[dir=rtl] .ae-application-flow .flow-hero h1 {letter-spacing:0;line-height:1
 .ae-application-flow .flow-disclosure:target,.ae-application-flow .flow-card:target {scroll-margin-top:130px}
 .ae-application-flow .flow-context h3{font-size:16px;color:#234b38;margin:0 0 4px}
 .ae-application-flow .flow-context p{color:#52645b;font-size:13px;line-height:1.7;margin:6px 0}
+/* The rider section label and its helper are separate lines in both directions. */
+.ae-application-flow .rider-form-section {display:flex!important;align-items:flex-start;gap:9px;padding:10px 12px;margin:2px 0 0;border-radius:10px}
+.ae-application-flow .rider-form-section>span:first-child {display:grid!important;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:7px;background:#1d5c42;color:white;font-size:12px;line-height:1}
+.ae-application-flow .rider-form-section>div {min-width:0;flex:1}
+html[lang=en] .ae-application-flow .rider-form-section>div>.en-copy,html[lang=fa] .ae-application-flow .rider-form-section>div>.fa-copy {display:block!important}
+.ae-application-flow .rider-form-section b {font-size:13px;line-height:1.5;color:#24513e}
+.ae-application-flow .rider-form-section small {font-size:11px;line-height:1.45;margin-top:3px;color:#596b60}
+@media(max-width:850px) {
+ .ae-application-flow .flow-wrap {margin-top:10px}
+ .ae-application-flow .flow-hero {padding:15px 16px;gap:9px;margin-bottom:10px}
+ .ae-application-flow .flow-hero h1 {font-size:26px;letter-spacing:-.035em;line-height:1.25}
+ html[dir=rtl] .ae-application-flow .flow-hero h1 {font-size:25px;line-height:1.48}
+ .ae-application-flow .flow-actions {margin-top:10px}
+ .ae-application-flow .flow-hero .flow-lead {line-height:1.55}
+ .ae-application-flow .flow-quick-links {margin:0 0 7px;font-size:12px}
+ .ae-application-flow .flow-card-heading {margin-bottom:10px}
+ .ae-application-flow .flow-prep {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:9px 10px;margin-bottom:10px}
+ .ae-application-flow .flow-prep strong {font-size:12px;white-space:nowrap}
+ .ae-application-flow .rider-form-section {padding:8px 10px;gap:8px}
+ .ae-application-flow .flow-organizations .ae-org-email-button {min-height:39px;padding:8px 11px;font-size:12px;margin:2px 0 0}
+ .ae-application-flow .flow-organizations .ae-org-quote-copy>p {margin:4px 0 6px!important;line-height:1.5!important;font-size:12px!important}
+ .ae-application-flow .flow-organizations .ae-org-rfq-form {padding-top:10px!important;margin-top:10px!important}
+ .ae-application-flow .flow-inline-link {margin-bottom:12px}
+}

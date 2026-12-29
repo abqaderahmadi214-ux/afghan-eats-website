@@ -30,7 +30,8 @@ for(const route of pages){
      expect(firstBox.y).toBeLessThan(800);
      await expect(page.locator('main .flow-status')).toHaveCount(['partner.html','partner-onboarding.html','organizations/index.html'].includes(route)?1:0);
      if(route==='department-partner.html'){
-       await expect(page.locator('#application-fields')).toBeDisabled();
+       await expect(page.locator('#application-fields')).toHaveJSProperty('disabled',true);
+       await expect(page.locator('#application-fields input[name="businessName"]')).toBeDisabled();
        await expect(page.locator('#application-submit')).toBeDisabled();
      }
    }
