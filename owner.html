@@ -40,7 +40,7 @@
             <button class="btn btn-primary owner-full-button" type="submit"><span class="en-copy">Sign in</span><span class="fa-copy">ورود</span></button>
             <div class="portal-login-error notice error hidden" role="alert"></div>
           </form>
-          <button class="owner-forgot-link" type="button" onclick="openPortalRecovery('owner')"><span class="en-copy">Forgot username or password?</span><span class="fa-copy">نام کاربری یا رمز را فراموش کرده‌اید؟</span></button>
+          <a class="btn btn-light owner-full-button" href="/restaurant-pos.html?as=staff"><span class="en-copy">Restaurant staff? Sign in to POS</span><span class="fa-copy">کارمند رستورانت هستید؟ ورود به صندوق و آشپزخانه</span></a><button class="owner-forgot-link" type="button" onclick="openPortalRecovery('owner')"><span class="en-copy">Forgot username or password?</span><span class="fa-copy">نام کاربری یا رمز را فراموش کرده‌اید؟</span></button>
           <p class="muted owner-login-help"><span class="en-copy">No portal access yet? Claim your existing listing or apply for partnership.</span><span class="fa-copy">هنوز دسترسی ندارید؟ مالکیت فهرست موجود را درخواست کنید یا برای همکاری ثبت‌نام کنید.</span></p>
           <div class="portal-login-links"><a href="/claim" class="btn btn-light"><span class="en-copy">Claim restaurant</span><span class="fa-copy">درخواست مالکیت</span></a><a href="/partner" class="btn btn-light"><span class="en-copy">Restaurant partnership</span><span class="fa-copy">همکاری رستورانت</span></a></div>
         </div>
@@ -73,7 +73,7 @@
               <button class="owner-tab owner-nav-item" type="button" data-owner-panel="ownerStorePanel" onclick="showOwnerPanel('ownerStorePanel',this)"><span aria-hidden="true">⚙</span><span class="en-copy">Store & profile</span><span class="fa-copy">تنظیمات رستورانت</span></button>
               <button class="owner-tab owner-nav-item" type="button" data-owner-panel="ownerToolsPanel" onclick="showOwnerPanel('ownerToolsPanel',this)"><span aria-hidden="true">◈</span><span class="en-copy">Business tools</span><span class="fa-copy">ابزارهای کسب‌وکار</span></button>
             </nav>
-            <div class="owner-side-support">
+            <a id="restaurantPosAccess" class="owner-nav-item hidden" href="/restaurant-pos.html?as=owner"><span>▦</span><span class="en-copy">Restaurant POS</span><span class="fa-copy">صندوق حضوری</span></a><div class="owner-side-support">
               <a href="/help"><span>?</span><span class="en-copy">Support</span><span class="fa-copy">پشتیبانی</span></a>
               <a id="ownerSidePublicLink" href="/restaurants" target="_blank" rel="noopener"><span>↗</span><span class="en-copy">Public listing</span><span class="fa-copy">صفحه عمومی</span></a>
             </div>
@@ -238,5 +238,6 @@
   <script src="/assets/notifications.js"></script>
   <script src="/assets/owner-workspace.js?v=1"></script>
 
+<script src="/assets/restaurant-pos-link.js"></script>
 </body>
 </html>
