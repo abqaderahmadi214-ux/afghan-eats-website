@@ -24,9 +24,9 @@ test('availability stays pending while loading, then accurately describes all-op
   await expect(page.locator('#gate-headline')).toHaveText('Applications are open for all six departments · public listings and ordering are not open yet');
   await expect(page.locator('#interest-message')).toContainText('6 of 6 department application gates are open');
   await expect(page.locator('#application-fields [name="businessName"]')).toBeDisabled();
-  await page.getByRole('button',{name:'Change language'}).click();
+  await page.locator('.ae-language-switch [data-ae-language="fa"]').click();
   await expect(page.locator('#gate-headline')).toHaveText('درخواست‌ها برای هر شش بخش باز است · فهرست عمومی و سفارش‌دهی هنوز باز نیست');
-  await page.getByRole('button',{name:'Change language'}).click();
+  await page.locator('.ae-language-switch [data-ae-language="en"]').click();
   await expect(page.locator('#gate-headline')).toHaveText('Applications are open for all six departments · public listings and ordering are not open yet');
   await page.locator('#departmentKey').selectOption('groceries');
   await expect(page.locator('#application-fields')).toBeEnabled();
@@ -48,13 +48,13 @@ test('gate summary and application wording stay bilingual and accurate through e
   await page.goto('/department-partner');
   await expect(page.locator('#gate-summary')).toHaveText('Checking department availability…');
   await expect(page.locator('#gate-summary')).toHaveAttribute('data-state','loading');
-  await page.getByRole('button',{name:'Change language'}).click();
+  await page.locator('.ae-language-switch [data-ae-language="fa"]').click();
   await expect(page.locator('#gate-summary')).toHaveText('دسترسی بخش‌ها در حال بررسی است…');
   releaseGate();
   await expect(page.locator('#gate-summary')).toHaveText('1 دروازه از ۶ دروازه باز است · فقط بخش‌های دارای دروازهٔ بازشده درخواست می‌پذیرند');
   await expect(page.locator('#gate-summary')).toHaveAttribute('data-state','open');
   await expect(page.locator('#interest-message')).toContainText('ارسال فقط درخواست بررسی می‌سازد و به‌تنهایی فهرست عمومی یا سفارش‌دهی را فعال نمی‌کند');
-  await page.getByRole('button',{name:'Change language'}).click();
+  await page.locator('.ae-language-switch [data-ae-language="en"]').click();
   await expect(page.locator('#gate-summary')).toHaveText('1 of 6 application gates are open · only departments with a confirmed open gate accept submissions');
   await expect(page.locator('#interest-message')).toContainText('Submitting creates a review request only; it does not itself activate public listings or ordering');
   await expect(page.locator('#interest-message')).not.toContainText('remain closed');
@@ -63,7 +63,7 @@ test('gate summary and application wording stay bilingual and accurate through e
   await page.reload();
   await expect(page.locator('#gate-summary')).toHaveText('2 of 6 department gates verified · 1 open · remaining unverified');
   await expect(page.locator('#gate-summary')).toHaveAttribute('data-state','unknown');
-  await page.getByRole('button',{name:'Change language'}).click();
+  await page.locator('.ae-language-switch [data-ae-language="fa"]').click();
   await expect(page.locator('#gate-summary')).toHaveText('وضعیت 2 از ۶ دروازه تأیید شد · 1 باز · بقیه تأییدنشده');
   await expect(page.locator('#interest-message')).toContainText('ارسال درخواست به‌تنهایی فهرست عمومی یا سفارش‌دهی را فعال نمی‌کند');
   await expect(page.locator('#interest-message')).not.toContainText('فهرست عمومی و سفارش‌دهی بسته است');
@@ -72,9 +72,9 @@ test('gate summary and application wording stay bilingual and accurate through e
   await page.reload();
   await expect(page.locator('#gate-summary')).toHaveText('وضعیت دروازه تأیید نشد · درخواست‌ها غیرفعال است');
   await expect(page.locator('#gate-summary')).toHaveAttribute('data-state','unknown');
-  await page.getByRole('button',{name:'Change language'}).click();
+  await page.locator('.ae-language-switch [data-ae-language="en"]').click();
   await expect(page.locator('#gate-summary')).toHaveText('Gate status unverified · applications unavailable');
-  await page.getByRole('button',{name:'Change language'}).click();
+  await page.locator('.ae-language-switch [data-ae-language="fa"]').click();
   await expect(page.locator('#gate-summary')).toHaveText('وضعیت دروازه تأیید نشد · درخواست‌ها غیرفعال است');
   await expect(page.locator('#interest-message')).toContainText('ارسال درخواست به‌تنهایی فهرست عمومی یا سفارش‌دهی را فعال نمی‌کند');
 });

@@ -415,7 +415,7 @@ test('Dari customer chrome and discovery stay localized', async ({page})=>{
   await expect(page.locator('#search')).toHaveAttribute('placeholder',/رستورانت/);
   await expectLanguageSelector(page, 'fa');
   await page.goto('/checkout');
-  await expect(page.locator('.lang')).toHaveAccessibleName('تغییر زبان به انگلیسی');
+  await expectLanguageSelector(page, 'fa');
 });
 
 test('recommended discovery prioritizes orderable restaurants and hides test inventory', async ({page})=>{
@@ -501,7 +501,9 @@ test('public Herat directory listings retain sourced menus when no live catalog 
   await expect(page.locator('.restaurant-card')).toHaveCount(1);
   const listing=page.locator('.restaurant-card').first();
   await expect(listing).toContainText('Jumeirah Fast Food');
-  await expect(listing).toContainText('Public listing');
+  await expect(listing).toHaveClass(/directory-card/);
+  await expect(listing).toContainText('View menu');
+  await expect(listing.locator('.ae-card-listing-note,.ae-provisional-badge')).toHaveCount(0);
   await expect(listing).not.toContainText('Ordering not active');
   await expect(listing.locator('img')).toHaveAttribute('src',/Jumeirah%20Fast%20Food/);
   await listing.click();

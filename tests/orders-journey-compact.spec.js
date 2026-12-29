@@ -21,6 +21,8 @@ for(const locale of ['en','fa']) for(const width of [320,390,1280]){
   await expect(page.locator('#aeMarketplaceTabs,#aeOrderingPauseContext,#aePlatformStatus')).toHaveCount(0);
   const order=page.locator('#orderHistory .order-card');
   await expect(order).toHaveCount(1);
+  await page.evaluate(()=>renderLocalOrders());
+  await expect(order).toHaveCount(1);
   await expect(order).toContainText('DEMO-1');
   await expect(order).toContainText(locale==='fa'?'تحویل شد':'Delivered');
   await expect(order.getByRole('link',{name:locale==='fa'?'پیگیری سفارش':'Track order'})).toHaveAttribute('href','/order?id=synthetic-order');
