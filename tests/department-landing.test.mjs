@@ -51,10 +51,10 @@ test('each department has a complete bilingual, image-led landing page that rema
 });
 
 test('partner landing names Herat as the current service area without implying live delivery', () => {
-  const kicker = partnerPage.match(/<span class="hero-kicker" data-service-area-paused="true">([\s\S]*?)<\/span><h1 class="en-copy"/)?.[1] ?? '';
-  assert.match(kicker, /Current service area: Herat · Orders and delivery are paused/);
-  assert.match(kicker, /ساحهٔ فعلی خدمات: هرات · ثبت سفارش و تحویل متوقف است/);
-  assert.doesNotMatch(kicker, /Delivering across|Currently delivering/i);
+  const status = partnerPage.match(/<div class="flow-status" data-service-area-paused="true"[\s\S]*?<\/div>/)?.[0] ?? '';
+  assert.match(status, /Consumer orders and delivery are paused in Herat/);
+  assert.match(status, /سفارش‌گیری و تحویل در هرات متوقف است/);
+  assert.doesNotMatch(status, /Delivering across|Currently delivering/i);
   assert.match(cityScript, /kicker && kicker\.dataset\.serviceAreaPaused !== 'true'/);
 });
 

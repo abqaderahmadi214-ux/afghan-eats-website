@@ -1,0 +1,126 @@
+/* Public application journeys only: shared layout, one clear action and concise context. */
+body.ae-application-flow { background:#f6f8f4; color:#213b31; }
+.ae-application-flow .flow-wrap { max-width:1120px; width:calc(100% - 48px); margin:24px auto 56px; padding:0; }
+.ae-application-flow .flow-hero { background:linear-gradient(120deg,#103f32,#1c6045); border:0; border-radius:22px; padding:26px 30px; color:white; box-shadow:0 10px 24px #163e2912; margin:0 0 18px; display:grid; gap:17px; }
+.ae-application-flow .flow-heading { min-width:0; max-width:760px; }
+.ae-application-flow .flow-kicker { display:block; font-size:11px; font-weight:850; line-height:1.4; letter-spacing:.08em; color:#f4d69a; margin:0 0 9px; }
+.ae-application-flow[dir=rtl] .flow-kicker,html[dir=rtl] .ae-application-flow .flow-kicker {letter-spacing:0}
+.ae-application-flow .flow-hero h1 { font-size:clamp(29px,3.3vw,44px); line-height:1.2; font-weight:850; color:#fff; margin:0 0 8px; letter-spacing:-.035em; max-width:none; }
+html[dir=rtl] .ae-application-flow .flow-hero h1 {letter-spacing:0;line-height:1.5;font-size:clamp(26px,3.1vw,40px)}
+.ae-application-flow .flow-hero .flow-lead { font-size:15px; line-height:1.7; color:#e1efe7; max-width:690px; margin:0; }
+.ae-application-flow .flow-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.ae-application-flow .flow-action { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 15px; border-radius:10px; font-size:13px; font-weight:800; text-align:center; text-decoration:none; line-height:1.45; }
+.ae-application-flow .flow-primary {background:#f4d287;color:#173e2e;border:1px solid #f4d287}
+.ae-application-flow .flow-secondary {background:#ffffff0e;color:white;border:1px solid #ffffff65}
+.ae-application-flow .flow-status { display:flex; align-items:flex-start; gap:9px; background:#fff5dd; color:#5e471e; padding:10px 13px; border:1px solid #f0dba7; border-radius:10px; font-size:12px; line-height:1.6; width:fit-content; max-width:100%; }
+.ae-application-flow .flow-status p { margin:0;color:inherit;font-size:inherit;line-height:inherit; }
+.ae-application-flow .flow-status-dot {width:8px;height:8px;flex:0 0 8px;background:#a37022;border-radius:50%;margin-top:6px}
+.ae-application-flow .flow-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(245px,.43fr); gap:18px; align-items:start; }
+.ae-application-flow .flow-layout>* { min-width:0; }
+.ae-application-flow :is(.flow-card,.onboarding-panel) { background:white; border:1px solid #dce7dd; border-radius:18px; box-shadow:0 6px 18px #193b2510; padding:24px; margin:0; min-width:0; }
+.ae-application-flow .flow-card-heading { margin:0 0 16px; }
+.ae-application-flow :is(.flow-card,.onboarding-panel) h2 {color:#173f32;font-size:24px;line-height:1.4;margin:0 0 6px}
+.ae-application-flow .flow-subtitle {margin:0;color:#5d6e63;font-size:13px;line-height:1.6}
+.ae-application-flow .flow-inline-link {font-size:13px;padding:10px 12px;background:#eef5ed;border-radius:10px;line-height:1.7;margin:0 0 18px;color:#2f4d3e}
+.ae-application-flow .flow-inline-link a {color:#1c6649;text-decoration:underline;font-weight:800;text-underline-offset:2px}
+.ae-application-flow .flow-fields {gap:14px 16px;align-items:start}
+.ae-application-flow .flow-form-divider {border-bottom:1px solid #e2ebe2;padding:0 0 8px;margin:4px 0 0;font-size:14px;color:#20513d;font-weight:850;grid-column:1/-1}
+.ae-application-flow .flow-card .field {min-width:0;margin:0}
+.ae-application-flow :is(.flow-card,.onboarding-panel,.flow-disclosure) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) {max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;border-color:#d8e3d9;border-radius:9px;font-size:16px}
+.ae-application-flow .flow-card .field>span,.ae-application-flow .onboarding-panel .field>span {font-size:13px;line-height:1.5}
+.ae-application-flow .flow-card .btn-primary,.ae-application-flow .onboarding-actions .btn-primary {background:#1a5b42;color:#fff;border-color:#1a5b42}
+.ae-application-flow .flow-side {display:grid;gap:12px}
+.ae-application-flow .flow-disclosure {background:#fff;border:1px solid #dce7dd;border-radius:14px;padding:0;overflow:hidden}
+.ae-application-flow .flow-disclosure>summary {color:#234b3a;font-size:14px;font-weight:800;cursor:pointer;padding:16px;line-height:1.6;list-style:none;display:flex;gap:12px;justify-content:space-between;align-items:center}
+.ae-application-flow .flow-disclosure>summary::-webkit-details-marker {display:none}
+.ae-application-flow .flow-disclosure>summary::after {content:'+';font-size:20px;font-weight:500;color:#376f54;flex:none}
+.ae-application-flow .flow-disclosure[open]>summary::after {content:'−'}
+.ae-application-flow .flow-disclosure-body {padding:0 16px 16px;min-width:0}
+.ae-application-flow .flow-disclosure-body .grid2 {grid-template-columns:1fr}
+.ae-application-flow .flow-disclosure-body .grid2 .full {grid-column:auto}
+.ae-application-flow .flow-disclosure-body .benefits {display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0 0}
+.ae-application-flow .flow-disclosure-body .benefit {padding:12px;border:1px solid #e4ebe2;border-radius:10px;background:#f8faf7}
+.ae-application-flow .flow-disclosure-body .benefit h3 {font-size:14px;margin:0 0 4px;color:#234b38}
+.ae-application-flow .flow-disclosure-body .benefit p,.ae-application-flow .flow-commercial p {font-size:12px;line-height:1.65;color:#52645b;margin:5px 0}
+.ae-application-flow .flow-commercial h2 {font-size:16px;margin:0;color:#234b38}
+.ae-application-flow .flow-commercial .btn {font-size:12px;margin-top:6px;white-space:normal}
+.ae-application-flow .flow-prep {display:grid;gap:4px;background:#edf5ec;color:#28513c;border:1px solid #d9e8d8;border-radius:11px;padding:11px 12px;font-size:12px;line-height:1.6}
+.ae-application-flow .flow-prep strong {font-size:13px}
+.ae-application-flow .rider-form-section {background:#f8faf6;border-color:#e0e9dd}
+.ae-application-flow .rider-form-section>span {background:#1d5c42}
+.ae-application-flow .rider-file-field,.ae-application-flow .rider-private-file-note {background:#f7faf6}
+.ae-application-flow .rider-file-field input[type=file] {font-size:12px!important}
+.ae-application-flow .claim-summary {padding:14px;background:#f7faf5;border-color:#dfe9dd}
+.ae-application-flow .claim-summary h2 {font-size:17px}
+.ae-application-flow .claim-summary p {font-size:13px}
+.ae-application-flow .claim-note {background:#f7f6ee;border-color:#e3dfca;font-size:12px;padding:11px}
+.ae-application-flow .flow-disclosure .claim-guidance {border:0;box-shadow:none;padding:0}
+.ae-application-flow .flow-disclosure .claim-step {font-size:12px;grid-template-columns:28px 1fr}
+.ae-application-flow .flow-disclosure .claim-step>span {width:28px;height:28px;background:#1d5c42}
+.ae-application-flow .flow-guided {max-width:920px}
+.ae-application-flow .onboarding-steps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.ae-application-flow .onboarding-step-indicator {display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:#fff;border:1px solid #e2e9de;border-radius:12px;min-height:64px;padding:8px 6px;color:#586b60;font-size:11px;line-height:1.4}
+.ae-application-flow .onboarding-step-indicator small {display:grid;margin:0;place-items:center;width:24px;height:24px;border:1px solid #d4e2d6;border-radius:50%;color:#355c48;background:#f2f7f1}
+.ae-application-flow .onboarding-step-indicator.active {border-color:#2c7955;color:#173e2d;background:#eaf4eb;box-shadow:none}
+.ae-application-flow .onboarding-step-indicator.active small {color:white;background:#205e41;border-color:#205e41}
+.ae-application-flow .flow-privacy {color:#65756a;font-size:12px;line-height:1.65;margin:12px 0 0}
+.ae-application-flow .flow-privacy a {text-decoration:underline;color:#246749}
+.ae-application-flow .dr-wrap.flow-wrap {max-width:870px}
+.ae-application-flow .dr-panel-head {align-items:center;display:flex;gap:12px;flex-wrap:wrap}
+.ae-application-flow .dr-panel-head h2 {font-size:21px}
+.ae-application-flow .flow-shop-status {background:#f7faf5;padding:10px 12px;border:1px solid #e1e8dd;border-radius:10px}
+.ae-application-flow .flow-shop-status #gate-headline {font-size:13px;font-weight:750;line-height:1.5;margin:0;color:#31523d}
+.ae-application-flow .flow-shop-status .dr-status {margin:5px 0 0;padding:0;border:0;gap:6px;color:#3b5849;background:none}
+.ae-application-flow .flow-shop-status .dr-status b {display:none}
+.ae-application-flow .flow-shop-status .dr-status small {color:#546d5c;font-size:11px;line-height:1.5;margin:0}
+.ae-application-flow .flow-shop-status .dr-dot {width:7px;height:7px;box-shadow:none;background:#b18134;margin-top:5px}
+.ae-application-flow .dr-gate-details>summary {padding:9px 12px}
+.ae-application-flow .dr-gate-details p {padding:0 12px 10px;margin:0}
+.ae-application-flow #application-fields {display:grid;gap:12px}
+.ae-application-flow .dr-lookup {padding:0;margin-top:14px;background:#fff}
+.ae-application-flow .dr-lookup>summary {padding:16px;cursor:pointer;color:#24513d;font-weight:800}
+.ae-application-flow .dr-lookup form {padding:0 16px 16px}
+.ae-application-flow .flow-organizations .ae-org-quote {padding:0;background:none;margin:0 0 16px}
+.ae-application-flow .flow-organizations .ae-org-quote-grid {width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.43fr);gap:18px;align-items:start}
+.ae-application-flow .flow-organizations .ae-org-quote-copy {max-width:none;background:#fff;border:1px solid #dce7dd;border-radius:18px;padding:24px;min-width:0}
+.ae-application-flow .flow-organizations .ae-org-quote h2 {color:#173f32;font-size:24px;line-height:1.4;margin:0 0 6px}
+.ae-application-flow .flow-organizations .ae-org-quote .ae-org-eyebrow {display:none}
+.ae-application-flow .flow-organizations .ae-org-quote-copy>p {color:#5d6e63!important;font-size:13px!important;line-height:1.6!important;margin:6px 0 10px!important}
+.ae-application-flow .flow-organizations .ae-org-email-button {background:#edf5ec;color:#20533c;border:1px solid #d9e8d8;min-height:42px}
+.ae-application-flow .flow-organizations .ae-org-email-address a {color:#246749}
+.ae-application-flow .flow-organizations .ae-org-rfq-form {background:#fff!important;border:0!important;border-top:1px solid #e1ebe0!important;border-radius:0!important;padding:14px 0 0!important;margin-top:14px}
+.ae-application-flow .flow-organizations .ae-org-rfq-form label {color:#315140!important}
+.ae-application-flow .flow-organizations .ae-org-rfq-form input,.ae-application-flow .flow-organizations .ae-org-rfq-form textarea {background:white!important;color:#223d30!important;border:1px solid #d8e3d9!important;min-height:44px}
+.ae-application-flow .flow-organizations .ae-org-rfq-form .btn {background:#205e41!important;color:white!important}
+.ae-application-flow .flow-organizations .ae-org-checklist {box-shadow:none;border:0;padding:0;background:white;color:#203d2e}
+.ae-application-flow .flow-organizations .ae-org-checklist h3 {font-size:16px}
+.ae-application-flow .flow-organizations :is(.ae-org-process,.ae-org-services,.ae-org-partner) {padding:16px 0;background:none}
+.ae-application-flow .flow-organizations :is(.ae-org-process,.ae-org-services,.ae-org-partner)>.container {width:100%}
+.ae-application-flow .flow-organizations .ae-org-partner-card {padding:16px;background:#edf5ed;border-radius:12px;gap:12px}
+@media(max-width:850px) {
+ .ae-application-flow .flow-wrap {width:calc(100% - 28px);margin:14px auto 40px}
+ .ae-application-flow .flow-layout,.ae-application-flow .flow-organizations .ae-org-quote-grid {grid-template-columns:minmax(0,1fr);gap:13px}
+ .ae-application-flow .flow-hero {padding:18px;gap:12px;border-radius:17px;margin-bottom:12px}
+ .ae-application-flow .flow-hero h1 {font-size:29px;margin-bottom:5px}
+ html[dir=rtl] .ae-application-flow .flow-hero h1 {font-size:26px}
+ .ae-application-flow .flow-hero .flow-lead {font-size:13px;line-height:1.65}
+ .ae-application-flow .flow-kicker {font-size:10px;margin-bottom:7px}
+ .ae-application-flow .flow-actions {margin-top:12px;gap:7px}
+ .ae-application-flow .flow-action {padding:9px 12px;font-size:12px;min-height:42px}
+ .ae-application-flow .flow-status {padding:8px 10px;font-size:11px;gap:7px}
+ .ae-application-flow :is(.flow-card,.onboarding-panel),.ae-application-flow .flow-organizations .ae-org-quote-copy {padding:17px;border-radius:15px}
+ .ae-application-flow :is(.flow-card,.onboarding-panel) h2,.ae-application-flow .flow-organizations .ae-org-quote h2 {font-size:21px}
+ .ae-application-flow .flow-card-heading {margin-bottom:12px}
+ .ae-application-flow .flow-fields {grid-template-columns:minmax(0,1fr);gap:11px}
+ .ae-application-flow .flow-fields .full {grid-column:1/-1}
+ .ae-application-flow .onboarding-steps {gap:5px}
+ .ae-application-flow .onboarding-step-indicator {min-height:63px;padding:6px 3px;font-size:10px}
+ .ae-application-flow .flow-organizations .ae-org-rfq-grid {grid-template-columns:1fr}
+ .ae-application-flow .flow-organizations .ae-org-partner-card {display:grid}
+}
+@media (prefers-reduced-motion:reduce) {.ae-application-flow *{scroll-behavior:auto!important}}
+.ae-application-flow .flow-quick-links {text-align:end;margin:-5px 1px 9px;font-size:12px;line-height:1.5}
+.ae-application-flow .flow-track-link {color:#246749;text-decoration:underline;text-underline-offset:2px;font-weight:800}
+.ae-application-flow .flow-disclosure:target,.ae-application-flow .flow-card:target {scroll-margin-top:130px}
+.ae-application-flow .flow-context h3{font-size:16px;color:#234b38;margin:0 0 4px}
+.ae-application-flow .flow-context p{color:#52645b;font-size:13px;line-height:1.7;margin:6px 0}

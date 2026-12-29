@@ -22,10 +22,31 @@ for(const route of pages){
    await expect(group.getByRole('button',{name:'دری (افغانستان)'})).toBeVisible();
    expect(await group.locator('.ae-language-flag').count()).toBe(2);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+   if(['partner.html','claim.html','rider.html','partner-onboarding.html','department-partner.html','organizations/index.html'].includes(route)){
+     await expect(page.locator('main.flow-wrap .flow-hero')).toBeVisible();
+     const visibleField=page.locator('main input:not([type=hidden]):visible, main select:visible').first();
+     await expect(visibleField).toBeVisible();
+     const firstBox=await visibleField.boundingBox();
+     expect(firstBox.y).toBeLessThan(800);
+     await expect(page.locator('main .flow-status')).toHaveCount(['partner.html','partner-onboarding.html','organizations/index.html'].includes(route)?1:0);
+     if(route==='department-partner.html'){
+       await expect(page.locator('#application-fields')).toBeDisabled();
+       await expect(page.locator('#application-submit')).toBeDisabled();
+     }
+   }
    const dest=path.join(__dirname,'../test-results/afghan-eats-ux/public-chrome');
    fs.mkdirSync(dest,{recursive:true});
    const name=route.split('?')[0].replace(/[^a-z0-9-]/gi,'-');
    await page.screenshot({path:path.join(dest,name+'-'+locale+'-390.png'),animations:'disabled',timeout:10000});
+   if(['partner.html','claim.html','rider.html'].includes(route)){
+      const disclosure=page.locator('main details[id$="-tracking"]');
+      await expect(disclosure).toHaveJSProperty('open',false);
+      await disclosure.locator('summary').click();
+      await expect(disclosure.locator('input[name="reference"]')).toBeVisible();
+      await disclosure.locator('summary').click();
+      await expect(disclosure).toHaveJSProperty('open',false);
+      await page.evaluate(()=>window.scrollTo(0,0));
+   }
    const next=locale==='fa'?'en':'fa';await group.locator('[data-ae-language="'+next+'"]').click();
    await expect(page.locator('html')).toHaveAttribute('lang',next);
    await expect(group.locator('[data-ae-language="'+next+'"]')).toHaveAttribute('aria-pressed','true');
