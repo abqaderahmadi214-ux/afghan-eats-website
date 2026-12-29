@@ -206,3 +206,49 @@
   .restaurant-page .menu-card-grid,
   .restaurant-page .directory-menu-grid { align-items: start; }
 }
+
+/* Restored photo-only/cutout assets receive the existing Shah-style frame
+   without cropping or modifying the source pixels. */
+.ae-reviewed-photo-frame {
+  background: #fff !important;
+  isolation: isolate;
+}
+.ae-reviewed-photo-frame img[data-menu-image-src] {
+  position: absolute;
+  inset: 14% 6% 12%;
+  width: 88% !important;
+  height: 74% !important;
+  object-fit: contain !important;
+  background: #fff !important;
+}
+.ae-reviewed-photo-frame .ae-photo-brand {
+  position: absolute;
+  z-index: 1;
+  inset: 3% 5% auto;
+  color: #0d4a3a;
+  font-weight: 800;
+  font-size: clamp(.52rem, 1.5vw, .85rem);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ae-reviewed-photo-frame .ae-photo-credit {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  padding: 2px 12px 4px;
+  color: #fff;
+  background: #0d4a3a;
+  border-top-left-radius: 45% 45%;
+  border-top-right-radius: 10% 20%;
+  text-align: start;
+  font-size: clamp(.45rem, 1vw, .65rem);
+  pointer-events: none;
+}
+.ae-reviewed-photo-frame:has(img[hidden]) .ae-photo-brand,
+.ae-reviewed-photo-frame:has(img[hidden]) .ae-photo-credit { display: none; }
+.ae-reviewed-photo-frame .media-fallback:not([hidden]) { z-index: 2; }
+
+.ae-photo-note { margin: 2px 4px 12px; color:#5b665f; font-size:.75rem; line-height:1.4; text-align:start; }

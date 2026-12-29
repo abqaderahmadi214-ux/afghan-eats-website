@@ -50,11 +50,8 @@
     const fa = currentLanguage() === 'fa';
     const name = fa && dish.nameDari ? dish.nameDari : dish.name;
     const restaurantName = fa && dish.restaurantNameDari ? dish.restaurantNameDari : dish.restaurantName;
-    const srcset = dish.image && dish.image.startsWith('/assets/menu-item-images/') && dish.image.endsWith('.webp')
-      ? ` srcset="${esc(dish.image.replace(/\.webp$/, '-768.webp'))} 768w, ${esc(dish.image)} 1600w" sizes="(max-width:640px) 100vw, 50vw"`
-      : '';
     const media = dish.image
-      ? `<div class="smart-card-media ae-food-frame"><img src="${esc(dish.image)}"${srcset} alt="${esc(name)}" loading="lazy" decoding="async"></div>`
+      ? `<div class="smart-card-media ae-food-frame"><img src="${esc(dish.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></div>`
       : '';
     const price = dish.price > 0 ? (fa ? `${dish.price.toLocaleString('fa-AF')} افغانی` : `؋ ${dish.price.toLocaleString('en-US')}`) : (fa ? 'قیمت در حال تأیید است' : 'Price needs confirmation');
 
@@ -267,4 +264,5 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+
 

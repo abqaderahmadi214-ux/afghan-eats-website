@@ -325,6 +325,7 @@ async function initRestaurantPage(){
     }
     if(!directory&&!preview)content.insertAdjacentHTML('beforeend',ownerClaimMarkup(r));
     window.mountMenuFinder?.(content,currentMenuItems);
+    window.addRepresentativePhotoNote?.(content,currentMenuItems);
     return;
   }
   const m=await getMenu(r);
@@ -335,6 +336,7 @@ async function initRestaurantPage(){
   document.querySelector('.store-tabs')?.classList.add('menu-tabs-replaced');
   content.innerHTML=groups.length?`<div class="menu-category-browser active-category-browser" id="activeMenuBrowser"><aside class="menu-category-rail" aria-label="${esc(lang==='fa'?'دسته‌های منو':'Menu categories')}"><span class="menu-category-label">${esc(lang==='fa'?'دسته‌ها':'Categories')}</span><div class="menu-category-options" role="tablist">${groups.map((group,index)=>{const c=group.category,hasDari=Boolean(c.name_dari),name=categoryDisplayName(c),nameAttrs=lang==='fa'&&!hasDari&&!CATEGORY_FA[c.name]?' lang="en" dir="ltr"':' dir="auto"';return `<button type="button" role="tab" class="menu-category-option${index===0?' active':''}" aria-selected="${index===0?'true':'false'}" data-label="${esc(name)}" onclick="selectMenuCategory(this,'activeCat${index}','activeMenuBrowser')" ${index===0?'tabindex="0"':'tabindex="-1"'}><span${nameAttrs}>${esc(name)}</span><small>${group.items.length}</small></button>`}).join('')}</div></aside><div class="menu-category-content"><div class="menu-category-mobile-head"><span>${esc(lang==='fa'?'دسته انتخاب‌شده':'Selected category')}</span><strong class="menu-current-category">${esc((()=>{const c=groups[0]?.category;return c?categoryDisplayName(c):''})())}</strong></div>${groups.map((group,index)=>{const c=group.category,hasDari=Boolean(c.name_dari),categoryName=categoryDisplayName(c),categoryAttrs=lang==='fa'&&!hasDari&&!CATEGORY_FA[c.name]?' class="menu-category-fallback" lang="en" dir="ltr"':' dir="auto"';return `<section class="menu-section premium-menu-section menu-category-panel${index===0?' active':''}" id="activeCat${index}" role="tabpanel" ${index===0?'':'hidden'}><div class="menu-section-heading"><h2${categoryAttrs}>${esc(categoryName)}</h2><span class="menu-item-count">${group.items.length} ${esc(lang==='fa'?'قلم':'items')}</span></div><div class="menu-card-grid">${group.items.map(it=>menuItemMarkup(it,r)).join('')}</div></section>`}).join('')}</div></div>`:`<p class="muted">${lang==='fa'?'منو در حال تأیید است.':'Menu is being confirmed.'}</p>`;
   window.mountMenuFinder?.(content, currentMenuItems);
+  window.addRepresentativePhotoNote?.(content,currentMenuItems);
   renderCart();
   setTimeout(()=>{if(typeof trustLoadReviews==='function')trustLoadReviews()},150);
 }

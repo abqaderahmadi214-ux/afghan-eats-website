@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261226-templated';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261230-reviewed-v1';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
@@ -59,6 +59,13 @@
     }
   }
 
+  function isGenericDishImage(value) {
+    const path = imagePath(value);
+    return path.startsWith(ASSET_PREFIX + 'templated/generic/')
+      || path === SERVING_REFERENCE
+      || path.startsWith(ASSET_PREFIX + 'generic/');
+  }
+
   function isDeadFirebaseImageUrl(value) {
     try {
       return new URL(String(value || '')).hostname === 'firebasestorage.googleapis.com';
@@ -87,15 +94,21 @@
     let changed = false;
     const items = menu.items.map((item) => {
       if (!item || typeof item !== 'object' || item.id == null || item.name == null) return item;
+      const hold = restaurant.held_items?.[String(item.id)];
+      if (hold?.item_name === item.name && matchesImageBaseline(item, hold)) {
+        changed = true;
+        return { ...item, image_url: '', _menuSourceImageSuppressed: true,
+          _menuImagePresentation: { kind: 'unavailable', src: '', pendingReview: true } };
+      }
       const fallback = restaurant.owner_image_fallbacks?.[String(item.id)];
-      if (item.image_url && fallback?.item_name === item.name && validImageSrc(fallback.src) && matchesImageBaseline(item, fallback)) {
+      if (item.image_url && fallback?.item_name === item.name && validImageSrc(fallback.src) && !isGenericDishImage(fallback.src) && matchesImageBaseline(item, fallback)) {
         changed = true;
         return { ...item, _menuImagePresentation: { kind: 'illustration', src: fallback.src, ownerFallback: true } };
       }
       const mapping = restaurant.items[String(item.id)];
       if (!mapping || typeof mapping !== 'object' || mapping.item_name !== item.name
         || !['original', 'illustration'].includes(mapping.kind) || !validImageSrc(mapping.src)
-        || !matchesImageBaseline(item, mapping)) return item;
+        || isGenericDishImage(mapping.src) || !matchesImageBaseline(item, mapping)) return item;
       changed = true;
       return {
         ...item,
@@ -103,6 +116,7 @@
         _menuImagePresentation: {
           kind: mapping.kind,
           src: mapping.src,
+          photoFrame: mapping.photo_frame || '',
           pendingReview: mapping.pending_recipe_review === true,
           source_url: typeof mapping.source_url === 'string' && /^https:\/\//i.test(mapping.source_url) ? mapping.source_url : '',
           source_label: typeof mapping.source_label === 'string' ? mapping.source_label : '',
@@ -126,7 +140,7 @@
         }
         return data;
       } catch (error) {
-        console.warn('[Afghan Eats] Menu image manifest unavailable; using safe dish illustrations where needed.', error?.message || error);
+        console.warn('[Afghan Eats] Menu image manifest unavailable; leaving unverified pictures blank.', error?.message || error);
         return null;
       } finally {
         clearTimeout(timer);
@@ -158,8 +172,13 @@
         changed = true;
         return { ...item, image_url: '', _menuSourceImageSuppressed: true, _deadFirebaseDishImageSuppressed: true };
       }
-      const mapping = manifest?.restaurants?.[String(restaurantId ?? '')]?.items?.[String(item.id)];
+      const scope = manifest?.restaurants?.[String(restaurantId ?? '')];
+      const mapping = scope?.items?.[String(item.id)] || scope?.held_items?.[String(item.id)];
       if (mapping && !matchesImageBaseline(item, mapping)) return item;
+      if (mapping && mapping.item_name !== item.name) {
+        changed = true;
+        return { ...item, image_url: '', _menuSourceImageSuppressed: true };
+      }
       const text = [item.description, item.description_dari].filter(Boolean).join(' ');
       if (stripLegacyImageProvenance(text) === text.replace(/\s{2,}/g, ' ').trim()) return item;
       changed = true;
@@ -168,75 +187,9 @@
     return changed ? { ...menu, items } : menu;
   }
 
-  function classifyMenuIllustration(item, categories = []) {
-    const category = categories.find((row) => String(row?.id) === String(item?.category_id));
-    const text = [item?.name, item?.name_dari, item?.description, item?.description_dari, category?.name, category?.name_dari]
-      .filter(Boolean).join(' ').toLowerCase();
-    const rules = [
-      [/pizza|پیتزا/, 'templated/generic/pizza.webp'],
-      [/lahmacun|lahmajoun/, 'templated/generic/lahmacun.webp'],
-      [/pide|پیده/, 'templated/generic/pide.webp'],
-      [/döner|doner|دونر|shawarma|شاورما/, 'templated/generic/shawarma-doner.webp'],
-      [/black burger|بلک برگر/, 'templated/generic/black-burger.webp'],
-      [/double burger|دبل برگر/, 'templated/generic/double-burger.webp'],
-      [/zinger burger|زینگر برگر/, 'templated/generic/zinger-burger.webp'],
-      [/burger|برگر/, 'templated/generic/burger.webp'],
-      [/biryani|بریانی/, 'templated/generic/biryani.webp'],
-      [/qabuli|qabeli|qabili|palaw|pulao|pulaw|pilaf|قابلی|پلو/, 'templated/generic/qabuli-palaw.webp'],
-      [/kichiri|khichdi|kichri|کیچری|کیچیری/, 'templated/generic/kichiri-rice.webp'],
-      [/plain rice|برنج ساده|کته/, 'templated/generic/plain-rice.webp'],
-      [/rice|برنج|چلو|پلو/, 'templated/generic/chelo-gosht.webp'],
-      [/mantu|مانتی|منتو|ashak|آشک/, 'templated/generic/mantu-ashak.webp'],
-      [/fried chicken|مرغ سوخاری|مرغ سرخ شده/, 'templated/generic/fried-chicken.webp'],
-      [/chicken wings|\bwings\b|بال مرغ/, 'templated/generic/chicken-wings.webp'],
-      [/chicken leg|leg piece|ران مرغ/, 'templated/generic/chicken-leg.webp'],
-      [/whole chicken|chargha|چرغه|مرغ کامل/, 'templated/generic/whole-chicken.webp'],
-      [/chicken fillet|\bfillet\b|فیله مرغ/, 'templated/generic/chicken-fillet.webp'],
-      [/spiral|حلزونی/, 'templated/generic/darbar-herat-spiral-joojeh.webp'],
-      [/joojeh|chicken kebab|chicken kabab|کباب مرغ|جوجه کباب/, 'templated/generic/chicken-kebab.webp'],
-      [/popcorn chicken|nugget|ناگت/, 'templated/generic/chicken-nuggets.webp'],
-      [/\bchicken\b|مرغ/, 'templated/generic/chicken-leg.webp'],
-      [/koobideh|kubideh|کوبیده/, 'templated/generic/koobideh-kebab.webp'],
-      [/shishlik|shish kebab|شیشلیک/, 'templated/generic/shishlik-kebab.webp'],
-      [/offal|jigar|جگر|قلوه/, 'templated/generic/mixed-kebab.webp'],
-      [/kebab|kabob|kabab|کباب/, 'templated/generic/mixed-kebab.webp'],
-      [/lamb shank|lamb neck|mahicha|maicha|shank|ماهیچه|گردن گوسفند|دست گوسفند/, 'templated/generic/lamb-shank.webp'],
-      [/karahi|qorma|stew|qeymeh|qeema|قورمه|قیمه|کاری/, 'templated/generic/karahi-stew.webp'],
-      [/pot kebab|pot kabab|کباب دیگی/, 'templated/generic/digi-kebab.webp'],
-      [/\bsteak\b|استیک/, 'templated/generic/steak.webp'],
-      [/\bfish\b|ماهی/, 'templated/generic/fish-dish.webp'],
-      [/sandwich|ساندویچ/, 'templated/generic/sandwich.webp'],
-      [/wrap|\broll\b|رول/, 'templated/generic/wrap-roll.webp'],
-      [/pasta|پاستا|ماکارونی/, 'templated/generic/pasta.webp'],
-      [/samosa|سمبوسه/, 'templated/generic/samosa.webp'],
-      [/fries|french fries|chips|چپس|سیب زمینی سرخ کرده/, 'templated/generic/fries.webp'],
-      [/soup|shorwa|ash soup|سوپ|شوربا|آش/, 'templated/generic/soup.webp'],
-      [/salad|سالاد/, 'templated/generic/salad.webp'],
-      [/doogh|دوش|دوغ/, 'templated/generic/doogh.webp'],
-      [/yogurt|ماست/, 'templated/generic/yogurt.webp'],
-      [/tea|coffee|chai|چای|قهوه/, 'templated/generic/tea.webp'],
-      [/juice|smoothie|shake|شیک|آبمیوه|آب میوه/, 'templated/generic/juice-shake.webp'],
-      [/cola|pepsi|soda|water|نوشابه|آب معدنی|نوشیدنی/, 'templated/generic/cold-drink.webp'],
-      [/ice cream|icecream|بستنی/, 'templated/generic/ice-cream.webp'],
-      [/cake|pastry|کیک|شیرینی/, 'templated/generic/cake.webp'],
-      [/firni|rice pudding|pudding|فرنی|شیربرنج/, 'templated/generic/firni-pudding.webp'],
-      [/fruit|میوه/, 'templated/generic/fruit.webp'],
-      [/breakfast|صبحانه/, 'templated/generic/breakfast-egg.webp'],
-      [/egg|omelette|omelet|تخم مرغ|املت/, 'templated/generic/breakfast-egg.webp'],
-      [/whole roast sheep|roast sheep|lamb shinwari|گوسفند بریان/, 'templated/generic/whole-roast-sheep.webp'],
-      [/tray|platter|sharing|family|arabic|سینی|بشقاب مخصوص/, 'templated/generic/sharing-platter.webp'],
-    ];
-    for (const [pattern, asset] of rules) if (pattern.test(text)) return ASSET_PREFIX + asset;
-    const categoryText = `${category?.name || ''} ${category?.name_dari || ''}`.toLowerCase();
-    if (/beverage|drink|نوشیدنی|چای/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/cold-drink.webp';
-    if (/dessert|sweet|دسر|شیرینی/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/cake.webp';
-    if (/pizza|پیتزا/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/pizza.webp';
-    if (/burger|برگر/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/burger.webp';
-    if (/rice|پلو|برنج|بریانی/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/qabuli-palaw.webp';
-    if (/kebab|kabob|kabab|کباب/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/mixed-kebab.webp';
-    if (/salad|سالاد/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/salad.webp';
-    if (/breakfast|صبحانه/.test(categoryText)) return ASSET_PREFIX + 'templated/generic/breakfast-egg.webp';
-    return ASSET_PREFIX + 'templated/generic/karahi-stew.webp';
+  function classifyMenuIllustration() {
+    // A keyword or category is not a visual verification of a particular dish.
+    return '';
   }
 
   function isDeliveryAppDishImage(value) {
@@ -253,30 +206,19 @@
   function fillMissingMenuIllustrations(menu) {
     if (!Array.isArray(menu?.items)) return menu;
     let changed = false;
+    const shown = new Set();
     const items = menu.items.map((item) => {
-      if (!item || typeof item !== 'object') return item;
-      if (item._deadFirebaseDishImageSuppressed) return item;
-      // Healthy reviewed mappings win above. Never resurrect an older app dish picture
-      // when a mapping fails to load or the original URL no longer matches its baseline.
-      if (isDeliveryAppDishImage(item.image_url)) {
-        changed = true;
-        return {
-          ...item,
-          image_url: SERVING_REFERENCE,
-          _menuImagePresentation: {
-            kind: 'illustration', src: SERVING_REFERENCE, pendingReview: true,
-            source_url: '', source_label: '',
-          },
-        };
-      }
-      if (item._menuImagePresentation || (item.image_url && !item._menuSourceImageSuppressed)) return item;
-      const src = classifyMenuIllustration(item, menu.categories);
+      if (!item || typeof item !== 'object' || !item.image_url) return item;
+      const path = imagePath(item.image_url);
+      // Reviewed pictures have unique asset paths. A stale generic or repeated
+      // source cannot be used for a different dish when a manifest is missing.
+      const invalid = isDeliveryAppDishImage(item.image_url)
+        || isDeadFirebaseImageUrl(item.image_url) || isGenericDishImage(item.image_url)
+        || shown.has(path);
+      if (!invalid) { shown.add(path); return item; }
       changed = true;
-      return {
-        ...item,
-        image_url: src,
-        _menuImagePresentation: { kind: 'illustration', src, source_url: '', source_label: ILLUSTRATION_LABEL },
-      };
+      return { ...item, image_url: '', _menuSourceImageSuppressed: true,
+        _menuImagePresentation: { kind: 'unavailable', src: '', pendingReview: true } };
     });
     return changed ? { ...menu, items } : menu;
   }
@@ -344,7 +286,12 @@
     }
     const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-', 'padehda-branded-', 'shah-branded-', 'maza-branded-', 'char-fasl-branded-', 'char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const menuPhotoAttrs = 'data-menu-photo="true" ';
-    const image = markup.replace('<img ', branded ? `<img data-menu-image-src="true" data-branded-cutout ${menuPhotoAttrs}` : `<img data-menu-image-src="true" ${menuPhotoAttrs}`);
+    let image = markup.replace('<img ', branded ? `<img data-menu-image-src="true" data-branded-cutout ${menuPhotoAttrs}` : `<img data-menu-image-src="true" ${menuPhotoAttrs}`);
+    if (presentation.photoFrame === 'shah' && image.includes('<img ')) {
+      const name = restaurant?.name || restaurant?.name_dari || 'Afghan Eats';
+      image = image.replace('class="menu-item-media ae-food-frame"', 'class="menu-item-media ae-food-frame ae-reviewed-photo-frame"')
+        .replace('<img ', `<span class="ae-photo-brand" dir="auto">${escapeHtml(name)}</span><span class="ae-photo-credit" lang="en">Afghan Eats · afghaneats.net</span><img `);
+    }
     return image;
   }
 
@@ -379,7 +326,7 @@
   }
 
   function safeSearchImage(value) {
-    if (!value || isDeliveryAppDishImage(value) || isDeadFirebaseImageUrl(value) || imagePath(value) === SERVING_REFERENCE) return '';
+    if (!value || isDeliveryAppDishImage(value) || isDeadFirebaseImageUrl(value) || isGenericDishImage(value)) return '';
     const src = String(value);
     const rootRelative = src.startsWith('/') && !src.startsWith('//') && !src.includes('\\');
     return rootRelative || validImageSrc(src) ? src : '';
@@ -397,9 +344,20 @@
       if (mapped !== item) { matchedId = id; candidate = mapped; break; }
     }
     if (candidate._menuImagePresentation?.pendingReview) return '';
+    if (candidate._menuImagePresentation?.ownerFallback && isDeadFirebaseImageUrl(candidate.image_url)) return safeSearchImage(candidate._menuImagePresentation.src);
     const safe = suppressMenuReferenceImages({items: [candidate]}, matchedId, manifest).items[0];
     return safeSearchImage(safe.image_url);
   }
+
+  function addRepresentativePhotoNote(content, items, language = typeof lang === 'string' ? lang : 'en') {
+    if (!content || !Array.isArray(items) || !items.some(i => i?._menuImagePresentation?.kind === 'illustration' && !i._menuImagePresentation.pendingReview)) return;
+    if (content.querySelector?.('[data-representative-photo-note]')) return;
+    const note = language === 'fa'
+      ? 'برخی عکس‌ها نمونهٔ غذا هستند؛ شکل واقعی سرو ممکن است متفاوت باشد.'
+      : 'Some dish photos are representative; actual servings may differ.';
+    content.insertAdjacentHTML?.('afterbegin', '<p class="ae-photo-note" data-representative-photo-note>' + escapeHtml(note) + '</p>');
+  }
+  globalThis.addRepresentativePhotoNote = addRepresentativePhotoNote;
 
   globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage });
   globalThis.applyMenuItemImages = applyMenuItemImages;
@@ -408,7 +366,7 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc, isDeadFirebaseImageUrl, suppressMenuReferenceImages,
-      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup,
+      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup, isGenericDishImage, dishSearchImage,
     };
   }
 
@@ -440,7 +398,7 @@
   if (typeof publicMenuItemMarkup === 'function') {
     const originalPublicMenuItemMarkup = publicMenuItemMarkup;
     publicMenuItemMarkup = function publicMenuItemMarkupWithImagePresentation(item, ...args) {
-      return decorateMarkup(originalPublicMenuItemMarkup(itemForImageRender(item), ...args), item, globalThis.currentRestaurant);
+      return decorateMarkup(originalPublicMenuItemMarkup(itemForImageRender(item), ...args), item, args[0] || globalThis.currentRestaurant);
     };
   }
   if (typeof document !== 'undefined') document.addEventListener('error', hideMenuImageBadgeOnError, true);
