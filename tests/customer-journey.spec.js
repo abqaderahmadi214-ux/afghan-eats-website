@@ -949,7 +949,8 @@ test('desktop restaurant results start beside the filters in English and Dari', 
     await expect(content.locator('.restaurant-card').first()).toBeVisible();
     const [filters, results] = await Promise.all([rail.boundingBox(), content.boundingBox()]);
     expect(Math.abs(filters.y - results.y)).toBeLessThanOrEqual(2);
-    expect(filters.x + filters.width).toBeLessThanOrEqual(results.x + 1);
+    if (language === 'fa') expect(filters.x).toBeGreaterThanOrEqual(results.x + results.width - 1);
+    else expect(filters.x + filters.width).toBeLessThanOrEqual(results.x + 1);
   }
 });
 
@@ -1272,11 +1273,9 @@ test('sparse and unavailable-area review frames are clearly named fixture states
 
 test('browser Back from a public menu restores discovery search and active filters', async ({page})=>{
   await clearPublicRestaurantFallbacks(page);
-  await mockApi(page,{restaurants:[restaurant,directoryListing]});
+  // A category match must be backed by an actual published menu, not the removed /api/dishes endpoint or a cuisine tag alone.
+  await mockApi(page,{restaurants:[{...restaurant,public_menu_item_count:menu.items.length,_items:menu.items,_categories:menu.categories},directoryListing]});
   await page.setViewportSize({width:1440,height:1000});
-  await page.route('https://afghaneats-api.onrender.com/api/dishes**',async route=>route.fulfill({
-    status:200,contentType:'application/json',body:JSON.stringify({dishes:[{name:'Kebab',restaurantId:restaurant.id,restaurantName:restaurant.name}]})
-  }));
   await page.goto('/restaurants');
   await page.locator('#search').fill('kebab');
   await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(1);
@@ -1321,6 +1320,8 @@ for (const locale of ['en','fa']) {
           await expect(page.locator('.ae-launch-coverage')).toBeVisible();
           await expect(page.locator('.ae-launch-coverage')).toContainText(locale==='fa'?'فعلاً در هرات فعالیت داریم':'Starting in Herat, growing across Afghanistan.');
           await expect(page.locator('.herat-table h1')).toContainText(locale==='fa'?'در نزدیکی شما':'near you?');
+          await expect(page.locator('#homeRestaurants .restaurant-card').first()).toBeVisible();
+          await expect(page.locator('#homeRestaurants')).not.toContainText(/No restaurants available yet|در حال حاضر رستورانتی موجود نیست/);
           const links=page.locator('.dish-trail a');
           await expect(links).toHaveCount(8);
           for (const [en,fa,slug] of premiumCategoryRoutes) {

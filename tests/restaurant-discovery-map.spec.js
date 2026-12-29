@@ -46,7 +46,14 @@ async function setup(page, { failTiles = false, failOsm = false } = {}) {
 test('map is lazy, uses only licensed and eligible pins, and follows restaurant filters', async ({ page }) => {
   const usage = await setup(page);
   expect(usage()).toEqual({ tiles: 0, osmReads: 0, google: 0 });
+  // The home Pizza category route should preserve exactly the same published matches in Map.
+  await page.goto('/restaurants?q=Pizza');
+  await expect(page.locator('#restaurantGrid a[href="/restaurant.html?id=50-50-restaurant"]')).toBeVisible();
+  const listUrls = await page.locator('#restaurantGrid a.restaurant-card-link').evaluateAll(links => links.map(a => new URL(a.href).searchParams.get('id')).sort());
+  expect(listUrls.length).toBeGreaterThan(0);
+  expect(usage()).toEqual({ tiles: 0, osmReads: 0, google: 0 });
   await page.locator('[data-restaurant-view="map"]').click();
+  await expect.poll(() => page.locator('.ae-afghan-map-rows a[href*="restaurant.html?id="]').evaluateAll(links => links.map(a => new URL(a.href).searchParams.get('id')).sort())).toEqual(listUrls);
   await expect(page.locator('.ae-afghan-map-rows [data-map-route]')).toHaveCount(1);
   await expect(page.locator('.ae-map-pins [data-map-pin="50-50-restaurant"]')).toBeVisible();
   await expect(page.locator('.ae-map-pins .ae-osm-pin')).toHaveCount(2);
@@ -83,5 +90,10 @@ test('Dari mobile keeps accessible menus and external discovery when both map se
   await expect(page.locator('.ae-afghan-map-rows a[href="/restaurant.html?id=50-50-restaurant"]')).toBeVisible();
   await expect(page.locator('.ae-map-more a')).toHaveAttribute('href', /www.google.com\/maps\/search/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+  await page.locator('#search').fill('پیتزا');
+  await expect(page.locator('.ae-afghan-map-rows a[href="/restaurant.html?id=50-50-restaurant"]')).toBeVisible();
+  await page.locator('#search').fill('هیچ نتیجه آزمایشی ۴۵۶۷');
+  await expect(page.locator('.ae-afghan-map-rows .restaurant-map-list-item')).toHaveCount(0);
+  await expect(page.locator('.ae-map-pins [data-map-pin]')).toHaveCount(0);
   expect(usage().google).toBe(0);
 });

@@ -28,7 +28,8 @@ test('home features Herat food and keeps search available', async ({ page }) => 
   const heroImage = page.locator('.herat-team img');
   await expect(heroImage).toHaveAttribute('src', '/assets/images/afghan-feast-small.webp');
   await expect(heroImage).toHaveAttribute('alt', '');
-  await expect(page.getByRole('heading', {level: 1})).toContainText('in Herat?');
+  await expect(page.getByRole('heading', {level: 1})).toContainText('near you?');
+  await expect(page.locator('.ae-launch-coverage .en-copy')).toHaveText('Starting in Herat, growing across Afghanistan.');
   await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   await expect(page.locator('.ae-hero-visual video')).toHaveCount(0);
   await expect(page.locator('.ae-hero-accent')).toHaveCount(0);
@@ -122,7 +123,8 @@ test('city context keeps the paused homepage neutral and Dari Mantu finds the En
   await page.addInitScript(() => localStorage.setItem('ae_lang', 'fa'));
   await page.goto('/');
   await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
-  await expect(page.locator('.herat-kicker .fa-copy')).toHaveText('افغان ایتس · هرات');
+  await expect(page.locator('.herat-kicker .fa-copy')).toHaveText('افغان ایتس · برای افغانستان');
+  await expect(page.locator('.ae-launch-coverage .fa-copy')).toContainText('فعلاً در هرات فعالیت داریم');
   await expect(page.locator('.herat-table')).not.toContainText('ارسال در سراسر');
   await page.locator('.dish-trail a[data-query-fa="منتو"]').click();
   await expect(page.locator('#search')).toHaveValue('منتو');
