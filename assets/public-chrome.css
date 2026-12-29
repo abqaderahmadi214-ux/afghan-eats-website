@@ -8,3 +8,13 @@
  .ae-public-chrome-ready .dr-head-actions .ae-language-switch {width:100%;order:2;}
 }
 html[lang="en"] .fa-copy,html[lang="fa"] .en-copy{display:none!important}
+
+/* Keep the public department application header from wrapping over the hero. */
+.ae-public-chrome-ready .dr-header{height:auto!important;min-height:70px;padding-block:10px;background:#fff}
+.ae-public-chrome-ready .dr-brand span{background:transparent!important;color:#174c3b!important}
+.ae-public-chrome-ready .dr-brand span svg{display:block;width:38px;height:38px}
+.ae-public-chrome-ready .dr-head-actions>a{color:#245c46}
+@media(max-width:600px){
+ .ae-public-chrome-ready .dr-header{gap:8px!important;padding:8px 15px!important}
+ .ae-public-chrome-ready .dr-head-actions{width:100%;gap:6px!important}
+}

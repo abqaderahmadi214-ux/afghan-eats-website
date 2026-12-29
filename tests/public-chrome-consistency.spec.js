@@ -15,6 +15,7 @@ for(const route of pages){
    const group=page.locator('.ae-language-switch');
    await expect(group).toHaveCount(1);
    await expect(group).toBeVisible();
+   if(['partner.html','claim.html','rider.html','partner-onboarding.html','department-partner.html','organizations/index.html','careers.html','order.html?id=demo-not-a-real-order'].includes(route)) await expect(page.locator('#aePlatformStatus')).toHaveCount(0);
    await expect(group.locator('[data-ae-language="'+locale+'"]')).toHaveAttribute('aria-pressed','true');
    await expect(page.locator('html')).toHaveAttribute('lang',locale);
    await expect(group.getByRole('button',{name:'English',exact:true})).toBeVisible();

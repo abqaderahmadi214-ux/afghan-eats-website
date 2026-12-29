@@ -154,3 +154,20 @@ body.restaurants-page.restaurant-map-mode .ae-listing-categories{display:none!im
  body.restaurants-page .restaurant-toolbar .restaurant-sort-label{flex:1 1 144px!important}
  body.restaurants-page .restaurant-toolbar .restaurant-sort-label select{min-width:90px!important}
 }
+
+/* Final visual QA: keep sorting and filters on one row, and area alongside search. */
+body.restaurants-page .restaurant-results-heading>div{flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+body.restaurants-page .restaurant-results-heading h2{white-space:normal!important}
+body.restaurants-page .dish-category-all svg{width:25px;height:25px;display:block}
+@media(max-width:600px){
+ body.restaurants-page:not(.restaurant-map-mode) .ae-discovery-quick{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important}
+ body.restaurants-page:not(.restaurant-map-mode) .ae-discovery-quick .restaurant-search-wrap{width:100%!important;min-width:0!important}
+ body.restaurants-page:not(.restaurant-map-mode) #aeAreaDisclosure{grid-column:auto!important;width:auto!important;max-width:100%!important;margin:0!important}
+ body.restaurants-page:not(.restaurant-map-mode) #aeAreaDisclosure[open]{grid-column:1/-1!important;width:100%!important}
+ body.restaurants-page:not(.restaurant-map-mode) #aeAreaDisclosure>summary{min-height:44px!important;padding:5px 8px!important;white-space:nowrap;font-size:.75rem!important}
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-page-head{padding:3px 0 6px!important;margin:0 0 4px!important}
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar .restaurant-mobile-filter-trigger{width:auto!important;max-width:100%!important;flex:0 0 auto!important}
+ body.restaurants-page:not(.restaurant-map-mode) .restaurant-toolbar .restaurant-sort-label{width:auto!important;min-width:0!important;flex:1 1 120px!important}
+ body.restaurants-page:not(.restaurant-map-mode) .dish-category-row .dish-category-chip{min-height:70px!important}
+ body.restaurants-page:not(.restaurant-map-mode) .dish-category-image{width:51px!important;height:51px!important}
+}

@@ -190,6 +190,7 @@
   }
 
   function cuisinePhotoMarkup(item) {
+    if(!item.key) return `<span class="dish-category-all" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>`;
     if(!item.photo) return `<span class="dish-category-all">${esc(copy(item.markEn||item.en,item.markFa||item.fa))}</span>`;
     return `<img src="/assets/discovery/category-photos/${esc(item.photo)}.webp" width="256" height="256" decoding="async" alt="">`;
   }

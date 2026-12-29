@@ -290,3 +290,5 @@
 /* A larger crop keeps tall products, flowers and packages recognizable. */
 .department-page .department-plan-photo{aspect-ratio:1.35}
 @media(max-width:700px){.department-page .department-plan-photo{aspect-ratio:1.22}}
+
+@media(max-width:760px){.department-page .mobile-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:55px}.department-page .mobile-nav a .ae-icon{display:block;flex:none;width:22px;height:22px}.department-page .mobile-nav a b{font-size:.72rem;line-height:1.15}}
