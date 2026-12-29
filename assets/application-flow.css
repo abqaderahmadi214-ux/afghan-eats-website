@@ -148,3 +148,5 @@ html[lang=en] .ae-application-flow .rider-form-section>div>.en-copy,html[lang=fa
  .ae-application-flow .flow-organizations .ae-org-rfq-form {padding-top:10px!important;margin-top:10px!important}
  .ae-application-flow .flow-inline-link {margin-bottom:12px}
 }
+/* Section dividers and full-width controls should span both desktop columns. */
+.ae-application-flow .flow-fields > .full {grid-column:1 / -1}

@@ -54,6 +54,14 @@ for(const route of pages){
    await page.setViewportSize({width:1280,height:900});
    await expect(group).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+   if(route==='rider.html'){
+      const section=page.locator('.rider-application-form .rider-form-section').first();
+      const form=page.locator('.rider-application-form');
+      await expect(section).toBeVisible();
+      const sectionWidth=(await section.boundingBox()).width;
+      const formWidth=(await form.boundingBox()).width;
+      expect(sectionWidth).toBeGreaterThan(formWidth*0.95);
+   }
    await page.screenshot({path:path.join(dest,name+'-'+next+'-1280.png'),animations:'disabled',timeout:10000});
   });
  }
