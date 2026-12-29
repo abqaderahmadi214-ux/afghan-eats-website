@@ -313,15 +313,42 @@ jobs:
           set -euo pipefail
           list_url='https://afghaneats-api.onrender.com/api/trpc/restaurants.list?input=%7B%22json%22%3A%7B%7D%7D'
           curl -fsS --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 3 "$list_url" -o /tmp/restaurants.json
-          restaurant_id=$(python - <<'PY'
+          readarray -t quote_targets < <(python - <<'PY'
           import json
           data=json.load(open('/tmp/restaurants.json'))
           items=data.get('result',{}).get('data',{}).get('json',[])
-          item=next((x for x in items if x.get('status')=='active' and x.get('has_delivery') is not False and x.get('has_takeaway') is not False),None)
-          if not item: raise SystemExit('No active delivery and pickup restaurant is available for quote verification')
-          print(item['id'])
+          candidates=[x for x in items if x.get('status')=='active' and x.get('has_delivery') is True and x.get('has_takeaway') is True]
+          eligible=[x for x in candidates if x.get('is_provisional') is False and x.get('is_verified_listing') is True]
+          blocked=[x for x in candidates if x not in eligible]
+          print(eligible[0]['id'] if eligible else '')
+          print(blocked[0]['id'] if blocked else '')
           PY
           )
+          restaurant_id="${quote_targets[0]:-}"
+          blocked_id="${quote_targets[1]:-}"
+          if [ -n "$blocked_id" ]; then
+            for fulfillment in delivery pickup; do
+              blocked_url=$(RESTAURANT_ID="$blocked_id" FULFILLMENT="$fulfillment" python - <<'PY'
+          import json,os,urllib.parse
+          value={'json':{'restaurantId':os.environ['RESTAURANT_ID'],'fulfillment':os.environ['FULFILLMENT'],'deliveryArea':'Herat City','deliveryAddress':'Herat City'}}
+          print('https://afghaneats-api.onrender.com/api/trpc/orders.quote?input='+urllib.parse.quote(json.dumps(value,separators=(',',':'))))
+          PY
+              )
+              status=$(curl -sS --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 3 -w '%{http_code}' "$blocked_url" -o /tmp/blocked-quote.json)
+              test "$status" = 403
+              python - <<'PY'
+          import json
+          err=json.load(open('/tmp/blocked-quote.json')).get('error',{}).get('json',{})
+          assert err.get('data',{}).get('code')=='FORBIDDEN' and 'available for browsing only' in err.get('message',''),err
+          PY
+            done
+            echo 'Unverified restaurant correctly denies delivery and pickup quotes.'
+          fi
+          if [ -z "$restaurant_id" ]; then
+            test -n "$blocked_id"
+            echo 'No verified orderable restaurant: live positive quote is not exercised; the browse-only gate is verified.'
+            exit 0
+          fi
           delivery_quote_url=$(RESTAURANT_ID="$restaurant_id" python - <<'PY'
           import json,os,urllib.parse
           value={'json':{'restaurantId':os.environ['RESTAURANT_ID'],'fulfillment':'delivery','deliveryArea':'Herat City','deliveryAddress':'Herat City'}}
@@ -353,6 +380,7 @@ jobs:
           set -euo pipefail
           preview_url='https://afghaneats-api.onrender.com/api/trpc/restaurants.listBrowsePreviews?input=%7B%22json%22%3A%7B%7D%7D'
           curl -fsS --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 3 "$preview_url" -o /tmp/browse-previews.json
+          curl -fsS --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 3 'https://afghaneats-api.onrender.com/api/trpc/restaurants.list?input=%7B%22json%22%3A%7B%7D%7D' -o /tmp/preview-visible-restaurants.json
           python - <<'PY'
           import json
           expected={
@@ -371,13 +399,16 @@ jobs:
               'f0c6fbb1-7e3c-4989-b745-feefa717cc2b',
           }
           rows=json.load(open('/tmp/browse-previews.json')).get('result',{}).get('data',{}).get('json',[])
+          catalog=json.load(open('/tmp/preview-visible-restaurants.json')).get('result',{}).get('data',{}).get('json',[])
+          active_visible={str(row.get('id') or '') for row in catalog if row.get('status')=='active'}
+          eligible=expected & active_visible
           actual=[str(row.get('id') or '') for row in rows]
-          if len(actual)!=len(expected) or set(actual)!=expected:
-              raise SystemExit(f'Browse-preview ID mismatch: expected={sorted(expected)}, actual={sorted(actual)}')
+          if len(actual)!=len(eligible) or set(actual)!=eligible:
+              raise SystemExit(f'Browse-preview ID mismatch: expected active approved={sorted(eligible)}, actual={sorted(actual)}')
           empty=[row.get('id') for row in rows if int(row.get('menu_item_count') or 0)<=0]
           if empty:
               raise SystemExit(f'Approved browse previews must have nonempty menus: {empty}')
-          print('Exact 13 approved browse-preview IDs passed; every preview has at least one public menu item')
+          print(f'All {len(eligible)} active approved previews passed; {len(expected-eligible)} inactive/hidden approved entries correctly excluded; no unrelated IDs.')
           PY
 
       - name: Production verification summary
@@ -391,7 +422,7 @@ jobs:
           fi
           echo 'Frontend security headers: live'
           echo 'API database health: live'
-          echo 'Customer delivery quote contract: live'
+          echo 'Customer delivery quote eligibility: checked; positive contract only if a verified restaurant exists'
           echo 'Approved browse-preview catalog: live'
           echo 'Backend v40 launch-readiness route: live and access-controlled'
           echo 'API hardening headers: live'

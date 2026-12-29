@@ -443,7 +443,12 @@ return `<section id="owner-setup-review-workspace" class="panel wide setup-revie
   </div>
 </section>`}
 async function renderRestaurants() {
-  const data = await restaurantData(); state.cache.restaurants = data;
+  const [data, posTenants] = await Promise.all([
+    restaurantData(),
+    isFullAdmin() ? query('posRolloutAdmin.tenants').catch(() => null) : Promise.resolve(null),
+  ]);
+  state.cache.restaurants = data;
+  state.cache.posRolloutTenants = Array.isArray(posTenants) ? posTenants : null;
   const rejectedIds = rejectedPartnerRestaurantIds(data.partners);
   data.restaurants = data.restaurants.filter(item => isRejectedRestaurant(item, rejectedIds) === state.restaurantArchive);
   data.accounts = restaurantViewAccounts(data);
@@ -463,8 +468,22 @@ async function renderRestaurants() {
     <section class="panel wide"><div class="panel-head"><div><h2>Restaurant listings</h2><p>${state.restaurantArchive ? 'Rejected records are retained for history and review only.' : 'Add a safe inactive draft, edit details, or control marketplace listing status.'}</p></div><div class="button-stack"><button class="button ${state.restaurantArchive ? 'button-secondary' : 'button-primary'} button-small" type="button" data-action="restaurant-view" data-view="working" ${state.restaurantArchive ? '' : 'aria-current="page"'}>Working</button><button class="button ${state.restaurantArchive ? 'button-primary' : 'button-secondary'} button-small" type="button" data-action="restaurant-view" data-view="rejected" ${state.restaurantArchive ? 'aria-current="page"' : ''}>Rejected / archive</button>${state.restaurantArchive ? '' : '<button class="button button-primary button-small" type="button" data-action="open-restaurant-create">Add restaurant</button>'}</div></div><div class="panel-body">${restaurantTable(data.restaurants, state.restaurantArchive)}</div></section>
     <section id="restaurant-create-panel" class="panel wide hidden"><div class="panel-head"><div><h2>Add restaurant</h2><p>New restaurants start inactive and closed until operational setup is complete.</p></div><button class="button button-secondary button-small" type="button" data-action="cancel-restaurant-create">Cancel</button></div><div class="panel-body">${restaurantCreateForm()}</div></section>
     <section class="panel"><div class="panel-head"><div><h2>${state.restaurantArchive ? 'Rejected applications' : 'Restaurant applications'}</h2><p>${state.restaurantArchive ? 'Open a rejected application’s complete dossier for retained history.' : 'Open the complete dossier before making an onboarding decision.'}</p></div></div><div class="panel-body">${applicationTable(data.partners, 'partner')}</div></section>
+    ${isFullAdmin()?renderRestaurantPosRollout(posTenants):''}
     ${isFullAdmin()?`<section class="panel"><div class="panel-head"><div><h2>Owner portal readiness</h2><p>Approved owners and their portal activation state.</p></div></div><div class="panel-body">${ownerReadiness(data.accounts)}</div></section>`:''}
   </div>`;
+}
+function renderRestaurantPosRollout(tenants) {
+  if (!Array.isArray(tenants)) return `<section class="panel wide"><div class="panel-head"><div><h2>Restaurant POS access</h2><p>Activation data is unavailable. Existing owner operations continue independently.</p></div></div></section>`;
+  const modes=['disabled','enabled','draining','archived'];
+  const rows=tenants.map(t => {
+    const id=String(t.id), hasOwner=t.has_active_owner===true, mode=modes.includes(t.pos_mode)?t.pos_mode:'disabled';
+    return `<tr data-pos-tenant="${attr(id)}"><td><strong>${esc(t.name||t.name_dari||id)}</strong><small class="row-sub">${esc(t.slug||id)}</small></td>
+      <td>${hasOwner?'Verified active owner':'Owner approval required'}</td>
+      <td><select aria-label="POS mode for ${attr(t.name||id)}" data-pos-mode>${modes.map(m=>`<option value="${m}" ${m===mode?'selected':''} ${m==='enabled'&&!hasOwner?'disabled':''}>${esc(m)}</option>`).join('')}</select><small class="row-sub">Open checks: ${number(t.open_checks||0)} · Shift: ${t.open_shift?'open':'closed'}</small></td>
+      <td><label><input type="checkbox" data-pos-dispatch ${t.structured_dispatch_enabled===true?'checked':''}> Strict delivery/pickup dispatch</label></td>
+      <td><input data-pos-reason aria-label="Reason for change" placeholder="Reason" maxlength="500"><button class="button button-secondary button-small" type="button" data-action="pos-rollout-save" data-id="${attr(id)}">Save POS access</button></td></tr>`;
+  }).join('');
+  return `<section class="panel wide"><div class="panel-head"><div><h2>Restaurant POS access</h2><p>Enable the in-house POS after granting an approved owner account. This does not open the public marketplace. Drain and archive preserve financial history.</p></div></div><div class="panel-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Restaurant</th><th>Owner</th><th>POS mode</th><th>Dispatch</th><th>Reason and action</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No restaurants.</td></tr>'}</tbody></table></div></div></section>`;
 }
 function restaurantTable(items, archive=false) { return items.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Restaurant</th><th>Location</th><th>Listing</th><th>Store</th><th>Control</th></tr></thead><tbody>${items.map(item => { const awaitingOwnerApproval=item.status !== 'active' && item.source_type === 'owner_submitted'; const listing=archive ? '<span class="row-sub">Archived — history only</span>' : item.status === 'active' ? `<button class="button button-danger button-small" type="button" data-action="remove-restaurant" data-id="${attr(item.id)}" data-name="${attr(item.name)}">Remove from marketplace</button>` : awaitingOwnerApproval ? `<span class="row-sub">Owner setup approval required</span>` : `<button class="button button-primary button-small" type="button" data-action="toggle-listing" data-id="${attr(item.id)}" data-status="active">Restore listing</button>`; return `<tr><td><span class="row-title">${esc(item.name)}</span><span class="row-sub">${esc(item.category_primary || (item.cuisine_tags || []).join(', ') || 'Restaurant')}</span></td><td>${esc(item.district || item.neighborhood || 'Herat')}</td><td>${badge(item.status)}</td><td>${item.is_open ? badge('open') : badge('closed')}</td><td><div class="button-stack">${archive ? '' : `<button class="button button-secondary button-small" type="button" data-action="edit-restaurant" data-id="${attr(item.id)}">Edit details</button>`}${listing}</div></td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty-state">No restaurants in this view.</div>'; }
 function setupReviewTable(items) { return items.length ? `<div class="activity-list">${items.map(item => { const snapshot=item.snapshot||{}, restaurant=snapshot.restaurant||{}, menu=snapshot.menu||{}, menuCount=Array.isArray(menu.items)?menu.items.length:0, eta=restaurant.delivery_time_min != null && restaurant.delivery_time_max != null ? `${restaurant.delivery_time_min}–${restaurant.delivery_time_max} min` : 'Not provided', owner=item.registered_owner_name||restaurant.owner_name||item.owner_username||'Owner'; return `<article class="review-card ${String(state.setupReviewId)===String(item.id)?'selected':''}"><div class="review-card-head"><div><h3>${esc(item.restaurant_name || restaurant.name || 'Restaurant')}</h3><p>${esc(owner)} · ${esc(item.registered_owner_email||restaurant.owner_email||'No owner email')} · submitted ${shortDate(item.submitted_at || item.created_at)}</p></div>${badge('submitted')}</div><div class="review-detail-grid"><span><b>Address</b>${esc(restaurant.address || 'Not provided')}${restaurant.district ? ` · ${esc(restaurant.district)}` : ''}</span><span><b>Contact</b>${esc(restaurant.phone || item.restaurant_phone || 'Not provided')}</span><span><b>Delivery</b>${esc(eta)} · ${restaurant.delivery_fee_min != null ? `${money(restaurant.delivery_fee_min)} fee` : 'No fee'}</span><span><b>Menu</b>${number(menuCount)} submitted item${menuCount === 1 ? '' : 's'}</span></div><div class="review-card-action"><span class="row-sub">Approval is available only inside the full submitted-snapshot review.</span><button class="button button-primary button-small" type="button" data-action="open-owner-setup-review" data-id="${attr(item.id)}">Review details</button></div></article>`; }).join('')}</div>` : '<div class="empty-state">No restaurant owner setups are awaiting review.</div>'; }
@@ -1054,6 +1073,19 @@ function ordersTable(items, includeControls) { return items.length ? `<div class
 async function action(event) {
   const target = event.target.closest('[data-action]'); if (!target) return;
   const type = target.dataset.action; const id = target.dataset.id;
+  if (type === 'pos-rollout-save') {
+    if(!isFullAdmin())return;
+    const row=target.closest('[data-pos-tenant]');
+    if(!row||row.dataset.posTenant!==id)return;
+    const posMode=row.querySelector('[data-pos-mode]')?.value;
+    const structuredDispatchEnabled=row.querySelector('[data-pos-dispatch]')?.checked===true;
+    const reason=String(row.querySelector('[data-pos-reason]')?.value||'').trim();
+    if(!['disabled','enabled','draining','archived'].includes(posMode)||reason.length<5)return toast('Select a mode and enter a reason of at least five characters.','error');
+    const tenant=(state.cache.posRolloutTenants||[]).find(t=>String(t.id)===id);
+    if(!tenant)return toast('Restaurant rollout data has changed. Refresh first.','error');
+    if(posMode==='enabled'&&tenant.has_active_owner!==true)return toast('Approve the restaurant owner first.','error');
+    return openConfirm('Save restaurant POS access',`Change ${tenant.name||id} to ${posMode}; strict dispatch ${structuredDispatchEnabled?'on':'off'}. Public ordering is unchanged.`,async()=>{await mutate('posRolloutAdmin.set',{restaurantId:id,posMode,structuredDispatchEnabled,reason});toast('Restaurant POS access saved.');await renderView();},posMode!=='enabled');
+  }
   if (type === 'restaurant-view') { state.restaurantArchive = target.dataset.view === 'rejected'; state.restaurantEditId = null; void renderRestaurants(); return; }
   if (type === 'acknowledge-order') { acknowledgeAdminOrder(id,target); return; }
   if (type === 'refresh-view') return renderView();
