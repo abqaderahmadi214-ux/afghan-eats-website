@@ -259,10 +259,25 @@ jobs:
         run: |
           node --check assets/menu-item-images.js
           node --test tests/menu-item-images.test.mjs
+      - name: Verify homepage shared catalog and bilingual food categories
+        run: |
+          node --check assets/language-selector.js
+          node --check assets/discovery.js
+          node tests/home-catalog-dec29.test.cjs
+          node tests/food-category-dec29.test.cjs data/food-index-dec29.json
+          node --test tests/directory-profile-cover.test.mjs
       - name: Install Chromium for the customer journey
         run: npx playwright install --with-deps chromium
       - name: Run customer journey browser tests
         run: npm run test:e2e
+      - name: Save synthetic storefront screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storefront-ux-mock-screens
+          path: test-results/afghan-eats-ux/
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Verify Control Center MFA browser journey
         run: node tests/admin-mfa-browser.mjs
       - name: Verify placed-order admin cancellation safety

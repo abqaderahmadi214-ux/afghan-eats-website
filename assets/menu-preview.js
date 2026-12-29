@@ -34,6 +34,8 @@
   let liveRestaurantRows = [];
   let liveRestaurantPromise = null;
   let browsePreviewPromise = null;
+  const isHomeCatalog = Boolean(document.getElementById('homeRestaurants'));
+  if (isHomeCatalog) window.aeHomeRestaurantCatalogState = 'loading';
 
   function previewCounts(rows) {
     return new Map((Array.isArray(rows) ? rows : [])
@@ -75,13 +77,15 @@
       });
   }
 
-  async function fetchBrowsePreviewRows() {
+  async function fetchBrowsePreviewRows(throwOnFailure = false) {
     try {
       const rows = await trpcQuery('restaurants.listBrowsePreviews', {});
+      if (throwOnFailure && !Array.isArray(rows)) throw new Error('Invalid browse catalog response');
       return Array.isArray(rows) ? rows : [];
     } catch (error) {
       if (error?.name === 'TimeoutError') restaurantDataTimeoutError = restaurantDataTimeoutError || error;
       console.warn('[Afghan Eats] Browse-only menu previews unavailable.', error?.message || error);
+      if (throwOnFailure) throw error;
       return [];
     }
   }
@@ -102,9 +106,42 @@
     return restaurants;
   }
 
+  // Home and Browse use the same public catalog eligibility. Only the homepage
+  // waits for current eligibility before displaying or claiming an empty catalog.
+  async function loadHomeCatalog() {
+    window.aeHomeRestaurantCatalogState = 'loading';
+    renderRestaurantSurfaces();
+    try {
+      const [live, previews, seeds] = await Promise.all([
+        trpcQuery('restaurants.list', {}),
+        fetchBrowsePreviewRows(true),
+        loadRestaurantSeeds(),
+        loadRestaurantResearch(),
+      ]);
+      if (!Array.isArray(live)) throw new Error('Invalid live catalog response');
+      liveRestaurantRows = live;
+      browsePreviewRows = previews;
+      restaurantFallbackEntries = seeds;
+      rebuildRestaurantRows(seeds);
+      deliveryContextPromise = null;
+      window.aeHomeRestaurantCatalogState = 'ready';
+      renderRestaurantSurfaces();
+      window.dispatchEvent(new CustomEvent('ae:restaurantsrefreshed', { detail: { count: restaurants.length } }));
+    } catch (error) {
+      console.warn('[Afghan Eats] Home restaurant catalog unavailable.', error?.message || error);
+      window.aeHomeRestaurantCatalogState = 'error';
+      renderRestaurantSurfaces();
+    }
+    return restaurants;
+  }
+
   loadData = async function loadDataWithBrowsePreviews() {
     if (restaurantDataPromise) return restaurantDataPromise;
     restaurantDataTimeoutError = null;
+    if (isHomeCatalog) {
+      restaurantDataPromise = loadHomeCatalog();
+      return restaurantDataPromise;
+    }
     restaurantDataPromise = (async () => {
       const loaded = await Promise.all([loadRestaurantSeeds(), loadRestaurantResearch()]);
       restaurantFallbackEntries = loaded[0];
@@ -150,6 +187,12 @@
 
   refreshLiveRestaurants = async function refreshLiveRestaurantsWithBrowsePreviews(fallback = restaurantFallbackEntries) {
     if (restaurantRefreshPromise) return restaurantRefreshPromise;
+    if (isHomeCatalog) {
+      if (window.aeHomeRestaurantCatalogState === 'loading' && restaurantDataPromise) return restaurantDataPromise;
+      restaurantRefreshPromise = loadHomeCatalog().finally(() => { restaurantRefreshPromise = null; });
+      restaurantDataPromise = restaurantRefreshPromise;
+      return restaurantRefreshPromise;
+    }
     restaurantRefreshPromise = Promise.all([
       trpcQuery('restaurants.list', {}),
       fetchBrowsePreviewRows(),

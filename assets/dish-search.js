@@ -84,6 +84,12 @@
     }
     host.hidden = false;
     if (!dishes.length) {
+      if (typeof aePublishedFoodKey === 'function' && aePublishedFoodKey(query)) {
+        // The restaurant grid is authoritative for a category; local dish cards are optional.
+        host.innerHTML = '';
+        host.hidden = true;
+        return;
+      }
       const message = fa ? 'غذای مطابق پیدا نشد؛ جستجوی دیگری را امتحان کنید.' : 'No matching dishes. Try another search.';
       host.innerHTML = `<p class="dish-search-empty" role="status">${esc(message)}</p>`;
       return;
@@ -128,17 +134,19 @@
 
   function localDishMatches(query) {
     const needle = aeNormalizeFoodSearch(query);
+    const food = typeof aePublishedFoodKey === 'function' && aePublishedFoodKey(query);
     const source = typeof restaurants !== 'undefined' && Array.isArray(restaurants) ? restaurants : [];
     if (needle.length < 2 || !source.length) return [];
     const results = [];
     for (const restaurant of source) {
       if (typeof isCustomerVisibleRestaurant === 'function' && !isCustomerVisibleRestaurant(restaurant)) continue;
       if (window.aeBrowseAreaMatchesRestaurant && !window.aeBrowseAreaMatchesRestaurant(restaurant)) continue;
+      if (food && !aePublishedFoodMatch(restaurant, food)) continue;
       const routeId = restaurant?.slug || restaurant?.public_slug || restaurant?.id;
-      for (const item of restaurant?._items || []) {
+      for (const item of restaurant?._aePublishedMenuItems || restaurant?._items || []) {
         if (!item || item.archived_at || item.is_archived || item.status === 'archived') continue;
         const hay = aeNormalizeFoodSearch(`${item?.name || ''} ${item?.name_dari || ''} ${item?.description || ''} ${item?.description_dari || ''}`);
-        if (!hay.includes(needle)) continue;
+        if (food ? !aePublishedFoodItemMatches(item, food) : !hay.includes(needle)) continue;
         results.push({
           ...item,
           restaurantId: routeId,

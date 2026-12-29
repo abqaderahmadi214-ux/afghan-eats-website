@@ -1,0 +1,48 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const idx=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).metadata;
+const fixtureIds=[...new Set(Object.values(idx.ids).flat())];
+assert.equal(fixtureIds.length,23);
+const el={innerHTML:'',attrs:new Map(),setAttribute(k,v){this.attrs.set(k,v)},removeAttribute(k){this.attrs.delete(k)}};
+const input={value:''}, result={textContent:''}, location=new URL('https://afghaneats.net/restaurants');
+const look=s=>({'#restaurantGrid':el,'#search':input,'#resultCount':result})[s]||null;
+const storage={getItem:k=>k==='ae_address'?'Saved Herat address':null,setItem(){},removeItem(){}};
+const document={addEventListener(){},querySelector:look,getElementById:id=>look('#'+id),querySelectorAll:()=>[],documentElement:{},body:{classList:{toggle(){},contains(){return false;}}}};
+const window={addEventListener(){},dispatchEvent(){},AFGHAN_EATS_CONFIG:{}};
+const s=vm.createContext({URL,URLSearchParams,location,window,document,localStorage:storage,sessionStorage:storage,navigator:{},console,setTimeout,clearTimeout});
+const files=['assets/app.js','assets/advanced.js','assets/dish-search.js'];
+for(const filename of files)vm.runInContext(fs.readFileSync(filename,'utf8'),s,{filename});
+const bases=fixtureIds.map(id=>({id,name:id.replaceAll('-',' '),status:'active'}));
+const noise={id:'noise',name:'Kebab Pizza Place',status:'active',address_dari:'دوکان پیتزا و قابلی',cuisine_tags:['Kebab','Doner','Sweets'],_items:[{name:'Tea',description:'Perfect with ice cream'}]};
+s.fixture=[...bases,noise];
+vm.runInContext("restaurants=fixture; restaurantCard=r=>'<a data-result=\"'+r.id+'\"></a>'; aeAnnotateRestaurantCards=()=>{};",s);
+const sort=x=>Array.from(x).sort();
+const evaluate=(q,c='',active='')=>{
+ input.value=q;location.search=q?'?q='+encodeURIComponent(q):c?'?c='+encodeURIComponent(c):'';
+ window.AE_DISH_CATEGORY=active;
+ const js=vm.runInContext("listFilters().map(r=>r.id)",s);
+ el.innerHTML='';window.advancedRestaurantSearch();
+ const rendered=[...el.innerHTML.matchAll(/data-result="([^"]+)"/g)].map(match=>match[1]);
+ assert.deepEqual(sort(js),sort(rendered),q||c||active);
+ return sort(rendered);
+};
+for(const [key,en,fa,n] of [['kebab','Kebab','کباب',15],['qabuli','Qabuli','قابلی',15],['mantu','Mantu','منتو',3],['pizza','Pizza','پیتزا',18],['karahi','Karahi','کرایی',7],['burger','Burger','برگر',17],['doner','Döner','دونر',2],['iceCream','Ice cream','بستنی',1],['sweets','Sweets','شیرینی',3]]){
+  assert.equal(idx.ids[key].length,n,key);
+  assert.deepEqual(evaluate(en),sort(idx.ids[key]));
+  assert.deepEqual(evaluate(fa),sort(idx.ids[key]));
+}
+for(const c of ['Sweets','sweets','شیرینی'])assert.deepEqual(evaluate('',c,'sweets'),sort(idx.ids.sweets));
+assert.deepEqual(evaluate('Kebab Pizza Place'),['noise'],'ordinary search retained');
+assert.deepEqual(evaluate('ice cream'),['d273c5f8-d994-4f29-8f1b-fd36851d42d1']);
+const mawlana=bases.find(r=>r.id===idx.ids.iceCream[0]);
+mawlana._items=[{name:'Rice'}];
+assert.deepEqual(evaluate('Ice cream'),[mawlana.id],'incomplete live fallback never disproves an audit');
+mawlana._aePublishedMenuItems=[{name:'Rice',description:'Optional ice cream'},{name:'Ice cream',status:'hidden'},{name:'Seasonal بستنی',is_archived:true}];
+assert.deepEqual(evaluate('Ice cream'),[],'fresh complete public menu disproves stale match; ignore descriptions or hidden items');
+noise._aePublishedMenuItems=[{name:'Vanilla ice cream'}];
+assert.deepEqual(evaluate('بستنی'),['noise'],'new full menu supplies positive evidence');
+noise.partner_application_status='rejected';assert.deepEqual(evaluate('بستنی'),[],'current rejection overrides new dish truth');
+noise.partner_application_status='active';
+window.aeBrowseAreaSelected=()=>true;window.aeBrowseAreaFilter=rows=>rows.filter(r=>r.id!==noise.id);
+assert.deepEqual(evaluate('بستنی'),[],'existing area scope applies to both renderers');
+assert.equal(vm.runInContext('document.body.dataset?.orderingAvailable === "true"',s),false);
+console.log("18 exact bilingual query renders; 3 Sweets category aliases; ordinary search, hidden/rejected, freshness, area, and paused checks passed.");
