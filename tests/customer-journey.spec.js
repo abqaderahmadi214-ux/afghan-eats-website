@@ -1494,8 +1494,13 @@ for(const snapshot of reviewedMenus){
    await page.goto('/restaurant.html?id='+encodeURIComponent(snapshot.id));
    const cards=page.locator('#menuContent .menu-item');
    await expect(cards).toHaveCount(snapshot.menu.items.length,{timeout:15000});
-   await expect(cards.locator('img')).toHaveCount(Object.keys(scope.items).length);
-   const sources=await cards.locator('img').evaluateAll(imgs=>imgs.map(i=>i.getAttribute('src')));
+   const menuPhotos=cards.locator('img');
+   await expect(menuPhotos).toHaveCount(Object.keys(scope.items).length);
+   // Exercise lazy images too, so the audit verifies decoded pixels for every
+   // reviewed asset, not merely a plausible src string on an offscreen card.
+   await menuPhotos.evaluateAll(imgs=>imgs.forEach(i=>{i.loading='eager'}));
+   await expect.poll(()=>menuPhotos.evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth>0).length),{timeout:20000}).toBe(Object.keys(scope.items).length);
+   const sources=await menuPhotos.evaluateAll(imgs=>imgs.map(i=>i.getAttribute('src')));
    expect(new Set(sources).size).toBe(sources.length);
    expect(sources.every(s=>s&&!s.includes('/templated/generic/'))).toBeTruthy();
    const everyCard=await cards.evaluateAll(cs=>cs.map(c=>({id:c.dataset.dishId,src:c.querySelector('img')?.getAttribute('src')||'',price:c.querySelector('.price')?.textContent||''})));
@@ -1514,6 +1519,9 @@ for(const snapshot of reviewedMenus){
      const names=snapshot.name.startsWith('Mawlana')?['Lamb Skewer Kebab','Back Kebab','Skewer Kebab']:['Chelo Poshti Kebab','Poshti Kebab','Sabzi Pulao with Mahicha'];
      const ids=snapshot.menu.items.filter(i=>names.includes(i.name)).map(i=>i.id);
      for(const language of ['en','fa']){
+       // Resize before filtering the fixture; responsive rendering may rebuild
+       // the cards, which otherwise restores offscreen rows in mobile screenshots.
+       await page.setViewportSize({width:language==='en'?1280:390,height:language==='en'?900:844});
        const btn=page.locator('.ae-language-switch').getByRole('button',{name:language==='en'?'English':'دری (افغانستان)',exact:true});
        await btn.click();
        await expect(cards).toHaveCount(snapshot.menu.items.length);
@@ -1529,7 +1537,6 @@ for(const snapshot of reviewedMenus){
          }
        },ids);
        for(const id of ids){const img=page.locator('[data-dish-id="'+id+'"] img');await expect(img).toHaveCount(1);await img.evaluate(i=>{i.loading='eager'});await expect.poll(()=>img.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);}
-       await page.setViewportSize({width:language==='en'?1280:390,height:language==='en'?900:844});
        await stampFixtureLabel(page);
        await page.locator('#menuContent').scrollIntoViewIfNeeded();
        const out=path.join('test-results','afghan-eats-ux');
