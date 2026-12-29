@@ -1479,8 +1479,17 @@ for(const snapshot of reviewedMenus){
      delete entry.expected_image_fingerprint;
      delete entry.expected_image_url;
    }
-   const row={...restaurant,id:snapshot.id,name:snapshot.name,name_dari:snapshot.name,public_menu_item_count:snapshot.menu.items.length};
-   await mockApi(page,{orderingEnabled:false,restaurants:[row],menuData:snapshot.menu});
+   const nameDari={
+     'd273c5f8-d994-4f29-8f1b-fd36851d42d1':'رستورانت مولانا',
+     '8213b74f-3680-44c8-871a-783302bffbf5':'رستورانت پارمیس',
+     'shah-restaurant-herat':'رستورانت شاه'
+   }[snapshot.id]||snapshot.name;
+   const row={...restaurant,id:snapshot.id,name:snapshot.name,name_dari:nameDari,public_menu_item_count:snapshot.menu.items.length};
+   // Test the same public browse-preview API that these approved provisional
+   // restaurants must use; do not force them to appear as orderable partners.
+   const previews=new Set(['char-fasl-food-complex','683181f3-eac8-4b8e-b609-6007e10a69e7','maza-biryani-herat','mr-burger-herat','a0af9735-5ea0-4dde-aa44-0c5fbb208c2b','9b3eed54-f239-4d6c-9cc9-9bf10bee3413','dee417e2-7c95-4b4a-8683-0034cec2dccc','f0c6fbb1-7e3c-4989-b745-feefa717cc2b']);
+   const menuPreviewRows=previews.has(snapshot.id)?[{id:snapshot.id,menu_item_count:snapshot.menu.items.length}]:[];
+   await mockApi(page,{orderingEnabled:false,restaurants:[row],menuData:snapshot.menu,menuPreviewRows,browseMenuData:snapshot.menu});
    await page.route('**/data/menu-item-images.json?*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(photoManifest)}));
    await page.goto('/restaurant.html?id='+encodeURIComponent(snapshot.id));
    const cards=page.locator('#menuContent .menu-item');
@@ -1491,7 +1500,13 @@ for(const snapshot of reviewedMenus){
    expect(sources.every(s=>s&&!s.includes('/templated/generic/'))).toBeTruthy();
    const everyCard=await cards.evaluateAll(cs=>cs.map(c=>({id:c.dataset.dishId,src:c.querySelector('img')?.getAttribute('src')||'',price:c.querySelector('.price')?.textContent||''})));
    for(const item of everyCard){
-     expect(item.src).toBe(scope.items[item.id]?.src||'');
+     const expected=scope.items[item.id]?.src||'';
+     if(!expected) expect(item.src).toBe('');
+     else {
+       const actual=new URL(item.src,page.url());
+       expect(actual.origin).toBe(new URL(page.url()).origin);
+       expect(actual.pathname).toBe(expected);
+     }
    }
    // The user sent examples from Mawlana and Parmis. Capture the live
    // candidate markup with actual rows, not a design mockup, in both languages.
@@ -1513,10 +1528,9 @@ for(const snapshot of reviewedMenus){
            else if(el.querySelector('.menu-item'))el.hidden=true;
          }
        },ids);
-       const matching=cards.filter({has:page.locator('img[src*="/reviewed/"]')});
        for(const id of ids){const img=page.locator('[data-dish-id="'+id+'"] img');await expect(img).toHaveCount(1);await img.evaluate(i=>{i.loading='eager'});await expect.poll(()=>img.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);}
-       await stampFixtureLabel(page);
        await page.setViewportSize({width:language==='en'?1280:390,height:language==='en'?900:844});
+       await stampFixtureLabel(page);
        await page.locator('#menuContent').scrollIntoViewIfNeeded();
        const out=path.join('test-results','afghan-eats-ux');
        fs.mkdirSync(out,{recursive:true});
