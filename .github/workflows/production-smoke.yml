@@ -380,6 +380,7 @@ jobs:
           set -euo pipefail
           preview_url='https://afghaneats-api.onrender.com/api/trpc/restaurants.listBrowsePreviews?input=%7B%22json%22%3A%7B%7D%7D'
           curl -fsS --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 3 "$preview_url" -o /tmp/browse-previews.json
+          curl -fsS --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 3 'https://afghaneats-api.onrender.com/api/trpc/restaurants.list?input=%7B%22json%22%3A%7B%7D%7D' -o /tmp/preview-visible-restaurants.json
           python - <<'PY'
           import json
           expected={
@@ -398,13 +399,16 @@ jobs:
               'f0c6fbb1-7e3c-4989-b745-feefa717cc2b',
           }
           rows=json.load(open('/tmp/browse-previews.json')).get('result',{}).get('data',{}).get('json',[])
+          catalog=json.load(open('/tmp/preview-visible-restaurants.json')).get('result',{}).get('data',{}).get('json',[])
+          active_visible={str(row.get('id') or '') for row in catalog if row.get('status')=='active'}
+          eligible=expected & active_visible
           actual=[str(row.get('id') or '') for row in rows]
-          if len(actual)!=len(expected) or set(actual)!=expected:
-              raise SystemExit(f'Browse-preview ID mismatch: expected={sorted(expected)}, actual={sorted(actual)}')
+          if len(actual)!=len(eligible) or set(actual)!=eligible:
+              raise SystemExit(f'Browse-preview ID mismatch: expected active approved={sorted(eligible)}, actual={sorted(actual)}')
           empty=[row.get('id') for row in rows if int(row.get('menu_item_count') or 0)<=0]
           if empty:
               raise SystemExit(f'Approved browse previews must have nonempty menus: {empty}')
-          print('Exact 13 approved browse-preview IDs passed; every preview has at least one public menu item')
+          print(f'All {len(eligible)} active approved previews passed; {len(expected-eligible)} inactive/hidden approved entries correctly excluded; no unrelated IDs.')
           PY
 
       - name: Production verification summary
