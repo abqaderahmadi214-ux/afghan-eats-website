@@ -2,6 +2,7 @@
   'use strict';
 
   let step = 0;
+  const reviewPreview = /(^|\.)netlify\.app$/i.test(window.location?.hostname || "");
 
   function isFa() {
     return localStorage.getItem('ae_lang') === 'fa';
@@ -132,6 +133,10 @@
   async function submit(event) {
     event.preventDefault();
     if (!validateStep(step)) return;
+    if (reviewPreview) {
+      showResult("error","Review preview only. No application or personal information was submitted.","فقط نسخهٔ بازبینی است. هیچ درخواست یا معلومات شخصی ارسال نشد.");
+      return;
+    }
 
     const form = event.currentTarget;
     const button = document.getElementById('onboardingSubmit');
@@ -188,5 +193,8 @@
   window.partnerOnboardingPrev = () => move(-1);
   window.partnerOnboardingSubmit = submit;
 
-  document.addEventListener('DOMContentLoaded', updateStep);
+  document.addEventListener('DOMContentLoaded', () => {
+    updateStep();
+    if (reviewPreview) document.getElementById('guidedPreviewSafety').hidden = false;
+  });
 })();

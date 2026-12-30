@@ -2,6 +2,7 @@
 (() => {
   const ids = ['groceries','health-beauty','convenience','gifts','electronics','pet-supplies'];
   const labels = { groceries:'Groceries', 'health-beauty':'Health & Beauty', convenience:'Convenience', gifts:'Gifts', electronics:'Electronics', 'pet-supplies':'Pet Supplies' };
+  const reviewPreview = /(^|\.)netlify\.app$/i.test(window.location?.hostname || "");
   const apiBase = window.AFGHAN_EATS_CONFIG?.apiBaseUrl || '';
   const form = document.getElementById('department-interest-form');
   const fields = document.getElementById('application-fields');
@@ -55,6 +56,7 @@
     refreshSelectedGate();
   }
   async function call(path, input, method = 'GET') {
+    if (reviewPreview && (method !== 'GET' || path !== 'departmentRetail.departmentGates')) throw new Error(text('Review preview only. No application, status information or verification email was sent.','فقط نسخهٔ بازبینی است؛ هیچ درخواست، معلومات پیگیری یا ایمیل تأیید ارسال نشد.'));
     if (!apiBase) throw new Error(text('The department application service is not configured.','خدمات درخواست بخش تنظیم نشده است.'));
     const url = `${apiBase}/api/trpc/${path}${method === 'GET' ? `?input=${encodeURIComponent(JSON.stringify({json:input ?? null}))}` : ''}`;
     const options = { method, headers:{Accept:'application/json'}, signal:AbortSignal.timeout(15000) };
@@ -160,5 +162,6 @@
     catch(error) { setResult(statusResult,error.message||text('Verification email could not be resent.','ایمیل تأیید دوباره ارسال نشد.'),true); }
     finally { resendButton.disabled=false; }
   });
+  if (reviewPreview) document.getElementById('retailPreviewSafety').hidden = false;
   setLanguage(lang); void loadGates();
 })();
