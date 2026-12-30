@@ -79,11 +79,13 @@ test('expired menu snapshot renders reviewed photos immediately and labels parti
   await expect(page.locator('[data-dish-search-freshness]')).toContainText('Checking current menus');
   const first=box.first().locator('img');await first.scrollIntoViewIfNeeded();await expect.poll(()=>first.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
   expect(started).toBeLessThanOrEqual(4);
+  await box.first().evaluate(el=>el.dataset.stableCard='yes');
   // The actual user can already see the verified food while network requests are held.
   unblock();
   await expect(page.locator('[data-dish-search-freshness]')).toContainText('Some menus could not refresh');
   await expect(box).toHaveCount(3);
   await expect(box.locator('img')).toHaveCount(3);
+  await expect(box.first()).toHaveAttribute('data-stable-card','yes');
   await page.locator('#search').fill('Not a real match 000');
   await expect(page.locator('[data-dish-search-freshness]')).toContainText(/Checking current menus|Some menus could not refresh/);
   await expect(page.locator('#dishResults')).not.toContainText('No matching dishes');

@@ -21,6 +21,7 @@
   let publicSnapshotPromise = null;
   const liveMenuCache = new Map();
   let catalogIdentity = '';
+  let renderedDishCards = '';
 
   function loadPublicSearchSnapshot() {
     if (publicSnapshotPromise) return publicSnapshotPromise;
@@ -187,6 +188,7 @@
     const query = dishState.query;
     const fa = currentLanguage() === 'fa';
     if (!query) {
+      renderedDishCards = '';
       host.innerHTML = '';
       host.hidden = true;
       return;
@@ -199,6 +201,7 @@
         : '';
     const notice = progress ? '<p class="ae-photo-note ae-search-photo-note" data-dish-search-freshness role="status">'+esc(progress)+'</p>' : '';
     if (!dishes.length) {
+      renderedDishCards = '';
       if (notice) {
         host.innerHTML=notice;
         return;
@@ -224,7 +227,18 @@
     const shown = dishes.slice(0, visible);
     const note = shown.some(dish => dish.image && dish.representative)
       ? `<p class="ae-photo-note ae-search-photo-note" data-representative-search-note>${fa ? 'برخی عکس‌ها نمونهٔ غذا هستند؛ شکل واقعی سرو ممکن است متفاوت باشد.' : 'Some dish photos are representative; actual servings may differ.'}</p>` : '';
-    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${notice}${note}${shown.map(dishResultMarkup).join('')}${more}`;
+    const cards = shown.map(dishResultMarkup).join('') + more;
+    const nextMarkup = '<div class="dish-search-summary" role="status" data-dish-visible="'+visible+'" data-dish-total="'+total+'">'+esc(summary)+'</div>'
+      + '<p class="ae-photo-note ae-search-photo-note" data-dish-search-freshness role="status"'+(progress?'':' hidden')+'>'+esc(progress)+'</p>'+note+cards;
+    const signature=[query,summary,note,cards].join('|');
+    const existing=host.querySelector?.('[data-dish-search-freshness]');
+    if(signature===renderedDishCards && existing){
+      existing.hidden=!progress;
+      existing.textContent=progress;
+      return; // Avoid remounting decoded images or disrupting a tap on an unchanged card.
+    }
+    renderedDishCards=signature;
+    host.innerHTML=nextMarkup;
     if (typeof host.querySelector === 'function') {
       host.querySelector('[data-dish-load-more]')?.addEventListener('click', () => {
         dishState.visible = Math.min(total, dishState.visible + 12);
