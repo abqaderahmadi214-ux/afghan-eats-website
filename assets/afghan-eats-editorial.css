@@ -1,0 +1,274 @@
+/* Afghan Eats editorial photography and quiet motion. The existing restaurant
+   palettes and approved photo silhouettes remain untouched. No external art. */
+:root{--ae-editorial-paper:#fffaf0;--ae-editorial-ink:#133f32;--ae-editorial-edge:#e9dfcd;--ae-editorial-motion:cubic-bezier(.22,.75,.22,1)}
+body.premium-home .ae-hero.herat-table{background:linear-gradient(115deg,#083e33 5%,#0d4a3a 75%,#1a5643);overflow:hidden}
+body.premium-home .herat-table::before{opacity:.42}
+body.premium-home .ae-editorial-stage{
+ position:relative; isolation:isolate; display:block; width:100%; min-height:340px; align-self:center;
+ aspect-ratio:1.26; outline:none; overflow:hidden; border-radius:28px; border:1px solid #e6ca9260;
+ background:radial-gradient(ellipse at 53% 40%,#fffdf5 0,#f6eedb 57%,#dacfaf 100%);
+ box-shadow:0 20px 50px #002b2255;
+}
+body.premium-home .ae-editorial-stage>img{
+ position:absolute; inset:auto; top:12%; left:11%; width:78%; height:76%; object-fit:cover; object-position:55% 52%;
+ border-radius:49% 49% 48% 48%; border:3px solid #fff9ec; box-shadow:0 18px 34px #5c3a252b; transform:none; z-index:1;
+ animation:aeEditorPlate 8s ease-in-out infinite;
+}
+.ae-editorial-rings{position:absolute;inset:5%;border:1px solid #b9935a65;border-radius:50%;transform:rotate(-12deg);pointer-events:none}
+.ae-editorial-rings::after{content:"";position:absolute;inset:5%;border:1px dashed #b9935a65;border-radius:50%}
+.ae-editorial-satellite{position:absolute;display:block;width:27%;aspect-ratio:1;border:3px solid #fff8e9;border-radius:50%;box-shadow:0 10px 24px #44341d2e;background-size:cover;background-position:center;z-index:2;pointer-events:none;animation:aeEditorFloat 7s ease-in-out infinite}
+.ae-editorial-satellite-one{left:2.4%;top:6%;background-image:url('/assets/discovery/category-photos/mantu.webp');animation-delay:-2.3s}
+.ae-editorial-satellite-two{right:2%;bottom:6%;background-image:url('/assets/discovery/category-photos/kebab.webp');animation-delay:-4.8s}
+body.premium-home .ae-editorial-stage figcaption{z-index:3;inset-inline-start:5%;bottom:5%;margin:0}
+body.premium-home .ae-editorial-stage figcaption a{box-shadow:0 6px 15px #382c1e19;border:1px solid #fff}
+.ae-motion-toggle{position:absolute;z-index:4;right:4%;top:4%;width:44px;height:44px;border-radius:50%;border:1px solid #e3d3b1;color:#174b3a;background:#fff9ed;font:800 16px/1 system-ui;cursor:pointer;display:grid;place-items:center}
+.ae-motion-toggle:hover{background:#fff}
+[data-ae-motion="paused"] :is(img,.ae-editorial-satellite),[data-ae-motion="offscreen"] :is(img,.ae-editorial-satellite){animation-play-state:paused!important}
+@keyframes aeEditorPlate{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6%)}}
+@keyframes aeEditorFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(7%) rotate(2deg)}}
+.ae-editorial-category-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:25px 0}
+.ae-editorial-category-heading h2{margin:0;color:var(--ae-editorial-ink);font:500 clamp(1.35rem,2.4vw,2.1rem)/1.2 Georgia,serif}
+[dir=rtl] .ae-editorial-category-heading h2{font-family:Vazirmatn,sans-serif;font-weight:800;line-height:1.5}
+body.premium-home .dish-trail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;overflow:visible;padding-block:13px 22px}
+body.premium-home .dish-trail a{display:flex;min-width:0;gap:7px;align-items:stretch;padding:0 0 11px;background:#fffefb;border:1px solid var(--ae-editorial-edge);border-radius:16px;box-shadow:0 3px 10px #173a3010;overflow:hidden;font-size:clamp(.75rem,1.1vw,.94rem);color:var(--ae-editorial-ink);transition:box-shadow .22s ease,transform .22s var(--ae-editorial-motion)}
+body.premium-home .dish-trail img{width:100%;height:auto;aspect-ratio:1.08;object-fit:cover;border:0;border-radius:15px 15px 5px 5px;box-shadow:none;background:#f7ecdb;transition:transform .24s var(--ae-editorial-motion)}
+body.premium-home .dish-trail a span{padding:0 3px;white-space:normal;line-height:1.3}
+body.premium-home .dish-trail a:active{transform:scale(.985)}
+body.premium-home .dish-trail a:focus-visible{outline-offset:3px}
+body.premium-home #homeRestaurants .restaurant-card{border:1px solid #e4e6df;border-radius:17px;box-shadow:0 4px 16px #113d3010;overflow:hidden}
+body.restaurants-page:not(.restaurant-map-mode) #restaurantGrid .restaurant-card{border-radius:17px;box-shadow:0 4px 14px #143d3010;overflow:hidden}
+body.restaurant-page .premium-menu-card.ae-dish-card,.smart-dish-card{border-color:#e3e5dc;box-shadow:0 4px 16px #153a2910;border-radius:17px;overflow:hidden}
+body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-copy{padding-block:12px 14px}
+body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-title,body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-copy h3{line-height:1.4;font-weight:750;color:#18392f}
+body.restaurant-page .premium-menu-card.ae-dish-card .menu-price{color:#0d4a3a;font-weight:800;font-variant-numeric:tabular-nums}
+body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-media.ae-restaurant-brand-frame{box-shadow:inset 0 0 18px #fff3;border-radius:12px!important}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ body.premium-home .dish-trail a:hover{transform:translateY(-3px);box-shadow:0 8px 24px #173a301c}
+ body.premium-home .dish-trail a:hover img{transform:scale(1.035)}
+ body.restaurant-page .premium-menu-card.ae-dish-card:hover,body.restaurants-page #restaurantGrid .restaurant-card:hover{box-shadow:0 7px 22px #143d3020}
+}
+@media(max-width:900px){body.premium-home .dish-trail{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}body.premium-home .ae-editorial-stage{min-height:260px}}
+@media(max-width:760px){
+ body.premium-home .ae-hero-grid{grid-template-columns:minmax(0,1fr) min(37%,165px);gap:0 4%;padding-block:20px 14px}
+ body.premium-home .ae-editorial-stage{align-self:center;grid-column:2;grid-row:1/3;min-height:0;aspect-ratio:1.03;border-radius:17px;width:100%;box-shadow:0 7px 18px #002b222f}
+ body.premium-home .ae-editorial-stage>img{border-width:1px;left:8%;top:14%;width:84%;height:74%}
+ .ae-editorial-satellite{border-width:1px;width:31%}.ae-editorial-satellite-one{top:3%;left:0}.ae-editorial-satellite-two{bottom:2%;right:0}
+ .ae-motion-toggle{width:32px;height:32px;right:2px;top:2px;font-size:13px}
+ body.premium-home .ae-editorial-category-heading{padding-block:19px 0}
+ body.premium-home .dish-trail{gap:7px;padding-block:10px 17px;padding-inline:0}
+ body.premium-home .dish-trail a{border-radius:12px;font-size:.73rem;padding-bottom:7px;gap:5px}
+ body.premium-home .dish-trail img{border-radius:11px 11px 4px 4px}
+ body.premium-home .ae-editorial-category-heading .ae-text-link{font-size:.77rem;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.ae-editorial-stage :is(img,.ae-editorial-satellite){animation:none!important;transform:none!important}.ae-motion-toggle{display:none!important}.dish-trail :is(a,img){transition:none!important;transform:none!important}}
+/* Photography-led restaurant selection: larger authentic covers, without
+   adding fabricated ratings, promotions, times or delivery status. */
+body.premium-home #homeRestaurants{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
+body.premium-home #homeRestaurants .restaurant-card{border:1px solid #e5e3d8!important;box-shadow:0 4px 14px #153d3010!important}
+body.premium-home #homeRestaurants .restaurant-card-link{display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:0!important;height:100%}
+body.premium-home #homeRestaurants .restaurant-image{width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1.75;border-radius:16px 16px 0 0}
+body.premium-home #homeRestaurants .restaurant-body{flex:1;padding:13px!important;display:flex;flex-direction:column}
+body.premium-home #homeRestaurants .restaurant-card .fav{inset-inline-end:7px;inset-block-start:7px;background:#fffef4;border:1px solid #ebe4d4;box-shadow:0 3px 9px #1114}
+body.premium-home #homeRestaurants .title-row{align-items:flex-start}
+body.premium-home #homeRestaurants .title-row h3{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:1.03rem}
+body.premium-home #homeRestaurants .ae-view-menu{margin-top:auto;padding-top:7px;font-size:.81rem}
+body.premium-home #homeRestaurants .ae-featured-menu-item{font-size:.77rem;line-height:1.4;margin-block:.4rem;padding-block-start:.4rem}
+@media(max-width:900px){body.premium-home #homeRestaurants{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:420px){body.premium-home #homeRestaurants{gap:9px}body.premium-home #homeRestaurants .restaurant-body{padding:9px!important}body.premium-home #homeRestaurants .title-row h3{font-size:.86rem}body.premium-home #homeRestaurants .restaurant-image{aspect-ratio:1.42}.ae-motion-toggle{width:44px;height:44px;right:2px;top:2px}}
+/* A true two-up menu on modern phones, one-up on the narrowest screens.
+   Text remains whole; every plus control keeps its 44px target and behaviour. */
+body.restaurant-page .premium-menu-card.ae-dish-card .browse-add-btn,
+body.restaurant-page .premium-menu-card.ae-dish-card .browse-add-btn:disabled{background:#e8f0e9!important;color:#164e3c!important;border:1px solid #c8d9cb!important;box-shadow:none!important;min-width:44px;min-height:44px;font-weight:800}
+body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-media img[data-menu-photo]{transition:none}
+body.restaurant-page .premium-menu-card.ae-dish-card:hover .menu-item-media.ae-restaurant-brand-frame img[data-menu-photo]{transform:none}
+body.restaurant-page .premium-menu-card.ae-dish-card:hover .menu-item-media.ae-restaurant-brand-frame[data-brand-photo="masked"] img[data-menu-photo]{transform:scale(1.11)}
+@media(min-width:375px) and (max-width:620px){
+ body.restaurant-page :is(.active-category-browser .menu-card-grid,.directory-category-browser .directory-menu-grid,.menu-card-grid,.directory-menu-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;align-items:stretch}
+ body.restaurant-page .premium-menu-card.ae-dish-card{min-width:0!important;padding:6px!important;gap:3px!important;margin-bottom:0!important;border-radius:13px!important;height:100%!important}
+ body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-copy{padding:7px 3px 4px!important;flex:1}
+ body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-copy :is(h3,.menu-item-title){font-size:.86rem!important;line-height:1.45!important;overflow-wrap:anywhere;white-space:normal}
+ body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-copy p{font-size:.72rem!important;line-height:1.4!important}
+ body.restaurant-page .premium-menu-card.ae-dish-card .menu-card-foot{gap:4px;margin-top:auto;padding-top:7px}
+ body.restaurant-page .premium-menu-card.ae-dish-card .menu-price{font-size:.78rem!important;line-height:1.35!important;padding-top:0!important;overflow-wrap:anywhere}
+ body.restaurant-page .premium-menu-card.ae-dish-card .browse-add-btn{width:44px!important;height:44px!important;border-radius:50%!important;flex:0 0 44px}
+ body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-media.ae-restaurant-brand-frame{border-radius:8px!important}
+}
+.restaurants-page .dish-result-card{border:1px solid #e3e5dc;border-radius:16px;box-shadow:0 4px 14px #143d3010;overflow:hidden}
+.restaurants-page .dish-result-card .smart-card-title{line-height:1.4;gap:8px}
+.restaurants-page .dish-result-card .smart-card-title h3{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.restaurants-page .dish-result-card .smart-reason{color:#184b36;background:#e8f1e8}
+body.premium-home #homeRestaurants .restaurant-image.ae-editorial-logo-mode>img[data-restaurant-photo]{visibility:hidden!important}
+.ae-editorial-verified-logo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:radial-gradient(ellipse at 50% 30%,var(--ae-profile-light),var(--ae-profile-mid));pointer-events:none}
+body.premium-home #homeRestaurants .restaurant-image .ae-editorial-verified-logo>img{width:auto!important;height:auto!important;max-width:65%!important;max-height:62%!important;object-fit:contain!important;border-radius:6px;position:static!important}
+.ae-editorial-logo-caption{font-size:.65rem;line-height:1.2;font-weight:650;color:#223a31;background:#fffcf0dd;border-radius:12px;padding:3px 8px}
+/* A visible, gentle three-part motion, kept inside the artwork. */
+.ae-editorial-satellite-one{animation-name:aeEditorFloatOne}
+.ae-editorial-satellite-two{animation-name:aeEditorFloatTwo}
+@keyframes aeEditorFloatOne{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(24%,17%) rotate(5deg)}}
+@keyframes aeEditorFloatTwo{0%,100%{transform:translate(0,0) rotate(3deg)}50%{transform:translate(-23%,-15%) rotate(-5deg)}}
+@keyframes aeEditorPlate{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.6%) scale(1.025)}}
+@media(max-width:420px){.ae-motion-toggle{background:transparent;border:0;box-shadow:none}.ae-motion-symbol{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff9ed;border:1px solid #e3d3b1}}
+
+/* Signature sequence: eight real category images orbit the Afghan Eats mark,
+   then each travels to its matching category card on scroll. All positions are
+   measured from the actual layout; the static page remains useful without JS. */
+body.premium-home .ae-hero.herat-table{overflow:visible}
+body.premium-home .ae-orbit-stage{
+ min-height:340px;aspect-ratio:1.16;align-self:center;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 46%,#fffdf4 0%,#f7edd6 58%,#e0ca9e 100%);
+ border:1px solid #e6ca9260;box-shadow:0 20px 50px #002b2255
+}
+.ae-orbit-rings{position:absolute;inset:13% 13%;border:1px solid #b8955a80;border-radius:50%;pointer-events:none}
+.ae-orbit-rings::before,.ae-orbit-rings::after{content:"";position:absolute;inset:-6%;border:1px dashed #b8955a70;border-radius:50%}
+.ae-orbit-rings::after{inset:17%;border-style:solid;border-color:#bc9b6b32}
+.ae-orbit-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;z-index:3;white-space:nowrap;color:#114936}
+.ae-orbit-mark{display:block;color:#0d4a3a;width:clamp(64px,9vw,105px);height:auto;filter:drop-shadow(0 10px 19px #123e342c)}
+.ae-orbit-mark svg{width:100%;height:auto;display:block}
+.ae-orbit-brand strong{font:800 clamp(1.05rem,2.1vw,1.8rem)/1.1 system-ui,sans-serif;letter-spacing:-.045em}
+.ae-orbit-brand small{color:#75572e;font-size:clamp(.65rem,1.05vw,.85rem);font-weight:650}
+.ae-orbit-static-list{position:absolute;inset:0;pointer-events:none}
+.ae-orbit-static{position:absolute;left:var(--orbit-x);top:var(--orbit-y);width:21%;max-width:118px;aspect-ratio:1;background-image:var(--orbit-photo);background-position:center;background-size:cover;clip-path:ellipse(49% 49%);transform:translate(-50%,-50%);filter:drop-shadow(0 7px 10px #60401d33)}
+.ae-orbit-stage[data-ae-motion="running"] .ae-orbit-static-list,.ae-orbit-stage[data-ae-motion="flight"] .ae-orbit-static-list,.ae-orbit-stage[data-ae-motion="landed"] .ae-orbit-static-list{visibility:hidden}
+.ae-orbit-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11;overflow:hidden;isolation:isolate;contain:strict}
+.ae-orbit-layer[hidden]{display:none!important}
+.ae-orbit-flight{position:absolute;left:0;top:0;width:100px;height:100px;object-fit:cover;transform-origin:center;will-change:transform,opacity;pointer-events:none;display:block;filter:drop-shadow(0 5px 7px #684a2725)}
+body.premium-home .dish-trail[data-ae-orbit-active="true"] a img{opacity:0!important;transition:none!important;transform:none!important}
+body.premium-home .dish-trail[data-ae-orbit-active="true"] a img[data-ae-orbit-docked="true"]{opacity:1!important}
+.ae-orbit-flight[hidden]{display:none!important}
+/* The same isolated photographic plate at every step: orbit, flight, dock.
+   There is no rectangular food-photo background or ghost preview. */
+.ae-orbit-flight,body.premium-home .dish-trail a img{
+ clip-path:ellipse(49% 49% at 50% 50%);
+ background:transparent!important;
+ border-radius:0!important;
+}
+body.premium-home .dish-trail a img{aspect-ratio:1/1;object-fit:cover}
+body.premium-home .header{z-index:60!important}
+body.premium-home .ae-orbit-stage .ae-motion-toggle{z-index:15;right:3%;top:3%;width:44px;height:44px}
+body.premium-home .ae-orbit-stage figcaption{display:none!important}
+body.restaurant-page .premium-menu-card.ae-dish-card .browse-add-btn,body.restaurant-page .premium-menu-card.ae-dish-card .browse-add-btn:disabled{min-width:45px!important;min-height:45px!important}
+@media(min-width:375px) and (max-width:620px){body.restaurant-page .premium-menu-card.ae-dish-card .browse-add-btn{width:45px!important;height:45px!important;flex-basis:45px!important}}
+@media(max-width:900px){body.premium-home .ae-orbit-stage{min-height:270px;aspect-ratio:1.12}}
+@media(max-width:760px){
+ body.premium-home .ae-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding-block:18px 14px}
+ body.premium-home .herat-table .ae-hero-copy{display:contents}
+ body.premium-home .herat-table .herat-kicker{grid-column:1;grid-row:1;text-align:start}
+ body.premium-home .herat-table .ae-hero-copy h1{grid-column:1;grid-row:2;font-size:clamp(31px,8.5vw,47px);max-width:100%;text-wrap:balance}
+ body.premium-home.rtl .herat-table .ae-hero-copy h1{font-size:clamp(26px,7vw,39px);line-height:1.35}
+ body.premium-home .herat-table .ae-hero-copy h1 br{display:none}
+ body.premium-home .herat-table .ae-launch-coverage{grid-column:1;grid-row:3;line-height:1.4;margin:5px 0 12px}
+ body.premium-home .ae-orbit-stage{grid-column:1;grid-row:4;width:100%;min-height:0;aspect-ratio:1.27;max-height:300px;align-self:center;border-radius:21px}
+ body.premium-home .herat-table .ae-discovery-panel{grid-column:1;grid-row:5}
+ body.premium-home .herat-table .ae-home-status-slot{grid-column:1;grid-row:6}
+ body.premium-home .ae-home-search{margin-top:13px}
+ .ae-orbit-brand{gap:4px}.ae-orbit-mark{width:clamp(53px,17vw,72px)}
+ .ae-orbit-brand strong{font-size:1.12rem}.ae-orbit-brand small{font-size:.67rem}
+ .ae-orbit-static{width:22%;max-width:92px}
+}
+@media(prefers-reduced-motion:reduce){.ae-orbit-layer{display:none!important}.ae-orbit-stage .ae-orbit-static-list{visibility:visible!important}body.premium-home .dish-trail[data-ae-orbit-active="true"] a img{opacity:1!important}}
+/* The floating plates pass behind the search controls rather than obscuring them. */
+body.premium-home .ae-hero.herat-table{isolation:auto}
+body.premium-home .ae-hero-copy{z-index:auto}
+body.premium-home .ae-discovery-panel{position:relative;z-index:13}
+body.premium-home .ae-hero-grid{z-index:auto!important}
+body.premium-home .ae-home-status-slot{position:relative;z-index:13}
+
+/* Premium brand-white display: no beige/cream stage. A subtle mint light and
+   the actual dark green Afghan Eats logo distinguish the two sections. */
+body.premium-home .ae-orbit-stage{
+ background:radial-gradient(ellipse at 50% 46%,#fff 0%,#fbfdfb 50%,#e6f0e9 100%)!important;
+ border:1px solid #d5e6db!important;box-shadow:0 12px 35px #052d231f;
+}
+.ae-orbit-rings,.ae-orbit-rings::before,.ae-orbit-rings::after{border-color:#9cbdab80}
+.ae-orbit-brand small{color:#486c5c}
+body.premium-home .ae-department-orbit-stage{position:relative;isolation:isolate;width:min(760px,100%);height:clamp(320px,36vw,460px);margin:0 auto 25px;overflow:hidden;border-radius:26px}
+.ae-department-orbit-stage .ae-orbit-static{background-size:contain;background-repeat:no-repeat;clip-path:none;max-width:118px}
+.ae-department-orbit-stage .ae-orbit-static[data-orbit-key="restaurants"]{background-size:cover;clip-path:ellipse(49% 49%)}
+.ae-department-orbit-stage .ae-motion-toggle{right:3%;top:3%;z-index:15}
+.ae-department-orbit-stage .ae-orbit-brand small{font-size:.77rem}
+.ae-orbit-layer[data-orbit-scope="departments"] .ae-department-flight-cutout{clip-path:none;object-fit:contain;filter:drop-shadow(0 6px 7px #18432e22)}
+body.premium-home .ae-home-department-nav .ae-department-art{background:#fff!important}
+body.premium-home .ae-home-department-nav .ae-department-art img{object-fit:contain!important;background:transparent!important}
+body.premium-home .ae-home-department-nav [data-department="restaurants"] .ae-department-art img{object-fit:cover!important;clip-path:ellipse(49% 49%)}
+body.premium-home .ae-home-department-nav[data-ae-orbit-active="true"] .ae-department-art img{opacity:0!important;transform:none!important;transition:none!important}
+body.premium-home .ae-home-department-nav[data-ae-orbit-active="true"] .ae-department-art img[data-ae-orbit-docked="true"]{opacity:1!important}
+@media(max-width:760px){body.premium-home .ae-department-orbit-stage{width:100%;height:auto;aspect-ratio:1.26;max-height:300px;border-radius:21px;margin-bottom:17px}
+.ae-department-orbit-stage .ae-orbit-static{width:24%;max-width:100px}}
+@media(prefers-reduced-motion:reduce){body.premium-home .ae-home-department-nav[data-ae-orbit-active="true"] .ae-department-art img{opacity:1!important}}
+body.premium-home #departments.ae-home-departments{background:linear-gradient(145deg,#fff,#f8fcf9 68%,#eef6f1)!important;border-color:#e0eae3}
+body.premium-home .ae-orbit-stage .ae-motion-toggle{background:#fff;border-color:#d1e2d7;color:#174b3a}
+@media(max-width:420px){body.premium-home .ae-orbit-stage .ae-motion-toggle{background:transparent;border:0}.ae-orbit-stage .ae-motion-symbol{background:#fff;border-color:#d1e2d7}}
+/* Keep labels and functional controls readable while decorative cutouts pass. */
+body.premium-home:has(.ae-food-orbit-stage[data-ae-motion="flight"]) .ae-home-area-form{background:#0d4a3a!important;border-radius:10px}
+body.premium-home .ae-editorial-category-heading{position:relative;z-index:13;background:#fffefa}
+body.premium-home .dish-trail a span{position:relative;z-index:13;background:#fffefb}
+body.premium-home .ae-home-department-nav .ae-department-name{position:relative;z-index:13;background:#fffffb}
+body.premium-home .ae-home-department-nav .ae-department-status{position:relative;z-index:13}
+/* A grid item's intrinsic ratio must not overflow its allocated art row.
+   The full transparent product group stays visible in the actual dock. */
+body.premium-home .ae-home-department-nav .ae-department-art{position:relative;display:block;min-height:0}
+body.premium-home .ae-home-department-nav .ae-department-art img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;margin:0!important;object-position:center!important}
+
+/* The orbit is part of the page, not a floating rectangular component. */
+body.premium-home .ae-hero.herat-table{
+ background:#fff!important;color:#163f32;border:0!important;
+}
+body.premium-home .herat-table::before{background:none!important;opacity:0}
+body.premium-home .herat-table .herat-kicker{color:#946717!important}
+body.premium-home .herat-table h1{color:#0d4a3a!important}
+body.premium-home .herat-table h1 em{color:#9a6518!important}
+body.premium-home .herat-table .ae-launch-coverage{color:#315d4d!important}
+body.premium-home .herat-table .hero-intro{color:#506d5f!important}
+body.premium-home .ae-home-search-control{border:1px solid #c8dcd0!important;box-shadow:0 6px 20px #174b3010!important}
+body.premium-home .ae-home-area-control :is(input,input::placeholder,button,.ae-home-area-pin){color:#174b3a!important}
+body.premium-home .ae-home-area-control button{border-color:#d5e5db!important;background:#f0f7f2!important}
+body.premium-home #aeHomeAreaNote{color:#52695d!important}
+body.premium-home #homeOrderingStatus .ae-ordering-paused-context{color:#4d6759!important}
+body.premium-home #homeOrderingStatus button{color:#174b3a;background:#edf5ef;border-color:#cfdfd2}
+body.premium-home:has(.ae-food-orbit-stage[data-ae-motion="flight"]) .ae-home-area-form{background:#fff!important;border-radius:0}
+body.premium-home .ae-orbit-stage,body.premium-home .ae-department-orbit-stage{
+ background:radial-gradient(ellipse at 50% 49%,#e9f4ed75 0%,#f6fbf850 48%,transparent 72%)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;overflow:visible;
+}
+body.premium-home #departments.ae-home-departments{background:#fff!important;border-color:#e4ede7}
+body.premium-home .ae-editorial-category-heading{background:#fff}
+body.premium-home .ae-orbit-stage .ae-motion-toggle{
+ position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;
+ padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;border:0!important;background:transparent!important;
+}
+body.premium-home .ae-orbit-stage .ae-motion-toggle:focus-visible{
+ clip-path:none;width:auto!important;height:auto!important;min-height:44px!important;margin:0!important;padding:8px 14px!important;
+ background:#fff!important;border:1px solid #c5dbce!important;border-radius:12px!important;box-shadow:0 2px 8px #183d3020!important;
+}
+body.premium-home .ae-orbit-stage .ae-motion-symbol{width:auto;height:auto;display:inline;border:0!important;background:none!important;font-size:.78rem}
+@media(prefers-reduced-motion:reduce){body.premium-home .ae-orbit-stage .ae-motion-toggle{display:none!important}}
+/* Reserve physical landing coordinates, not visible empty placeholders.
+   The image is the only moving object. The surface and label appear on docking. */
+body.premium-home .dish-trail[data-ae-orbit-active="true"] a:not([data-ae-orbit-card-docked="true"]),
+body.premium-home .ae-home-department-nav[data-ae-orbit-active="true"] .ae-department-tile:not([data-ae-orbit-card-docked="true"]){
+ opacity:0!important;pointer-events:none;transition:none!important;transform:none!important;
+}
+body.premium-home :is(.dish-trail a,.ae-home-department-nav .ae-department-tile)[data-ae-orbit-card-docked="true"]{
+ animation:aeDockCardSurface .34s cubic-bezier(.22,.75,.22,1);
+}
+body.premium-home .dish-trail a[data-ae-orbit-card-docked="true"]>span,
+body.premium-home .ae-home-department-nav .ae-department-tile[data-ae-orbit-card-docked="true"] :is(.ae-department-name,.ae-department-status){
+ animation:aeDockLabel .38s cubic-bezier(.22,.75,.22,1);
+}
+@keyframes aeDockCardSurface{0%{border-color:transparent;background-color:transparent;box-shadow:none}100%{border-color:#dbe5db;background-color:#fff;box-shadow:0 4px 14px #143d3010}}
+@keyframes aeDockLabel{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ body.premium-home :is(.dish-trail a,.ae-department-tile){animation:none!important;opacity:1!important;pointer-events:auto!important}
+ body.premium-home :is(.dish-trail a>span,.ae-department-name,.ae-department-status){animation:none!important}
+}
+body.premium-home .ae-home-area-control input::placeholder{color:#315d4d!important;opacity:1!important}
+body.premium-home .ae-home-area-control input{color:#174b3a!important}
+/* On phones, the usable search controls lead into the orbit. This keeps the
+   path from the orbit to the arriving category cards completely unobstructed. */
+@media(max-width:760px){
+ body.premium-home .herat-table .ae-discovery-panel{grid-row:4}
+ body.premium-home .herat-table .ae-home-status-slot{grid-row:5;min-height:22px;margin-top:8px}
+ body.premium-home .ae-food-orbit-stage{grid-row:6;margin-top:8px;max-height:265px;aspect-ratio:1.35}
+ body.premium-home .ae-home-search{margin-top:0}
+ body.premium-home .ae-orbit-brand small{color:#486c5c}
+}
