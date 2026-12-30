@@ -9,6 +9,8 @@
  const session=(key,value)=>{try { if(value===undefined)return sessionStorage.getItem(key);if(value===null)sessionStorage.removeItem(key);else sessionStorage.setItem(key,value); }catch{}};
  const checked=(lat,lng)=>Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180&&(lat!==0||lng!==0);
  const inHerat=p=>p&&p.lat>=34&&p.lat<=34.5&&p.lng>=62&&p.lng<=62.4;
+ // A coarse/uncertain reading should not mislead visitors into a distance ranking.
+ const usableAccuracy=p=>p&&Number.isFinite(p.accuracyM)&&p.accuracyM>=0&&p.accuracyM<=1000;
  const norm=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/\b(?:restaurant|resturant)\b/g,'').replace(/رستورانت|رستوران/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const phone=s=>String(s||'').replace(/[^0-9]/g,'').slice(-9);
  let location=null, mapped=[], loading=null, requestSerial=0, statusMessage='';
@@ -42,7 +44,7 @@
    return p[0].point;
  }
  function distance(r){
-   if(!inHerat(location))return null;
+   if(!inHerat(location)||!usableAccuracy(location))return null;
    const p=getCoordinate(r);if(!p)return null;
    const rad=x=>x*Math.PI/180,dl=rad(p.lat-location.lat),dn=rad(p.lng-location.lng);
    const a=Math.sin(dl/2)**2+Math.cos(rad(location.lat))*Math.cos(rad(p.lat))*Math.sin(dn/2)**2;
@@ -60,6 +62,7 @@
  function rerender(){if(!directory)return;if(typeof advancedRestaurantSearch==='function')advancedRestaurantSearch();else if(typeof renderRestaurantList==='function')renderRestaurantList();}
  function reportLocation(){
    if(!location)return;renderState();
+   if(!usableAccuracy(location)){setSort(false);markStatus(copy('Location is too approximate for nearby ranking. Browse all or choose an area manually.','موقعیت برای مرتب‌سازی نزدیک‌ترین‌ها دقیق نیست. همه را ببینید یا ساحه را دستی انتخاب کنید.'));rerender();return;}
    if(!inHerat(location)){setSort(false);markStatus(copy('You are outside our currently listed Herat area. Browse menus or choose an area manually.','موقعیت شما بیرون از ساحهٔ فعلی هرات است. منوها را ببینید یا ساحه را دستی انتخاب کنید.'));return;}
    if(!directory){markStatus(copy('Location selected. Browse restaurants near you.','موقعیت انتخاب شد؛ رستورانت‌ها را ببینید.'));return;}
    const n=rows().filter(r=>distance(r)!=null).length;
@@ -103,11 +106,12 @@
      useButtons.forEach(b=>b.disabled=false);const lat=pos?.coords?.latitude,lng=pos?.coords?.longitude;
      if(!checked(lat,lng)){markStatus(copy('Location unavailable. Choose an area manually.','موقعیت در دسترس نیست؛ ساحه را دستی انتخاب کنید.'));return;}
      // Coarse tab-only position for browsing (about 100m), never a checkout address.
-     location={lat:Math.round(lat*1000)/1000,lng:Math.round(lng*1000)/1000};
+     const accuracy=pos?.coords?.accuracy;
+     location={lat:Math.round(lat*1000)/1000,lng:Math.round(lng*1000)/1000,accuracyM:Number.isFinite(accuracy)&&accuracy>=0?Math.ceil(accuracy/100)*100:null};
      session(KEY,JSON.stringify(location));session(SKIP,'1');
      if(typeof window.aeClearBrowseArea==='function')window.aeClearBrowseArea();
      renderState();
-     if(directory&&inHerat(location))await loadLocations();
+     if(directory&&inHerat(location)&&usableAccuracy(location))await loadLocations();
      if(serial===requestSerial)reportLocation();
    },()=>{
      if(serial!==requestSerial)return;useButtons.forEach(b=>b.disabled=false);
@@ -116,14 +120,14 @@
  }
  useButtons.forEach(b=>b.addEventListener('click',request));
  clearButtons.forEach(b=>b.addEventListener('click',()=>clear()));
- skip?.addEventListener('click',()=>{session(SKIP,'1');renderState();});
+ skip?.addEventListener('click',()=>clear({hide:true}));
  for(const id of ['aeHomeAreaForm','aeLocationBrowseForm'])document.getElementById(id)?.addEventListener('submit',()=>clear({hide:true}),{capture:true});
  document.getElementById('aeClearLocationBrowseArea')?.addEventListener('click',()=>clear({hide:true}),{capture:true});
  const explicitArea=new URL(locationHref()).searchParams.get('area');
  function locationHref(){return window.location.href;}
  if(explicitArea&&location){location=null;session(KEY,null);}
  renderState();
- if(location){if(directory&&inHerat(location)){loadLocations().then(()=>{reportLocation();let tries=0;const timer=setInterval(()=>{if(!location||++tries>30){clearInterval(timer);return;}if(rows().length){clearInterval(timer);reportLocation();}},250);});}else reportLocation();}
+ if(location){if(directory&&inHerat(location)&&usableAccuracy(location)){loadLocations().then(()=>{reportLocation();let tries=0;const timer=setInterval(()=>{if(!location||++tries>30){clearInterval(timer);return;}if(rows().length){clearInterval(timer);reportLocation();}},250);});}else reportLocation();}
  // Asynchronously loaded catalog can arrive after the location source.
  window.addEventListener('ae:restaurantsrefreshed',()=>{if(location&&directory)reportLocation();});
  window.addEventListener('ae:catalog-rendered',()=>{if(location&&directory&&rows().length)reportLocation();});

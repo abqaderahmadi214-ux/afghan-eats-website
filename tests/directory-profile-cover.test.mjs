@@ -79,7 +79,13 @@ test('homepage dish circles use eight consistent category-specific photoreal Web
   assert.equal(bytes.toString('ascii',8,12),'WEBP',slug);
   assert.ok(bytes.length<35000,slug);
  }
- assert.match(home,/Starting in Herat, growing across Afghanistan/);
+ // The owner intentionally removed the introductory coverage paragraph.
+ // Keep truthful Herat service metadata and the nationwide brand without claiming nationwide delivery.
+ assert.doesNotMatch(home,/Starting in Herat, growing across Afghanistan/);
+ const schema=JSON.parse(home.match(/<script type="application\/ld\+json" id="afghanEatsFoodEstablishmentSchema">\s*([\s\S]*?)<\/script>/)[1]);
+ assert.equal(schema.areaServed.name,'Herat');
+ assert.equal(schema.areaServed.addressCountry,'AF');
+ assert.match(home,/data-ae-location-use/);
 });
 test('directory loads current cover styles without changing dish search',()=>{
  assert.match(read('../assets/restaurant-profile-cover.css'), /\.restaurant-image:has\(> \.ae-restaurant-profile-cover--card:not\(\[hidden\]\)\) \{\s*aspect-ratio: 2 \/ 1 !important;/);

@@ -8,10 +8,10 @@ function harness(files, options={}) {
   const locale=options.locale||'en', showHome=options.home!==false;
   const current={available:false,keys:new Map([['ae_lang',locale]])};
   const storage={getItem:k=>current.keys.get(k)||null,setItem(k,v){current.keys.set(k,v);},removeItem(k){current.keys.delete(k);}};
-  const lookup=s=>showHome&&s==='#homeRestaurants'?grid:(!showHome&&s==='#restaurantGrid'?grid:null);
+  const lookup=s=>showHome&&!options.compactHome&&s==='#homeRestaurants'?grid:(!showHome&&s==='#restaurantGrid'?grid:null);
   const document={addEventListener(k,v){const a=events.get(k)||[];a.push(v);events.set(k,a)},getElementById:k=>lookup('#'+k),querySelector:lookup,querySelectorAll:()=>[],documentElement:{},body:{classList:{toggle(){},contains(){return false;}}}};
   const window={addEventListener(){},dispatchEvent(e){markers.push({type:e.type,detail:e.detail});},AFGHAN_EATS_CONFIG:{}};
-  const scope=vm.createContext({document,window,location:new URL('https://afghaneats.net'+(showHome?'/':'/restaurants')),localStorage:storage,sessionStorage:storage,navigator:{onLine:true},URL,URLSearchParams,CustomEvent:class{constructor(type,{detail}={}){this.type=type;this.detail=detail;}},setTimeout,clearTimeout,console:{warn(){}}});
+  const scope=vm.createContext({document,window,location:new URL('https://afghaneats.net'+(showHome?'/':'/restaurants')),localStorage:storage,sessionStorage:storage,navigator:{onLine:true},URL,URLSearchParams,Event:class{constructor(type){this.type=type;}},CustomEvent:class{constructor(type,{detail}={}){this.type=type;this.detail=detail;}},setTimeout,clearTimeout,console:{warn(){}}});
   vm.runInContext(files.app,scope,{filename:'assets/app.js'});
   Object.assign(scope,{fixtures:options.fixtures||{},rpc:options.rpc||(()=>Promise.resolve([]))});
   vm.runInContext('trpcQuery=rpc;loadRestaurantSeeds=async()=>fixtures.seeds||[];loadRestaurantResearch=async()=>{restaurantResearchEntries=fixtures.research||[];return restaurantResearchEntries};hydrateDeliveryContext=async()=>null;',scope);
@@ -51,6 +51,7 @@ async function run(files,liveFixtures) {
     assert.doesNotMatch(h.grid.innerHTML,/Not public|Dummy Bubble|Arghawan|Missing Menu Kitchen/);
     assert.doesNotMatch(h.grid.innerHTML,/Add to basket|ثبت سفارش|Free delivery/);
     assert.equal(h.markers.filter(e=>e.type==='ae:restaurantsrefreshed').length,1);
+    assert(h.markers.some(e=>e.type==='ae:catalog-rendered'),'nearby ranking receives catalog-ready notification');
 
     let fail=true;
     const retry=harness(files,{locale,rpc:(route)=>fail?Promise.reject(Error('fixture network failure')):fixture()(route)});
@@ -68,8 +69,19 @@ async function run(files,liveFixtures) {
     assert.match(empty.grid.innerHTML,locale==='fa'?/در حال حاضر منوی/:/No restaurant menus/);
     assert.doesNotMatch(empty.grid.innerHTML,/refreshLiveRestaurants/);
   }
+  // The new homepage intentionally has no featured grid. Test the actual
+  // compact markup and its shared catalog, while preserving all legacy-grid
+  // error, retry, and eligibility checks above.
+  const actualHome=fs.readFileSync('index.html','utf8');
+  assert.doesNotMatch(actualHome,/id="homeRestaurants"/);
+  assert.match(actualHome,/<a[^>]*id="aeAllRestaurants"[^>]*href="\/restaurants"/);
+  const compact=harness(files,{compactHome:true,fixtures:{seeds},rpc:fixture()});
+  await compact.boot();
+  assert.equal(compact.state(),undefined,'no legacy home grid state is created');
+  assert.equal(compact.grid.innerHTML,homeMarkup,'removed grid is not rendered');
+  assert(compact.markers.some(e=>e.type==='ae:catalog-rendered'));
   const list=harness(files,{home:false,fixtures:{seeds},rpc:fixture()});
-  await list.boot();assert.match(list.grid.innerHTML,/shah-restaurant-herat/);assert.doesNotMatch(list.grid.innerHTML,/Not public/);
+  await list.boot();assert.deepEqual([...compact.catalog()].map(r=>r.id).sort(),[...list.catalog()].map(r=>r.id).sort());assert.match(list.grid.innerHTML,/shah-restaurant-herat/);assert.doesNotMatch(list.grid.innerHTML,/Not public/);
   if(liveFixtures){
     const {live,preview,seeds,research}=liveFixtures;
     const home=harness(files,{fixtures:{seeds,research},rpc:fixture(live,preview)});
@@ -79,7 +91,7 @@ async function run(files,liveFixtures) {
     const n=[...home.catalog()].filter(r=>!/\b(?:test|demo|sample|dummy|qa)\b/i.test(r.name)).length;
     const m=(home.grid.innerHTML.match(/<article class="restaurant-card/g)||[]).length;
     assert.equal(n,23);assert.equal(m,6);
-    console.log('Public current-response replay: '+n+' shared eligible listings, '+m+' featured Home cards');
+    console.log('Public current-response replay: '+n+' shared eligible listings, '+m+' legacy-grid fixture cards');
   }
   console.log('PASS classic scripts + DOMContentLoaded, 1850ms delayed, bilingual success/error/empty, retry, hidden/archived/zero/dummy suppression, no-order labels, listing parity');
 }

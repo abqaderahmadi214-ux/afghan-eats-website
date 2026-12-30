@@ -14,7 +14,7 @@ for(const lang of ['en','fa'])test('optional first visit location and actual nea
  expect(await page.evaluate(()=>sessionStorage.getItem('ae_nearby_session_v1'))).toBeNull();
  const seen=[];page.on('request',r=>seen.push(r.url()+' '+(r.postData()||'')));
  await page.locator('[data-ae-location-use]').click();await expect(page.locator('[data-ae-location-status]')).toContainText(lang==='fa'?'موقعیت انتخاب شد':'Location selected');
- expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('ae_nearby_session_v1')))).toEqual({lat:34.348,lng:62.208});
+ expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('ae_nearby_session_v1')))).toEqual({lat:34.348,lng:62.208,accuracyM:100});
  await page.locator('#aeAllRestaurants').click();await expect(page.locator('#sort')).toHaveValue('distance');
  await expect(page.locator('#restaurantGrid .restaurant-card').first()).toContainText('Z Near');
  await expect(page.locator('#restaurantGrid .restaurant-card').nth(1)).toContainText('Exact Venue');
@@ -30,5 +30,21 @@ test('permission denial and manual browsing remain available',async({page})=>{
  await page.locator('#aeHomeArea').fill('Jebrael');await page.locator('#aeHomeAreaSubmit').click();await expect(page).toHaveURL(/area=Jebrael/);await expect(page.locator('#aeLocationArea')).toHaveValue('Jebrael');
 });
 test('outside service area never claims nearby Herat restaurants',async({page,context})=>{
- await setup(page);await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:34.55,longitude:69.15});await page.goto('/');await page.locator('[data-ae-location-use]').click();await expect(page.locator('[data-ae-location-status]')).toContainText('outside');await page.locator('#aeAllRestaurants').click();await expect(page.locator('#sort')).toHaveValue('recommended');await expect(page.locator('#sort option[value=distance]')).toBeDisabled();await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(5);
+ await setup(page);await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:34.55,longitude:69.15});await page.goto('/');await page.locator('[data-ae-location-use]').click();await expect(page.locator('[data-ae-location-status]')).toContainText('outside');await page.locator('#aeAllRestaurants').click();await expect(page.locator('#sort')).toHaveValue('recommended');await expect(page.locator('#sort option[value=distance]')).toHaveJSProperty('disabled',true);await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(5);
+});
+
+test('Not now invalidates an already pending location callback',async({page})=>{
+ await setup(page);
+ await page.addInitScript(()=>Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition:(ok)=>{window.deliverLatePosition=()=>ok({coords:{latitude:34.348123,longitude:62.208123,accuracy:100}})}}}));
+ await page.goto('/');await page.locator('[data-ae-location-use]').click();
+ await expect(page.locator('[data-ae-location-status]')).toContainText('Waiting for your permission');
+ await page.locator('[data-ae-location-skip]').click();await page.evaluate(()=>window.deliverLatePosition());
+ expect(await page.evaluate(()=>sessionStorage.getItem('ae_nearby_session_v1'))).toBeNull();
+ await expect(page.locator('[data-ae-location-status]')).toBeHidden();
+ await expect(page.locator('[data-ae-location-use]')).toBeEnabled();
+});
+test('low-accuracy device location keeps manual and full-list browsing without ranking',async({page,context})=>{
+ await setup(page);await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:34.348,longitude:62.208,accuracy:5000});
+ await page.goto('/');await page.locator('[data-ae-location-use]').click();await expect(page.locator('[data-ae-location-status]')).toContainText('too approximate');
+ await page.locator('#aeAllRestaurants').click();await expect(page.locator('#sort')).toHaveValue('recommended');await expect(page.locator('#sort option[value=distance]')).toHaveJSProperty('disabled',true);await expect(page.locator('#restaurantGrid .restaurant-card')).toHaveCount(5);
 });
