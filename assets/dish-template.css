@@ -320,3 +320,5 @@
 .ae-restaurant-brand-frame[hidden],
 .ae-restaurant-brand-frame > img[data-menu-photo][hidden] { display: none !important; }
 .ae-restaurant-brand-frame.ae-brand-mask-unavailable :is(.ae-dish-restaurant-logo,.ae-dish-restaurant-name,.ae-dish-afghan-eats) { display: none; }
+
+.ae-search-photo-note { grid-column: 1 / -1; margin: 0 4px; }

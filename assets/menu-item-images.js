@@ -368,8 +368,9 @@
     return rootRelative || validImageSrc(src) ? src : '';
   }
 
-  function dishSearchImage(raw, restaurantIds, manifest) {
-    if (!raw || typeof raw !== 'object') return '';
+  function dishSearchSelection(raw, restaurantIds, manifest) {
+    const empty = { src: '', frame: null, representative: false };
+    if (!raw || typeof raw !== 'object') return empty;
     const item = {...raw, id: raw.id ?? raw.item_id ?? raw.dish_id ?? raw.itemId,
       name: raw.name || raw.name_dari || raw.title || '', image_url: raw.image_url || raw.imageUrl || ''};
     const rowIds = [...new Set((restaurantIds || []).filter(Boolean).map(String))];
@@ -379,10 +380,17 @@
       const mapped = applyMenuItemImages({items: [item]}, id, manifest).items[0];
       if (mapped !== item) { matchedId = id; candidate = mapped; break; }
     }
-    if (candidate._menuImagePresentation?.pendingReview) return '';
-    if (candidate._menuImagePresentation?.ownerFallback && isDeadFirebaseImageUrl(candidate.image_url)) return safeSearchImage(candidate._menuImagePresentation.src);
+    const p = candidate._menuImagePresentation;
+    if (p?.pendingReview) return empty;
     const safe = suppressMenuReferenceImages({items: [candidate]}, matchedId, manifest).items[0];
-    return safeSearchImage(safe.image_url);
+    const src = p?.ownerFallback && isDeadFirebaseImageUrl(candidate.image_url) ? safeSearchImage(p.src) : safeSearchImage(safe.image_url);
+    if (!src) return empty;
+    return { src, frame: brandFrameParts(p?.restaurantBrand, p?.brandMedia, p?.brandMask),
+      representative: p?.kind === 'illustration' && src === p.src };
+  }
+
+  function dishSearchImage(raw, ids, manifest) {
+    return dishSearchSelection(raw, ids, manifest).src;
   }
 
   function addRepresentativePhotoNote(content, items, language = typeof lang === 'string' ? lang : 'en') {
@@ -396,24 +404,16 @@
   globalThis.addRepresentativePhotoNote = addRepresentativePhotoNote;
 
   function dishSearchFrame(raw, ids, manifest) {
-    const item = {...raw, id: raw.id ?? raw.item_id ?? raw.dish_id ?? raw.itemId,
-      name: raw.name || raw.name_dari || raw.title || '', image_url: raw.image_url || raw.imageUrl || ''};
-    for (const id of [...new Set((ids || []).filter(Boolean).map(String))]) {
-      const mapped = applyMenuItemImages({items: [item]}, id, manifest).items[0];
-      if (mapped === item) continue;
-      const p = mapped._menuImagePresentation;
-      return p?.pendingReview ? null : brandFrameParts(p?.restaurantBrand, p?.brandMedia, p?.brandMask);
-    }
-    return null;
+    return dishSearchSelection(raw, ids, manifest).frame;
   }
-  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage, frame: dishSearchFrame });
+  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage, frame: dishSearchFrame, select: dishSearchSelection });
   globalThis.applyMenuItemImages = applyMenuItemImages;
   globalThis.menuImageLabelMarkup = imageLabelMarkup;
   globalThis.hideMenuImageBadgeOnError = hideMenuImageBadgeOnError;
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc, isDeadFirebaseImageUrl, suppressMenuReferenceImages,
-      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup, isGenericDishImage, dishSearchImage, brandForRestaurant, brandFrameParts, dishSearchFrame,
+      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup, isGenericDishImage, dishSearchImage, brandForRestaurant, brandFrameParts, dishSearchFrame, dishSearchSelection,
     };
   }
 

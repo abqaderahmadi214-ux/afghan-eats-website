@@ -29,11 +29,13 @@ test('empty API uses exact seed cake text-only and croissant overlay', async()=>
  assert.equal(manifest.restaurants[venue.restaurant.id].held_items[cake.id].reason,'no_specific_photo');
  assert.equal(manifest.restaurants[venue.restaurant.id].items[cake.id],undefined);
  assert.doesNotMatch(c.result.innerHTML,/<img|jumeirah-fast-food-jumeirah-special-cake\.webp/);
- assert.doesNotMatch(c.result.innerHTML,/mizban/i);
+ assert.doesNotMatch(c.result.innerHTML,/mizban|data-representative-search-note/i);
  const p=setup('Special Croissant',{lang:'fa'});
  await p.context.AfghanEatsDishSearch.runSearch();
  assert.match(p.result.innerHTML,/jumeirah-fast-food-special-croissant\.webp/);
  assert.doesNotMatch(p.result.innerHTML,/mizban/i);
+ assert.match(p.result.innerHTML,/برخی عکس‌ها نمونهٔ غذا هستند/);
+ assert.equal((p.result.innerHTML.match(/data-representative-search-note/g)||[]).length,1);
  assert.equal(p.context.getMenu,p.realMenu);
  assert.deepEqual(p.getHooks().sort(),['DOMContentLoaded','load']); // Search plus shared mask-load safety, not the menu-card error handler.
 });
@@ -41,6 +43,7 @@ test('local seed result renders the manifest photo; remote API rows are ignored 
  const x=setup('Special Croissant',{api:[{...croissant,restaurant:{id:venue.restaurant.id},restaurantName:venue.restaurant.name}]});
  await x.context.AfghanEatsDishSearch.runSearch();
  assert.match(x.result.innerHTML,/jumeirah-fast-food-special-croissant/);
+ assert.match(x.result.innerHTML,/Some dish photos are representative; actual servings may differ/);
  const u=setup('Special Croissant',{api:[{...croissant,image_url:'https://photos.example.test/jumeirah-croissant.webp',restaurant_id:venue.restaurant.id}]});
  await u.context.AfghanEatsDishSearch.runSearch();
  assert.doesNotMatch(u.result.innerHTML,/photos\.example\.test/i);
@@ -50,7 +53,7 @@ test('failed manifest and missing policy do not leak raw app pictures or generic
  for(const opts of [{manifestResponse:null},{photos:false}]){
   const x=setup('Special Croissant',opts);await x.context.AfghanEatsDishSearch.runSearch();
   assert.match(x.result.innerHTML,/Special Croissant/);
-  assert.doesNotMatch(x.result.innerHTML,/<img|mizban/i);
+  assert.doesNotMatch(x.result.innerHTML,/<img|mizban|data-representative-search-note/i);
  }
  const src=read('../assets/dish-search.js');
  assert.doesNotMatch(src,/\/api\/dishes/); // Phase 6: dish search is local-only; the dead /api/dishes route is never called.
@@ -84,4 +87,13 @@ test('an older query cannot replace the current dish when the image policy finis
  assert.match(x.result.innerHTML,/Special Croissant/);
  assert.match(x.result.innerHTML,/jumeirah-fast-food-special-croissant/);
  assert.doesNotMatch(x.result.innerHTML,/Jumeirah Special Cake/);
+});
+
+test('search disclosure is absent when a mapped item has an original restaurant photo',async()=>{
+ const actual=JSON.parse(JSON.stringify(manifest));
+ actual.restaurants[venue.restaurant.id].items[croissant.id].kind='original';
+ const x=setup('Special Croissant',{manifestResponse:actual});
+ await x.context.AfghanEatsDishSearch.runSearch();
+ assert.match(x.result.innerHTML,/<img/);
+ assert.doesNotMatch(x.result.innerHTML,/data-representative-search-note/);
 });

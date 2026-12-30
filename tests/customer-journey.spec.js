@@ -1215,6 +1215,7 @@ test('dish search displays the same restaurant palette and mask as its reviewed 
   await expect(frame).toHaveCount(1);
   await expect(frame.locator('.ae-dish-afghan-eats')).toHaveText('Afghan Eats');
   await expect(frame.locator('.ae-dish-restaurant-name')).toHaveText('Lala Omid');
+  await expect(page.locator('#dishResults [data-representative-search-note]')).toHaveText('Some dish photos are representative; actual servings may differ.');
   expect(await frame.locator('img').evaluate(el=>getComputedStyle(el).maskImage)).toContain('/assets/menu-photo-masks/');
   await expect.poll(()=>frame.locator('img').evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
 });

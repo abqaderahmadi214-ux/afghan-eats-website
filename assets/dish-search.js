@@ -43,7 +43,8 @@
       restaurantId: raw?.restaurantId || raw?.restaurant_id || restaurant?.slug || restaurant?.public_slug || restaurant?.id || '',
       price: Number(raw?.price || 0),
       image: raw?.searchImage || '',
-      frame: raw?.searchFrame || null
+      frame: raw?.searchFrame || null,
+      representative: raw?.searchRepresentative === true
     };
   }
 
@@ -100,7 +101,10 @@
     const more = visible < total
       ? `<button type="button" class="btn btn-light dish-load-more" data-dish-load-more>${fa ? `نمایش ${Math.min(12, total - visible).toLocaleString('fa-AF')} غذای بیشتر` : 'Load more dishes'}</button>`
       : '';
-    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${dishes.slice(0, visible).map(dishResultMarkup).join('')}${more}`;
+    const shown = dishes.slice(0, visible);
+    const note = shown.some(dish => dish.image && dish.representative)
+      ? `<p class="ae-photo-note ae-search-photo-note" data-representative-search-note>${fa ? 'برخی عکس‌ها نمونهٔ غذا هستند؛ شکل واقعی سرو ممکن است متفاوت باشد.' : 'Some dish photos are representative; actual servings may differ.'}</p>` : '';
+    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${note}${shown.map(dishResultMarkup).join('')}${more}`;
     if (typeof host.querySelector === 'function') {
       host.querySelector('[data-dish-load-more]')?.addEventListener('click', () => {
         dishState.visible = Math.min(total, dishState.visible + 12);
@@ -171,7 +175,8 @@
       const match = directory.find(r => [r?.id, r?.slug, r?.public_slug].some(v => v != null && ids.includes(String(v))));
       const candidates = [...ids, match?.id, match?.slug, match?.public_slug];
       // If the policy module is unavailable, never fall back to unreviewed search image URLs.
-      return {...raw, searchImage: manifest && photo ? photo.image(raw, candidates, manifest) : '', searchFrame: manifest && photo?.frame ? photo.frame(raw, candidates, manifest) : null};
+      const selected = manifest && photo?.select ? photo.select(raw, candidates, manifest) : null;
+      return {...raw, searchImage: selected?.src || '', searchFrame: selected?.frame || null, searchRepresentative: selected?.representative === true};
     }), query);
   }
 
