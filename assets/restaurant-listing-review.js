@@ -420,7 +420,8 @@
       option.textContent = copy(en, fa);
     };
     updateOption('rating', 'Reviews', 'دیدگاه‌ها', hasRatings);
-    updateOption('distance', 'Distance', 'فاصله', false);
+    const hasMappedNearby = typeof window.aeNearbyDistance === 'function' && rows.some(row => window.aeNearbyDistance(row) != null);
+    updateOption('distance', hasMappedNearby ? 'Nearby mapped' : 'Distance', hasMappedNearby ? 'موقعیت‌های نزدیک' : 'فاصله', hasMappedNearby);
     updateOption('fastest', 'Estimated delivery time', 'زمان تخمینی ارسال', hasQuotedEta, pickupMode);
     updateOption('min-order', 'Minimum order amount', 'حداقل مبلغ سفارش', hasMinimumOrder, pickupMode);
     updateOption('fee', 'Delivery costs', 'هزینه ارسال', hasQuotedFee, pickupMode);

@@ -433,11 +433,8 @@ test('focused homepage omits duplicate restaurant cards while public menu browsi
   await mockApi(page,{restaurants:[preview,testListing,restaurant],menuPreviewRows:[{id:'preview-only',menu_item_count:1}]});
   await page.goto('/');
   await expect(page.locator('#aeHomeAreaForm')).toBeVisible();
-  await expect(page.locator('#homeRestaurants')).toHaveCount(1);
-  await expect(page.locator('#homeRestaurants')).not.toHaveAttribute('aria-busy','true');
-  await expect(page.locator('#homeRestaurants .restaurant-card').filter({hasText:'Preview Only Restaurant'})).toHaveCount(1);
-  await expect(page.locator('#homeRestaurants .restaurant-card').filter({hasText:'Herat Kitchen'})).toHaveCount(1);
-  expect(await page.locator('#homeRestaurants .restaurant-card').count()).toBeLessThanOrEqual(6);
+  await expect(page.locator('#homeRestaurants')).toHaveCount(0);
+  await expect(page.locator('#aeAllRestaurants')).toHaveAttribute('href','/restaurants');
   await expect(page.getByText('Test One Resturant',{exact:true})).toHaveCount(0);
   await page.goto('/restaurants');
   await expect(page.locator('.restaurant-card').filter({hasText:'Herat Kitchen'})).toBeVisible();
@@ -1392,12 +1389,10 @@ for (const locale of ['en','fa']) {
         await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
         await expect(page.locator('.ae-cart')).toHaveAttribute('aria-disabled','true');
         if (route==='/') {
-          await expect(page.locator('.herat-kicker')).toContainText(locale==='fa'?'افغانستان':'Made for Afghanistan');
-          await expect(page.locator('.ae-launch-coverage')).toBeVisible();
-          await expect(page.locator('.ae-launch-coverage')).toContainText(locale==='fa'?'فعلاً در هرات فعالیت داریم':'Starting in Herat, growing across Afghanistan.');
-          await expect(page.locator('.herat-table h1')).toContainText(locale==='fa'?'در نزدیکی شما':'near you?');
-          await expect(page.locator('#homeRestaurants .restaurant-card').first()).toBeVisible();
-          await expect(page.locator('#homeRestaurants')).not.toContainText(/No restaurants available yet|در حال حاضر رستورانتی موجود نیست/);
+          await expect(page.locator('.herat-kicker,.ae-launch-coverage')).toHaveCount(0);
+          await expect(page.locator('.herat-table h1')).toHaveText('Afghan Eats');
+          await expect(page.locator('#homeRestaurants')).toHaveCount(0);
+          await expect(page.locator('#aeAllRestaurants')).toHaveAttribute('href','/restaurants');
           const links=page.locator('.dish-trail a');
           await expect(links).toHaveCount(8);
           for (const [en,fa,slug] of premiumCategoryRoutes) {

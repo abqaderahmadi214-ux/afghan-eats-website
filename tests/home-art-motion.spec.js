@@ -27,8 +27,8 @@ test('home features Herat food and keeps search available', async ({ page }) => 
 
   await expect(page.locator('.ae-food-orbit-stage .ae-orbit-brand strong')).toHaveText('Afghan Eats');
   await expect(page.locator('.ae-food-orbit-stage .ae-orbit-static-list span')).toHaveCount(8);
-  await expect(page.getByRole('heading', {level: 1})).toContainText('near you?');
-  await expect(page.locator('.ae-launch-coverage .en-copy')).toHaveText('Starting in Herat, growing across Afghanistan.');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('Afghan Eats');
+  await expect(page.locator('.ae-launch-coverage,.herat-kicker')).toHaveCount(0);
   await expect.poll(()=>page.locator('.ae-orbit-layer[data-orbit-scope=food] .ae-orbit-flight').evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth>0).length)).toBe(8);
   await expect(page.locator('.ae-hero-visual video')).toHaveCount(0);
   await expect(page.locator('.ae-hero-accent')).toHaveCount(0);
@@ -80,7 +80,7 @@ for (const language of ['en', 'fa']) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      const heading = await page.locator('.herat-table h1').boundingBox();
+      const heading = await page.locator('.ae-simple-discovery').boundingBox();
       const feast = await page.locator('.ae-home-feast').boundingBox();
       expect(heading.x+heading.width<=feast.x||feast.x+feast.width<=heading.x||heading.y+heading.height<=feast.y||feast.y+feast.height<=heading.y).toBeTruthy();
     }
@@ -125,8 +125,7 @@ test('city context keeps the paused homepage neutral and Dari Mantu finds the En
   await page.addInitScript(() => localStorage.setItem('ae_lang', 'fa'));
   await page.goto('/');
   await expect(page.locator('#aeOrderingPauseContext')).toBeVisible();
-  await expect(page.locator('.herat-kicker .fa-copy')).toHaveText('افغان ایتس · برای افغانستان');
-  await expect(page.locator('.ae-launch-coverage .fa-copy')).toContainText('فعلاً در هرات فعالیت داریم');
+  await expect(page.locator('.herat-kicker,.ae-launch-coverage')).toHaveCount(0);
   await expect(page.locator('.herat-table')).not.toContainText('ارسال در سراسر');
   await page.locator('.dish-trail a[data-query-fa="منتو"]').focus();
   await page.locator('.dish-trail a[data-query-fa="منتو"]').press('Enter');
@@ -160,7 +159,9 @@ test('late city context cannot overwrite paused public homepage menus with an or
     await route.fulfill({status:200,json:{result:{data:{json:data}}},headers:{'Access-Control-Allow-Origin':'*'}});
   });
   await page.goto('/');
-  const grid=page.locator('#homeRestaurants');
+  await expect(page.locator('#homeRestaurants')).toHaveCount(0);
+  await page.locator('#aeAllRestaurants').click();
+  const grid=page.locator('#restaurantGrid');
   await expect(grid.locator('a[href*="city-browse-kitchen"]')).toHaveCount(1);
   // The city interval actually ran and removed the out-of-city candidate.
   await expect(grid.locator('a[href*="outside-city-kitchen"]')).toHaveCount(0);
