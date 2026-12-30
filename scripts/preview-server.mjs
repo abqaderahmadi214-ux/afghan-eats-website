@@ -15,9 +15,9 @@ const publicProcedures = new Map([
 const publicPages = new Set([
   'about.html', 'account.html', 'activate.html', 'careers.html', 'checkout.html',
   'claim.html', 'data-deletion.html', 'discover.html', 'help.html', 'index.html',
-  'order.html', 'orders.html', 'partner-onboarding.html', 'partner.html',
+  'order.html', 'orders.html', 'partner-onboarding.html', 'partner.html', 'partner-application.html',
   'portal-recovery.html', 'privacy.html', 'restaurant.html', 'restaurants.html',
-  'rider-portal.html', 'rider.html', 'terms.html', 'verify-email.html'
+  'rider-portal.html', 'rider.html', 'rider-application.html', 'terms.html', 'verify-email.html'
 ]);
 const publicRootFiles = new Set([
   'config.js', 'customer-app-config.json', 'manifest.json', 'robots.txt', 'sitemap.xml'

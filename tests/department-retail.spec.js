@@ -185,7 +185,8 @@ test('open department application uses backend field names and supports email-ba
   await page.getByLabel('Owner’s full name').fill('Test Owner');
   await page.getByLabel('Contact phone').fill('+937000000000');
   await page.getByLabel('Email for verification').fill('owner@example.com');
-  await page.getByLabel('District / area').fill('Center');
+  await page.locator('select[name=province]').selectOption('balkh');
+  await page.getByLabel('City / district / area').fill('Center');
   await page.getByLabel('Store address').fill('Main street');
   await page.getByLabel('Products you carry and other application notes').fill('Fresh produce');
   await page.getByLabel(/I understand this is an application/).check();
@@ -195,7 +196,7 @@ test('open department application uses backend field names and supports email-ba
   const call=calls.find(item=>item.path==='departmentRetail.submitApplication');
   expect(call.method).toBe('POST');
   expect(calls.some(item=>item.path==='departmentRetail.apply')).toBe(false);
-  expect(call.input).toMatchObject({departmentKey:'groceries',businessName:'Test Market',ownerName:'Test Owner',phone:'+937000000000',email:'owner@example.com',cityKey:'herat',address:'Center — Main street'});
+  expect(call.input).toMatchObject({departmentKey:'groceries',businessName:'Test Market',ownerName:'Test Owner',phone:'+937000000000',email:'owner@example.com',province:'balkh',cityKey:'province-balkh',address:'Province: Balkh / بلخ — Center — Main street'});
   expect(call.input.description).toContain('Products: Fresh produce');
   const statusCall=calls.find(item=>item.path==='departmentRetail.applicationStatus');
   expect(statusCall.input).toEqual({reference:'AEM-20261124-A1B2C3',email:'owner@example.com'});

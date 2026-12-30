@@ -86,6 +86,7 @@ async function completeValidForm(page) {
   await page.locator('[name="phone"]').fill('+93700000000');
   await page.locator('[name="whatsapp"]').fill('+93700000001');
   await page.locator('[name="email"]').fill('test-restaurant@example.test');
+  await page.locator('[name="province"]').selectOption('herat');
   await page.locator('[name="district"]').fill('Tank Markaz');
   await page.locator('[name="address"]').fill('Main Market Road, near the bazaar');
   await page.locator('#onboardingNext').click();
@@ -161,8 +162,9 @@ test.describe('restaurant partner onboarding browser journey', () => {
         phone: '+93700000000',
         whatsapp: '+93700000001',
         email: 'test-restaurant@example.test',
+        province: 'herat',
         district: 'Tank Markaz',
-        address: 'Main Market Road, near the bazaar',
+        address: 'Province: Herat / هرات — Main Market Road, near the bazaar',
         deliveryModel: 'both',
         cuisine: 'Afghan, kebab',
         notes: [

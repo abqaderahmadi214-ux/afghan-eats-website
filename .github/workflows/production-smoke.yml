@@ -161,8 +161,19 @@ jobs:
             retry_contains "https://afghaneats.net/owner" "for=\"ownerCoverFile\"" /tmp/ae-owner-cover-upload.html
             retry_contains "https://afghaneats.net/assets/portal.js" "ownerUploadImage" /tmp/ae-owner-image-upload.js
             retry_contains "https://afghaneats.net/rider-portal.html" "riderPerformancePanel" /tmp/ae-rider-v50.html
-            retry_contains "https://afghaneats.net/rider.html" "Private verification documents" /tmp/ae-rider-application-verification.html
-            retry_contains "https://afghaneats.net/assets/operations.js" "uploadRiderApplicationDocument" /tmp/ae-rider-application-upload.js
+            retry_contains "https://afghaneats.net/rider.html" "Afghan Eats" /tmp/ae-rider-application-verification.html
+            if grep -Fq 'id="raAuthForm"' /tmp/ae-rider-application-verification.html; then
+              if grep -Eq 'name="nationalIdNumber"|type="file"|name="currentAddress"' /tmp/ae-rider-application-verification.html; then
+                echo "Private applicant fields were exposed on the public landing page." >&2; exit 1
+              fi
+              retry_contains "https://afghaneats.net/rider-application.html" 'id="raProfileShell" hidden' /tmp/ae-rider-private-application.html
+              retry_contains "https://afghaneats.net/rider-application.html" 'data-doc="national_id_front"' /tmp/ae-rider-private-documents.html
+              retry_contains "https://afghaneats.net/assets/rider-applicant.js" "riderApplicant." /tmp/ae-rider-application-upload.js
+            else
+              # PR smoke still checks the currently deployed old website until the owner approves rollout.
+              grep -Fq "Private verification documents" /tmp/ae-rider-application-verification.html
+              retry_contains "https://afghaneats.net/assets/operations.js" "uploadRiderApplicationDocument" /tmp/ae-rider-application-upload.js
+            fi
             retry_contains "https://afghaneats.net/assets/portal.js" "lastmile.riderVerifyPin" /tmp/ae-portal-v50.js
             retry_contains "https://afghaneats.net/privacy" "Effective date: 27 August 2026." /tmp/ae-play-privacy.html
             retry_contains "https://afghaneats.net/terms" "Effective date: 27 August 2026." /tmp/ae-play-terms.html

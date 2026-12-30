@@ -5,14 +5,18 @@ import vm from 'node:vm';
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const app = read('assets/app.js');
 
-test('partner page no longer states a bare commission percentage and explains both paths', () => {
-  const page = read('partner.html');
-  assert.doesNotMatch(page, /8–12%/);
-  assert.doesNotMatch(page, /۸–۱۲٪/);
-  assert.match(page, /Commission terms are confirmed with each restaurant during onboarding/);
-  assert.match(page, /Start guided onboarding/);
-  assert.match(page, /href="\/partner-onboarding"/);
-  assert.match(page, /id="apply"/);
+test('partner benefits and application are separate, with clear pathways and individual terms', () => {
+  const page = read('partner.html'), application=read('partner-application.html');
+  assert.doesNotMatch(page, /8–12%|۸–۱۲٪/);
+  assert.doesNotMatch(application, /8–12%|۸–۱۲٪/);
+  assert.match(page, /Start your partnership/);
+  assert.match(page, /href="\/partner-application"/);
+  assert.doesNotMatch(page, /<form\b|id="apply"|id="partner-tracking"/);
+  assert.match(application, /Commission terms are confirmed with each restaurant during onboarding/);
+  assert.match(application, /href="\/partner-onboarding"/);
+  assert.match(application, /id="apply"/);
+  assert.match(application, /id="partner-tracking"/);
+  assert.match(application, /<link rel="canonical" href="https:\/\/afghaneats\.net\/partner-application">/);
   assert.match(page, /<link rel="canonical" href="https:\/\/afghaneats\.net\/partner">/);
 });
 
@@ -116,8 +120,8 @@ test('department application page copy matches live gate reality', () => {
   assert.match(js, /public listings and ordering are not open yet/);
 });
 
-test('privacy deletion covers customers and riders; about/terms name the operator', () => {
-  assert.match(read('privacy.html'), /Afghan Eats customers and approved riders may request/);
+test('privacy deletion covers customers, rider applicants and approved riders; about/terms name the operator', () => {
+  assert.match(read('privacy.html'), /Afghan Eats customers, rider applicants and approved riders may request/);
   assert.match(read('about.html'), /Afghan Eats is operated by the Afghan Eats team in Herat, Afghanistan/);
   assert.match(read('terms.html'), /Afghan Eats is operated by the Afghan Eats team in Herat, Afghanistan/);
 });

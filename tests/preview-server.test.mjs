@@ -29,6 +29,7 @@ async function withServer(run, options = {}) {
     await mkdir(join(root, 'data'), { recursive: true });
     await writeFile(join(root, 'index.html'), '<h1>Public home</h1>');
     await writeFile(join(root, 'restaurant.html'), '<h1>Public restaurant page</h1>');
+    await writeFile(join(root, 'partner-application.html'), '<h1>Partner application page</h1>');
     await writeFile(join(root, 'assets', 'app.js'), 'window.publicApp = true;');
     await writeFile(join(root, 'data', 'fallback-restaurants.json'), '[]');
     for (const path of ['.git/config', 'node_modules/pkg/index.js', 'tests/private.txt', 'scripts/private.mjs', 'artifacts/proof.png', 'visual-proof/capture.png']) {
@@ -48,7 +49,7 @@ async function withServer(run, options = {}) {
 
 test('serves intended web files and blocks private project paths and dotfiles', async () => {
   await withServer(async base => {
-    for (const path of ['/', '/restaurant', '/restaurant.html', '/assets/app.js', '/data/fallback-restaurants.json']) {
+    for (const path of ['/', '/restaurant', '/restaurant.html', '/partner-application', '/partner-application.html', '/assets/app.js', '/data/fallback-restaurants.json']) {
       assert.equal((await fetch(`${base}${path}`)).status, 200, path);
     }
     for (const path of [

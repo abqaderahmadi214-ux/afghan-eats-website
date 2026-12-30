@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 
 const script = readFileSync(new URL('../assets/partner-onboarding.js', import.meta.url), 'utf8');
+const provinceScript = readFileSync(new URL('../assets/afghanistan-provinces.js', import.meta.url), 'utf8');
 const page = readFileSync(new URL('../partner-onboarding.html', import.meta.url), 'utf8');
 const privacy = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
 
@@ -13,6 +14,7 @@ const defaults = {
   phone: ' +93700000000 ',
   whatsapp: ' +93700000001 ',
   email: ' owner@example.com ',
+  province: 'herat',
   district: ' Tank Markaz ',
   address: ' Main road, near the bazaar ',
   cuisine: ' Afghan, kebab ',
@@ -73,6 +75,7 @@ function setup({ apiBaseUrl = 'https://api.example/', lang = 'en', values = {}, 
       } } } });
     }
   };
+  vm.runInNewContext(provinceScript, context);
   vm.runInNewContext(script, context);
   const event = { preventDefault() {}, currentTarget: form };
   return { context, event, result, button, panels, form, calls, events };
@@ -90,11 +93,13 @@ test('submits the supported tRPC contract and preserves extended details in note
   assert.deepEqual(Object.keys(body), ['json']);
   assert.deepEqual(Object.keys(body.json).sort(), [
     'address', 'cuisine', 'deliveryModel', 'district', 'email', 'notes',
-    'ownerName', 'phone', 'restaurantName', 'whatsapp'
+    'ownerName', 'phone', 'province', 'restaurantName', 'whatsapp'
   ].sort());
   assert.equal(body.json.restaurantName, 'Saffron House');
   assert.equal(body.json.ownerName, 'Ahmad Rahimi');
   assert.equal(body.json.email, 'owner@example.com');
+  assert.equal(body.json.province,'herat');
+  assert.equal(body.json.address,'Province: Herat / هرات — Main road, near the bazaar');
   assert.equal(body.json.deliveryModel, 'both');
   assert.equal(body.json.notes, [
     'Menu items: Kabuli pulao — 250 AFN',

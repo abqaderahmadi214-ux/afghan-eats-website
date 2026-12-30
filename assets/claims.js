@@ -10,6 +10,8 @@ function claimEsc(value) {
 }
 
 function claimText(en, fa) { return typeof lang !== 'undefined' && lang === 'fa' ? fa : en; }
+function claimReviewPreview() { return /(^|\.)netlify\.app$/i.test(window.location?.hostname || ''); }
+function claimPreviewError() { return new Error(claimText('Review preview only. No application or private information was sent.','فقط نسخهٔ بازبینی است؛ هیچ درخواست یا معلومات شخصی ارسال نشد.')); }
 function claimApiBase() { return (window.AFGHAN_EATS_CONFIG || {}).apiBaseUrl || ''; }
 
 function claimError(raw, status) {
@@ -22,6 +24,7 @@ function claimError(raw, status) {
 }
 
 async function claimMutation(path, input) {
+  if (claimReviewPreview()) throw claimPreviewError();
   const response = await fetch(`${claimApiBase()}/api/trpc/${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -34,6 +37,7 @@ async function claimMutation(path, input) {
 }
 
 async function claimQuery(path, input) {
+  if (claimReviewPreview() && path !== 'operations.claimableRestaurants') throw claimPreviewError();
   const query = encodeURIComponent(JSON.stringify({ json: input ?? null }));
   const response = await fetch(`${claimApiBase()}/api/trpc/${path}?input=${query}`, { headers: { Accept: 'application/json' } });
   const raw = await response.text();
@@ -74,6 +78,7 @@ function claimSelectRestaurant(form, summary, restaurant) {
 async function initRestaurantClaim() {
   const form = document.getElementById('restaurantClaimForm');
   if (!form) return;
+  if (claimReviewPreview()) document.getElementById("claimPreviewSafety").hidden = false;
   const id = new URLSearchParams(location.search).get('restaurant') || '';
   const summary = document.getElementById('claimRestaurantSummary');
   // Every restaurant is claimable — active, provisional, or hidden/inactive.

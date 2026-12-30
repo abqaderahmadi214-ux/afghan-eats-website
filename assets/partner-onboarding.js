@@ -2,6 +2,7 @@
   'use strict';
 
   let step = 0;
+  const reviewPreview = /(^|\.)netlify\.app$/i.test(window.location?.hostname || "");
 
   function isFa() {
     return localStorage.getItem('ae_lang') === 'fa';
@@ -73,14 +74,16 @@
       .map(([label, content]) => `${label}: ${content}`)
       .join('\n');
 
+    const selectedProvince=window.AEProvinces.province(value('province'));
     return {
+      province:selectedProvince,
       restaurantName: value('restaurantName'),
       ownerName: value('ownerName'),
       phone: value('phone'),
       whatsapp: value('whatsapp'),
       email: value('email'),
       district: value('district'),
-      address: value('address'),
+      address: window.AEProvinces.address(selectedProvince,value('address')),
       deliveryModel: value('deliveryModel') || 'afghan_eats',
       cuisine: value('cuisine'),
       notes
@@ -130,10 +133,15 @@
   async function submit(event) {
     event.preventDefault();
     if (!validateStep(step)) return;
+    if (reviewPreview) {
+      showResult("error","Review preview only. No application or personal information was submitted.","فقط نسخهٔ بازبینی است. هیچ درخواست یا معلومات شخصی ارسال نشد.");
+      return;
+    }
 
     const form = event.currentTarget;
     const button = document.getElementById('onboardingSubmit');
-    const payload = payloadFromForm(form);
+    let payload;
+    try{payload=payloadFromForm(form);}catch(error){showResult("error","Select a valid province and enter a complete address.","ولایت معتبر را انتخاب و آدرس کامل وارد کنید.");return;}
 
     if (payload.notes.length > 1000) {
       showResult(
@@ -185,5 +193,8 @@
   window.partnerOnboardingPrev = () => move(-1);
   window.partnerOnboardingSubmit = submit;
 
-  document.addEventListener('DOMContentLoaded', updateStep);
+  document.addEventListener('DOMContentLoaded', () => {
+    updateStep();
+    if (reviewPreview) document.getElementById('guidedPreviewSafety').hidden = false;
+  });
 })();

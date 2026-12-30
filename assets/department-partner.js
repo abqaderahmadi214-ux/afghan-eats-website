@@ -2,6 +2,7 @@
 (() => {
   const ids = ['groceries','health-beauty','convenience','gifts','electronics','pet-supplies'];
   const labels = { groceries:'Groceries', 'health-beauty':'Health & Beauty', convenience:'Convenience', gifts:'Gifts', electronics:'Electronics', 'pet-supplies':'Pet Supplies' };
+  const reviewPreview = /(^|\.)netlify\.app$/i.test(window.location?.hostname || "");
   const apiBase = window.AFGHAN_EATS_CONFIG?.apiBaseUrl || '';
   const form = document.getElementById('department-interest-form');
   const fields = document.getElementById('application-fields');
@@ -55,6 +56,7 @@
     refreshSelectedGate();
   }
   async function call(path, input, method = 'GET') {
+    if (reviewPreview && (method !== 'GET' || path !== 'departmentRetail.departmentGates')) throw new Error(text('Review preview only. No application, status information or verification email was sent.','فقط نسخهٔ بازبینی است؛ هیچ درخواست، معلومات پیگیری یا ایمیل تأیید ارسال نشد.'));
     if (!apiBase) throw new Error(text('The department application service is not configured.','خدمات درخواست بخش تنظیم نشده است.'));
     const url = `${apiBase}/api/trpc/${path}${method === 'GET' ? `?input=${encodeURIComponent(JSON.stringify({json:input ?? null}))}` : ''}`;
     const options = { method, headers:{Accept:'application/json'}, signal:AbortSignal.timeout(15000) };
@@ -128,11 +130,12 @@
     event.preventDefault();
     const data=new FormData(form),departmentKey=String(data.get('departmentKey')||'');
     if(!ids.includes(departmentKey)||!gateOpen(departmentKey)){ refreshSelectedGate(); return setResult(appResult,text('Applications are closed for the selected department. Nothing was submitted.','درخواست‌های بخش انتخاب‌شده بسته است؛ چیزی ارسال نشد.'),true); }
-    const address=[String(data.get('district')||'').trim(),String(data.get('address')||'').trim()].filter(Boolean).join(' — ');
+    let selectedProvince,address;
+    try{selectedProvince=window.AEProvinces.province(data.get('province'));address=window.AEProvinces.address(selectedProvince,[String(data.get('district')||'').trim(),String(data.get('address')||'').trim()].filter(Boolean).join(' — '),1000);}catch(error){return setResult(appResult,error.message,true);}
     const details=[['Products',data.get('productSummary')],['Fulfillment',data.get('fulfillment')],['Operating hours',data.get('hours')]].filter(([,value])=>String(value||'').trim()).map(([label,value])=>`${label}: ${String(value).trim()}`).join('\n').slice(0,2000);
     const submit=document.getElementById('application-submit'); submit.disabled=true;
     try {
-      const result=await mutate('departmentRetail.submitApplication',{departmentKey,businessName:String(data.get('businessName')||'').trim(),ownerName:String(data.get('ownerName')||'').trim(),phone:String(data.get('phone')||'').trim(),email:String(data.get('email')||'').trim(),cityKey:String(data.get('cityKey')||'herat'),address,description:details||undefined});
+      const result=await mutate('departmentRetail.submitApplication',{departmentKey,businessName:String(data.get('businessName')||'').trim(),ownerName:String(data.get('ownerName')||'').trim(),phone:String(data.get('phone')||'').trim(),email:String(data.get('email')||'').trim(),province:selectedProvince,cityKey:window.AEProvinces.retailRegion(selectedProvince),address,description:details||undefined});
       lookedUp={reference:result.reference,email:String(data.get('email')||'').trim()};
       setResult(appResult,result.duplicate?text(`A recent application already exists. Reference: ${result.reference}. Check its status below.`,`یک درخواست تازه موجود است. شماره پیگیری: ${result.reference}. وضعیت را پایین بررسی کنید.`):text(`Application received for ${labels[departmentKey]}. Reference: ${result.reference}. ${result.verificationEmailSent?'Check your email to verify the address.':'The application was recorded, but the verification email could not be confirmed; use status lookup to retry.'}`,`درخواست ${labels[departmentKey]} دریافت شد. شماره پیگیری: ${result.reference}. ${result.verificationEmailSent?'برای تأیید ایمیل خود را بررسی کنید.':'درخواست ثبت شد؛ ایمیل تأیید را نتوانستیم تأیید کنیم، از بررسی وضعیت برای ارسال دوباره استفاده کنید.'}`));
       if (statusPanel) statusPanel.open = true;
@@ -159,5 +162,6 @@
     catch(error) { setResult(statusResult,error.message||text('Verification email could not be resent.','ایمیل تأیید دوباره ارسال نشد.'),true); }
     finally { resendButton.disabled=false; }
   });
+  if (reviewPreview) document.getElementById('retailPreviewSafety').hidden = false;
   setLanguage(lang); void loadGates();
 })();
