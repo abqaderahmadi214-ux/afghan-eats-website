@@ -1,40 +1,46 @@
 /* One-to-one scroll choreography using the original category photos. No timer
    hides content: requestAnimationFrame only draws when the motion is enabled. */
-(() => {
-  const stage=document.querySelector('.ae-orbit-stage'),trail=document.querySelector('.dish-trail');
+function createAfghanEatsOrbit(stage,trail,scope) {
   if(!stage||!trail)return;
+  const department=scope==='departments';
   const button=stage.querySelector('.ae-motion-toggle'),targets=[...trail.querySelectorAll('a img')];
-  if(targets.length!==8)return;
+  if(targets.length!==(department?7:8))return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const layer=document.createElement('div'); layer.className='ae-orbit-layer';layer.hidden=true;layer.setAttribute('aria-hidden','true');
-  const sprites=targets.map((target,index)=>{const image=document.createElement('img');image.className='ae-orbit-flight';image.alt='';image.src=target.getAttribute('src');image.dataset.orbitIndex=String(index);image.decoding='async';layer.append(image);return image});
+  const layer=document.createElement('div'); layer.className='ae-orbit-layer';layer.dataset.orbitScope=scope;layer.hidden=true;layer.setAttribute('aria-hidden','true');
+  const sprites=targets.map((target,index)=>{const image=document.createElement('img');image.className='ae-orbit-flight';image.alt='';image.src=target.getAttribute('src');image.dataset.orbitIndex=String(index);if(department&&index!==0)image.classList.add('ae-department-flight-cutout');image.decoding='async';layer.append(image);return image});
   document.body.append(layer);
   let frame=0,ready=false,paused=false,boxes=null,launchAngle=null,angleBase=-Math.PI/2,baseTime=performance.now(),lastAngle=angleBase,dirty=true;
   const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
   const ease=n=>n*n*(3-2*n);
   const label=()=>{const fa=document.documentElement.lang==='fa';button.setAttribute('aria-pressed',String(paused));const l=paused?(fa?'ادامه حرکت':'Resume animation'):(fa?'توقف حرکت':'Pause animation');button.setAttribute('aria-label',l);button.title=l;button.querySelector('.ae-motion-symbol').textContent=paused?'▶':'Ⅱ';};
   function rect(el){const b=el.getBoundingClientRect();return {x:b.left+scrollX,y:b.top+scrollY,w:b.width,h:b.height};}
-  function measure(){const s=rect(stage),t=targets.map(rect),top=Math.min(...t.map(r=>r.y));boxes={s,t,start:Math.max(0,Math.min(50,s.y-100)),end:Math.max(180,top-Math.min(215,innerHeight*.28))};dirty=false;}
-  function showStatic(){cancelAnimationFrame(frame);frame=0;layer.hidden=true;delete document.body.dataset.aeOrbitActive;document.body.style.removeProperty('--ae-orbit-dock-opacity');stage.dataset.aeMotion=paused?'paused':'static';launchAngle=null;label();}
+  function measure(){const s=rect(stage),t=targets.map(rect),top=Math.min(...t.map(r=>r.y));const start=department?Math.max(0,s.y-100):Math.max(0,Math.min(50,s.y-100));const end=Math.max(start+160,top-Math.min(215,innerHeight*.28));boxes={s,t,start,end};dirty=false;}
+  function showStatic(){cancelAnimationFrame(frame);frame=0;layer.hidden=true;delete trail.dataset.aeOrbitActive;targets.forEach(target=>delete target.dataset.aeOrbitDocked);stage.dataset.aeMotion=paused?'paused':'static';launchAngle=null;label();}
   function start(){if(!ready||paused||reduced.matches||document.hidden){showStatic();return;}if(!frame){dirty=true;frame=requestAnimationFrame(draw);}}
   function draw(now){
     frame=0;if(!ready||paused||reduced.matches||document.hidden){showStatic();return;}
     if(dirty||!boxes)measure();const {s,t,start,end}=boxes;
+    if(department&&s.y>scrollY+innerHeight+30){showStatic();return;}
     const p=clamp((scrollY-start)/Math.max(1,end-start));
     if(p===0){if(launchAngle!==null){angleBase=launchAngle;baseTime=now;launchAngle=null;}lastAngle=angleBase+(now-baseTime)*2*Math.PI/14500;}
     else if(launchAngle===null){launchAngle=lastAngle;}
     const angle=p===0?lastAngle:launchAngle;
     // At destination, reveal independently loaded original images, no flash
     // or duplicate motion layer. Reverse scrolling animates back naturally.
-    if(p>=.999){layer.hidden=true;delete document.body.dataset.aeOrbitActive;document.body.style.removeProperty('--ae-orbit-dock-opacity');stage.dataset.aeMotion='landed';return;}
-    layer.hidden=false;document.body.dataset.aeOrbitActive='true';stage.dataset.aeMotion=p>0?'flight':'running';
-    document.body.style.setProperty('--ae-orbit-dock-opacity',String(.15+ease(clamp((p-.87)/.13))*.85));
+    if(p>=.999){layer.hidden=true;delete trail.dataset.aeOrbitActive;targets.forEach(target=>delete target.dataset.aeOrbitDocked);stage.dataset.aeMotion='landed';return;}
+    layer.hidden=false;trail.dataset.aeOrbitActive='true';stage.dataset.aeMotion=p>0?'flight':'running';
     const orbitSize=Math.min(118,s.w*.215,s.h*.27),rx=s.w*.355,ry=s.h*.335;
     for(let i=0;i<sprites.length;i++){
-      const target=t[i],a=angle+i*Math.PI/4;
+      const target=t[i],a=angle+i*2*Math.PI/sprites.length;
       const origin={x:s.x+s.w*.5+Math.cos(a)*rx,y:s.y+s.h*.5+Math.sin(a)*ry};
       const dest={x:target.x+target.w*.5,y:target.y+target.h*.5};
-      const local=clamp((p-i*.035)/(1-i*.035)),progress=ease(local);
+      // A category remains genuinely empty until its own food arrives.
+      // Keep exactly one visible image per category, even during reverse scroll.
+      const delay=i*.024,finish=.9+i*(.1/(sprites.length-1));
+      const local=clamp((p-delay)/(finish-delay)),progress=ease(local);
+      const el=sprites[i],docked=local>=.999;
+      if(docked){targets[i].dataset.aeOrbitDocked='true';el.hidden=true;continue;}
+      delete targets[i].dataset.aeOrbitDocked;el.hidden=false;
       const horizontal=ease(clamp(local/.78)),arc=Math.sin(Math.PI*progress);
       const x=origin.x+(dest.x-origin.x)*horizontal+Math.sin(a)*8*arc-scrollX,
         y=origin.y+(dest.y-origin.y)*progress-Math.min(32,s.h*.08)*arc-scrollY;
@@ -42,10 +48,14 @@
       const sizeProgress=progress*progress;
       const w=orbitSize*(1-.18*arc)+(target.w-orbitSize)*sizeProgress,
         h=orbitSize*(1-.18*arc)+(target.h-orbitSize)*sizeProgress;
-      const el=sprites[i];el.style.transform=`translate3d(${x-50}px,${y-50}px,0) scale(${w/100},${h/100})`;
-      // From isolated plate silhouette to the card's natural photographic crop.
-      el.style.clipPath=`inset(0 round ${50-42*progress}%)`;
-      el.style.opacity=String(1-ease(clamp((p-.94)/.06)));el.style.filter=p>.85?'none':'drop-shadow(0 5px 7px #684a2725)';
+      if(department){
+        // Keep transparent product cutouts natural, even when a destination
+        // has a different aspect ratio. Contain, never stretch.
+        el.style.width=`${w}px`;el.style.height=`${h}px`;el.style.transform=`translate3d(${x-w/2}px,${y-h/2}px,0)`;
+      }else el.style.transform=`translate3d(${x-50}px,${y-50}px,0) scale(${w/100},${h/100})`;
+      // Keep the approved orbit's isolated plate silhouette for the ENTIRE
+      // journey; never expand the crop into a rectangular photo background.
+      el.style.opacity='1';
     }
     // Between scroll events after rotation is frozen, do not waste a frame.
     if(p===0)frame=requestAnimationFrame(draw);
@@ -60,7 +70,9 @@
   // Keep the original cards visible until all eight images have decoded.
   Promise.all(sprites.map(i=>i.decode())).then(()=>{ready=true;label();start();}).catch(showStatic);
   label();
-})();
+}
+createAfghanEatsOrbit(document.querySelector('.ae-food-orbit-stage'),document.querySelector('.dish-trail'),'food');
+createAfghanEatsOrbit(document.querySelector('.ae-department-orbit-stage'),document.querySelector('.ae-home-department-nav'),'departments');
 /* Never enlarge a tiny thumbnail into a fake venue photograph. If an approved
    restaurant mark exists, use that real logo on the verified brand palette.
    Preserve genuine larger covers and the restaurant page's own photo handling. */

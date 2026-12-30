@@ -3,8 +3,10 @@ const paused={orderingEnabled:false,orderingMessageEn:'New ordering is temporari
 async function setup(page){await page.route('https://afghaneats-api.onrender.com/**',r=>r.fulfill({json:{result:{data:{json:new URL(r.request().url()).pathname.endsWith('platform.publicStatus')?paused:[]}}},headers:{'Access-Control-Allow-Origin':'*'}}))}
 for(const lang of ['en','fa'])test('all eight photos orbit, land on their exact cards, reverse and honour motion preferences '+lang,async({page})=>{
  await setup(page);await page.addInitScript(lang=>localStorage.setItem('ae_lang',lang),lang);
- await page.goto('/');const stage=page.locator('.ae-orbit-stage'),control=stage.locator('.ae-motion-toggle'),flights=page.locator('.ae-orbit-flight'),targets=page.locator('.dish-trail a img');
+ await page.goto('/');const stage=page.locator('.ae-food-orbit-stage'),control=stage.locator('.ae-motion-toggle'),flights=page.locator('.ae-orbit-layer[data-orbit-scope=food] .ae-orbit-flight'),targets=page.locator('.dish-trail a img');
  await expect(stage).toHaveAttribute('data-ae-motion','running');await expect(flights).toHaveCount(8);
+ await expect.poll(()=>targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'))).toBe(true);
+ const silhouette=await flights.first().evaluate(i=>getComputedStyle(i).clipPath);expect(silhouette).toContain('ellipse');
  expect(await flights.evaluateAll(a=>a.map(i=>i.getAttribute('src')))).toEqual(await targets.evaluateAll(a=>a.map(i=>i.getAttribute('src'))));
  const start=await flights.first().evaluate(i=>i.style.transform);await page.waitForTimeout(500);expect(await flights.first().evaluate(i=>i.style.transform)).not.toBe(start);
  await control.click();await expect(stage).toHaveAttribute('data-ae-motion','paused');await expect(control).toHaveAttribute('aria-pressed','true');await expect(targets.first()).toHaveCSS('opacity','1');
@@ -18,12 +20,14 @@ for(const lang of ['en','fa'])test('all eight photos orbit, land on their exact 
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>window.scrollTo(0,0));await expect(stage).toHaveAttribute('data-ae-motion','running');
  const endpoint=await targets.first().evaluate(i=>i.getBoundingClientRect().top+scrollY-Math.min(215,innerHeight*.28));
  await page.evaluate(y=>scrollTo(0,y*.5),endpoint);await expect(stage).toHaveAttribute('data-ae-motion','flight');
+ expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'))).toBe(true);
+ expect(await flights.evaluateAll(a=>a.every(i=>getComputedStyle(i).clipPath.startsWith('ellipse')&&getComputedStyle(i).opacity==='1'))).toBe(true);
  await page.evaluate(y=>scrollTo(0,y-12),endpoint);await expect(stage).toHaveAttribute('data-ae-motion','flight');
- await expect.poll(()=>page.evaluate(()=>{const a=[...document.querySelectorAll('.ae-orbit-flight')],b=[...document.querySelectorAll('.dish-trail a img')];return a.every((el,i)=>{const f=el.getBoundingClientRect(),t=b[i].getBoundingClientRect();return Math.abs(f.x+f.width/2-t.x-t.width/2)<13&&Math.abs(f.y+f.height/2-t.y-t.height/2)<13;});})).toBe(true);
+ await expect.poll(()=>page.evaluate(()=>{const a=[...document.querySelectorAll('.ae-orbit-layer[data-orbit-scope=food] .ae-orbit-flight')],b=[...document.querySelectorAll('.dish-trail a img')];return a.every((el,i)=>{const target=b[i],docked=target.dataset.aeOrbitDocked==='true';if(docked)return el.hidden&&getComputedStyle(target).opacity==='1';const f=el.getBoundingClientRect(),t=target.getBoundingClientRect();return !el.hidden&&getComputedStyle(target).opacity==='0'&&Math.abs(f.x+f.width/2-t.x-t.width/2)<13&&Math.abs(f.y+f.height/2-t.y-t.height/2)<13;});})).toBe(true);
 
- await page.evaluate(y=>scrollTo(0,y+20),endpoint);await expect(stage).toHaveAttribute('data-ae-motion','landed');await expect(page.locator('.ae-orbit-layer')).toBeHidden();await expect(targets.first()).toHaveCSS('opacity','1');
+ await page.evaluate(y=>scrollTo(0,y+20),endpoint);await expect(stage).toHaveAttribute('data-ae-motion','landed');await expect(page.locator('.ae-orbit-layer[data-orbit-scope=food]')).toBeHidden();await expect(targets.first()).toHaveCSS('opacity','1');
  await page.evaluate(()=>scrollTo(0,0));await expect(stage).toHaveAttribute('data-ae-motion','running');
- await page.emulateMedia({reducedMotion:'reduce'});await expect(control).toBeHidden();await expect(page.locator('.ae-orbit-layer')).toBeHidden();await expect(targets.first()).toHaveCSS('opacity','1');
+ await page.emulateMedia({reducedMotion:'reduce'});await expect(control).toBeHidden();await expect(page.locator('.ae-orbit-layer[data-orbit-scope=food]')).toBeHidden();await expect(targets.first()).toHaveCSS('opacity','1');
 });
 for(const lang of ['en','fa'])test('compact menu cards show readable price and plus without clipping '+lang,async({page})=>{
  const menu={categories:[{id:'one',name:'Grill',name_dari:'کباب'}],items:[1,2,3].map(n=>({id:'food-'+n,category_id:'one',name:'Special grill for two '+n,name_dari:'کباب مخصوص دو نفر '+n,price:650,is_available:true,image_url:null}))};
@@ -42,4 +46,20 @@ test('tiny logo thumbnail receives approved logo rather than pretending to be ve
  const restaurant={id:'e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2',name:'Food Box Restaurant',name_dari:'فود باکس',city:'Herat',status:'active',listing_mode:'directory',public_menu_item_count:20,logo_url:'/assets/restaurant-logos/food-box-restaurant.jpg'};
  await page.route('https://afghaneats-api.onrender.com/**',r=>{const endpoint=new URL(r.request().url()).pathname.split('/').pop();return r.fulfill({json:{result:{data:{json:endpoint==='platform.publicStatus'?paused:endpoint==='restaurants.list'?[restaurant]:[]}}},headers:{'Access-Control-Allow-Origin':'*'}})});
  await page.goto('/');const card=page.locator('#homeRestaurants .restaurant-card').filter({hasText:'Food Box Restaurant'});await expect(card).toBeVisible();const logo=card.locator('.ae-editorial-verified-logo img');await expect(logo).toHaveAttribute('src','/assets/restaurant-logos/menu-brands/foodbox.png');await expect(card.locator('.ae-editorial-logo-caption .en-copy')).toHaveText('Restaurant logo');await expect(card.locator('.ae-editorial-verified-logo')).toBeVisible();
+});
+
+for(const lang of ['en','fa'])test('seven departments orbit only in view, dock independently and preserve availability '+lang,async({page})=>{
+ await setup(page);await page.addInitScript(lang=>localStorage.setItem('ae_lang',lang),lang);
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ const stage=page.locator('.ae-department-orbit-stage'),trail=page.locator('.ae-home-department-nav'),layer=page.locator('.ae-orbit-layer[data-orbit-scope=departments]'),flights=layer.locator('.ae-orbit-flight'),targets=trail.locator('a img');
+ await expect(targets).toHaveCount(7);await expect(flights).toHaveCount(7);await expect(layer).toBeHidden();
+ const y=await stage.evaluate(e=>e.getBoundingClientRect().top+scrollY-240);await page.evaluate(y=>scrollTo(0,y),y);await expect(stage).toHaveAttribute('data-ae-motion','running');
+ expect(await flights.evaluateAll(a=>a.map(i=>i.getAttribute('src')))).toEqual(await targets.evaluateAll(a=>a.map(i=>i.getAttribute('src'))));expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'))).toBe(true);
+ const transform=await flights.nth(1).evaluate(i=>i.style.transform);await page.waitForTimeout(500);expect(await flights.nth(1).evaluate(i=>i.style.transform)).not.toBe(transform);
+ expect(await flights.nth(1).evaluate(i=>getComputedStyle(i).clipPath)).toBe('none');
+ const end=await targets.first().evaluate(i=>i.getBoundingClientRect().top+scrollY-Math.min(215,innerHeight*.28));await page.evaluate(y=>scrollTo(0,y+45),end);
+ await expect(stage).toHaveAttribute('data-ae-motion','landed');await expect(layer).toBeHidden();expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='1'))).toBe(true);
+ await expect(trail.locator('a.is-coming-soon')).toHaveCount(6);await expect(trail.locator('a.is-available')).toHaveCount(1);await expect(trail.locator('[data-department=restaurants]')).toHaveAttribute('href','/restaurants');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await page.emulateMedia({reducedMotion:'reduce'});await expect(stage.locator('.ae-motion-toggle')).toBeHidden();await expect(layer).toBeHidden();
 });

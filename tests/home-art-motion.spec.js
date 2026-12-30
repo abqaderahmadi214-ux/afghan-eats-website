@@ -25,11 +25,11 @@ test('home features Herat food and keeps search available', async ({ page }) => 
   await stubPublicApi(page);
   await page.goto('/');
 
-  await expect(page.locator('.ae-orbit-brand strong')).toHaveText('Afghan Eats');
-  await expect(page.locator('.ae-orbit-static-list span')).toHaveCount(8);
+  await expect(page.locator('.ae-food-orbit-stage .ae-orbit-brand strong')).toHaveText('Afghan Eats');
+  await expect(page.locator('.ae-food-orbit-stage .ae-orbit-static-list span')).toHaveCount(8);
   await expect(page.getByRole('heading', {level: 1})).toContainText('near you?');
   await expect(page.locator('.ae-launch-coverage .en-copy')).toHaveText('Starting in Herat, growing across Afghanistan.');
-  await expect.poll(()=>page.locator('.ae-orbit-flight').evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth>0).length)).toBe(8);
+  await expect.poll(()=>page.locator('.ae-orbit-layer[data-orbit-scope=food] .ae-orbit-flight').evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth>0).length)).toBe(8);
   await expect(page.locator('.ae-hero-visual video')).toHaveCount(0);
   await expect(page.locator('.ae-hero-accent')).toHaveCount(0);
   await expect(page.locator('.ae-hero-visual a, .ae-hero-visual figcaption')).toHaveCount(0);
@@ -60,9 +60,9 @@ test('mobile home puts area and search controls first, fits the viewport, and re
   await expect(page.locator('#aeHomeArea')).toBeVisible();
   await expect(page.locator('#aeHomeSearch')).toBeVisible();
   await expect(page.locator('.ae-home-business-link')).toBeVisible();
-  await expect(page.locator('.ae-orbit-brand')).toBeVisible();
-  await expect(page.locator('.ae-orbit-static-list')).toBeVisible();
-  await expect(page.locator('.ae-orbit-layer')).toBeHidden();
+  await expect(page.locator('.ae-food-orbit-stage .ae-orbit-brand')).toBeVisible();
+  await expect(page.locator('.ae-food-orbit-stage .ae-orbit-static-list')).toBeVisible();
+  await expect(page.locator('.ae-orbit-layer[data-orbit-scope=food]')).toBeHidden();
   await expect(page.locator('.dish-trail a img').first()).toHaveCSS('opacity','1');
   await expect(page.locator('#aeMarketplaceTabs')).toHaveCount(0);
   expect((await page.locator('#aeHomeSearch').boundingBox()).y).toBeLessThan(844);
