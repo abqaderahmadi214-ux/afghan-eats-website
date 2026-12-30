@@ -10,7 +10,8 @@ test('partner page no longer states a bare commission percentage and explains bo
   assert.doesNotMatch(page, /8–12%/);
   assert.doesNotMatch(page, /۸–۱۲٪/);
   assert.match(page, /Commission terms are confirmed with each restaurant during onboarding/);
-  assert.match(page, /Start guided onboarding/);
+  assert.match(page, /Start your partnership/);
+  assert.match(page, /href="#apply"/);
   assert.match(page, /href="\/partner-onboarding"/);
   assert.match(page, /id="apply"/);
   assert.match(page, /<link rel="canonical" href="https:\/\/afghaneats\.net\/partner">/);

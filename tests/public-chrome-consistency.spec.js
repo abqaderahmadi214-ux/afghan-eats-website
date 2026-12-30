@@ -23,11 +23,18 @@ for(const route of pages){
    expect(await group.locator('.ae-language-flag').count()).toBe(2);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
    if(['partner.html','claim.html','partner-onboarding.html','department-partner.html','organizations/index.html'].includes(route)){
-     await expect(page.locator('main.flow-wrap .flow-hero')).toBeVisible();
+     await expect(page.locator(route==='partner.html'?'main.flow-wrap .ps-hero':'main.flow-wrap .flow-hero')).toBeVisible();
      const visibleField=page.locator('main input:not([type=hidden]):visible, main select:visible').first();
      await expect(visibleField).toBeVisible();
      const firstBox=await visibleField.boundingBox();
-     expect(firstBox.y).toBeLessThan(800);
+     if(route==='partner.html'){
+       // Partner benefits are intentionally presented before the direct form; both paths remain within reach.
+       const start=page.locator('.ps-hero a[href="/partner-onboarding"]'), direct=page.locator('.ps-hero a[href="#apply"]');
+       await expect(start).toBeVisible();await expect(direct).toBeVisible();
+       expect((await direct.boundingBox()).y).toBeLessThan(800);
+       await expect(page.locator('#partner-benefits-title')).toBeVisible();
+       expect(firstBox.y).toBeGreaterThan((await page.locator('#partner-benefits-title').boundingBox()).y);
+     }else expect(firstBox.y).toBeLessThan(800);
      await expect(page.locator('main .flow-status')).toHaveCount(['partner.html','partner-onboarding.html','organizations/index.html'].includes(route)?1:0);
      if(route==='department-partner.html'){
        await expect(page.locator('#application-fields')).toHaveJSProperty('disabled',true);
