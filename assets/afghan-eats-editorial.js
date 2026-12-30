@@ -12,6 +12,16 @@ function createAfghanEatsOrbit(stage,trail,scope) {
   let frame=0,ready=false,paused=false,boxes=null,launchAngle=null,angleBase=-Math.PI/2,baseTime=performance.now(),lastAngle=angleBase,dirty=true,started=false;
   const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
   const ease=n=>n*n*(3-2*n);
+  // The reviewed motion is unchanged except for its gentler pace: 40% slower
+  // angular speed, with a soft stop before the five-second automatic limit.
+  const orbitDuration=4700,orbitTurns=.6;
+  function orbitOffset(elapsed){
+    const t=clamp(elapsed/orbitDuration);
+    const r=clamp((t-.85)/.15);
+    const travel=t<=.85?t:.85+.15*(r-r*r/2);
+    return travel*orbitTurns*2*Math.PI;
+  }
+
   const label=()=>{const fa=document.documentElement.lang==='fa';button.setAttribute('aria-pressed',String(paused));const l=paused?(fa?'ادامه حرکت':'Resume animation'):(fa?'توقف حرکت':'Pause animation');button.setAttribute('aria-label',l);button.title=l;button.querySelector('.ae-motion-symbol').textContent=l;};
   function rect(el){const b=el.getBoundingClientRect();return {x:b.left+scrollX,y:b.top+scrollY,w:b.width,h:b.height};}
   function measure(){const s=rect(stage),t=targets.map(rect),top=Math.min(...t.map(r=>r.y));const start=department?Math.max(0,s.y-100):Math.max(0,Math.min(50,s.y-100));const end=Math.max(start+160,top-Math.min(215,innerHeight*.28));boxes={s,t,start,end};dirty=false;}
@@ -30,7 +40,7 @@ function createAfghanEatsOrbit(stage,trail,scope) {
     // A single short automatic rotation is enough for the introduction.
     // It stops within five seconds instead of requiring a visible play icon.
     if(!started){baseTime=now;started=true;}
-    if(p===0){if(launchAngle!==null){angleBase=launchAngle;baseTime=now;launchAngle=null;}lastAngle=angleBase+Math.min(1,(now-baseTime)/4700)*2*Math.PI;}
+    if(p===0){if(launchAngle!==null){angleBase=launchAngle;baseTime=now;launchAngle=null;}lastAngle=angleBase+orbitOffset(now-baseTime);}
     else if(launchAngle===null){launchAngle=lastAngle;}
     const angle=p===0?lastAngle:launchAngle;
     // At destination, reveal independently loaded original images, no flash
@@ -66,7 +76,7 @@ function createAfghanEatsOrbit(stage,trail,scope) {
       el.style.opacity='1';
     }
     // Between scroll events after rotation is frozen, do not waste a frame.
-    if(p===0&&now-baseTime<4700)frame=requestAnimationFrame(draw);
+    if(p===0&&now-baseTime<orbitDuration)frame=requestAnimationFrame(draw);
   }
   function change(){dirty=true;start();}
   button.addEventListener('click',()=>{paused=!paused;label();if(paused)showStatic();else start();});

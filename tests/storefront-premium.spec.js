@@ -136,6 +136,13 @@ test('homepage area CTA hover feedback respects reduced-motion settings', async 
   const department = page.locator('.ae-department-tile').first();
   const photo = department.locator('img');
   await expect(department).toBeVisible();
+  // The approved new storefront intentionally does not expose a department
+  // card until its product image has arrived. Finish the real scroll journey
+  // before checking hover; keep the original hover/reduced-motion assertions.
+  const orbit=page.locator('.ae-department-orbit-stage');
+  const landing=await photo.evaluate(el=>el.getBoundingClientRect().top+scrollY-Math.min(215,innerHeight*.28)+40);
+  await page.evaluate(y=>scrollTo(0,y),landing);
+  await expect(orbit).toHaveAttribute('data-ae-motion','landed');
   await department.hover();
   await expect.poll(() => photo.evaluate(el => getComputedStyle(el).transform)).not.toBe('none');
   const areaButton = page.locator('#aeHomeAreaSubmit');
