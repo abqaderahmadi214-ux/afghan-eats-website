@@ -12,7 +12,7 @@ for (const lang of ['en', 'fa']) {
     await page.setViewportSize({ width: 360, height: 800 });
     for (const [route, selector] of [
       ['/claim?restaurant=50-50-restaurant', '#restaurantClaimForm'],
-      ['/rider', '.rider-application-form']
+      ['/rider', '#raAuthForm']
     ]) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('html')).toHaveAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
@@ -22,7 +22,8 @@ for (const lang of ['en', 'fa']) {
       expect(body.x).toBeGreaterThanOrEqual(0);
       expect(body.x + body.width).toBeLessThanOrEqual(361);
     }
-    await expect(page.locator('.ae-onboarding-prep')).toContainText(lang === 'fa' ? 'تذکره' : 'Tazkira');
+    await expect(page.locator('input[name=nationalIdNumber], input[type=file]')).toHaveCount(0);
+    await expect(page.locator('.ra-small').first()).toContainText(lang === 'fa' ? 'تأیید ایمیل' : 'email verification');
   });
 }
 

@@ -22,7 +22,7 @@ for(const route of pages){
    await expect(group.getByRole('button',{name:'دری (افغانستان)'})).toBeVisible();
    expect(await group.locator('.ae-language-flag').count()).toBe(2);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-   if(['partner.html','claim.html','rider.html','partner-onboarding.html','department-partner.html','organizations/index.html'].includes(route)){
+   if(['partner.html','claim.html','partner-onboarding.html','department-partner.html','organizations/index.html'].includes(route)){
      await expect(page.locator('main.flow-wrap .flow-hero')).toBeVisible();
      const visibleField=page.locator('main input:not([type=hidden]):visible, main select:visible').first();
      await expect(visibleField).toBeVisible();
@@ -55,12 +55,11 @@ for(const route of pages){
    await expect(group).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
    if(route==='rider.html'){
-      const section=page.locator('.rider-application-form .rider-form-section').first();
-      const form=page.locator('.rider-application-form');
-      await expect(section).toBeVisible();
-      const sectionWidth=(await section.boundingBox()).width;
-      const formWidth=(await form.boundingBox()).width;
-      expect(sectionWidth).toBeGreaterThan(formWidth*0.95);
+      await expect(page.locator('.ra-intro')).toBeVisible();
+      await expect(page.locator('#raAuthForm')).toBeVisible();
+      await expect(page.locator('#raAuthForm input[name=email]')).toBeVisible();
+      await expect(page.locator('input[name=nationalIdNumber], input[type=file]')).toHaveCount(0);
+      await expect(page.locator('a[href="/rider-portal.html"]')).toBeVisible();
    }
    await page.screenshot({path:path.join(dest,name+'-'+next+'-1280.png'),animations:'disabled',timeout:10000});
   });
