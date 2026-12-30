@@ -116,8 +116,8 @@ test('department application page copy matches live gate reality', () => {
   assert.match(js, /public listings and ordering are not open yet/);
 });
 
-test('privacy deletion covers customers and riders; about/terms name the operator', () => {
-  assert.match(read('privacy.html'), /Afghan Eats customers and approved riders may request/);
+test('privacy deletion covers customers, rider applicants and approved riders; about/terms name the operator', () => {
+  assert.match(read('privacy.html'), /Afghan Eats customers, rider applicants and approved riders may request/);
   assert.match(read('about.html'), /Afghan Eats is operated by the Afghan Eats team in Herat, Afghanistan/);
   assert.match(read('terms.html'), /Afghan Eats is operated by the Afghan Eats team in Herat, Afghanistan/);
 });
