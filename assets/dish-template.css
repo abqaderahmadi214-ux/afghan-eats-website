@@ -252,3 +252,71 @@
 .ae-reviewed-photo-frame .media-fallback:not([hidden]) { z-index: 2; }
 
 .ae-photo-note { margin: 2px 4px 12px; color:#5b665f; font-size:.75rem; line-height:1.4; text-align:start; }
+
+/* Brand-specific color frame: the food asset remains unchanged, at its native
+   aspect ratio. Verified logos are local, with an honest name-only fallback. */
+.ae-restaurant-brand-frame {
+  isolation: isolate;
+  border-color: var(--ae-brand-edge);
+  background: radial-gradient(ellipse at 50% 45%, var(--ae-brand-center) 0%, var(--ae-brand-mid) 65%, var(--ae-brand-edge) 100%) !important;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ae-brand-center), transparent 35%), 0 5px 14px #20291a16;
+}
+.ae-restaurant-brand-frame > img[data-menu-photo] {
+  position: absolute;
+  inset: 19% 4% 3%;
+  width: 92% !important;
+  height: 78% !important;
+  object-fit: contain !important;
+  object-position: center;
+  background: transparent !important;
+}
+.ae-restaurant-brand-frame[data-brand-photo="light-photo"] > img[data-menu-photo] { mix-blend-mode: darken; }
+.ae-restaurant-brand-frame[data-brand-photo="photo"] > img[data-menu-photo] { border-radius: 8px; }
+.ae-dish-restaurant-logo {
+  position: absolute;
+  left: 4%; top: 4%; width: 20%; max-width: 72px;
+  aspect-ratio: 1; border-radius: 50%;
+  background-position: center; background-size: contain; background-repeat: no-repeat;
+  z-index: 2; pointer-events: none;
+}
+.ae-dish-restaurant-name {
+  position: absolute; left: 5%; top: 6%; max-width: 47%;
+  font-weight: 800; font-size: clamp(.55rem, 1.2vw, .78rem); color: #203d31;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden; z-index: 2;
+}
+.ae-dish-afghan-eats {
+  position: absolute; right: 5%; top: 6%; color: #0d4a3a;
+  font-size: clamp(.58rem, 1.25vw, .85rem); font-weight: 800; letter-spacing: -.02em;
+  z-index: 2; white-space: nowrap; pointer-events: none;
+}
+.ae-restaurant-brand-frame:has(img[data-menu-photo][hidden]) :is(.ae-dish-restaurant-logo,.ae-dish-restaurant-name,.ae-dish-afghan-eats) { display: none; }
+.ae-restaurant-brand-frame .media-fallback:not([hidden]) { z-index: 3; }
+/* Override older desktop compact-photo heights only for the approved brand
+   frame; preserve the gold concept's 4:3 proportions at all breakpoints. */
+.restaurant-page .menu-item-media.ae-restaurant-brand-frame,
+.smart-card-media.ae-restaurant-brand-frame {
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border-radius: 12px !important;
+}
+/* SVG silhouette is a presentation-only clip. It preserves the exact source
+   photograph and excludes obsolete platform graphics around its food region. */
+.ae-restaurant-brand-frame[data-brand-photo="masked"] > img[data-menu-photo] {
+  mask-image: var(--ae-photo-mask);
+  mask-mode: alpha;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  transform: scale(1.11);
+  transform-origin: 50% 56%;
+}
+
+.ae-dish-restaurant-logo.ae-dish-logo-wide {
+  width: 27%; max-width: 96px; aspect-ratio: 196 / 116; border-radius: 7px;
+}
+
+.ae-restaurant-brand-frame[hidden],
+.ae-restaurant-brand-frame > img[data-menu-photo][hidden] { display: none !important; }
+.ae-restaurant-brand-frame.ae-brand-mask-unavailable :is(.ae-dish-restaurant-logo,.ae-dish-restaurant-name,.ae-dish-afghan-eats) { display: none; }

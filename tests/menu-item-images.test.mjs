@@ -382,3 +382,33 @@ test('restaurant menu cards use the exact reviewed image, not fabricated respons
   assert.equal(ctx.renditionSrcset('/assets/menu-item-images/shah/any.webp'),'');
   assert.match(ctx.renditionSrcset('/assets/restaurant-card-illustrations/navid-restaurant.webp'),/-768\.webp/);
 });
+
+test('approved brand metadata keeps reviewed photo integrity and resolves all 23 restaurants without fake logos', () => {
+  const m=JSON.parse(readFileSync('data/menu-item-images.json','utf8'));
+  const audit=JSON.parse(readFileSync('tests/fixtures/reviewed-menu-image-audit.json','utf8'));
+  const {brandForRestaurant,brandFrameParts,dishSearchFrame}=require('../assets/menu-item-images.js');
+  let photos=0,held=0;
+  for(const r of audit.restaurants){
+    const brand=brandForRestaurant(m,[r.id]);assert.ok(brand,r.id);
+    assert.equal(brand.name,r.name);
+    if(brand.logo){assert.ok(existsSync('.'+brand.logo));assert.equal(brand.status,'profile-match');}
+    else assert.equal(brand.status,'unverified');
+    for(const row of r.items){
+      const mapping=m.restaurants[r.id].items[row.id];
+      if(!mapping){held++;continue;}
+      photos++;assert.ok(['photo','light-photo','cutout','masked','legacy'].includes(mapping.brand_media));
+      const frame=brandFrameParts(brand,mapping.brand_media,mapping.brand_mask);
+      if(mapping.brand_media==='masked')assert.ok(existsSync('.'+mapping.brand_mask));
+      if(mapping.brand_media==='legacy'){assert.equal(frame,null);continue;}
+      assert.match(frame.overlays,/Afghan Eats<\/span>$/);assert.doesNotMatch(frame.overlays,/afghaneats\.net/);
+      assert.match(frame.attributes,/data-brand-photo=/);
+      const raw={id:row.id,name:row.name,image_url:mapping.expected_image_path?'https://example.test'+mapping.expected_image_path:''};
+      const testMapping={...mapping};if(raw.image_url)testMapping.expected_image_fingerprint=imageFingerprint(raw.image_url);
+      const testManifest={...m,restaurants:{[r.id]:{items:{[row.id]:testMapping}}}};
+      assert.deepEqual(dishSearchFrame(raw,[r.id],testManifest),frame);
+    }
+  }
+  assert.equal(photos,1001);assert.equal(held,203);
+  const parmis=brandForRestaurant(m,['parmis-restaurant']);assert.equal(parmis.colors[2],'#c3a565');assert.match(parmis.logo,/parmis\.png$/);
+  assert.equal(brandForRestaurant({brands:{test:{colors:['red','blue','green'],logo:'https://example.org/logo'}}},['test']),null);
+});

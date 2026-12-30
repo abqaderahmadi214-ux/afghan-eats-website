@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MANIFEST_URL = '/data/menu-item-images.json?v=20261230-reviewed-v1';
+  const MANIFEST_URL = '/data/menu-item-images.json?v=20261230-brand-v1';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
@@ -86,6 +86,31 @@
     return true;
   }
 
+  // The approved Parmis design: authentic local logo (or an honest name-only
+  // fallback), an individually verified palette, and one Afghan Eats wordmark.
+  function brandForRestaurant(manifest, ids) {
+    const candidates = (ids || []).filter(Boolean).map(String);
+    const brands = manifest?.brands || {};
+    const found = candidates.map(id => brands[id]).find(Boolean) || Object.values(brands).find(row =>
+      Array.isArray(row?.aliases) && row.aliases.some(alias => candidates.includes(String(alias))));
+    if (!found || !Array.isArray(found.colors) || found.colors.length !== 3 ||
+      !found.colors.every(color => /^#[0-9a-f]{6}$/i.test(color))) return null;
+    const logo = typeof found.logo === 'string' && /^\/assets\/restaurant-logos\/menu-brands\/[a-z0-9-]+\.png$/.test(found.logo) ? found.logo : '';
+    return { name: String(found.name || ''), colors: found.colors, logo, shape: found.shape === 'wide' ? 'wide' : 'circle', status: found.status === 'profile-match' && logo ? 'profile-match' : 'unverified' };
+  }
+
+  function brandFrameParts(brand, mediaKind, mask) {
+    if (!brand || !['cutout', 'light-photo', 'photo', 'masked'].includes(mediaKind)) return null;
+    if (mediaKind === 'masked' && (typeof mask !== 'string' || !/^\/assets\/menu-photo-masks\/[a-f0-9]{16}\.svg$/.test(mask))) return null;
+    const [center, mid, edge] = brand.colors;
+    const styles = `--ae-brand-center:${center};--ae-brand-mid:${mid};--ae-brand-edge:${edge};${mediaKind === 'masked' ? `--ae-photo-mask:url('${mask}');` : ''}`;
+    const name = escapeHtml(brand.name);
+    const logo = brand.logo ? `<span class="ae-dish-restaurant-logo${brand.shape === 'wide' ? ' ae-dish-logo-wide' : ''}" role="img" aria-label="${name}" style="background-image:url('${brand.logo}')"></span>`
+      : `<span class="ae-dish-restaurant-name" dir="auto">${name}</span>`;
+    return { attributes: `data-brand-photo="${mediaKind}" data-brand-status="${brand.status}"${mediaKind === 'masked' ? ` data-brand-mask="${mask}"` : ''} style="${styles}"`,
+      overlays: `${logo}<span class="ae-dish-afghan-eats" lang="en" dir="ltr">Afghan Eats</span>` };
+  }
+
   function applyMenuItemImages(menu, restaurantId, manifest) {
     if (!menu || typeof menu !== 'object' || !Array.isArray(menu.items)
       || manifest?.version !== 1 || !manifest.restaurants || typeof manifest.restaurants !== 'object') return menu;
@@ -117,6 +142,9 @@
           kind: mapping.kind,
           src: mapping.src,
           photoFrame: mapping.photo_frame || '',
+          brandMedia: mapping.brand_media || '',
+          brandMask: mapping.brand_mask || '',
+          restaurantBrand: brandForRestaurant(manifest, [restaurantId]),
           pendingReview: mapping.pending_recipe_review === true,
           source_url: typeof mapping.source_url === 'string' && /^https:\/\//i.test(mapping.source_url) ? mapping.source_url : '',
           source_label: typeof mapping.source_label === 'string' ? mapping.source_label : '',
@@ -291,10 +319,14 @@
     const branded = presentation.src.endsWith('.webp') && ['shabha-', 'mawlana-', 'fifty-', 'parmis-', 'food-box-', 'sar-ashpaz-', 'darbar-herat-', 'jaspin-branded-', 'uranus-branded-', 'mahtab-branded-', 'lala-omid-branded-', 'jumeirah-branded-', 'istanbul-branded-', 'mrburger-branded-', 'padehda-branded-', 'shah-branded-', 'maza-branded-', 'char-fasl-branded-', 'char-fasl-ghalib-branded-', 'navid-branded-'].some(prefix => presentation.src.startsWith(ASSET_PREFIX + prefix));
     const menuPhotoAttrs = 'data-menu-photo="true" ';
     let image = markup.replace('<img ', branded ? `<img data-menu-image-src="true" data-branded-cutout ${menuPhotoAttrs}` : `<img data-menu-image-src="true" ${menuPhotoAttrs}`);
-    if (presentation.photoFrame === 'shah' && image.includes('<img ')) {
+    const parts = brandFrameParts(presentation.restaurantBrand, presentation.brandMedia, presentation.brandMask);
+    if (parts && image.includes('<img ')) {
+      image = image.replace('class="menu-item-media ae-food-frame"', `class="menu-item-media ae-food-frame ae-restaurant-brand-frame" ${parts.attributes}`)
+        .replace('<img ', `${parts.overlays}<img `);
+    } else if (presentation.photoFrame === 'shah' && image.includes('<img ')) {
       const name = restaurant?.name || restaurant?.name_dari || 'Afghan Eats';
       image = image.replace('class="menu-item-media ae-food-frame"', 'class="menu-item-media ae-food-frame ae-reviewed-photo-frame"')
-        .replace('<img ', `<span class="ae-photo-brand" dir="auto">${escapeHtml(name)}</span><span class="ae-photo-credit" lang="en">Afghan Eats · afghaneats.net</span><img `);
+        .replace('<img ', `<span class="ae-photo-brand" dir="auto">${escapeHtml(name)}</span><span class="ae-photo-credit" lang="en">Afghan Eats</span><img `);
     }
     return image;
   }
@@ -363,16 +395,59 @@
   }
   globalThis.addRepresentativePhotoNote = addRepresentativePhotoNote;
 
-  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage });
+  function dishSearchFrame(raw, ids, manifest) {
+    const item = {...raw, id: raw.id ?? raw.item_id ?? raw.dish_id ?? raw.itemId,
+      name: raw.name || raw.name_dari || raw.title || '', image_url: raw.image_url || raw.imageUrl || ''};
+    for (const id of [...new Set((ids || []).filter(Boolean).map(String))]) {
+      const mapped = applyMenuItemImages({items: [item]}, id, manifest).items[0];
+      if (mapped === item) continue;
+      const p = mapped._menuImagePresentation;
+      return p?.pendingReview ? null : brandFrameParts(p?.restaurantBrand, p?.brandMedia, p?.brandMask);
+    }
+    return null;
+  }
+  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage, frame: dishSearchFrame });
   globalThis.applyMenuItemImages = applyMenuItemImages;
   globalThis.menuImageLabelMarkup = imageLabelMarkup;
   globalThis.hideMenuImageBadgeOnError = hideMenuImageBadgeOnError;
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc, isDeadFirebaseImageUrl, suppressMenuReferenceImages,
-      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup, isGenericDishImage, dishSearchImage,
+      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup, isGenericDishImage, dishSearchImage, brandForRestaurant, brandFrameParts, dishSearchFrame,
     };
   }
+
+  // If a small presentation mask fails on a weak connection, never show an
+  // invisible photo or the obsolete branded poster. Keep dish text accessible;
+  // the next render attempts the mask again. The probe shares browser caching.
+  const maskRequests = new Map();
+  function verifyLoadedMask(event) {
+    const image = event?.target;
+    if (typeof Image !== 'function' || !image?.matches?.('img[data-menu-photo]')) return;
+    const frame = image.closest?.('[data-brand-photo="masked"]');
+    const path = frame?.dataset?.brandMask;
+    if (!path || !/^\/assets\/menu-photo-masks\/[a-f0-9]{16}\.svg$/.test(path)) return;
+    let request = maskRequests.get(path);
+    if (!request) {
+      request = new Promise(resolve => {
+        const probe = new Image();
+        probe.onload = () => resolve(true);
+        probe.onerror = () => resolve(false);
+        probe.src = path;
+      });
+      maskRequests.set(path, request);
+      request.then(ok => { if (!ok && maskRequests.get(path) === request) maskRequests.delete(path); });
+    }
+    request.then(ok => {
+      if (ok || !frame.isConnected || !image.isConnected || frame.dataset.brandMask !== path) return;
+      image.hidden = true;
+      frame.classList.add('ae-brand-mask-unavailable');
+      const placeholder = frame.querySelector('.media-fallback');
+      if (placeholder) placeholder.hidden = false;
+      else frame.hidden = true;
+    });
+  }
+  if (typeof document !== 'undefined') document.addEventListener('load', verifyLoadedMask, true);
 
   // The restaurants directory reads this module without changing menu functions or card hooks.
   if (typeof document !== 'undefined' && document.currentScript?.hasAttribute('data-search-menu-images')) return;

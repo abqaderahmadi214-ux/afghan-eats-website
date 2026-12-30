@@ -10,12 +10,12 @@ const venue=directory.find(x=>x.restaurant.id==='jumeirah-fast-food-herat');
 const cake=venue.items.find(x=>x.name==='Jumeirah Special Cake');
 const croissant=venue.items.find(x=>x.name==='Special Croissant');
 function setup(query,{api=[],lang='en',manifestResponse=manifest,photos=true,search=true}={}){
- let menuHooks=0;
+ const menuHooks=[];
  const realMenu=()=>null;
  const input={value:query},result={hidden:true,innerHTML:'',setAttribute(){}};
  const context={AbortController, URL, URLSearchParams,setTimeout,clearTimeout,console:{warn(){}},getMenu:realMenu,restaurants:[{...venue.restaurant,_items:venue.items}],localStorage:{getItem:()=>lang}, AFGHAN_EATS_CONFIG:{apiBaseUrl:'https://afghan-eats.invalid'},
  isCustomerVisibleRestaurant:()=>true,aeNormalizeFoodSearch:q=>String(q).toLowerCase().trim(),aeNormalizeDiscoveryText:q=>q,
- document:{currentScript:{hasAttribute:x=>x==='data-search-menu-images'},getElementById:id=>id==='search'?input:id==='dishResults'?result:null,addEventListener(){menuHooks++}},
+ document:{currentScript:{hasAttribute:x=>x==='data-search-menu-images'},getElementById:id=>id==='search'?input:id==='dishResults'?result:null,addEventListener(type){menuHooks.push(type)}},
  fetch:async url=>url.startsWith('/data/')?{ok:!!manifestResponse,json:async()=>typeof manifestResponse==='function'?await manifestResponse():manifestResponse}:typeof api==='function'?await api(url):{ok:true,json:async()=>api}};
  context.window=context;vm.createContext(context);if(photos)vm.runInContext(menuScript,context);if(search)vm.runInContext(searchScript,context);
  return {context,result,input,realMenu,getHooks:()=>menuHooks};
@@ -35,7 +35,7 @@ test('empty API uses exact seed cake text-only and croissant overlay', async()=>
  assert.match(p.result.innerHTML,/jumeirah-fast-food-special-croissant\.webp/);
  assert.doesNotMatch(p.result.innerHTML,/mizban/i);
  assert.equal(p.context.getMenu,p.realMenu);
- assert.equal(p.getHooks(),1); // Only dish-search, not the menu-card error handler.
+ assert.deepEqual(p.getHooks().sort(),['DOMContentLoaded','load']); // Search plus shared mask-load safety, not the menu-card error handler.
 });
 test('local seed result renders the manifest photo; remote API rows are ignored (local-only search)',async()=>{
  const x=setup('Special Croissant',{api:[{...croissant,restaurant:{id:venue.restaurant.id},restaurantName:venue.restaurant.name}]});

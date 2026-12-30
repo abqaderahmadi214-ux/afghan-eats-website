@@ -1201,6 +1201,22 @@ test('reviewed search photo recovers on a later search after one manifest connec
   await expect(dish.locator('img')).toHaveAttribute('src',/\/assets\/menu-item-images\/hd\/jumeirah-fast-food-special-croissant\.webp$/);
   await expect.poll(()=>dish.locator('img').evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
   expect(manifestRequests).toBe(2);
+  await expect(dish.locator('.ae-restaurant-brand-frame .ae-dish-afghan-eats')).toHaveText('Afghan Eats');
+  await expect(dish.locator('.ae-dish-restaurant-logo')).toHaveCount(1);
+});
+
+test('dish search displays the same restaurant palette and mask as its reviewed menu image',async({page})=>{
+  await mockApi(page,{restaurants:[restaurant,directoryListing],orderingEnabled:false});
+  await page.goto('/restaurants');
+  await page.locator('#search').fill('Roast Beef Pizza');
+  const result=page.locator('#dishResults a[href*="dish=lala-roast-beef-pizza"]');
+  await expect(result).toBeVisible();
+  const frame=result.locator('.ae-restaurant-brand-frame[data-brand-photo="masked"]');
+  await expect(frame).toHaveCount(1);
+  await expect(frame.locator('.ae-dish-afghan-eats')).toHaveText('Afghan Eats');
+  await expect(frame.locator('.ae-dish-restaurant-name')).toHaveText('Lala Omid');
+  expect(await frame.locator('img').evaluate(el=>getComputedStyle(el).maskImage)).toContain('/assets/menu-photo-masks/');
+  await expect.poll(()=>frame.locator('img').evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('phone browse keeps restaurant navigation visible and labels unavailable sort criteria Coming soon', async ({page})=>{
@@ -1518,6 +1534,24 @@ for(const snapshot of reviewedMenus){
    await page.goto('/restaurant.html?id='+encodeURIComponent(snapshot.id));
    const cards=page.locator('#menuContent .menu-item');
    await expect(cards).toHaveCount(snapshot.menu.items.length,{timeout:15000});
+   const newFrames=cards.locator('.ae-restaurant-brand-frame');
+   const expectedFrames=Object.values(scope.items).filter(i=>['photo','light-photo','cutout','masked'].includes(i.brand_media)).length;
+   await expect(newFrames).toHaveCount(expectedFrames);
+   await expect(newFrames.locator('.ae-dish-afghan-eats')).toHaveCount(expectedFrames);
+   const overlayTexts=await newFrames.locator('.ae-dish-afghan-eats').allTextContents();
+   expect(overlayTexts.every(x=>x==='Afghan Eats')).toBeTruthy();
+   const brand=photoManifest.brands?.[snapshot.id];
+   if(brand?.logo){
+     await expect(newFrames.locator('.ae-dish-restaurant-logo')).toHaveCount(expectedFrames);
+     expect(await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth},brand.logo)).toBeGreaterThan(0);
+   } else await expect(newFrames.locator('.ae-dish-restaurant-name')).toHaveCount(expectedFrames);
+   const expectedMasks=Object.values(scope.items).filter(i=>i.brand_media==='masked');
+   const masked=newFrames.filter({has:page.locator('img[data-menu-photo]')}).and(page.locator('[data-brand-photo=masked]'));
+   await expect(masked).toHaveCount(expectedMasks.length);
+   const masks=await masked.locator('img[data-menu-photo]').evaluateAll(imgs=>imgs.map(i=>getComputedStyle(i).maskImage));
+   expect(masks.every(x=>x.includes('/assets/menu-photo-masks/'))).toBeTruthy();
+   const masksLoaded=await page.evaluate(async paths=>Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth>0})),expectedMasks.map(i=>i.brand_mask));
+   expect(masksLoaded.every(Boolean)).toBeTruthy();
    const menuPhotos=cards.locator('img');
    await expect(menuPhotos).toHaveCount(Object.keys(scope.items).length);
    // Exercise lazy images too, so the audit verifies decoded pixels for every
@@ -1535,6 +1569,31 @@ for(const snapshot of reviewedMenus){
        const actual=new URL(item.src,page.url());
        expect(actual.origin).toBe(new URL(page.url()).origin);
        expect(actual.pathname).toBe(expected);
+     }
+   }
+   // Validate the actual approved template's proportions and labels at both sizes.
+   for(const [width,height] of [[390,844],[1280,900]]){
+     await page.setViewportSize({width,height});
+     // A menu may open on a category with only held dishes (e.g. Uranus
+     // sharing platters). Navigate to a reviewed dish via the actual tabs.
+     const frame=page.locator('#menuContent .ae-restaurant-brand-frame:visible').first();
+     if(!(await frame.count())){
+       const firstReviewedCategory=snapshot.menu.categories.find(category=>snapshot.menu.items.some(item=>item.category_id===category.id&&scope.items[item.id]));
+       const name=firstReviewedCategory.name.split(' | ')[0];
+       await page.getByRole('tab',{name,exact:true}).click();
+     }
+     await expect(frame).toBeVisible();
+     const geometry=await frame.evaluate(el=>{
+       const r=el.getBoundingClientRect();const left=el.querySelector('.ae-dish-restaurant-logo,.ae-dish-restaurant-name').getBoundingClientRect();const right=el.querySelector('.ae-dish-afghan-eats').getBoundingClientRect();
+       return {ratio:r.width/r.height,nonoverlap:left.right<=right.left,overflow:document.documentElement.scrollWidth>innerWidth+1};
+     });
+     expect(Math.abs(geometry.ratio-4/3)).toBeLessThan(.04);
+     expect(geometry.nonoverlap).toBe(true);expect(geometry.overflow).toBe(false);
+     if(process.env.AE_BRAND_PREVIEW_CAPTURE==='1'){
+       const img=frame.locator('img[data-menu-photo]');await img.evaluate(i=>i.loading='eager');await expect.poll(()=>img.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
+       const maskPath=await frame.getAttribute('data-brand-mask');if(maskPath)await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode()},maskPath);
+       const capture=path.join('test-results','brand-cards');fs.mkdirSync(capture,{recursive:true});
+       await frame.screenshot({path:path.join(capture,snapshot.id+'-'+width+'.png'),animations:'disabled'});
      }
    }
    // The user sent examples from Mawlana and Parmis. Capture the live
@@ -1570,3 +1629,22 @@ for(const snapshot of reviewedMenus){
    }
  });
 }
+
+
+test('failed brand mask retains the menu item and a truthful unavailable photo state', async({page})=>{
+  const snapshot=reviewedMenus.find(r=>r.id==='lala-omid-fast-food');
+  const photoManifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/menu-item-images.json'),'utf8'));
+  const scope=photoManifest.restaurants[snapshot.id];for(const entry of [...Object.values(scope.items),...Object.values(scope.held_items)]){entry.expected_image_path='';delete entry.expected_image_fingerprint;delete entry.expected_image_url}
+  const row={...restaurant,id:snapshot.id,name:snapshot.name,name_dari:snapshot.name,public_menu_item_count:snapshot.menu.items.length};
+  await mockApi(page,{orderingEnabled:false,restaurants:[row],menuData:snapshot.menu,browseMenuData:snapshot.menu});
+  await page.route('**/data/menu-item-images.json?*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(photoManifest)}));
+  await page.route('**'+scope.items['lala-roast-beef-pizza'].brand_mask,r=>r.abort('failed'));
+  await page.goto('/restaurant.html?id='+encodeURIComponent(snapshot.id));
+  const item=page.locator('[data-dish-id="lala-roast-beef-pizza"]');
+  await expect(item).toContainText('Roast Beef Pizza');
+  await item.locator('img').evaluate(i=>i.loading='eager');
+  await expect(item.locator('img')).toBeHidden();
+  await expect(item.locator('.media-fallback')).toBeVisible();
+  await expect(item.locator('.ae-dish-afghan-eats')).toBeHidden();
+  await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
+});

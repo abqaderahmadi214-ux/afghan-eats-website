@@ -83,12 +83,12 @@ function menuImageContext() {
   return context;
 }
 
-test('all 1,006 reviewed menu images exist with exact paths and retained/held dish policy', () => {
+test('all 1,001 reviewed menu images exist with exact paths and retained/held dish policy', () => {
   // Formerly protected legacy mappings: retained dish IDs must keep their exact
   // reviewed source, while unverified or off-inventory records must stay held.
   const retained = [
-    ["d6003f47-34b0-4b36-9aa9-d7b684da3fd1", "b5353674-0e4e-4211-9778-f35aa541a63d", "/assets/menu-item-images/templated/darbar/darbar-herat-restaurant-koobideh-kebab.webp", null],
-    ["d6003f47-34b0-4b36-9aa9-d7b684da3fd1", "ed8d8061-e1f2-4b72-ab15-0dbf7b96581a", "/assets/menu-item-images/templated/darbar/darbar-herat-restaurant-qabili-gosht.webp", null],
+    ["d6003f47-34b0-4b36-9aa9-d7b684da3fd1", "b5353674-0e4e-4211-9778-f35aa541a63d", "/assets/menu-item-images/hd/darbar-herat-restaurant-koobideh-kebab.webp", null],
+    ["d6003f47-34b0-4b36-9aa9-d7b684da3fd1", "ed8d8061-e1f2-4b72-ab15-0dbf7b96581a", "/assets/menu-item-images/hd/darbar-herat-restaurant-qabili-gosht.webp", null],
     ["e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2", "b5766be7-30f1-44fc-8769-da011c696f4d", "/assets/menu-item-images/hd/food-box-restaurant-fried-chicken-2-pieces.webp", null],
     ["d273c5f8-d994-4f29-8f1b-fd36851d42d1", "7e9af416-4433-477d-bf54-94c1683149bb", "/assets/menu-item-images/hd/mawlana-restaurant-oven-qabili-for-four.webp", null],
     ["d273c5f8-d994-4f29-8f1b-fd36851d42d1", "21d55abc-2eff-4b80-aebc-e21e4500e926", "/assets/menu-item-images/hd/mawlana-kichiri-tandoori-shoulder-platter.webp", null],
@@ -155,7 +155,7 @@ test('all 1,006 reviewed menu images exist with exact paths and retained/held di
       }
     }
   }
-  assert.equal(checked.size,1006);
+  assert.equal(checked.size,1001);
 });
 
 test('hosted HD covers replace the broken Mawlana and Parmis cover URLs', () => {

@@ -42,7 +42,8 @@
       restaurantNameDari: raw?.restaurantNameDari || raw?.restaurant_name_dari || restaurant?.name_dari || '',
       restaurantId: raw?.restaurantId || raw?.restaurant_id || restaurant?.slug || restaurant?.public_slug || restaurant?.id || '',
       price: Number(raw?.price || 0),
-      image: raw?.searchImage || ''
+      image: raw?.searchImage || '',
+      frame: raw?.searchFrame || null
     };
   }
 
@@ -51,7 +52,7 @@
     const name = fa && dish.nameDari ? dish.nameDari : dish.name;
     const restaurantName = fa && dish.restaurantNameDari ? dish.restaurantNameDari : dish.restaurantName;
     const media = dish.image
-      ? `<div class="smart-card-media ae-food-frame"><img src="${esc(dish.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></div>`
+      ? `<div class="smart-card-media ae-food-frame${dish.frame ? ' ae-restaurant-brand-frame' : ''}" ${dish.frame ? dish.frame.attributes : ''}>${dish.frame ? dish.frame.overlays : ''}<img data-menu-photo="true" src="${esc(dish.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></div>`
       : '';
     const price = dish.price > 0 ? (fa ? `${dish.price.toLocaleString('fa-AF')} افغانی` : `؋ ${dish.price.toLocaleString('en-US')}`) : (fa ? 'قیمت در حال تأیید است' : 'Price needs confirmation');
 
@@ -170,7 +171,7 @@
       const match = directory.find(r => [r?.id, r?.slug, r?.public_slug].some(v => v != null && ids.includes(String(v))));
       const candidates = [...ids, match?.id, match?.slug, match?.public_slug];
       // If the policy module is unavailable, never fall back to unreviewed search image URLs.
-      return {...raw, searchImage: manifest && photo ? photo.image(raw, candidates, manifest) : ''};
+      return {...raw, searchImage: manifest && photo ? photo.image(raw, candidates, manifest) : '', searchFrame: manifest && photo?.frame ? photo.frame(raw, candidates, manifest) : null};
     }), query);
   }
 
