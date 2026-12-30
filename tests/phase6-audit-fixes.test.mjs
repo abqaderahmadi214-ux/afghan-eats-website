@@ -138,7 +138,7 @@ test('reviewed dish sources and advertised restaurant-card renditions exist', ()
   const end = app.indexOf('function resilientImageMarkup(',start);
   vm.runInContext(app.slice(start,end),ctx);
   const srcs = new Set(Object.values(manifest.restaurants || {}).flatMap(r=>Object.values(r.items || {}).map(i=>i.src)));
-  assert.equal(srcs.size,1001);
+  assert.equal(srcs.size,1000);
   for(const src of srcs){
     assert.ok(src.startsWith('/assets/') && src.endsWith('.webp'),src);
     assert.ok(existsSync(new URL('../'+src.slice(1),import.meta.url)),src);

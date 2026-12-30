@@ -303,14 +303,19 @@
 }
 /* SVG silhouette is a presentation-only clip. It preserves the exact source
    photograph and excludes obsolete platform graphics around its food region. */
-.ae-restaurant-brand-frame[data-brand-photo="masked"] > img[data-menu-photo] {
+.ae-restaurant-brand-frame:is([data-brand-photo="masked"],[data-brand-photo="foreground"]) > img[data-menu-photo] {
   mask-image: var(--ae-photo-mask);
   mask-mode: alpha;
   mask-position: center;
   mask-size: contain;
   mask-repeat: no-repeat;
-  transform: scale(1.11);
+  transform: none;
   transform-origin: 50% 56%;
+}
+/* The prior approved compact silhouette keeps its optical enlargement; new
+   full-source foreground masks preserve the whole plate without clipping. */
+.ae-restaurant-brand-frame[data-brand-photo="masked"] > img[data-menu-photo] {
+  transform: scale(1.11);
 }
 
 .ae-dish-restaurant-logo.ae-dish-logo-wide {

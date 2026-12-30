@@ -100,14 +100,15 @@
   }
 
   function brandFrameParts(brand, mediaKind, mask) {
-    if (!brand || !['cutout', 'light-photo', 'photo', 'masked'].includes(mediaKind)) return null;
-    if (mediaKind === 'masked' && (typeof mask !== 'string' || !/^\/assets\/menu-photo-masks\/[a-f0-9]{16}\.svg$/.test(mask))) return null;
+    if (!brand || !['cutout', 'light-photo', 'photo', 'masked', 'foreground'].includes(mediaKind)) return null;
+    const usesMask = ['masked','foreground'].includes(mediaKind);
+    if (usesMask && (typeof mask !== 'string' || !/^\/assets\/menu-photo-masks\/[a-f0-9]{16}\.svg$/.test(mask))) return null;
     const [center, mid, edge] = brand.colors;
-    const styles = `--ae-brand-center:${center};--ae-brand-mid:${mid};--ae-brand-edge:${edge};${mediaKind === 'masked' ? `--ae-photo-mask:url('${mask}');` : ''}`;
+    const styles = `--ae-brand-center:${center};--ae-brand-mid:${mid};--ae-brand-edge:${edge};${usesMask ? `--ae-photo-mask:url('${mask}');` : ''}`;
     const name = escapeHtml(brand.name);
     const logo = brand.logo ? `<span class="ae-dish-restaurant-logo${brand.shape === 'wide' ? ' ae-dish-logo-wide' : ''}" role="img" aria-label="${name}" style="background-image:url('${brand.logo}')"></span>`
       : `<span class="ae-dish-restaurant-name" dir="auto">${name}</span>`;
-    return { attributes: `data-brand-photo="${mediaKind}" data-brand-status="${brand.status}"${mediaKind === 'masked' ? ` data-brand-mask="${mask}"` : ''} style="${styles}"`,
+    return { attributes: `data-brand-photo="${mediaKind}" data-brand-status="${brand.status}"${usesMask ? ` data-brand-mask="${mask}"` : ''} style="${styles}"`,
       overlays: `${logo}<span class="ae-dish-afghan-eats" lang="en" dir="ltr">Afghan Eats</span>` };
   }
 
@@ -424,7 +425,7 @@
   function verifyLoadedMask(event) {
     const image = event?.target;
     if (typeof Image !== 'function' || !image?.matches?.('img[data-menu-photo]')) return;
-    const frame = image.closest?.('[data-brand-photo="masked"]');
+    const frame = image.closest?.(':is([data-brand-photo="masked"],[data-brand-photo="foreground"])');
     const path = frame?.dataset?.brandMask;
     if (!path || !/^\/assets\/menu-photo-masks\/[a-f0-9]{16}\.svg$/.test(path)) return;
     let request = maskRequests.get(path);

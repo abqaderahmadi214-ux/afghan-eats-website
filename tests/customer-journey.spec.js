@@ -1536,7 +1536,7 @@ for(const snapshot of reviewedMenus){
    const cards=page.locator('#menuContent .menu-item');
    await expect(cards).toHaveCount(snapshot.menu.items.length,{timeout:15000});
    const newFrames=cards.locator('.ae-restaurant-brand-frame');
-   const expectedFrames=Object.values(scope.items).filter(i=>['photo','light-photo','cutout','masked'].includes(i.brand_media)).length;
+   const expectedFrames=Object.values(scope.items).filter(i=>['cutout','masked','foreground'].includes(i.brand_media)).length;
    await expect(newFrames).toHaveCount(expectedFrames);
    await expect(newFrames.locator('.ae-dish-afghan-eats')).toHaveCount(expectedFrames);
    const overlayTexts=await newFrames.locator('.ae-dish-afghan-eats').allTextContents();
@@ -1546,8 +1546,8 @@ for(const snapshot of reviewedMenus){
      await expect(newFrames.locator('.ae-dish-restaurant-logo')).toHaveCount(expectedFrames);
      expect(await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth},brand.logo)).toBeGreaterThan(0);
    } else await expect(newFrames.locator('.ae-dish-restaurant-name')).toHaveCount(expectedFrames);
-   const expectedMasks=Object.values(scope.items).filter(i=>i.brand_media==='masked');
-   const masked=newFrames.filter({has:page.locator('img[data-menu-photo]')}).and(page.locator('[data-brand-photo=masked]'));
+   const expectedMasks=Object.values(scope.items).filter(i=>['masked','foreground'].includes(i.brand_media));
+   const masked=newFrames.filter({has:page.locator('img[data-menu-photo]')}).and(page.locator(':is([data-brand-photo=masked],[data-brand-photo=foreground])'));
    await expect(masked).toHaveCount(expectedMasks.length);
    const masks=await masked.locator('img[data-menu-photo]').evaluateAll(imgs=>imgs.map(i=>getComputedStyle(i).maskImage));
    expect(masks.every(x=>x.includes('/assets/menu-photo-masks/'))).toBeTruthy();
@@ -1594,6 +1594,9 @@ for(const snapshot of reviewedMenus){
        const img=frame.locator('img[data-menu-photo]');await img.evaluate(i=>i.loading='eager');await expect.poll(()=>img.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
        const maskPath=await frame.getAttribute('data-brand-mask');if(maskPath)await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode()},maskPath);
        const capture=path.join('test-results','brand-cards');fs.mkdirSync(capture,{recursive:true});
+       await frame.evaluate(el=>el.scrollIntoView({block:'center',inline:'center',behavior:'instant'}));
+       await img.evaluate(async el=>{await el.decode();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+       await frame.evaluate(()=>new Promise(r=>setTimeout(r,400)));
        await frame.screenshot({path:path.join(capture,snapshot.id+'-'+width+'.png'),animations:'disabled'});
      }
    }
@@ -1640,6 +1643,7 @@ test('failed brand mask retains the menu item and a truthful unavailable photo s
   await mockApi(page,{orderingEnabled:false,restaurants:[row],menuData:snapshot.menu,browseMenuData:snapshot.menu});
   await page.route('**/data/menu-item-images.json?*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(photoManifest)}));
   await page.route('**'+scope.items['lala-roast-beef-pizza'].brand_mask,r=>r.abort('failed'));
+  await page.route('**'+scope.items['lala-chicken-pizza'].brand_mask,r=>r.abort('failed'));
   await page.goto('/restaurant.html?id='+encodeURIComponent(snapshot.id));
   const item=page.locator('[data-dish-id="lala-roast-beef-pizza"]');
   await expect(item).toContainText('Roast Beef Pizza');
@@ -1647,5 +1651,10 @@ test('failed brand mask retains the menu item and a truthful unavailable photo s
   await expect(item.locator('img')).toBeHidden();
   await expect(item.locator('.media-fallback')).toBeVisible();
   await expect(item.locator('.ae-dish-afghan-eats')).toBeHidden();
+  const foreground=page.locator('[data-dish-id="lala-chicken-pizza"]');
+  await expect(foreground.locator('[data-brand-photo=foreground]')).toHaveCount(1);
+  await foreground.locator('img').evaluate(i=>i.loading='eager');
+  await expect(foreground.locator('img')).toBeHidden();
+  await expect(foreground.locator('.media-fallback')).toBeVisible();
   await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
 });

@@ -83,7 +83,7 @@ function menuImageContext() {
   return context;
 }
 
-test('all 1,001 reviewed menu images exist with exact paths and retained/held dish policy', () => {
+test('all 1,000 reviewed menu images exist with exact paths and retained/held dish policy', () => {
   // Formerly protected legacy mappings: retained dish IDs must keep their exact
   // reviewed source, while unverified or off-inventory records must stay held.
   const retained = [
@@ -98,7 +98,7 @@ test('all 1,001 reviewed menu images exist with exact paths and retained/held di
     ["8213b74f-3680-44c8-871a-783302bffbf5", "e2e01ed5-9530-4a95-a01d-ad6811f8fd7e", "/assets/menu-item-images/hd/parmis-restaurant-qabeli-with-meat.webp", null],
     ["1327d332-053d-4702-a5d7-05abd85fa73c", "5af4d500-4d3c-41ad-a0bd-157fe99cb6dd", null, "not_in_current_menu_review"],
     ["50-50-restaurant", "fifty-coffee-glass-dessert", "/assets/menu-item-images/hd/50-50-restaurant-coffee-glass-dessert.webp", null],
-    ["50-50-restaurant", "fifty-pineapple-glass-dessert", "/assets/menu-item-images/hd/50-50-restaurant-pineapple-glass-dessert.webp", null],
+    ["50-50-restaurant", "fifty-pineapple-glass-dessert", "/assets/menu-item-images/reviewed/fifty-pineapple-glass-cutout-v3.webp", null],
     ["50-50-restaurant", "fifty-chocolate-glass-dessert", "/assets/menu-item-images/hd/50-50-restaurant-chocolate-glass-dessert.webp", null],
     ["50-50-restaurant", "fifty-banana-glass-dessert", "/assets/menu-item-images/hd/50-50-restaurant-banana-glass-dessert.webp", null],
     ["lala-omid-fast-food", "lala-mixed-pizza", null, "no_specific_photo"],
@@ -155,7 +155,7 @@ test('all 1,001 reviewed menu images exist with exact paths and retained/held di
       }
     }
   }
-  assert.equal(checked.size,1001);
+  assert.equal(checked.size,1000);
 });
 
 test('hosted HD covers replace the broken Mawlana and Parmis cover URLs', () => {

@@ -396,9 +396,9 @@ test('approved brand metadata keeps reviewed photo integrity and resolves all 23
     for(const row of r.items){
       const mapping=m.restaurants[r.id].items[row.id];
       if(!mapping){held++;continue;}
-      photos++;assert.ok(['photo','light-photo','cutout','masked','legacy'].includes(mapping.brand_media));
+      photos++;assert.ok(['cutout','masked','foreground'].includes(mapping.brand_media));
       const frame=brandFrameParts(brand,mapping.brand_media,mapping.brand_mask);
-      if(mapping.brand_media==='masked')assert.ok(existsSync('.'+mapping.brand_mask));
+      if(['masked','foreground'].includes(mapping.brand_media))assert.ok(existsSync('.'+mapping.brand_mask));
       if(mapping.brand_media==='legacy'){assert.equal(frame,null);continue;}
       assert.match(frame.overlays,/Afghan Eats<\/span>$/);assert.doesNotMatch(frame.overlays,/afghaneats\.net/);
       assert.match(frame.attributes,/data-brand-photo=/);
@@ -408,7 +408,7 @@ test('approved brand metadata keeps reviewed photo integrity and resolves all 23
       assert.deepEqual(dishSearchFrame(raw,[r.id],testManifest),frame);
     }
   }
-  assert.equal(photos,1001);assert.equal(held,203);
+  assert.equal(photos,1000);assert.equal(held,204);
   const parmis=brandForRestaurant(m,['parmis-restaurant']);assert.equal(parmis.colors[2],'#c3a565');assert.match(parmis.logo,/parmis\.png$/);
   assert.equal(brandForRestaurant({brands:{test:{colors:['red','blue','green'],logo:'https://example.org/logo'}}},['test']),null);
 });
