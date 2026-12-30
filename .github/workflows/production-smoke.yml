@@ -6,6 +6,15 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      expected_web_commit:
+        description: 'Optional exact Render website commit to verify after deployment'
+        required: false
+        type: string
+      expected_api_commit:
+        description: 'Optional exact Render API commit to verify after deployment'
+        required: false
+        type: string
   schedule:
     - cron: '17 2 * * *'
 
@@ -21,25 +30,55 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Verify final frontend release is live
+      - name: Identify the currently deployed release
+        env:
+          EXPECTED_WEB_COMMIT: ${{ inputs.expected_web_commit || '' }}
+          EXPECTED_API_COMMIT: ${{ inputs.expected_api_commit || '' }}
         shell: bash
         run: |
           set -euo pipefail
+          curl -fsS --connect-timeout 10 --max-time 25 --retry 3 https://afghaneats.net/data/platform-release.json -o /tmp/web-release.json
+          curl -fsS --connect-timeout 10 --max-time 25 --retry 3 https://afghaneats-api.onrender.com/health -o /tmp/api-release.json
+          python - <<'PY'
+          import json, os, re
+          web=json.load(open('/tmp/web-release.json'))['webBuild']['commit']
+          api=json.load(open('/tmp/api-release.json'))['commit']
+          for name, actual, expected in [('website', web, os.environ.get('EXPECTED_WEB_COMMIT')), ('API', api, os.environ.get('EXPECTED_API_COMMIT'))]:
+              assert re.fullmatch(r'[a-f0-9]{40}', actual or ''), f'Missing live {name} commit'
+              print(f'Live {name} commit: {actual}')
+              if expected:
+                  assert re.fullmatch(r'[a-f0-9]{40}', expected), f'Invalid expected {name} commit'
+                  assert actual == expected, f'{name} has not deployed the expected commit yet: {actual} != {expected}'
+          if os.environ.get('GITHUB_EVENT_NAME') == 'push' and web != os.environ.get('GITHUB_SHA'):
+              print('::notice::This push check covers the currently live website, not the incoming commit. After deploy, dispatch with expected_web_commit to attest the exact release.')
+          PY
+
+      - name: Verify currently live frontend content and safety
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Fetch live content once per URL; a permanently stale marker should not
+          # block subsequent independent production checks for ten minutes.
+          mkdir -p /tmp/ae-smoke-cache
+          marker_failure=0
           retry_contains() {
-            local url="$1" needle="$2" out="$3"
-            for attempt in $(seq 1 30); do
-              echo "Attempt ${attempt}/30: ${url}"
-              if curl -fsS --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 "$url" -o "$out"; then
-                if grep -Fq "$needle" "$out"; then
-                  return 0
-                fi
+            local url="$1" needle="$2" out="$3" cache
+            cache="/tmp/ae-smoke-cache/$(printf '%s' "$url" | sha256sum | cut -d' ' -f1)"
+            if [ ! -f "$cache" ]; then
+              echo "Checking: ${url}"
+              if ! curl -fsS --connect-timeout 10 --max-time 25 --retry 3 --retry-delay 2 "$url" -o "$cache.tmp"; then
+                echo "::error::Failed to fetch ${url}" >&2
+                marker_failure=1
+                return 0
               fi
-              sleep 20
-            done
-            echo "Expected production marker not found: ${needle}" >&2
-            echo "Last response (first 120 lines):" >&2
-            sed -n '1,120p' "$out" >&2 || true
-            return 1
+              mv "$cache.tmp" "$cache"
+            fi
+            cp "$cache" "$out"
+            if ! grep -Fq "$needle" "$out"; then
+              echo "::error::Expected production marker not found at ${url}: ${needle}" >&2
+              marker_failure=1
+            fi
           }
 
           retry_contains "https://afghaneats.net/config.js" "loadLaunchReadinessV40" /tmp/ae-config.js
@@ -58,8 +97,8 @@ jobs:
             retry_contains "https://afghaneats.net/checkout.html" "savedAddressChoices" /tmp/ae-checkout-v45.html
             retry_contains "https://afghaneats.net/" "premium-home" /tmp/ae-home-premium.html
             retry_contains "https://afghaneats.net/assets/home-premium.css" "homepage v2" /tmp/ae-home-premium.css
-            retry_contains "https://afghaneats.net/" "What’s cooking" /tmp/ae-home-hero.html
-            retry_contains "https://afghaneats.net/" "چی میل دارید؟" /tmp/ae-home-hero-fa.html
+            retry_contains "https://afghaneats.net/" "Find your next favourite" /tmp/ae-home-hero.html
+            retry_contains "https://afghaneats.net/" "غذای دلخواه‌تان را پیدا کنید" /tmp/ae-home-hero-fa.html
             retry_contains "https://afghaneats.net/assets/food-first.css" ".ae-home-feast" /tmp/ae-home-style.css
             retry_contains "https://afghaneats.net/" "Qabuli palaw" /tmp/ae-home-dish.html
             retry_contains "https://afghaneats.net/assets/hero-carousel.js" "AUTOPLAY_MS = 3600" /tmp/ae-hero-carousel.js
@@ -80,9 +119,6 @@ jobs:
             retry_contains "https://afghaneats.net/assets/advanced.js" "tracking-status-chip" /tmp/ae-tracking-render-v2.js
             retry_contains "https://afghaneats.net/assets/customer-premium.css" "Tracking v2" /tmp/ae-tracking-css-v2.css
             retry_contains "https://afghaneats.net/account" "class=\"account-hero\"" /tmp/ae-account-v2.html
-            retry_contains "https://afghaneats.net/rider" "name=\"nationalIdFront\"" /tmp/ae-rider-id-upload-v1.html
-            retry_contains "https://afghaneats.net/rider" "name=\"drivingLicenseFront\"" /tmp/ae-rider-license-upload-v1.html
-            retry_contains "https://afghaneats.net/assets/operations.js" "uploadRiderApplicationDocument" /tmp/ae-rider-private-upload-js-v1.js
             retry_contains "https://afghaneats.net/owner" "class=\"owner-app-shell\"" /tmp/ae-owner-premium-v1.html
             retry_contains "https://afghaneats.net/owner" "id=\"ownerBusinessTools\"" /tmp/ae-owner-tools-v2.html
             retry_contains "https://afghaneats.net/owner" "id=\"ownerOnboardingGuide\"" /tmp/ae-owner-onboarding-v1.html
@@ -103,7 +139,30 @@ jobs:
             retry_contains "https://afghaneats.net/assets/verify-email.js" "operations.verifyRestaurantEmail" /tmp/ae-verify-email-js.js
             retry_contains "https://afghaneats.net/assets/verify-email.js" "operations.verifyRiderEmail" /tmp/ae-rider-email-verification-js.js
             retry_contains "https://afghaneats.net/assets/operations.js" "verificationEmailSent" /tmp/ae-rider-email-submit-js.js
-            retry_contains "https://afghaneats.net/partner.html" "A verification link will be sent here." /tmp/ae-partner-email-verification.html
+            retry_contains "https://afghaneats.net/partner" 'href="/partner-application"' /tmp/ae-partner-benefits.html
+            retry_contains "https://afghaneats.net/partner-application" "A verification link will be sent here." /tmp/ae-partner-email-verification.html
+            retry_contains "https://afghaneats.net/partner-application" 'name="province"' /tmp/ae-partner-province.html
+            retry_contains "https://afghaneats.net/partner-onboarding" 'name="province"' /tmp/ae-guided-province.html
+            retry_contains "https://afghaneats.net/department-partner" 'name="province"' /tmp/ae-retail-province.html
+            python - <<'PY'
+          from html.parser import HTMLParser
+          class Provinces(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.selected=False; self.values=[]
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag=='select' and a.get('name')=='province':
+                      self.selected=True
+                      assert 'required' in a, 'Province is not required'
+                  if self.selected and tag=='option' and a.get('value'):
+                      self.values.append(a['value'])
+              def handle_endtag(self, tag):
+                  if tag=='select': self.selected=False
+          for path in ('/tmp/ae-partner-province.html','/tmp/ae-guided-province.html','/tmp/ae-retail-province.html'):
+              parser=Provinces(); parser.feed(open(path).read())
+              assert len(set(parser.values))==34 and len(parser.values)==34, (path, parser.values)
+          PY
             retry_contains "https://afghaneats.net/claim.html" "This email must be verified before ownership can be approved." /tmp/ae-claim-email-verification.html
             retry_contains "https://afghaneats.net/assets/account-dashboard.js" "data-account-tab" /tmp/ae-account-dashboard-v2.js
             retry_contains "https://afghaneats.net/assets/customer-premium.css" "Account v2" /tmp/ae-account-css-v2.css
@@ -162,25 +221,36 @@ jobs:
             retry_contains "https://afghaneats.net/assets/portal.js" "ownerUploadImage" /tmp/ae-owner-image-upload.js
             retry_contains "https://afghaneats.net/rider-portal.html" "riderPerformancePanel" /tmp/ae-rider-v50.html
             retry_contains "https://afghaneats.net/rider.html" "Afghan Eats" /tmp/ae-rider-application-verification.html
-            if grep -Fq 'id="raAuthForm"' /tmp/ae-rider-application-verification.html; then
-              if grep -Eq 'name="nationalIdNumber"|type="file"|name="currentAddress"' /tmp/ae-rider-application-verification.html; then
-                echo "Private applicant fields were exposed on the public landing page." >&2; exit 1
-              fi
-              retry_contains "https://afghaneats.net/rider-application.html" 'id="raProfileShell" hidden' /tmp/ae-rider-private-application.html
-              retry_contains "https://afghaneats.net/rider-application.html" 'data-doc="national_id_front"' /tmp/ae-rider-private-documents.html
-              retry_contains "https://afghaneats.net/assets/rider-applicant.js" "riderApplicant." /tmp/ae-rider-application-upload.js
-            else
-              # PR smoke still checks the currently deployed old website until the owner approves rollout.
-              grep -Fq "Private verification documents" /tmp/ae-rider-application-verification.html
-              retry_contains "https://afghaneats.net/assets/operations.js" "uploadRiderApplicationDocument" /tmp/ae-rider-application-upload.js
+            retry_contains "https://afghaneats.net/rider" 'id="raAuthControls"' /tmp/ae-rider-closed.html
+            python - <<'PY'
+          from html.parser import HTMLParser
+          class RiderControls(HTMLParser):
+              hidden=False
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if a.get('id')=='raAuthControls':
+                      self.hidden='hidden' in a
+          parser=RiderControls()
+          parser.feed(open('/tmp/ae-rider-closed.html').read())
+          assert parser.hidden, 'Rider account controls must remain hidden before availability is verified'
+          PY
+            retry_contains "https://afghaneats.net/rider" 'id="rider-tracking"' /tmp/ae-rider-tracking.html
+            retry_contains "https://afghaneats.net/rider" 'href="/rider-portal.html"' /tmp/ae-rider-portal-link.html
+            if grep -Eq 'name="nationalIdNumber"|name="nationalIdFront"|name="drivingLicenseFront"|type="file"|name="currentAddress"' /tmp/ae-rider-closed.html; then
+              echo "Private applicant fields were exposed on the public landing page." >&2; exit 1
             fi
+            retry_contains "https://afghaneats.net/rider-application.html" 'id="raProfileShell" hidden' /tmp/ae-rider-private-application.html
+            retry_contains "https://afghaneats.net/rider-application.html" 'data-doc="national_id_front"' /tmp/ae-rider-private-documents.html
+            retry_contains "https://afghaneats.net/assets/rider-applicant.js" "riderApplicant." /tmp/ae-rider-application-upload.js
             retry_contains "https://afghaneats.net/assets/portal.js" "lastmile.riderVerifyPin" /tmp/ae-portal-v50.js
             retry_contains "https://afghaneats.net/privacy" "Effective date: 27 August 2026." /tmp/ae-play-privacy.html
             retry_contains "https://afghaneats.net/terms" "Effective date: 27 August 2026." /tmp/ae-play-terms.html
             retry_contains "https://afghaneats.net/data-deletion" "Request account and data deletion" /tmp/ae-play-delete.html
           fi
+          test "$marker_failure" = 0
 
       - name: Verify frontend production security headers
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
@@ -198,6 +268,7 @@ jobs:
           fi
 
       - name: Verify hardened final admin host
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
@@ -252,6 +323,7 @@ jobs:
           fi
 
       - name: Verify live API health and v40 route
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
@@ -309,6 +381,7 @@ jobs:
           done
 
       - name: Verify API response hardening
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
@@ -319,6 +392,7 @@ jobs:
           grep -qi '^x-content-type-options: nosniff' /tmp/api-headers
 
       - name: Verify customer delivery quote contract
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
@@ -386,6 +460,7 @@ jobs:
           PY
 
       - name: Verify approved browse-preview catalog
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
@@ -422,14 +497,32 @@ jobs:
           print(f'All {len(eligible)} active approved previews passed; {len(expected-eligible)} inactive/hidden approved entries correctly excluded; no unrelated IDs.')
           PY
 
+      - name: Verify paused ordering and rider intake (read only)
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api='https://afghaneats-api.onrender.com'
+          curl -fsS --connect-timeout 10 --max-time 25 --retry 3 "$api/health" -o /tmp/gate-health.json
+          curl -fsS --connect-timeout 10 --max-time 25 --retry 3 "$api/api/trpc/riderApplicant.availability?input=%7B%22json%22%3Anull%7D" -o /tmp/rider-intake.json
+          curl -fsS --connect-timeout 10 --max-time 25 --retry 3 "$api/api/trpc/riderApplicant.googleConfig?input=%7B%22json%22%3Anull%7D" -o /tmp/rider-google.json
+          python - <<'PY'
+          import json
+          assert json.load(open('/tmp/gate-health.json'))['newOrdering']=='paused'
+          intake=json.load(open('/tmp/rider-intake.json'))['result']['data']['json']
+          assert intake=={'publicEnabled':False,'pilotEnabled':False}, intake
+          assert json.load(open('/tmp/rider-google.json'))['result']['data']['json']['clientId'] is None
+          print('New ordering, rider applicant intake, pilot and Google remain closed as approved.')
+          PY
+
       - name: Production verification summary
         run: |
-          echo 'Afghan Eats production smoke passed.'
+          echo 'Afghan Eats currently-live production smoke passed.'
           echo 'Frontend v40 asset: live'
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             echo 'Frontend v50 rider workspace: production verification deferred until merge'
           else
-            echo 'Frontend v50 rider workspace: live'
+            echo 'Frontend staged rider workspace and private profile protection: live'
           fi
           echo 'Frontend security headers: live'
           echo 'API database health: live'
