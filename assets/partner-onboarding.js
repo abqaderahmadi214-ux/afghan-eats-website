@@ -73,14 +73,16 @@
       .map(([label, content]) => `${label}: ${content}`)
       .join('\n');
 
+    const selectedProvince=window.AEProvinces.province(value('province'));
     return {
+      province:selectedProvince,
       restaurantName: value('restaurantName'),
       ownerName: value('ownerName'),
       phone: value('phone'),
       whatsapp: value('whatsapp'),
       email: value('email'),
       district: value('district'),
-      address: value('address'),
+      address: window.AEProvinces.address(selectedProvince,value('address')),
       deliveryModel: value('deliveryModel') || 'afghan_eats',
       cuisine: value('cuisine'),
       notes
@@ -133,7 +135,8 @@
 
     const form = event.currentTarget;
     const button = document.getElementById('onboardingSubmit');
-    const payload = payloadFromForm(form);
+    let payload;
+    try{payload=payloadFromForm(form);}catch(error){showResult("error","Select a valid province and enter a complete address.","ولایت معتبر را انتخاب و آدرس کامل وارد کنید.");return;}
 
     if (payload.notes.length > 1000) {
       showResult(

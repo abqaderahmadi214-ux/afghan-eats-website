@@ -20,7 +20,7 @@ for(const [locale,width] of [['fa',390],['en',390],['fa',1366],['en',1366]]){
   await expect(page.locator('.ps-chip')).toHaveCSS('animation-name','none');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await direct.click();await expect(page).toHaveURL(/\/partner-application(?:\.html)?$/);await expect(page.locator('#apply form[onsubmit^="submitPartnerApplication"] input[name="restaurantName"]')).toBeVisible();
-  await expect(page.locator('#apply input,#apply select,#apply textarea')).toHaveCount(10);
+  await expect(page.locator('#apply input,#apply select,#apply textarea')).toHaveCount(11);
   await expect(page.locator('a[href="/partner-onboarding"]')).toBeVisible();
   await expect(page.locator('#partner-tracking')).toHaveCount(1);
   await expect(page.locator('.ps-card')).toHaveCount(0);
@@ -47,6 +47,7 @@ test('hosted review application never sends a real form submission',async({page}
  await page.locator('#apply [name="ownerName"]').fill('Synthetic test owner');
  await page.locator('#apply [name="phone"]').fill('+93700000000');
  await page.locator('#apply [name="email"]').fill('synthetic@example.invalid');
+ await page.locator('#apply [name="province"]').selectOption('kabul');
  await page.locator('#apply [name="district"]').fill('Test district');
  await page.locator('#apply [name="address"]').fill('Synthetic location');
  await page.locator('#apply button[type="submit"]').click();

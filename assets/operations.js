@@ -69,14 +69,16 @@ async function submitPartnerApplication(event) {
   out.className = 'notice hidden';
   try {
     const f = new FormData(form);
+    const selectedProvince = window.AEProvinces.province(f.get('province'));
     const result = await opsMutation('operations.applyPartner', {
+      province: selectedProvince,
       restaurantName: String(f.get('restaurantName') || ''),
       ownerName: String(f.get('ownerName') || ''),
       phone: String(f.get('phone') || ''),
       whatsapp: String(f.get('whatsapp') || ''),
       email: String(f.get('email') || ''),
       district: String(f.get('district') || ''),
-      address: String(f.get('address') || ''),
+      address: window.AEProvinces.address(selectedProvince, f.get('address')),
       deliveryModel: String(f.get('deliveryModel') || 'afghan_eats'),
       cuisine: String(f.get('cuisine') || ''),
       notes: String(f.get('notes') || ''),
