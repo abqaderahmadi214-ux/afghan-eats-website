@@ -204,3 +204,7 @@ body.premium-home .ae-editorial-category-heading{position:relative;z-index:13;ba
 body.premium-home .dish-trail a span{position:relative;z-index:13;background:#fffefb}
 body.premium-home .ae-home-department-nav .ae-department-name{position:relative;z-index:13;background:#fffffb}
 body.premium-home .ae-home-department-nav .ae-department-status{position:relative;z-index:13}
+/* A grid item's intrinsic ratio must not overflow its allocated art row.
+   The full transparent product group stays visible in the actual dock. */
+body.premium-home .ae-home-department-nav .ae-department-art{position:relative;display:block;min-height:0}
+body.premium-home .ae-home-department-nav .ae-department-art img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;margin:0!important;object-position:center!important}

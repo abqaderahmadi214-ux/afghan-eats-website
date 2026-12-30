@@ -59,6 +59,7 @@ for(const lang of ['en','fa'])test('seven departments orbit only in view, dock i
  expect(await flights.nth(1).evaluate(i=>getComputedStyle(i).clipPath)).toBe('none');
  const end=await targets.first().evaluate(i=>i.getBoundingClientRect().top+scrollY-Math.min(215,innerHeight*.28));await page.evaluate(y=>scrollTo(0,y+45),end);
  await expect(stage).toHaveAttribute('data-ae-motion','landed');await expect(layer).toBeHidden();expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='1'))).toBe(true);
+ expect(await targets.evaluateAll(imgs=>imgs.every(img=>{const a=img.getBoundingClientRect(),b=img.parentElement.getBoundingClientRect();return a.height<=b.height+.5&&a.width<=b.width+.5;}))).toBe(true);
  await expect(trail.locator('a.is-coming-soon')).toHaveCount(6);await expect(trail.locator('a.is-available')).toHaveCount(1);await expect(trail.locator('[data-department=restaurants]')).toHaveAttribute('href','/restaurants');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  await page.emulateMedia({reducedMotion:'reduce'});await expect(stage.locator('.ae-motion-toggle')).toBeHidden();await expect(layer).toBeHidden();
