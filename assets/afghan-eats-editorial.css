@@ -97,3 +97,14 @@ body.restaurant-page .premium-menu-card.ae-dish-card:hover .menu-item-media.ae-r
 .restaurants-page .dish-result-card .smart-card-title{line-height:1.4;gap:8px}
 .restaurants-page .dish-result-card .smart-card-title h3{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .restaurants-page .dish-result-card .smart-reason{color:#184b36;background:#e8f1e8}
+body.premium-home #homeRestaurants .restaurant-image.ae-editorial-logo-mode>img[data-restaurant-photo]{visibility:hidden!important}
+.ae-editorial-verified-logo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:radial-gradient(ellipse at 50% 30%,var(--ae-profile-light),var(--ae-profile-mid));pointer-events:none}
+body.premium-home #homeRestaurants .restaurant-image .ae-editorial-verified-logo>img{width:auto!important;height:auto!important;max-width:65%!important;max-height:62%!important;object-fit:contain!important;border-radius:6px;position:static!important}
+.ae-editorial-logo-caption{font-size:.65rem;line-height:1.2;font-weight:650;color:#223a31;background:#fffcf0dd;border-radius:12px;padding:3px 8px}
+/* A visible, gentle three-part motion, kept inside the artwork. */
+.ae-editorial-satellite-one{animation-name:aeEditorFloatOne}
+.ae-editorial-satellite-two{animation-name:aeEditorFloatTwo}
+@keyframes aeEditorFloatOne{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(24%,17%) rotate(5deg)}}
+@keyframes aeEditorFloatTwo{0%,100%{transform:translate(0,0) rotate(3deg)}50%{transform:translate(-23%,-15%) rotate(-5deg)}}
+@keyframes aeEditorPlate{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.6%) scale(1.025)}}
+@media(max-width:420px){.ae-motion-toggle{background:transparent;border:0;box-shadow:none}.ae-motion-symbol{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff9ed;border:1px solid #e3d3b1}}

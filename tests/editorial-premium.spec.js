@@ -30,3 +30,8 @@ for(const lang of ['en','fa'])test('compact menu cards show readable price and p
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  await page.setViewportSize({width:320,height:800});const c=await cards.nth(0).boundingBox(),d=await cards.nth(1).boundingBox();expect(d.y).toBeGreaterThan(c.y);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+test('tiny logo thumbnail receives approved logo rather than pretending to be venue photography',async({page})=>{
+ const restaurant={id:'e1a8fde0-af6f-473d-b50a-4f3ee9cbbbe2',name:'Food Box Restaurant',name_dari:'فود باکس',city:'Herat',status:'active',listing_mode:'directory',public_menu_item_count:20,logo_url:'/assets/restaurant-logos/food-box-restaurant.jpg'};
+ await page.route('https://afghaneats-api.onrender.com/**',r=>{const endpoint=new URL(r.request().url()).pathname.split('/').pop();return r.fulfill({json:{result:{data:{json:endpoint==='platform.publicStatus'?paused:endpoint==='restaurants.list'?[restaurant]:[]}}},headers:{'Access-Control-Allow-Origin':'*'}})});
+ await page.goto('/');const card=page.locator('#homeRestaurants .restaurant-card').filter({hasText:'Food Box Restaurant'});await expect(card).toBeVisible();const logo=card.locator('.ae-editorial-verified-logo img');await expect(logo).toHaveAttribute('src','/assets/restaurant-logos/menu-brands/foodbox.png');await expect(card.locator('.ae-editorial-logo-caption .en-copy')).toHaveText('Restaurant logo');await expect(card.locator('.ae-editorial-verified-logo')).toBeVisible();
+});
