@@ -2,6 +2,7 @@ const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
+  testMatch: '**/*.spec.js', // Node TAP tests are a separate blocking CI step.
   timeout: 30_000,
   workers: 1,
   use: {

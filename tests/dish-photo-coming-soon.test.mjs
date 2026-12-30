@@ -17,9 +17,9 @@ function setup(lang,active=true,search=false){
  ctx.window=ctx;ctx.currentRestaurant={id:'darbar-herat',name:'Darbar'};
  vm.createContext(ctx);
  ctx.t=k=>k==='provisionalBadge'?'Menu preview — ordering not yet confirmed':k;
- vm.runInContext([between('function isConfirmedPartner(','function listingKind('),between('function safeMediaUrl(','function trustedRating('),
+ vm.runInContext([between('function orderingAvailable(','function listingKind('),between('function safeMediaUrl(','function trustedRating('),
    between("const PRICE_PENDING_FIELD_VISIT_EN=",'function dishConfirmedDetailsMarkup('),
-   between('function browseAddButton(','function menuItemMarkup('),script].join('\n'),ctx);
+   between('function browseAddReason(','function menuItemMarkup('),script].join('\n'),ctx);
  return ctx;
 }
 for(const lang of ['en','fa'])test('blank and pending dishes show neutral image-unavailable copy in '+lang,()=>{

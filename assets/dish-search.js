@@ -42,7 +42,9 @@
       restaurantNameDari: raw?.restaurantNameDari || raw?.restaurant_name_dari || restaurant?.name_dari || '',
       restaurantId: raw?.restaurantId || raw?.restaurant_id || restaurant?.slug || restaurant?.public_slug || restaurant?.id || '',
       price: Number(raw?.price || 0),
-      image: raw?.searchImage || ''
+      image: raw?.searchImage || '',
+      frame: raw?.searchFrame || null,
+      representative: raw?.searchRepresentative === true
     };
   }
 
@@ -50,11 +52,8 @@
     const fa = currentLanguage() === 'fa';
     const name = fa && dish.nameDari ? dish.nameDari : dish.name;
     const restaurantName = fa && dish.restaurantNameDari ? dish.restaurantNameDari : dish.restaurantName;
-    const srcset = dish.image && dish.image.startsWith('/assets/menu-item-images/') && dish.image.endsWith('.webp')
-      ? ` srcset="${esc(dish.image.replace(/\.webp$/, '-768.webp'))} 768w, ${esc(dish.image)} 1600w" sizes="(max-width:640px) 100vw, 50vw"`
-      : '';
     const media = dish.image
-      ? `<div class="smart-card-media ae-food-frame"><img src="${esc(dish.image)}"${srcset} alt="${esc(name)}" loading="lazy" decoding="async"></div>`
+      ? `<div class="smart-card-media ae-food-frame${dish.frame ? ' ae-restaurant-brand-frame' : ''}" ${dish.frame ? dish.frame.attributes : ''}>${dish.frame ? dish.frame.overlays : ''}<img data-menu-photo="true" src="${esc(dish.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></div>`
       : '';
     const price = dish.price > 0 ? (fa ? `${dish.price.toLocaleString('fa-AF')} افغانی` : `؋ ${dish.price.toLocaleString('en-US')}`) : (fa ? 'قیمت در حال تأیید است' : 'Price needs confirmation');
 
@@ -102,7 +101,10 @@
     const more = visible < total
       ? `<button type="button" class="btn btn-light dish-load-more" data-dish-load-more>${fa ? `نمایش ${Math.min(12, total - visible).toLocaleString('fa-AF')} غذای بیشتر` : 'Load more dishes'}</button>`
       : '';
-    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${dishes.slice(0, visible).map(dishResultMarkup).join('')}${more}`;
+    const shown = dishes.slice(0, visible);
+    const note = shown.some(dish => dish.image && dish.representative)
+      ? `<p class="ae-photo-note ae-search-photo-note" data-representative-search-note>${fa ? 'برخی عکس‌ها نمونهٔ غذا هستند؛ شکل واقعی سرو ممکن است متفاوت باشد.' : 'Some dish photos are representative; actual servings may differ.'}</p>` : '';
+    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${note}${shown.map(dishResultMarkup).join('')}${more}`;
     if (typeof host.querySelector === 'function') {
       host.querySelector('[data-dish-load-more]')?.addEventListener('click', () => {
         dishState.visible = Math.min(total, dishState.visible + 12);
@@ -173,7 +175,8 @@
       const match = directory.find(r => [r?.id, r?.slug, r?.public_slug].some(v => v != null && ids.includes(String(v))));
       const candidates = [...ids, match?.id, match?.slug, match?.public_slug];
       // If the policy module is unavailable, never fall back to unreviewed search image URLs.
-      return {...raw, searchImage: manifest && photo ? photo.image(raw, candidates, manifest) : ''};
+      const selected = manifest && photo?.select ? photo.select(raw, candidates, manifest) : null;
+      return {...raw, searchImage: selected?.src || '', searchFrame: selected?.frame || null, searchRepresentative: selected?.representative === true};
     }), query);
   }
 
@@ -267,4 +270,5 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+
 
