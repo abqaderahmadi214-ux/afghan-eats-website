@@ -17,7 +17,118 @@
   let timer = null;
   let requestController = null;
   let requestSequence = 0;
-  let dishState = { items: [], query: '', visible: 12 };
+  let dishState = { items: [], query: '', visible: 12, pending: 0, failed: 0, cached: 0 };
+  let publicSnapshotPromise = null;
+  const liveMenuCache = new Map();
+  let catalogIdentity = '';
+  let renderedDishCards = '';
+
+  function loadPublicSearchSnapshot() {
+    if (publicSnapshotPromise) return publicSnapshotPromise;
+    const request = (async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      try {
+        const response = await fetch('/data/public-dish-search-index.json?v=20261230-current-v1', {
+          signal: controller.signal, headers: { Accept: 'application/json' }
+        });
+        const data = response.ok ? await response.json() : null;
+        return data?.schema === 'afghan-eats-public-dish-search-v1' && data.restaurants
+          && typeof data.restaurants === 'object' && Number.isFinite(Date.parse(data.verifiedAt)) ? data : null;
+      } catch { return null; }
+      finally { clearTimeout(timer); }
+    })();
+    publicSnapshotPromise = request;
+    request.then(data => { if (!data && publicSnapshotPromise === request) publicSnapshotPromise = null; });
+    return request;
+  }
+
+  function liveListing(restaurant) {
+    return Boolean(restaurant?._browse_menu_preview || ((!restaurant?.status || restaurant.status === 'active')
+      && (restaurant?.public_menu_item_count != null || restaurant?.menu_preview_item_count != null || restaurant?.menu_item_count != null)));
+  }
+
+  function visibleListing(restaurant) {
+    return restaurant && (!['archived','hidden','deleted','rejected','declined','suspended','disabled','inactive'].some(
+      state => [restaurant.status, restaurant.application_status, restaurant.partner_application_status].some(value => String(value || '').toLowerCase().trim() === state)
+    )) && !restaurant.archived_at && !restaurant.is_archived && !restaurant.hidden && !restaurant.is_hidden
+      && (typeof isCustomerVisibleRestaurant !== 'function' || isCustomerVisibleRestaurant(restaurant));
+  }
+
+  function indexEntry(restaurant, snapshot) {
+    if (!snapshot?.restaurants) return null;
+    const id = String(restaurant?.id || '');
+    if (snapshot.restaurants[id]) return { id, ...snapshot.restaurants[id], verifiedAt:snapshot.verifiedAt };
+    // Explicit legacy aliases were matched to the current public listing by
+    // exact restaurant name, never by similarity of dish name.
+    for (const [canonical, entry] of Object.entries(snapshot.restaurants)) {
+      if (entry.aliases?.includes(id) && String(entry.name).toLowerCase().trim() === String(restaurant?.name || '').toLowerCase().trim()) {
+        return { id: canonical, ...entry, verifiedAt:snapshot.verifiedAt };
+      }
+    }
+    return null;
+  }
+
+  function matchesSnapshotRevision(entry, restaurant) {
+    if (!entry || !Array.isArray(entry.items)) return false;
+    if (!liveListing(restaurant)) return true;
+    const count = restaurant.public_menu_item_count ?? restaurant.menu_preview_item_count ?? restaurant.menu_item_count;
+    const route = restaurant._browse_menu_preview ? 'restaurants.getBrowseMenu' : 'restaurants.getMenu';
+    return entry.id === String(restaurant.id) && entry.route === route
+      && Number(count) === Number(entry.listedCount)
+      && (!restaurant.updated_at || restaurant.updated_at === entry.restaurantUpdatedAt);
+  }
+
+  function snapshotAge(entry) { return Date.now()-Date.parse(entry?.verifiedAt); }
+  const FRESH_SNAPSHOT_MS=24*60*60*1000;
+  // Older reviewed results are temporary and explicitly marked; never
+  // display an obsolete revision or an indefinitely stale menu.
+  const MAX_CACHED_SNAPSHOT_MS=7*FRESH_SNAPSHOT_MS;
+
+  async function exactLiveMenu(restaurant) {
+    if (typeof trpcQuery !== 'function') return null;
+    const route = restaurant._browse_menu_preview ? 'restaurants.getBrowseMenu' : 'restaurants.getMenu';
+    const key = JSON.stringify([restaurant.id,route,restaurant.public_menu_item_count ?? restaurant.menu_preview_item_count ?? restaurant.menu_item_count,restaurant.updated_at]);
+    let cached = liveMenuCache.get(key);
+    if (!cached || Date.now()-cached.at>120000) {
+      const pending = Promise.resolve().then(() => trpcQuery(route,{restaurantId:restaurant.id})).then(menu => Array.isArray(menu?.items) ? menu.items : null).catch(() => null);
+      cached={at:Date.now(),pending};
+      liveMenuCache.set(key,cached);
+      pending.then(items => { if (!items && liveMenuCache.get(key)?.pending === pending) liveMenuCache.delete(key); });
+    }
+    return await cached.pending;
+  }
+
+  async function resolveSearchMenus() {
+    const rows = typeof restaurants !== 'undefined' && Array.isArray(restaurants) ? restaurants.filter(visibleListing) : [];
+    const snapshot = await loadPublicSearchSnapshot();
+    const menus = new Map(), pending = [];
+    for (const restaurant of rows) {
+      if (Array.isArray(restaurant._aePublishedMenuItems)) {
+        menus.set(restaurant,{items:restaurant._aePublishedMenuItems});
+        continue;
+      }
+      const entry = indexEntry(restaurant,snapshot);
+      const sameRevision=matchesSnapshotRevision(entry,restaurant);
+      const age=snapshotAge(entry);
+      if (sameRevision && Number.isFinite(age) && age<=FRESH_SNAPSHOT_MS) {
+        menus.set(restaurant,{items:entry.items,snapshotId:entry.id});
+      } else if (liveListing(restaurant)) {
+        // Show the last reviewed identity/price/photo set immediately only
+        // for a matching current listing, with an explicit updating notice.
+        // A changed revision is never displayed from an old snapshot.
+        if (sameRevision && Number.isFinite(age) && age<=MAX_CACHED_SNAPSHOT_MS)
+          menus.set(restaurant,{items:entry.items,snapshotId:entry.id,cached:true});
+        pending.push(restaurant);
+      } else if (entry) {
+        if (sameRevision && Number.isFinite(age) && age<=MAX_CACHED_SNAPSHOT_MS)
+          menus.set(restaurant,{items:entry.items,snapshotId:entry.id,cached:age>FRESH_SNAPSHOT_MS});
+      } else {
+        menus.set(restaurant,{items:restaurant._items||[]});
+      }
+    }
+    return {menus,pending};
+  }
 
   function esc(value) {
     return String(value ?? '')
@@ -72,17 +183,29 @@
     const host = document.getElementById('dishResults');
     if (!host) return;
     host.setAttribute('aria-live', 'polite');
-    host.setAttribute('aria-busy', 'false');
+    host.setAttribute('aria-busy', dishState.pending ? 'true' : 'false');
     const dishes = dishState.items;
     const query = dishState.query;
     const fa = currentLanguage() === 'fa';
     if (!query) {
+      renderedDishCards = '';
       host.innerHTML = '';
       host.hidden = true;
       return;
     }
     host.hidden = false;
+    const progress = dishState.pending
+      ? (fa ? 'منوهای فعلی در حال بررسی‌اند؛ نتایج ممکن است تغییر کنند.' : 'Checking current menus; results may update.')
+      : dishState.failed || dishState.cached
+        ? (fa ? 'به‌روزرسانی بعضی منوها ممکن نشد؛ نتایج ممکن است کامل یا تازه نباشند.' : 'Some menus could not refresh; results may be incomplete or out of date.')
+        : '';
+    const notice = progress ? '<p class="ae-photo-note ae-search-photo-note" data-dish-search-freshness role="status">'+esc(progress)+'</p>' : '';
     if (!dishes.length) {
+      renderedDishCards = '';
+      if (notice) {
+        host.innerHTML=notice;
+        return;
+      }
       if (typeof aePublishedFoodKey === 'function' && aePublishedFoodKey(query)) {
         // The restaurant grid is authoritative for a category; local dish cards are optional.
         host.innerHTML = '';
@@ -104,7 +227,18 @@
     const shown = dishes.slice(0, visible);
     const note = shown.some(dish => dish.image && dish.representative)
       ? `<p class="ae-photo-note ae-search-photo-note" data-representative-search-note>${fa ? 'برخی عکس‌ها نمونهٔ غذا هستند؛ شکل واقعی سرو ممکن است متفاوت باشد.' : 'Some dish photos are representative; actual servings may differ.'}</p>` : '';
-    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${note}${shown.map(dishResultMarkup).join('')}${more}`;
+    const cards = shown.map(dishResultMarkup).join('') + more;
+    const nextMarkup = '<div class="dish-search-summary" role="status" data-dish-visible="'+visible+'" data-dish-total="'+total+'">'+esc(summary)+'</div>'
+      + '<p class="ae-photo-note ae-search-photo-note" data-dish-search-freshness role="status"'+(progress?'':' hidden')+'>'+esc(progress)+'</p>'+note+cards;
+    const signature=[query,summary,note,cards].join('|');
+    const existing=host.querySelector?.('[data-dish-search-freshness]');
+    if(signature===renderedDishCards && existing){
+      existing.hidden=!progress;
+      existing.textContent=progress;
+      return; // Avoid remounting decoded images or disrupting a tap on an unchanged card.
+    }
+    renderedDishCards=signature;
+    host.innerHTML=nextMarkup;
     if (typeof host.querySelector === 'function') {
       host.querySelector('[data-dish-load-more]')?.addEventListener('click', () => {
         dishState.visible = Math.min(total, dishState.visible + 12);
@@ -113,9 +247,10 @@
     }
   }
 
-  function renderDishResults(items, query) {
+  function renderDishResults(items, query, state = {}) {
     const dishes = (Array.isArray(items) ? items : []).map(normalizeDish).filter(dish => dish.name && dish.restaurantId);
-    dishState = { items: dishes, query: String(query || ''), visible: 12 };
+    const nextQuery=String(query||'');
+    dishState = { items:dishes, query:nextQuery, visible:dishState.query===nextQuery?dishState.visible:12, pending:state.pending||0, failed:state.failed||0, cached:state.cached||0 };
     paintDishResults();
   }
 
@@ -134,23 +269,26 @@
     return '';
   }
 
-  function localDishMatches(query) {
+  function localDishMatches(query, menus) {
     const needle = aeNormalizeFoodSearch(query);
     const food = typeof aePublishedFoodKey === 'function' && aePublishedFoodKey(query);
     const source = typeof restaurants !== 'undefined' && Array.isArray(restaurants) ? restaurants : [];
     if (needle.length < 2 || !source.length) return [];
     const results = [];
     for (const restaurant of source) {
-      if (typeof isCustomerVisibleRestaurant === 'function' && !isCustomerVisibleRestaurant(restaurant)) continue;
+      if (!visibleListing(restaurant)) continue;
       if (window.aeBrowseAreaMatchesRestaurant && !window.aeBrowseAreaMatchesRestaurant(restaurant)) continue;
-      if (food && !aePublishedFoodMatch(restaurant, food)) continue;
-      const routeId = restaurant?.slug || restaurant?.public_slug || restaurant?.id;
-      for (const item of restaurant?._aePublishedMenuItems || restaurant?._items || []) {
+      const resolved = menus?.get(restaurant);
+      if (menus && !resolved) continue;
+      const routeId = resolved?.snapshotId || restaurant?.slug || restaurant?.public_slug || restaurant?.id;
+      for (const item of resolved?.items || restaurant?._aePublishedMenuItems || restaurant?._items || []) {
         if (!item || item.archived_at || item.is_archived || item.status === 'archived') continue;
         const hay = aeNormalizeFoodSearch(`${item?.name || ''} ${item?.name_dari || ''} ${item?.description || ''} ${item?.description_dari || ''}`);
         if (food ? !aePublishedFoodItemMatches(item, food) : !hay.includes(needle)) continue;
         results.push({
           ...item,
+          searchSnapshotId: resolved?.snapshotId || '',
+          searchOriginId: String(restaurant.id || ''),
           restaurantId: routeId,
           restaurantName: restaurant?.name || '',
           restaurantNameDari: restaurant?.name_dari || ''
@@ -160,7 +298,7 @@
     return results;
   }
 
-  async function renderSafeResults(items, query, requestId, input) {
+  async function renderSafeResults(items, query, requestId, input, state = {}) {
     const rows = (Array.isArray(items) ? items : []).filter(raw => {
       const dish = normalizeDish(raw);
       return dish.name && dish.restaurantId;
@@ -175,9 +313,9 @@
       const match = directory.find(r => [r?.id, r?.slug, r?.public_slug].some(v => v != null && ids.includes(String(v))));
       const candidates = [...ids, match?.id, match?.slug, match?.public_slug];
       // If the policy module is unavailable, never fall back to unreviewed search image URLs.
-      const selected = manifest && photo?.select ? photo.select(raw, candidates, manifest) : null;
+      const selected = !manifest ? null : raw.searchSnapshotId ? photo?.selectSnapshot?.(raw,raw.searchSnapshotId,manifest) : photo?.select?.(raw,candidates,manifest);
       return {...raw, searchImage: selected?.src || '', searchFrame: selected?.frame || null, searchRepresentative: selected?.representative === true};
-    }), query);
+    }), query, state);
   }
 
   async function runSearch() {
@@ -206,8 +344,8 @@
       if (!window.aeBrowseAreaSelected?.()) return results;
       const rows = typeof restaurants !== 'undefined' && Array.isArray(restaurants) ? restaurants : [];
       return results.filter(raw => {
-        const id = String(normalizeDish(raw).restaurantId);
-        return rows.some(row => [row.id, row.slug, row.public_slug].some(value => value != null && String(value) === id)
+        const ids = new Set([String(normalizeDish(raw).restaurantId),String(raw.searchOriginId||'')]);
+        return rows.some(row => [row.id, row.slug, row.public_slug].some(value => value != null && ids.has(String(value)))
           && window.aeBrowseAreaMatchesRestaurant(row));
       });
     };
@@ -217,13 +355,34 @@
         await loadData();
         if (!current()) return;
       }
-      let results = eligible(localDishMatches(query));
-      if (!results.length && alt) results = eligible(localDishMatches(alt));
-      await renderSafeResults(results, query, requestId, input);
+      const {menus,pending} = await resolveSearchMenus();
+      if (!current()) return;
+      let failed=0,remaining=pending.length;
+      const paint=async ()=>{
+        if(!current())return;
+        let results=eligible(localDishMatches(query,menus));
+        if(!results.length&&alt)results=eligible(localDishMatches(alt,menus));
+        await renderSafeResults(results,query,requestId,input,{
+          pending:remaining,failed,cached:[...menus.values()].filter(menu=>menu.cached).length
+        });
+      };
+      // Show current/static/last-reviewed results first; then replace each
+      // bounded batch with authoritative read-only menus. No cold search
+      // waits for every restaurant before rendering an initial result.
+      await paint();
+      for(let i=0;i<pending.length&&current();i+=4){
+        await Promise.all(pending.slice(i,i+4).map(async restaurant=>{
+          const items=await exactLiveMenu(restaurant);
+          if(items!==null)menus.set(restaurant,{items});
+          else failed++;
+          remaining--;
+        }));
+        await paint();
+      }
     } catch (error) {
       if (error?.name === 'AbortError' || !current()) return;
-      const local = localDishMatches(query);
-      await renderSafeResults(local.length || !alt ? local : localDishMatches(alt), query, requestId, input);
+      // Do not reintroduce the stale restaurant seeds when authoritative menu resolution fails.
+      await renderSafeResults([], query, requestId, input);
     } finally {
       if (requestId === requestSequence && host) host.setAttribute('aria-busy', 'false');
     }
@@ -260,6 +419,12 @@
     const all = document.querySelector('[data-dish-category=""]');
     if (all) setCategory(all);
     if (initialQuery) scheduleSearch();
+    if (typeof window.addEventListener === 'function') window.addEventListener('ae:catalog-rendered', () => {
+      const identity = (typeof restaurants !== 'undefined' && Array.isArray(restaurants) ? restaurants : []).map(r=>[r.id,r._browse_menu_preview||false,r.public_menu_item_count??null,r.updated_at??null].join(':')).join('|');
+      if (identity===catalogIdentity) return;
+      catalogIdentity=identity;
+      if (String(input.value||'').trim().length>=2) scheduleSearch();
+    });
   }
 
   window.AfghanEatsDishSearch = {
