@@ -390,6 +390,32 @@
       representative: p?.kind === 'illustration' && src === p.src };
   }
 
+  // Static search records contain the observed image path and opaque URL
+  // fingerprint, never signed source URLs. Only an exact approved mapping can
+  // yield a photo; a held/unmapped item remains text-only.
+  function snapshotDishSearchSelection(raw, restaurantId, manifest) {
+    const empty = { src: '', frame: null, representative: false };
+    if (!raw || manifest?.version !== 1) return empty;
+    const scope = manifest.restaurants?.[String(restaurantId || '')];
+    const mapping = scope?.items?.[String(raw.id || '')];
+    const baseline = raw.photoBaseline;
+    if (!mapping || scope?.held_items?.[String(raw.id)] || !baseline
+      || mapping.item_name !== raw.name || mapping.pending_recipe_review === true
+      || !['original', 'illustration'].includes(mapping.kind)
+      || !mapping.src?.startsWith(ASSET_PREFIX) || !validImageSrc(mapping.src)
+      || isGenericDishImage(mapping.src)) return empty;
+    if (!Object.prototype.hasOwnProperty.call(mapping, 'expected_image_path')
+      || mapping.expected_image_path !== baseline.path
+      || (Object.prototype.hasOwnProperty.call(mapping, 'expected_image_fingerprint')
+        && mapping.expected_image_fingerprint !== baseline.fingerprint)
+      || Object.prototype.hasOwnProperty.call(mapping, 'expected_image_url')
+      || (Object.prototype.hasOwnProperty.call(mapping, 'expected_updated_at')
+        && mapping.expected_updated_at !== raw.updated_at)) return empty;
+    return { src: mapping.src,
+      frame: brandFrameParts(brandForRestaurant(manifest, [restaurantId]), mapping.brand_media, mapping.brand_mask),
+      representative: mapping.kind === 'illustration' };
+  }
+
   function dishSearchImage(raw, ids, manifest) {
     return dishSearchSelection(raw, ids, manifest).src;
   }
@@ -407,14 +433,14 @@
   function dishSearchFrame(raw, ids, manifest) {
     return dishSearchSelection(raw, ids, manifest).frame;
   }
-  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage, frame: dishSearchFrame, select: dishSearchSelection });
+  globalThis.AfghanEatsSearchDishImages = Object.freeze({ load: loadMenuImageManifest, image: dishSearchImage, safe: safeSearchImage, frame: dishSearchFrame, select: dishSearchSelection, selectSnapshot: snapshotDishSearchSelection });
   globalThis.applyMenuItemImages = applyMenuItemImages;
   globalThis.menuImageLabelMarkup = imageLabelMarkup;
   globalThis.hideMenuImageBadgeOnError = hideMenuImageBadgeOnError;
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc, isDeadFirebaseImageUrl, suppressMenuReferenceImages,
-      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup, isGenericDishImage, dishSearchImage, brandForRestaurant, brandFrameParts, dishSearchFrame, dishSearchSelection,
+      imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup, isGenericDishImage, dishSearchImage, brandForRestaurant, brandFrameParts, dishSearchFrame, dishSearchSelection, snapshotDishSearchSelection,
     };
   }
 
