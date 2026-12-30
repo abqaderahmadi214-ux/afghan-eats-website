@@ -131,21 +131,28 @@ test('organizations RFQ form composes a mailto without a backend endpoint', () =
   assert.doesNotMatch(page, /trust\.supportCreate/);
 });
 
-test('768w renditions exist for manifest dish photos and card illustrations', () => {
+test('reviewed dish sources and advertised restaurant-card renditions exist', () => {
   const manifest = JSON.parse(read('data/menu-item-images.json'));
-  const srcs = new Set();
-  for (const rv of Object.values(manifest.restaurants || {})) {
-    for (const iv of Object.values(rv.items || {})) if (iv.src) srcs.add(iv.src);
+  const ctx = vm.createContext({URL, location:{origin:'https://afghaneats.net'}});
+  const start = app.indexOf('function renditionSrcset(');
+  const end = app.indexOf('function resilientImageMarkup(',start);
+  vm.runInContext(app.slice(start,end),ctx);
+  const srcs = new Set(Object.values(manifest.restaurants || {}).flatMap(r=>Object.values(r.items || {}).map(i=>i.src)));
+  assert.equal(srcs.size,1006);
+  for(const src of srcs){
+    assert.ok(src.startsWith('/assets/') && src.endsWith('.webp'),src);
+    assert.ok(existsSync(new URL('../'+src.slice(1),import.meta.url)),src);
+    assert.equal(ctx.renditionSrcset(src),'','do not advertise nonexistent dish rendition: '+src);
   }
-  let checked = 0;
-  for (const src of srcs) {
-    if (!src.startsWith('/assets/') || !src.endsWith('.webp')) continue;
-    assert.ok(existsSync(new URL('../' + src.slice(1).replace(/\.webp$/, '-768.webp'), import.meta.url)), `missing rendition for ${src}`);
-    checked++;
+  const cardStart=app.indexOf('const RESTAURANT_CARD_ILLUSTRATIONS=');
+  const cardEnd=app.indexOf(';',cardStart);
+  const cards = new Set([...app.slice(cardStart,cardEnd).matchAll(/'([^']+\.webp)'/g)].map(m=>m[1]));
+  assert.ok(cards.size>=16);
+  for(const src of cards){
+    const advertised=ctx.renditionSrcset(src).split(', ').map(part=>part.split(' ')[0]);
+    assert.equal(advertised.length,2);
+    for(const url of advertised)assert.ok(existsSync(new URL('../'+url.slice(1),import.meta.url)),url);
   }
-  assert.ok(checked >= 200, `expected 200+ renditions checked, got ${checked}`);
-  assert.match(app, /renditionSrcset/);
-  assert.match(app, /768w/);
 });
 
 test('dead Firebase dish photos are suppressed in code without mapping to generic photos', async () => {

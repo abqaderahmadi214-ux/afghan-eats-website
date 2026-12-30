@@ -1179,6 +1179,30 @@ test('dish search is local-only and the newest query wins', async ({page})=>{
 });
 
 
+test('reviewed search photo recovers on a later search after one manifest connection failure', async ({page})=>{
+  await mockApi(page,{restaurants:[restaurant,directoryListing]});
+  let manifestRequests=0;
+  await page.route('**/data/menu-item-images.json?*',async route=>{
+    manifestRequests++;
+    if(manifestRequests===1)return route.abort('failed');
+    return route.continue();
+  });
+  await page.goto('/restaurants');
+  const search=page.locator('#search');
+  const dish=page.locator('#dishResults a[href*="dish=jumeirah-special-croissant"]');
+  await search.fill('Special Croissant');
+  await expect(dish).toBeVisible();
+  await expect(dish).toContainText('Special Croissant');
+  await expect(dish.locator('img')).toHaveCount(0);
+  expect(manifestRequests).toBe(1);
+  await search.fill('');
+  await expect(dish).toHaveCount(0);
+  await search.fill('Special Croissant');
+  await expect(dish.locator('img')).toHaveAttribute('src',/\/assets\/menu-item-images\/hd\/jumeirah-fast-food-special-croissant\.webp$/);
+  await expect.poll(()=>dish.locator('img').evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
+  expect(manifestRequests).toBe(2);
+});
+
 test('phone browse keeps restaurant navigation visible and labels unavailable sort criteria Coming soon', async ({page})=>{
   await clearPublicRestaurantFallbacks(page);
   await mockApi(page,{restaurants:[{...restaurant,rating:null,total_reviews:0}]});

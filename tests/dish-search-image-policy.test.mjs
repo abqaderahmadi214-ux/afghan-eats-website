@@ -26,7 +26,9 @@ test('empty API uses exact seed cake text-only and croissant overlay', async()=>
  assert.match(c.result.innerHTML,/Jumeirah Special Cake/);
  assert.match(c.result.innerHTML,/؋ 120/);
  assert.match(c.result.innerHTML,/restaurant\.html\?id=jumeirah-fast-food-herat/);
- assert.match(c.result.innerHTML,/jumeirah-fast-food-jumeirah-special-cake\.webp/);
+ assert.equal(manifest.restaurants[venue.restaurant.id].held_items[cake.id].reason,'no_specific_photo');
+ assert.equal(manifest.restaurants[venue.restaurant.id].items[cake.id],undefined);
+ assert.doesNotMatch(c.result.innerHTML,/<img|jumeirah-fast-food-jumeirah-special-cake\.webp/);
  assert.doesNotMatch(c.result.innerHTML,/mizban/i);
  const p=setup('Special Croissant',{lang:'fa'});
  await p.context.AfghanEatsDishSearch.runSearch();
@@ -54,6 +56,20 @@ test('failed manifest and missing policy do not leak raw app pictures or generic
  assert.doesNotMatch(src,/\/api\/dishes/); // Phase 6: dish search is local-only; the dead /api/dishes route is never called.
 });
 
+test('a repeated search recovers after a temporary manifest failure without exposing the raw image',async()=>{
+ let calls=0;
+ const x=setup('Special Croissant',{manifestResponse:()=>++calls===1?null:manifest});
+ await x.context.AfghanEatsDishSearch.runSearch();
+ assert.match(x.result.innerHTML,/Special Croissant/);
+ assert.doesNotMatch(x.result.innerHTML,/<img|mizban/i);
+ assert.equal(calls,1);
+ await x.context.AfghanEatsDishSearch.runSearch();
+ assert.match(x.result.innerHTML,/\/assets\/menu-item-images\/hd\/jumeirah-fast-food-special-croissant\.webp/);
+ assert.doesNotMatch(x.result.innerHTML,/mizban/i);
+ assert.equal(calls,2);
+ await x.context.AfghanEatsDishSearch.runSearch();
+ assert.equal(calls,2);
+});
 test('an older query cannot replace the current dish when the image policy finishes loading',async()=>{
  let resolveManifest, startLoad;
  const manifestStarted=new Promise(r=>{startLoad=r});

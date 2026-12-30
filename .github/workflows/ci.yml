@@ -270,6 +270,8 @@ jobs:
           node --test tests/directory-profile-cover.test.mjs
       - name: Install Chromium for the customer journey
         run: npx playwright install --with-deps chromium
+      - name: Run standalone Node regression tests
+        run: node --test tests/*.test.mjs
       - name: Run customer journey browser tests
         run: npm run test:e2e
       - name: Save synthetic storefront screenshots

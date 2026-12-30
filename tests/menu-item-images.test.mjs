@@ -227,6 +227,26 @@ test('manifest failure hides known menu poster; no generic picture is substitute
   assert.equal(item.image_url, poster);
   assert.doesNotMatch(ctx.menuItemMarkup(result.items[0], {id:'restaurant-exact'}), /<img /);
 });
+test('a transient manifest failure can recover on the next menu load without caching a blank result', async () => {
+  let calls=0;
+  const ctx=rendererContext({fetchImpl:async()=>{
+    calls++;
+    if(calls===1) throw new Error('temporary network loss');
+    return {ok:true,json:async()=>mapping()};
+  }});
+  const restaurant={id:'restaurant-exact'};
+  const failed=await ctx.getMenu(restaurant);
+  assert.equal(failed.items[0].image_url,'');
+  assert.equal(failed.items[0].price,100);
+  assert.equal(calls,1);
+  const [recovered,concurrent]=await Promise.all([ctx.getMenu(restaurant),ctx.getMenu(restaurant)]);
+  assert.equal(recovered.items[0].image_url,photo);
+  assert.equal(concurrent.items[0].image_url,photo);
+  assert.equal(recovered.items[0].price,100);
+  assert.equal(calls,2,'concurrent requests share one retry');
+  assert.equal((await ctx.getMenu(restaurant)).items[0].image_url,photo);
+  assert.equal(calls,2,'successful manifest stays cached');
+});
 test('held exact baseline hides a wrong or repeated image without mutating row; fresh owner upload wins', () => {
   const item = {id:'wrong', name:'Fillet', image_url:'/uploads/old-burger.webp',price:321,description:'Chicken fillet',is_available:false};
   const where = 'r1';

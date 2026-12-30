@@ -128,7 +128,7 @@
 
   function loadMenuImageManifest() {
     if (manifestPromise) return manifestPromise;
-    manifestPromise = (async () => {
+    const request = (async () => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
       try {
@@ -146,7 +146,11 @@
         clearTimeout(timer);
       }
     })();
-    return manifestPromise;
+    manifestPromise = request;
+    request.then(data => {
+      if (!data && manifestPromise === request) manifestPromise = null;
+    });
+    return request;
   }
 
   function stripLegacyImageProvenance(text) {
