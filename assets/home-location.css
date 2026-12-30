@@ -1,0 +1,37 @@
+/* A deliberately short, photo-led home; all ordering gates remain active. */
+.ae-simple-sr-only,.ae-simple-discovery form>label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;padding:0!important;margin:0!important;border:0!important}
+body.premium-home .ae-hero.herat-table{padding-block:0!important;min-height:0!important}
+body.premium-home .ae-hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;justify-items:center;padding-block:12px 0!important;min-height:0!important}
+body.premium-home .herat-table .ae-hero-copy{display:contents!important}
+body.premium-home .herat-table .ae-simple-discovery{grid-column:1!important;grid-row:1!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;width:min(100%,760px);margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
+body.premium-home .ae-simple-discovery .ae-home-area-form,body.premium-home .ae-simple-discovery .ae-home-search{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;min-width:0;width:100%}
+body.premium-home .ae-simple-discovery :is(.ae-home-area-control,.ae-home-search-control){min-height:46px!important;padding:3px 4px!important;border-radius:14px!important}
+body.premium-home .ae-simple-discovery :is(.ae-home-area-control,.ae-home-search-control) input{min-width:0!important;font-size:14px!important}
+body.premium-home .ae-simple-discovery :is(.ae-home-area-control,.ae-home-search-control) button{font-size:12px!important;min-height:40px!important;padding-inline:9px!important;white-space:nowrap}
+body.premium-home .herat-table .ae-food-orbit-stage{grid-column:1!important;grid-row:2!important;width:min(100%,460px)!important;max-height:350px!important;min-height:0!important;margin:0 auto!important;aspect-ratio:1.26}
+body.premium-home .ae-simple-restaurants{padding-block:10px 24px!important}
+.ae-all-restaurants{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #d6e5dc;border-radius:16px;background:#fff;padding:16px 20px;box-shadow:0 6px 21px #0d4a3a0c;color:#0d4a3a;text-decoration:none;min-height:64px}
+.ae-all-restaurants>span{display:flex;align-items:center;gap:12px}.ae-all-restaurants strong{font-size:clamp(1.05rem,2.1vw,1.3rem)}.ae-all-restaurants:hover{border-color:#0d4a3a;background:#f6faf8}.ae-all-restaurants:focus-visible{outline:2px solid #0d4a3a;outline-offset:3px}
+[dir=rtl] .ae-all-arrow{transform:rotate(180deg)}
+.ae-location-entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.81rem;color:#315d4d;grid-column:1/-1}
+.ae-location-entry [hidden], [data-ae-location-status][hidden]{display:none!important}
+.ae-location-use,.ae-location-skip{border:0;background:#e8f4ec;color:#164e3c;font:inherit;font-weight:750;border-radius:12px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.ae-location-use svg{width:21px;height:21px}.ae-location-skip{background:transparent;color:#416151;padding-inline:8px;margin-inline-start:auto;text-decoration:underline;text-underline-offset:3px}
+.ae-location-use:focus-visible,.ae-location-skip:focus-visible{outline:2px solid #0d4a3a;outline-offset:2px}
+[data-ae-location-status]{font-size:.82rem;line-height:1.5;margin:0;grid-column:1/-1;color:#315d4d}
+.ae-directory-location{margin-block:8px 12px}.ae-directory-location [data-ae-location-status]{margin-top:5px}
+body.premium-home .ae-simple-ordering{padding-block:6px;max-width:760px}
+body.premium-home .ae-simple-ordering #homeOrderingStatus{min-height:0;margin:0!important}
+body.premium-home .ae-simple-ordering .ae-ordering-paused-context{font-size:.76rem;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0!important;text-align:center}
+@media(max-width:760px){
+ body.premium-home .herat-table .ae-simple-discovery{grid-template-columns:1fr!important}
+ body.premium-home .herat-table .ae-food-orbit-stage{width:100%!important;max-width:420px;max-height:280px!important;aspect-ratio:1.36}
+ body.premium-home .ae-simple-restaurants{padding-block:6px 15px!important}
+ .ae-all-restaurants{min-height:56px;padding:12px 14px}
+ .ae-location-entry{gap:5px;font-size:.75rem}
+ .ae-location-use{min-height:44px;padding-inline:10px}
+}
+body.premium-home .ae-simple-restaurants{background:#fff!important}
+body.premium-home .ae-simple-ordering #homeOrderingStatus .ae-ordering-paused-context{text-align:center}
+body.premium-home .footer-links-col a{display:block;line-height:1.55}
+@media(max-width:760px){body.premium-home .footer-main{padding-block:26px!important;gap:18px!important}}

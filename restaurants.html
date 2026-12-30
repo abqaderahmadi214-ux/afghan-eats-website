@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/assets/restaurant-listing-review.css?v=20261225-hd-photo-quality"><link rel="stylesheet" href="/assets/browse-area.css?v=20261222-browse-first">
   <link rel="stylesheet" href="/assets/restaurant-profile-cover.css?v=20261225-hd-photo-quality">
   <link rel="stylesheet" href="/assets/dish-template.css?v=20261230-foreground-v3">
-<meta property="og:image" content="https://afghaneats.net/assets/images/afghan-feast-small.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://afghaneats.net/assets/images/afghan-feast-small.webp"><link rel="stylesheet" href="/assets/listing-language-premium.css?v=20261229-listing-v2"><link rel="stylesheet" href="/assets/afghan-eats-editorial.css?v=20261230"><script src="/assets/afghan-eats-editorial.js?v=20261230" defer></script></head>
+<meta property="og:image" content="https://afghaneats.net/assets/images/afghan-feast-small.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://afghaneats.net/assets/images/afghan-feast-small.webp"><link rel="stylesheet" href="/assets/listing-language-premium.css?v=20261229-listing-v2"><link rel="stylesheet" href="/assets/afghan-eats-editorial.css?v=20261230"><script src="/assets/afghan-eats-editorial.js?v=20261230" defer></script><link rel="stylesheet" href="/assets/home-location.css?v=20261230-simple"><script src="/assets/nearby-location.js?v=20261230-simple" defer></script></head>
 <body class="ae-premium premium-customer restaurants-page">
   <a class="ae-skip-link" href="#restaurantGrid"><span class="en-copy">Skip to restaurant results</span><span class="fa-copy">رفتن به نتایج رستورانت‌ها</span></a>
 
@@ -41,7 +41,8 @@
         <datalist id="aeLocationAreaOptions"><option value="Jebrael" label="جبرئیل"></option><option value="Injil" label="انجیل"></option><option value="Guzara" label="گذره"></option><option value="Tank Markaz" label="تانک مرکز"></option><option value="Gulha Circle" label="چهارراه گل‌ها"></option><option value="Mustofiat" label="مستوفیت"></option><option value="Airport Road" label="جاده میدان هوایی"></option><option value="Bagh-e-Mellat" label="باغ ملت"></option></datalist>
         <input type="hidden" name="q" value=""><input type="hidden" name="c" value="">
       </form></div></details></div>
-      <div class="ae-browse-area-context" id="aeAreaContext" hidden><p id="aeLocationBrowseStatus" role="status" aria-live="polite" dir="auto"><span class="en-copy">Choose an area for address-based matches. Fees and delivery times are shown only when the restaurant provides a quote for that address.</span><span class="fa-copy">برای تطبیق بر اساس آدرس، ساحه را انتخاب کنید. هزینه و زمان ارسال فقط زمانی نشان داده می‌شود که رستورانت برای آن نشانی، نرخ و زمان ارسال را اعلام کند.</span></p><div class="ae-browse-area-actions"><button class="ae-browse-area-clear" id="aeClearLocationBrowseArea" type="button"><span class="en-copy">Show all Herat restaurants</span><span class="fa-copy">دیدن همهٔ رستورانت‌های هرات</span></button></div></div>
+      <div class="ae-directory-location"><div class="ae-location-entry"><button type="button" class="ae-location-use" data-ae-location-use><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span class="en-copy">Use my location</span><span class="fa-copy">موقعیت من</span></button><button type="button" data-ae-location-clear class="ae-location-skip" hidden><span class="en-copy">Clear</span><span class="fa-copy">حذف</span></button></div><p data-ae-location-status role="status" aria-live="polite" hidden></p></div>
+<div class="ae-browse-area-context" id="aeAreaContext" hidden><p id="aeLocationBrowseStatus" role="status" aria-live="polite" dir="auto"><span class="en-copy">Choose an area for address-based matches. Fees and delivery times are shown only when the restaurant provides a quote for that address.</span><span class="fa-copy">برای تطبیق بر اساس آدرس، ساحه را انتخاب کنید. هزینه و زمان ارسال فقط زمانی نشان داده می‌شود که رستورانت برای آن نشانی، نرخ و زمان ارسال را اعلام کند.</span></p><div class="ae-browse-area-actions"><button class="ae-browse-area-clear" id="aeClearLocationBrowseArea" type="button"><span class="en-copy">Show all Herat restaurants</span><span class="fa-copy">دیدن همهٔ رستورانت‌های هرات</span></button></div></div>
 
     <p class="discovery-link"><a href="/discover"><span class="en-copy">Explore more Herat restaurants on Google Maps →</span><span class="fa-copy">رستورانت‌های بیشتر هرات در گوگل مپس ←</span></a></p><div class="restaurant-discovery-bar">
       <div class="restaurant-service-row"><div class="mode-tabs"><button data-mode="delivery" onclick="setMode('delivery')" data-i18n="delivery"></button><button data-mode="pickup" onclick="setMode('pickup')" data-i18n="pickup"></button></div><div class="restaurant-view-toggle" role="group" aria-label="Restaurant view"><button type="button" class="active" data-restaurant-view="list" aria-pressed="true"><span class="en-copy">List</span><span class="fa-copy">فهرست</span></button><button type="button" data-restaurant-view="map" aria-pressed="false"><span class="en-copy">Map</span><span class="fa-copy">نقشه</span></button></div><div id="addressSummary" class="address-summary"></div></div>
@@ -84,7 +85,7 @@
     const initialRestaurantSearch = new URLSearchParams(location.search).get('q');
     if (initialRestaurantSearch) document.getElementById('search').value = initialRestaurantSearch.slice(0, 120);
   </script>
-  <script src="/assets/app.js?v=20261230-reviewed-v2"></script><script src="/assets/location-discovery.js?v=20261224-browse-consistency"></script><script src="/assets/advanced.js?v=20261229-home-food-v1"></script><script data-search-menu-images src="/assets/menu-item-images.js?v=20261230-foreground-v3"></script><script src="/assets/dish-search.js?v=20261230-brand-v2"></script><script src="/assets/customer.js?v=premium-experience-2"></script>
+  <script src="/assets/app.js?v=20261230-nearby-v1"></script><script src="/assets/location-discovery.js?v=20261224-browse-consistency"></script><script src="/assets/advanced.js?v=20261230-nearby-v1"></script><script data-search-menu-images src="/assets/menu-item-images.js?v=20261230-foreground-v3"></script><script src="/assets/dish-search.js?v=20261230-brand-v2"></script><script src="/assets/customer.js?v=premium-experience-2"></script>
 <script src="/assets/restaurant-discovery-map.js?v=20261229-herat-map-v1"></script>
 <script src="/assets/design-2026.js?v=20260913-final"></script><script>
   if ('serviceWorker' in navigator) {
@@ -92,7 +93,7 @@
   }
 </script><script src="/assets/pwa-install.js" defer></script><script src="/assets/growth.js?v=20261122-offer-expiry"></script>
 <script src="/assets/menu-preview.js?v=20261229-home-food-v1"></script>
-<script src="/assets/restaurant-listing-review.js?v=20261229-listing-v2"></script>
+<script src="/assets/restaurant-listing-review.js?v=20261230-nearby-v1"></script>
 <script src="/assets/marketplace-navigation.js?v=20261124-1" defer></script>
 <script src="/assets/language-selector.js?v=20261229-draft1" defer></script></body>
 </html>
