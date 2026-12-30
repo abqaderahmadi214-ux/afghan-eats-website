@@ -421,7 +421,7 @@
     };
     updateOption('rating', 'Reviews', 'دیدگاه‌ها', hasRatings);
     const hasMappedNearby = typeof window.aeNearbyDistance === 'function' && rows.some(row => window.aeNearbyDistance(row) != null);
-    updateOption('distance', hasMappedNearby ? 'Nearby mapped restaurants' : 'Distance', hasMappedNearby ? 'رستورانت‌های دارای موقعیت نزدیک' : 'فاصله', hasMappedNearby);
+    updateOption('distance', hasMappedNearby ? 'Nearby mapped' : 'Distance', hasMappedNearby ? 'موقعیت‌های نزدیک' : 'فاصله', hasMappedNearby);
     updateOption('fastest', 'Estimated delivery time', 'زمان تخمینی ارسال', hasQuotedEta, pickupMode);
     updateOption('min-order', 'Minimum order amount', 'حداقل مبلغ سفارش', hasMinimumOrder, pickupMode);
     updateOption('fee', 'Delivery costs', 'هزینه ارسال', hasQuotedFee, pickupMode);

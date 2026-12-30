@@ -53,7 +53,7 @@
    const select=document.getElementById('sort');
    const option=select?.querySelector('option[value=distance]');if(!option)return;
    option.disabled=!active;
-   option.dataset.en=active?'Nearby mapped restaurants':'Distance — Coming soon';option.dataset.fa=active?'رستورانت‌های دارای موقعیت نزدیک':'فاصله — به‌زودی';
+   option.dataset.en=active?'Nearby mapped':'Distance — Coming soon';option.dataset.fa=active?'موقعیت‌های نزدیک':'فاصله — به‌زودی';
    option.textContent=copy(option.dataset.en,option.dataset.fa);
    if(active)select.value='distance';else if(select.value==='distance')select.value='recommended';
  }
@@ -65,8 +65,9 @@
    const n=rows().filter(r=>distance(r)!=null).length;
    setSort(n>0);
    if(n>0){
-     markStatus(copy('Mapped restaurants first; '+n+' locations available. Other listings remain below. Approximate distance, not delivery coverage. Map data © OpenStreetMap contributors.','رستورانت‌های دارای موقعیت در اول؛ '+n+' موقعیت موجود. بقیه نیز در فهرست‌اند. فاصله تقریبی است، نه محدودهٔ ارسال. دادهٔ نقشه © مشارکت‌کنندگان OpenStreetMap.'));
-     if(status){const link=document.createElement('a');link.href='https://www.openstreetmap.org/copyright';link.textContent=copy(' Map attribution',' منبع نقشه');link.rel='noopener noreferrer';link.target='_blank';status.append(link);}
+     const count=new Intl.NumberFormat(copy('en','fa-AF')).format(n);
+     markStatus(copy(count+' mapped restaurant locations first; other listings remain. Approximate distance, not delivery coverage.',''+count+' موقعیت ثبت‌شده در اول؛ سایر رستورانت‌ها هم موجودند. فاصله تقریبی، نه محدودهٔ ارسال.'));
+     if(status){const link=document.createElement('a');link.href='https://www.openstreetmap.org/copyright';link.textContent=copy(' © OpenStreetMap contributors',' © مشارکت‌کنندگان OpenStreetMap');link.rel='noopener noreferrer';link.target='_blank';status.append(link);}
    }else markStatus(copy('Your location is selected; restaurant coordinates are not yet confirmed. Browse all or choose an area.','موقعیت شما انتخاب شد؛ موقعیت رستورانت‌ها هنوز تأیید نشده است. همه را ببینید یا ساحه را انتخاب کنید.'));
    rerender();
  }
