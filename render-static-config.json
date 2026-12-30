@@ -92,6 +92,11 @@
     },
     {
       "type": "rewrite",
+      "source": "/partner-application",
+      "destination": "/partner-application.html"
+    },
+    {
+      "type": "rewrite",
       "source": "/claim",
       "destination": "/claim.html"
     },

@@ -5,15 +5,18 @@ import vm from 'node:vm';
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const app = read('assets/app.js');
 
-test('partner page no longer states a bare commission percentage and explains both paths', () => {
-  const page = read('partner.html');
-  assert.doesNotMatch(page, /8–12%/);
-  assert.doesNotMatch(page, /۸–۱۲٪/);
-  assert.match(page, /Commission terms are confirmed with each restaurant during onboarding/);
+test('partner benefits and application are separate, with clear pathways and individual terms', () => {
+  const page = read('partner.html'), application=read('partner-application.html');
+  assert.doesNotMatch(page, /8–12%|۸–۱۲٪/);
+  assert.doesNotMatch(application, /8–12%|۸–۱۲٪/);
   assert.match(page, /Start your partnership/);
-  assert.match(page, /href="#apply"/);
-  assert.match(page, /href="\/partner-onboarding"/);
-  assert.match(page, /id="apply"/);
+  assert.match(page, /href="\/partner-application"/);
+  assert.doesNotMatch(page, /<form\b|id="apply"|id="partner-tracking"/);
+  assert.match(application, /Commission terms are confirmed with each restaurant during onboarding/);
+  assert.match(application, /href="\/partner-onboarding"/);
+  assert.match(application, /id="apply"/);
+  assert.match(application, /id="partner-tracking"/);
+  assert.match(application, /<link rel="canonical" href="https:\/\/afghaneats\.net\/partner-application">/);
   assert.match(page, /<link rel="canonical" href="https:\/\/afghaneats\.net\/partner">/);
 });
 
