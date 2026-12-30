@@ -35,3 +35,38 @@ test('direct registration sends a selected province and preserves the exact addr
  expect(requests).toHaveLength(1);
  expect(requests[0]).toMatchObject({province:'kabul',district:'District 3',address:'Province: Kabul / کابل — Synthetic address'});
 });
+test('restaurant registration language switch keeps province and all entered form values without persisting personal data',async({page})=>{
+ await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ for(const route of ['/partner-application','/partner-onboarding']){
+  await page.goto(route);await page.locator('[data-ae-language="en"]').click().catch(()=>{});
+  await page.locator('[name="province"]').selectOption('kabul');
+  await page.locator('[name="restaurantName"]').fill('Synthetic private restaurant');
+  await page.locator('[name="ownerName"]').fill('Synthetic Owner');
+  await page.locator('[name="address"]').fill('Synthetic private address');
+  const before=await page.evaluate(()=>performance.timeOrigin);
+  await page.locator('[data-ae-language="fa"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang','fa');
+  await expect(page.locator('[name="province"]')).toHaveValue('kabul');
+  await expect(page.locator('[name="restaurantName"]')).toHaveValue('Synthetic private restaurant');
+  await expect(page.locator('[name="address"]')).toHaveValue('Synthetic private address');
+  expect(await page.evaluate(()=>performance.timeOrigin)).toBe(before);
+  expect(await page.evaluate(()=>Object.values(localStorage).join(' '))).not.toContain('Synthetic private');
+  expect(await page.evaluate(()=>Object.values(sessionStorage).join(' '))).not.toContain('Synthetic private');
+  await page.locator('[data-ae-language="en"]').click();await expect(page.locator('[name="province"]')).toHaveValue('kabul');
+ }
+});
+test('guided onboarding keeps the active step as well as province across language changes',async({page})=>{
+ await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ await page.goto('/partner-onboarding');
+ for(const [name,value] of Object.entries({restaurantName:'Synthetic partner',ownerName:'Test Owner',phone:'+93700000000',email:'synthetic@example.invalid',district:'District 3',address:'Synthetic address'}))await page.locator('[name="'+name+'"]').fill(value);
+ await page.locator('[name="province"]').selectOption('balkh');
+ await page.locator('#onboardingNext').click();
+ await expect(page.locator('[data-onboarding-step]').nth(1)).toBeVisible();
+ await page.locator('[name="cuisine"]').fill('Kebab');
+ const next=(await page.locator('html').getAttribute('lang'))==='fa'?'en':'fa';
+ await page.locator('[data-ae-language="'+next+'"]').click();
+ await expect(page.locator('[data-onboarding-step]').nth(1)).toBeVisible();
+ await expect(page.locator('[name="cuisine"]')).toHaveValue('Kebab');
+ await page.locator('#onboardingPrev').click();
+ await expect(page.locator('[name="province"]')).toHaveValue('balkh');
+});

@@ -17,6 +17,8 @@ test('partner page has distinct retail applications and reference/email status l
   const selector=partner.match(/<select id="departmentKey"[\s\S]*?<\/select>/)?.[0]||'';
   assert.deepEqual([...selector.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]).filter(Boolean),ids);
   assert.match(partner,/Register your shop in Afghanistan/);
+  assert.match(partner,/SHOP PARTNERS · AFGHANISTAN/);
+  assert.match(partner,/href="\/department-owner">/);
   assert.match(partner,/<select name="province" required/);
   assert.match(partner,/Applying does not itself activate public listings or ordering/);
   assert.match(partner,/<fieldset id="application-fields" disabled/);
