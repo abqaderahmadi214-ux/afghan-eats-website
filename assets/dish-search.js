@@ -17,7 +17,7 @@
   let timer = null;
   let requestController = null;
   let requestSequence = 0;
-  let dishState = { items: [], query: '', visible: 12 };
+  let dishState = { items: [], query: '', visible: 12, pending: 0, failed: 0, cached: 0 };
   let publicSnapshotPromise = null;
   const liveMenuCache = new Map();
   let catalogIdentity = '';
@@ -68,14 +68,9 @@
     return null;
   }
 
-  function currentSnapshot(entry, restaurant) {
+  function matchesSnapshotRevision(entry, restaurant) {
     if (!entry || !Array.isArray(entry.items)) return false;
     if (!liveListing(restaurant)) return true;
-    // No fixed snapshot can be authoritative indefinitely, even when the
-    // item count stays equal after an owner edits a dish. Fall back to live
-    // read-only menus after one day, or immediately on a revision mismatch.
-    const age=Date.now()-Date.parse(entry.verifiedAt);
-    if (!Number.isFinite(age)||age>24*60*60*1000) return false;
     const count = restaurant.public_menu_item_count ?? restaurant.menu_preview_item_count ?? restaurant.menu_item_count;
     const route = restaurant._browse_menu_preview ? 'restaurants.getBrowseMenu' : 'restaurants.getMenu';
     return entry.id === String(restaurant.id) && entry.route === route
@@ -83,8 +78,14 @@
       && (!restaurant.updated_at || restaurant.updated_at === entry.restaurantUpdatedAt);
   }
 
+  function snapshotAge(entry) { return Date.now()-Date.parse(entry?.verifiedAt); }
+  const FRESH_SNAPSHOT_MS=24*60*60*1000;
+  // Older reviewed results are temporary and explicitly marked; never
+  // display an obsolete revision or an indefinitely stale menu.
+  const MAX_CACHED_SNAPSHOT_MS=7*FRESH_SNAPSHOT_MS;
+
   async function exactLiveMenu(restaurant) {
-    if (typeof trpcQuery !== 'function') return [];
+    if (typeof trpcQuery !== 'function') return null;
     const route = restaurant._browse_menu_preview ? 'restaurants.getBrowseMenu' : 'restaurants.getMenu';
     const key = JSON.stringify([restaurant.id,route,restaurant.public_menu_item_count ?? restaurant.menu_preview_item_count ?? restaurant.menu_item_count,restaurant.updated_at]);
     let cached = liveMenuCache.get(key);
@@ -94,7 +95,7 @@
       liveMenuCache.set(key,cached);
       pending.then(items => { if (!items && liveMenuCache.get(key)?.pending === pending) liveMenuCache.delete(key); });
     }
-    return (await cached.pending) || [];
+    return await cached.pending;
   }
 
   async function resolveSearchMenus() {
@@ -107,27 +108,25 @@
         continue;
       }
       const entry = indexEntry(restaurant,snapshot);
-      if (currentSnapshot(entry,restaurant)) {
+      const sameRevision=matchesSnapshotRevision(entry,restaurant);
+      const age=snapshotAge(entry);
+      if (sameRevision && Number.isFinite(age) && age<=FRESH_SNAPSHOT_MS) {
         menus.set(restaurant,{items:entry.items,snapshotId:entry.id});
       } else if (liveListing(restaurant)) {
-        // Never reuse an obsolete seed for a current live listing whose
-        // public count/revision changed. Use the same read-only menu route
-        // as the restaurant detail page, including browse-preview gating.
+        // Show the last reviewed identity/price/photo set immediately only
+        // for a matching current listing, with an explicit updating notice.
+        // A changed revision is never displayed from an old snapshot.
+        if (sameRevision && Number.isFinite(age) && age<=MAX_CACHED_SNAPSHOT_MS)
+          menus.set(restaurant,{items:entry.items,snapshotId:entry.id,cached:true});
         pending.push(restaurant);
       } else if (entry) {
-        menus.set(restaurant,{items:entry.items,snapshotId:entry.id});
+        if (sameRevision && Number.isFinite(age) && age<=MAX_CACHED_SNAPSHOT_MS)
+          menus.set(restaurant,{items:entry.items,snapshotId:entry.id,cached:age>FRESH_SNAPSHOT_MS});
       } else {
         menus.set(restaurant,{items:restaurant._items||[]});
       }
     }
-    // Bounded concurrency for changed/new live listings; ordinary search
-    // uses one small, current snapshot request instead of 16 API requests.
-    for (let i=0;i<pending.length;i+=4) {
-      await Promise.all(pending.slice(i,i+4).map(async restaurant => {
-        menus.set(restaurant,{items:await exactLiveMenu(restaurant)});
-      }));
-    }
-    return menus;
+    return {menus,pending};
   }
 
   function esc(value) {
@@ -183,7 +182,7 @@
     const host = document.getElementById('dishResults');
     if (!host) return;
     host.setAttribute('aria-live', 'polite');
-    host.setAttribute('aria-busy', 'false');
+    host.setAttribute('aria-busy', dishState.pending ? 'true' : 'false');
     const dishes = dishState.items;
     const query = dishState.query;
     const fa = currentLanguage() === 'fa';
@@ -193,7 +192,17 @@
       return;
     }
     host.hidden = false;
+    const progress = dishState.pending
+      ? (fa ? 'منوهای فعلی در حال بررسی‌اند؛ نتایج ممکن است تغییر کنند.' : 'Checking current menus; results may update.')
+      : dishState.failed || dishState.cached
+        ? (fa ? 'به‌روزرسانی بعضی منوها ممکن نشد؛ نتایج ممکن است کامل یا تازه نباشند.' : 'Some menus could not refresh; results may be incomplete or out of date.')
+        : '';
+    const notice = progress ? '<p class="ae-photo-note ae-search-photo-note" data-dish-search-freshness role="status">'+esc(progress)+'</p>' : '';
     if (!dishes.length) {
+      if (notice) {
+        host.innerHTML=notice;
+        return;
+      }
       if (typeof aePublishedFoodKey === 'function' && aePublishedFoodKey(query)) {
         // The restaurant grid is authoritative for a category; local dish cards are optional.
         host.innerHTML = '';
@@ -215,7 +224,7 @@
     const shown = dishes.slice(0, visible);
     const note = shown.some(dish => dish.image && dish.representative)
       ? `<p class="ae-photo-note ae-search-photo-note" data-representative-search-note>${fa ? 'برخی عکس‌ها نمونهٔ غذا هستند؛ شکل واقعی سرو ممکن است متفاوت باشد.' : 'Some dish photos are representative; actual servings may differ.'}</p>` : '';
-    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${note}${shown.map(dishResultMarkup).join('')}${more}`;
+    host.innerHTML = `<div class="dish-search-summary" role="status" data-dish-visible="${visible}" data-dish-total="${total}">${esc(summary)}</div>${notice}${note}${shown.map(dishResultMarkup).join('')}${more}`;
     if (typeof host.querySelector === 'function') {
       host.querySelector('[data-dish-load-more]')?.addEventListener('click', () => {
         dishState.visible = Math.min(total, dishState.visible + 12);
@@ -224,9 +233,10 @@
     }
   }
 
-  function renderDishResults(items, query) {
+  function renderDishResults(items, query, state = {}) {
     const dishes = (Array.isArray(items) ? items : []).map(normalizeDish).filter(dish => dish.name && dish.restaurantId);
-    dishState = { items: dishes, query: String(query || ''), visible: 12 };
+    const nextQuery=String(query||'');
+    dishState = { items:dishes, query:nextQuery, visible:dishState.query===nextQuery?dishState.visible:12, pending:state.pending||0, failed:state.failed||0, cached:state.cached||0 };
     paintDishResults();
   }
 
@@ -274,7 +284,7 @@
     return results;
   }
 
-  async function renderSafeResults(items, query, requestId, input) {
+  async function renderSafeResults(items, query, requestId, input, state = {}) {
     const rows = (Array.isArray(items) ? items : []).filter(raw => {
       const dish = normalizeDish(raw);
       return dish.name && dish.restaurantId;
@@ -291,7 +301,7 @@
       // If the policy module is unavailable, never fall back to unreviewed search image URLs.
       const selected = !manifest ? null : raw.searchSnapshotId ? photo?.selectSnapshot?.(raw,raw.searchSnapshotId,manifest) : photo?.select?.(raw,candidates,manifest);
       return {...raw, searchImage: selected?.src || '', searchFrame: selected?.frame || null, searchRepresentative: selected?.representative === true};
-    }), query);
+    }), query, state);
   }
 
   async function runSearch() {
@@ -331,11 +341,30 @@
         await loadData();
         if (!current()) return;
       }
-      const menus = await resolveSearchMenus();
+      const {menus,pending} = await resolveSearchMenus();
       if (!current()) return;
-      let results = eligible(localDishMatches(query,menus));
-      if (!results.length && alt) results = eligible(localDishMatches(alt,menus));
-      await renderSafeResults(results, query, requestId, input);
+      let failed=0,remaining=pending.length;
+      const paint=async ()=>{
+        if(!current())return;
+        let results=eligible(localDishMatches(query,menus));
+        if(!results.length&&alt)results=eligible(localDishMatches(alt,menus));
+        await renderSafeResults(results,query,requestId,input,{
+          pending:remaining,failed,cached:[...menus.values()].filter(menu=>menu.cached).length
+        });
+      };
+      // Show current/static/last-reviewed results first; then replace each
+      // bounded batch with authoritative read-only menus. No cold search
+      // waits for every restaurant before rendering an initial result.
+      await paint();
+      for(let i=0;i<pending.length&&current();i+=4){
+        await Promise.all(pending.slice(i,i+4).map(async restaurant=>{
+          const items=await exactLiveMenu(restaurant);
+          if(items!==null)menus.set(restaurant,{items});
+          else failed++;
+          remaining--;
+        }));
+        await paint();
+      }
     } catch (error) {
       if (error?.name === 'AbortError' || !current()) return;
       // Do not reintroduce the stale restaurant seeds when authoritative menu resolution fails.

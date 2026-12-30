@@ -50,3 +50,42 @@ test('mobile search uses current exact dish identities and verified images for C
  expect(writes).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
 });
+
+test('expired menu snapshot renders reviewed photos immediately and labels partial network failures',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ const stale={...snapshot,verifiedAt:new Date(Date.now()-25*3600000).toISOString()};
+ await page.route('**/data/public-dish-search-index.json?*',r=>r.fulfill({json:stale}));
+ let unblock,started=0;const waiting=new Promise(resolve=>unblock=resolve);
+ const missing={id:'unavailable-active-test',status:'active',name:'Unreachable Kitchen',city:'Herat',public_menu_item_count:2,updated_at:'2026-12-30T00:00:00Z'};
+ const extra=Array.from({length:4},(_,i)=>({...missing,id:'slower-active-'+i,name:'Slower Kitchen '+i}));
+ await page.route('**/api/trpc/**',async r=>{
+  const path=new URL(r.request().url()).pathname;
+  let data=[];
+  if(path.endsWith('restaurants.list'))data=[...fixtures,missing,...extra];
+  else if(path.endsWith('restaurants.listBrowsePreviews'))data=[{id:charId,menu_item_count:snapshot.restaurants[charId].listedCount}];
+  else if(path.endsWith('platform.publicStatus'))data={orderingEnabled:false};
+  else if(path.endsWith('restaurants.getMenu')||path.endsWith('restaurants.getBrowseMenu')){
+   started++;await waiting;
+   const id=JSON.parse(new URL(r.request().url()).searchParams.get('input')).json.restaurantId;
+   if(id===foodId){data={items:snapshot.restaurants[id].items.map(({photoBaseline,...item})=>({...item,image_url:null}))};}
+   else return r.fulfill({status:503,json:{error:{json:{message:'temporary unavailable'}}}});
+  }
+  return r.fulfill({json:envelope(data)});
+ });
+ try{
+  await page.goto('/restaurants?q=Food%20Box%20Special%20Pizza');
+  const box=page.locator('#dishResults .dish-result-card[href*="'+foodId+'"]');
+  await expect(box).toHaveCount(3,{timeout:5000});
+  await expect(page.locator('[data-dish-search-freshness]')).toContainText('Checking current menus');
+  const first=box.first().locator('img');await first.scrollIntoViewIfNeeded();await expect.poll(()=>first.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
+  expect(started).toBeLessThanOrEqual(4);
+  // The actual user can already see the verified food while network requests are held.
+  unblock();
+  await expect(page.locator('[data-dish-search-freshness]')).toContainText('Some menus could not refresh');
+  await expect(box).toHaveCount(3);
+  await expect(box.locator('img')).toHaveCount(3);
+  await page.locator('#search').fill('Not a real match 000');
+  await expect(page.locator('[data-dish-search-freshness]')).toContainText(/Checking current menus|Some menus could not refresh/);
+  await expect(page.locator('#dishResults')).not.toContainText('No matching dishes');
+ }finally{unblock();}
+});
