@@ -25,12 +25,11 @@ test('home features Herat food and keeps search available', async ({ page }) => 
   await stubPublicApi(page);
   await page.goto('/');
 
-  const heroImage = page.locator('.herat-team img');
-  await expect(heroImage).toHaveAttribute('src', '/assets/images/afghan-feast-small.webp');
-  await expect(heroImage).toHaveAttribute('alt', '');
+  await expect(page.locator('.ae-orbit-brand strong')).toHaveText('Afghan Eats');
+  await expect(page.locator('.ae-orbit-static-list span')).toHaveCount(8);
   await expect(page.getByRole('heading', {level: 1})).toContainText('near you?');
   await expect(page.locator('.ae-launch-coverage .en-copy')).toHaveText('Starting in Herat, growing across Afghanistan.');
-  await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect.poll(()=>page.locator('.ae-orbit-flight').evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth>0).length)).toBe(8);
   await expect(page.locator('.ae-hero-visual video')).toHaveCount(0);
   await expect(page.locator('.ae-hero-accent')).toHaveCount(0);
   await expect(page.locator('.ae-hero-visual a, .ae-hero-visual figcaption')).toHaveCount(0);
@@ -61,11 +60,13 @@ test('mobile home puts area and search controls first, fits the viewport, and re
   await expect(page.locator('#aeHomeArea')).toBeVisible();
   await expect(page.locator('#aeHomeSearch')).toBeVisible();
   await expect(page.locator('.ae-home-business-link')).toBeVisible();
-  const heroImage = page.locator('.herat-team img');
-  await expect(heroImage).toBeVisible();
-  await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0 && new URL(image.currentSrc).pathname)).toBe('/assets/images/afghan-feast-small.webp');
+  await expect(page.locator('.ae-orbit-brand')).toBeVisible();
+  await expect(page.locator('.ae-orbit-static-list')).toBeVisible();
+  await expect(page.locator('.ae-orbit-layer')).toBeHidden();
+  await expect(page.locator('.dish-trail a img').first()).toHaveCSS('opacity','1');
   await expect(page.locator('#aeMarketplaceTabs')).toHaveCount(0);
-  expect((await page.locator('.ae-restaurants').boundingBox()).y).toBeLessThan(900);
+  expect((await page.locator('#aeHomeSearch').boundingBox()).y).toBeLessThan(844);
+  expect((await page.locator('.ae-editorial-category-heading').boundingBox()).y).toBeLessThan(950);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
@@ -81,7 +82,7 @@ for (const language of ['en', 'fa']) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const heading = await page.locator('.herat-table h1').boundingBox();
       const feast = await page.locator('.ae-home-feast').boundingBox();
-      expect(heading.x + heading.width <= feast.x || feast.x + feast.width <= heading.x).toBeTruthy();
+      expect(heading.x+heading.width<=feast.x||feast.x+feast.width<=heading.x||heading.y+heading.height<=feast.y||feast.y+feast.height<=heading.y).toBeTruthy();
     }
     await page.locator('.dish-trail a').first().click();
     expect(new URL(page.url()).searchParams.get('q')).toBe(language === 'fa' ? 'کباب' : 'Kebab');
