@@ -30,7 +30,7 @@ body.rider-applicant-page{background:#f8faf8;color:#173c31;min-height:100vh}
 .ra-form>.ra-primary{width:100%;margin-top:5px}
 .ra-small,.ra-muted{font-size:.85rem;color:#547065;line-height:1.7;margin:12px 0 0}
 .ra-small a{color:#0d4a3a;font-weight:700}
-.ra-auth-card>.ra-link{display:block;margin:15px auto 0}
+.ra-auth-card>.ra-link,.ra-auth-controls>.ra-link{display:block;margin:15px auto 0}
 .ra-divider{display:flex;align-items:center;gap:12px;color:#648275;font-size:.82rem;margin:18px 0 14px}
 .ra-divider:after,.ra-divider:before{content:"";height:1px;flex:1;background:#e2e8e2}
 .ra-status{border:1px solid #d2e5d7;background:#f1f8f2;color:#234e3d;padding:12px 14px;border-radius:11px;line-height:1.55;font-size:.85rem;overflow-wrap:anywhere;margin:14px 0}

@@ -37,7 +37,7 @@ test('candidate production client calls scoped API and never persists applicant 
  await page.route('https://afghaneats.net/**',r=>{const u=new URL(r.request().url());let f=u.pathname==='/'?'index.html':u.pathname==='/rider'?'rider.html':u.pathname.slice(1);const full=path.resolve(root,f);if(!full.startsWith(root+path.sep)||!fs.existsSync(full)||!fs.statSync(full).isFile())return r.fulfill({status:404,body:''});return r.fulfill({body:fs.readFileSync(full),contentType:mimeTypes[path.extname(full)]||'application/octet-stream'});});
  await page.route('https://afghaneats-api.onrender.com/**',r=>{const u=new URL(r.request().url()),method=u.pathname.split('.').pop(),data=r.request().method()==='POST'?(r.request().postDataJSON()?.json||{}):{};
   seen.push({method,auth:r.request().headers().authorization,input:data});
-  let result={success:true};if(method==='googleConfig')result={clientId:null};if(method==='register')result={token,emailVerified:false};if(method==='me')result={account:{email:'demo@example.invalid',name:'Demo',emailVerified:true},draft,documents:docs,missing:[],submitted:submitted?{reference:'AER-SYNTHETIC',status:'pending'}:null};
+  let result={success:true};if(method==='availability')result={publicEnabled:true,pilotEnabled:false};if(method==='googleConfig')result={clientId:null};if(method==='register')result={token,emailVerified:false};if(method==='me')result={account:{email:'demo@example.invalid',name:'Demo',emailVerified:true},draft,documents:docs,missing:[],submitted:submitted?{reference:'AER-SYNTHETIC',status:'pending'}:null};
   if(method==='saveProfile')draft={...draft,...data};
   if(method==='uploadDocument')docs=docs.filter(x=>x.document_type!==data.documentType).concat({document_type:data.documentType,file_name:'synthetic.jpg',mime_type:'image/jpeg',file_size:8});
   if(method==='submit'){submitted=true;result={reference:'AER-SYNTHETIC',status:'pending'};}
@@ -55,4 +55,17 @@ test('candidate production client calls scoped API and never persists applicant 
  const upload=seen.find(x=>x.method==='uploadDocument');expect(upload.auth).toBe('Bearer '+token);expect(upload.input.base64).toBeTruthy();
  expect(await page.evaluate(()=>Object.values(sessionStorage).join(' '))).not.toContain(upload.input.base64);
  await page.locator('[data-ra-step="5"]').click();await page.locator('#raDeclaration').check();await page.locator('#raSubmit').click();await expect(page.locator('#raSubmittedReference')).toHaveText('AER-SYNTHETIC');await expect(page.locator('#raAdminDemo')).toBeHidden();
+});
+
+test('production closed rider intake hides real form but keeps approved rider portal and legacy tracking',async({page})=>{
+ const root=path.join(__dirname,'..'),seen=[];
+ const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'};
+ await page.route('https://afghaneats.net/**',r=>{const u=new URL(r.request().url()),f=u.pathname==='/rider'?'rider.html':u.pathname.slice(1),full=path.resolve(root,f);if(!full.startsWith(root+path.sep)||!fs.existsSync(full)||!fs.statSync(full).isFile())return r.fulfill({status:404,body:''});return r.fulfill({body:fs.readFileSync(full),contentType:mime[path.extname(full)]||'application/octet-stream'});});
+ await page.route('https://afghaneats-api.onrender.com/**',r=>{const method=new URL(r.request().url()).pathname.split('/').pop();seen.push([method,r.request().method()]);const result=method==='riderApplicant.availability'?{publicEnabled:false,pilotEnabled:false}:{};return r.fulfill({json:{result:{data:{json:result}}},headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}});});
+ await page.goto('https://afghaneats.net/rider');
+ await expect(page.locator('#raIntakeNotice')).toContainText('Rider registration is temporarily closed');
+ await expect(page.locator('#raAuthForm')).toBeHidden();
+ await expect(page.locator('a[href="/rider-portal.html"]').first()).toBeVisible();
+ await expect(page.locator('#rider-tracking')).toBeVisible();
+ expect(seen.some(([method,verb])=>method.startsWith('riderApplicant.')&&verb==='POST')).toBe(false);
 });

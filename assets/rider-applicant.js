@@ -8,9 +8,10 @@
  const fa=()=>document.documentElement.lang==='fa',copy=(en,da)=>fa()?da:en;
  function session(key,value){try{if(value===undefined)return sessionStorage.getItem(key);if(value===null)sessionStorage.removeItem(key);else sessionStorage.setItem(key,value);}catch{}}
  const previewHost=/^deploy-preview-\d+--afghaneats\.netlify\.app$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname);
+ const pilot=!previewHost&&new URLSearchParams(location.search).get('pilot')==='1';
  const demo=previewHost&&(new URLSearchParams(location.search).get('demo')==='1'||session(DEMO)==='1');
  if(demo)session(DEMO,'1');else session(DEMO,null);
- let demoApi=null,me=null,step=1,authMode='register',inFlight=false,authReady=false;
+ let demoApi=null,me=null,step=1,authMode='register',inFlight=false,authReady=false,authAvailable=previewHost;
  const languageObserver=new MutationObserver(()=>{renderLanguage();if(me)renderMe();});
  languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  const pathProfile='/rider-application.html';
@@ -48,8 +49,8 @@
    const res=await fetch(endpoint+'/api/trpc/operations.applicationStatus?input='+encodeURIComponent(JSON.stringify({json:{type:'rider',...input}})),{cache:'no-store',credentials:'omit'});
    const raw=await res.json();if(!res.ok||raw.error)throw apiError(raw.error?.json?.message||'Application not found',res.status);return raw.result?.data?.json;
  }
- function navigateProfile(){location.assign(pathProfile+(demo?'?demo=1':''));}
- function navigateAuth(){location.assign('/rider'+(demo?'?demo=1':'?signin=1'));}
+ function navigateProfile(){location.assign(pathProfile+(demo?'?demo=1':pilot?'?pilot=1':''));}
+ function navigateAuth(){location.assign('/rider'+(demo?'?demo=1':pilot?'?pilot=1&signin=1':'?signin=1'));}
  function authBusy(flag){inFlight=flag;const form=$('#raAuthForm');if(form)form.querySelectorAll('button,input').forEach(e=>e.disabled=flag);}
  function renderAuth(){
    const reg=authMode==='register',login=authMode==='login',recover=authMode==='recover',reset=authMode==='reset';
@@ -74,7 +75,7 @@
    if(/^[a-f0-9]{64}$/.test(reset||'')){session(RESET,reset);history.replaceState(null,'',location.pathname+location.search);authMode='reset';}
  }
  async function prepareGoogle(){
-   if(profilePage||demo||previewHost)return;
+   if(profilePage||demo||previewHost||!authAvailable)return;
    try{
      const config=await rpc('googleConfig',{},true,false);if(!config?.clientId)return;
      // Load real Google GIS only on the public sign-in page, never the private
@@ -87,17 +88,25 @@
      $('#raGoogleArea').hidden=false;
    }catch{/* Email/password stays available when Google is not configured or blocked. */}
  }
- function initAuth(){
+ async function initAuth(){
    captureFragment();authReady=true;if(new URLSearchParams(location.search).get('signin')==='1'&&!session(RESET))authMode='login';
    if(session(RESET))authMode='reset';else if(session(VERIFY))authMode='login';
    if(demo){$('#raPreviewBanner').hidden=false;$('#raDemoActions').hidden=false;$('#raGoogleArea').hidden=false;const sampleGoogle=document.createElement('button');sampleGoogle.type='button';sampleGoogle.className='ra-button ra-secondary';label(sampleGoogle,'Google sign-in (sample only)','ورود با گوگل (فقط نمونه)');sampleGoogle.addEventListener('click',async()=>{if(inFlight)return;authBusy(true);try{await finishAuth(await rpc('sample',{},false,false));}catch(e){message(errText(e),true);authBusy(false);}});$('#raGoogleButton').append(sampleGoogle);$('#raDemoStart').addEventListener('click',async()=>{if(inFlight)return;authBusy(true);try{const result=await rpc('sample',{},false,false);await finishAuth(result);}catch(e){message(errText(e),true);authBusy(false);}});}
    else if(previewHost){$('#raPreviewBanner').hidden=false;$('#raPreviewBanner').textContent=copy('Preview only. To try the sample flow, choose the demonstration link. Do not enter real information.','فقط برای بازبینی. معلومات واقعی درج نکنید؛ نمونهٔ نمایشی را باز کنید.');$('#raDemoActions').hidden=false;$('#raDemoStart').addEventListener('click',()=>location.assign('/rider?demo=1'));}
    renderAuth();
-   if(session(VERIFY))message(copy('Sign in to the account that requested this verification link.','به حسابی وارد شوید که این لینک تأیید را درخواست کرده است.'));
+   const notice=$('#raIntakeNotice'),controls=$('#raAuthControls');
+   if(!previewHost){
+     try{const a=await rpc('availability',{},true,false);authAvailable=a?.publicEnabled===true||(pilot&&a?.pilotEnabled===true);}
+     catch{authAvailable=false;}
+   }
+   if(controls)controls.hidden=!authAvailable;
+   if(notice){notice.hidden=authAvailable;if(!authAvailable)label(notice,'Rider registration is temporarily closed while the secure applicant service is being verified. Existing approved riders can use their rider portal.','ثبت‌نام رایدر تا تکمیل بررسی امنیتی حساب متقاضی موقتاً بسته است. رایدرهای تأییدشده همچنان از پورتال خود استفاده کنند.');}
+   if(pilot&&authAvailable&&!previewHost&&notice){notice.hidden=false;label(notice,'Restricted testing only. Use synthetic profile and document samples. Do not upload real identity documents.','آزمایش محدود؛ فقط پروفایل و اسناد ساختگی استفاده کنید. تذکره و اسناد واقعی بارگذاری نشود.');}
+   if(session(VERIFY)&&authAvailable)message(copy('Sign in to the account that requested this verification link.','به حسابی وارد شوید که این لینک تأیید را درخواست کرده است.'));
    $$('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>{authMode=b.dataset.authMode;session(RESET,null);message('');renderAuth();}));
    $('#raRecover').addEventListener('click',()=>{authMode='recover';message('');renderAuth();});
    $('#raAuthForm').addEventListener('submit',async e=>{
-     e.preventDefault();if(inFlight)return;const data=Object.fromEntries(new FormData(e.target));authBusy(true);message(copy('Please wait…','لطفاً صبر کنید…'));
+     e.preventDefault();if(inFlight||!authAvailable)return;const data=Object.fromEntries(new FormData(e.target));authBusy(true);message(copy('Please wait…','لطفاً صبر کنید…'));
      try{
        if(authMode==='recover'){await rpc('requestReset',{email:data.email},false,false);message(copy('If an eligible account exists, we sent a recovery link.','اگر حساب واجد شرایط وجود داشته باشد، لینک بازیابی ارسال می‌شود.'));return;}
        if(authMode==='reset'){const token=session(RESET);if(!token)throw apiError('Recovery link expired',400);await rpc('resetPassword',{token,password:data.password},false,false);session(RESET,null);authMode='login';$('#raAuthForm').reset();message(copy('Password saved. Sign in now.','رمز ذخیره شد؛ حالا وارد شوید.'));return;}
@@ -106,8 +115,8 @@
      }catch(err){message(errText(err),true);}finally{authBusy(false);renderAuth();}
    });
    $('#legacyRiderStatus')?.addEventListener('submit',async e=>{e.preventDefault();const result=$('#legacyRiderResult');result.textContent=copy('Checking…','در حال بررسی…');try{const data=await legacyStatus(Object.fromEntries(new FormData(e.target)));result.textContent=copy('Status: ','وضعیت: ')+statusText(data.status);}catch{result.textContent=copy('Application not found. New applicants should sign in.','درخواست پیدا نشد؛ متقاضیان جدید وارد حساب خود شوند.');}});
-   if(session(KEY)&&!session(RESET)&&!session(VERIFY)&&!previewHost)navigateProfile();
-   else if(session(KEY)&&session(VERIFY)&&!previewHost){rpc('verifyEmail',{token:session(VERIFY)}).then(()=>{session(VERIFY,null);navigateProfile();}).catch(()=>{session(KEY,null);});}
+   if(authAvailable&&session(KEY)&&!session(RESET)&&!session(VERIFY)&&!previewHost)navigateProfile();
+   else if(authAvailable&&session(KEY)&&session(VERIFY)&&!previewHost){rpc('verifyEmail',{token:session(VERIFY)}).then(()=>{session(VERIFY,null);navigateProfile();}).catch(()=>{session(KEY,null);});}
    prepareGoogle();
  }
  const steps=[
@@ -159,6 +168,7 @@
  function profileBusy(value){inFlight=value;for(const b of [$('#raSave'),$('#raNext'),$('#raBack'),$('#raSubmit')])if(b)b.disabled=value;if(!value&&me)renderProgress();}
  async function initProfile(){
    if(demo)$('#raPreviewBanner').hidden=false;
+   if(pilot){const banner=$('#raPreviewBanner');banner.hidden=false;label(banner,'Restricted testing only. Use synthetic profile and document samples.','آزمایش محدود؛ فقط پروفایل و اسناد ساختگی استفاده کنید.');}
    $('#raLogout').addEventListener('click',async()=>{try{await rpc('logout');}catch{}session(KEY,null);session(VERIFY,null);navigateAuth();});
    if(!demo&&!session(KEY)){navigateAuth();return;}
    try{await fetchMe({fill:true});message('');if(me.account.emailVerified&&!me.submitted)go(1,false);}catch(e){message(errText(e),true);if(e.status===401){session(KEY,null);navigateAuth();}return;}
