@@ -3,31 +3,39 @@
 function createAfghanEatsOrbit(stage,trail,scope) {
   if(!stage||!trail)return;
   const department=scope==='departments';
-  const button=stage.querySelector('.ae-motion-toggle'),targets=[...trail.querySelectorAll('a img')];
+  const button=stage.querySelector('.ae-motion-toggle'),targets=[...trail.querySelectorAll('a img')],cards=targets.map(t=>t.closest('a'));
   if(targets.length!==(department?7:8))return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const layer=document.createElement('div'); layer.className='ae-orbit-layer';layer.dataset.orbitScope=scope;layer.hidden=true;layer.setAttribute('aria-hidden','true');
   const sprites=targets.map((target,index)=>{const image=document.createElement('img');image.className='ae-orbit-flight';image.alt='';image.src=target.getAttribute('src');image.dataset.orbitIndex=String(index);if(department&&index!==0)image.classList.add('ae-department-flight-cutout');image.decoding='async';layer.append(image);return image});
   document.body.append(layer);
-  let frame=0,ready=false,paused=false,boxes=null,launchAngle=null,angleBase=-Math.PI/2,baseTime=performance.now(),lastAngle=angleBase,dirty=true;
+  let frame=0,ready=false,paused=false,boxes=null,launchAngle=null,angleBase=-Math.PI/2,baseTime=performance.now(),lastAngle=angleBase,dirty=true,started=false;
   const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
   const ease=n=>n*n*(3-2*n);
-  const label=()=>{const fa=document.documentElement.lang==='fa';button.setAttribute('aria-pressed',String(paused));const l=paused?(fa?'ادامه حرکت':'Resume animation'):(fa?'توقف حرکت':'Pause animation');button.setAttribute('aria-label',l);button.title=l;button.querySelector('.ae-motion-symbol').textContent=paused?'▶':'Ⅱ';};
+  const label=()=>{const fa=document.documentElement.lang==='fa';button.setAttribute('aria-pressed',String(paused));const l=paused?(fa?'ادامه حرکت':'Resume animation'):(fa?'توقف حرکت':'Pause animation');button.setAttribute('aria-label',l);button.title=l;button.querySelector('.ae-motion-symbol').textContent=l;};
   function rect(el){const b=el.getBoundingClientRect();return {x:b.left+scrollX,y:b.top+scrollY,w:b.width,h:b.height};}
   function measure(){const s=rect(stage),t=targets.map(rect),top=Math.min(...t.map(r=>r.y));const start=department?Math.max(0,s.y-100):Math.max(0,Math.min(50,s.y-100));const end=Math.max(start+160,top-Math.min(215,innerHeight*.28));boxes={s,t,start,end};dirty=false;}
-  function showStatic(){cancelAnimationFrame(frame);frame=0;layer.hidden=true;delete trail.dataset.aeOrbitActive;targets.forEach(target=>delete target.dataset.aeOrbitDocked);stage.dataset.aeMotion=paused?'paused':'static';launchAngle=null;label();}
+  function setDocked(i,yes){
+    const target=targets[i],card=cards[i];
+    if(yes){if(target.dataset.aeOrbitDocked!=='true')target.dataset.aeOrbitDocked='true';if(card.dataset.aeOrbitCardDocked!=='true')card.dataset.aeOrbitCardDocked='true';}
+    else{delete target.dataset.aeOrbitDocked;delete card.dataset.aeOrbitCardDocked;}
+  }
+  function showStatic(){cancelAnimationFrame(frame);frame=0;layer.hidden=true;delete trail.dataset.aeOrbitActive;targets.forEach((target,i)=>setDocked(i,false));stage.dataset.aeMotion=paused?'paused':'static';launchAngle=null;started=false;label();}
   function start(){if(!ready||paused||reduced.matches||document.hidden){showStatic();return;}if(!frame){dirty=true;frame=requestAnimationFrame(draw);}}
   function draw(now){
     frame=0;if(!ready||paused||reduced.matches||document.hidden){showStatic();return;}
     if(dirty||!boxes)measure();const {s,t,start,end}=boxes;
     if(department&&s.y>scrollY+innerHeight+30){showStatic();return;}
     const p=clamp((scrollY-start)/Math.max(1,end-start));
-    if(p===0){if(launchAngle!==null){angleBase=launchAngle;baseTime=now;launchAngle=null;}lastAngle=angleBase+(now-baseTime)*2*Math.PI/14500;}
+    // A single short automatic rotation is enough for the introduction.
+    // It stops within five seconds instead of requiring a visible play icon.
+    if(!started){baseTime=now;started=true;}
+    if(p===0){if(launchAngle!==null){angleBase=launchAngle;baseTime=now;launchAngle=null;}lastAngle=angleBase+Math.min(1,(now-baseTime)/4700)*2*Math.PI;}
     else if(launchAngle===null){launchAngle=lastAngle;}
     const angle=p===0?lastAngle:launchAngle;
     // At destination, reveal independently loaded original images, no flash
     // or duplicate motion layer. Reverse scrolling animates back naturally.
-    if(p>=.999){layer.hidden=true;delete trail.dataset.aeOrbitActive;targets.forEach(target=>delete target.dataset.aeOrbitDocked);stage.dataset.aeMotion='landed';return;}
+    if(p>=.999){targets.forEach((target,i)=>setDocked(i,true));layer.hidden=true;delete trail.dataset.aeOrbitActive;stage.dataset.aeMotion='landed';return;}
     layer.hidden=false;trail.dataset.aeOrbitActive='true';stage.dataset.aeMotion=p>0?'flight':'running';
     const orbitSize=Math.min(118,s.w*.215,s.h*.27),rx=s.w*.355,ry=s.h*.335;
     for(let i=0;i<sprites.length;i++){
@@ -39,8 +47,8 @@ function createAfghanEatsOrbit(stage,trail,scope) {
       const delay=i*.024,finish=.9+i*(.1/(sprites.length-1));
       const local=clamp((p-delay)/(finish-delay)),progress=ease(local);
       const el=sprites[i],docked=local>=.999;
-      if(docked){targets[i].dataset.aeOrbitDocked='true';el.hidden=true;continue;}
-      delete targets[i].dataset.aeOrbitDocked;el.hidden=false;
+      if(docked){setDocked(i,true);el.hidden=true;continue;}
+      setDocked(i,false);el.hidden=false;
       const horizontal=ease(clamp(local/.78)),arc=Math.sin(Math.PI*progress);
       const x=origin.x+(dest.x-origin.x)*horizontal+Math.sin(a)*8*arc-scrollX,
         y=origin.y+(dest.y-origin.y)*progress-Math.min(32,s.h*.08)*arc-scrollY;
@@ -58,10 +66,13 @@ function createAfghanEatsOrbit(stage,trail,scope) {
       el.style.opacity='1';
     }
     // Between scroll events after rotation is frozen, do not waste a frame.
-    if(p===0)frame=requestAnimationFrame(draw);
+    if(p===0&&now-baseTime<4700)frame=requestAnimationFrame(draw);
   }
   function change(){dirty=true;start();}
   button.addEventListener('click',()=>{paused=!paused;label();if(paused)showStatic();else start();});
+  // Keyboard navigation never focuses an invisible card: the moment a
+  // category gets focus, reveal the grid and stop decorative motion.
+  trail.addEventListener('focusin',()=>{if(trail.dataset.aeOrbitActive==='true'){paused=true;showStatic();}});
   addEventListener('scroll',change,{passive:true});addEventListener('resize',change,{passive:true});
   document.addEventListener('visibilitychange',()=>document.hidden?showStatic():start());
   reduced.addEventListener?.('change',()=>reduced.matches?showStatic():start());

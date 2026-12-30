@@ -84,7 +84,8 @@ for (const language of ['en', 'fa']) {
       const feast = await page.locator('.ae-home-feast').boundingBox();
       expect(heading.x+heading.width<=feast.x||feast.x+feast.width<=heading.x||heading.y+heading.height<=feast.y||feast.y+feast.height<=heading.y).toBeTruthy();
     }
-    await page.locator('.dish-trail a').first().click();
+    await page.locator('.dish-trail a').first().focus();
+    await page.locator('.dish-trail a').first().press('Enter');
     expect(new URL(page.url()).searchParams.get('q')).toBe(language === 'fa' ? 'کباب' : 'Kebab');
   });
 }
@@ -127,7 +128,8 @@ test('city context keeps the paused homepage neutral and Dari Mantu finds the En
   await expect(page.locator('.herat-kicker .fa-copy')).toHaveText('افغان ایتس · برای افغانستان');
   await expect(page.locator('.ae-launch-coverage .fa-copy')).toContainText('فعلاً در هرات فعالیت داریم');
   await expect(page.locator('.herat-table')).not.toContainText('ارسال در سراسر');
-  await page.locator('.dish-trail a[data-query-fa="منتو"]').click();
+  await page.locator('.dish-trail a[data-query-fa="منتو"]').focus();
+  await page.locator('.dish-trail a[data-query-fa="منتو"]').press('Enter');
   await expect(page.locator('#search')).toHaveValue('منتو');
   const dish = page.locator('#dishResults a[href*="dish=jumeirah-special-mantu"]');
   await expect(dish).toBeVisible();

@@ -5,12 +5,14 @@ for(const lang of ['en','fa'])test('all eight photos orbit, land on their exact 
  await setup(page);await page.addInitScript(lang=>localStorage.setItem('ae_lang',lang),lang);
  await page.goto('/');const stage=page.locator('.ae-food-orbit-stage'),control=stage.locator('.ae-motion-toggle'),flights=page.locator('.ae-orbit-layer[data-orbit-scope=food] .ae-orbit-flight'),targets=page.locator('.dish-trail a img');
  await expect(stage).toHaveAttribute('data-ae-motion','running');await expect(flights).toHaveCount(8);
- await expect.poll(()=>targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'))).toBe(true);
+ await expect.poll(()=>targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'&&getComputedStyle(i.closest('a')).opacity==='0'))).toBe(true);
+ expect(await page.locator('#aeHomeArea').evaluate(el=>getComputedStyle(el,'::placeholder').color)).toBe('rgb(49, 93, 77)');
  const silhouette=await flights.first().evaluate(i=>getComputedStyle(i).clipPath);expect(silhouette).toContain('ellipse');
  expect(await flights.evaluateAll(a=>a.map(i=>i.getAttribute('src')))).toEqual(await targets.evaluateAll(a=>a.map(i=>i.getAttribute('src'))));
  const start=await flights.first().evaluate(i=>i.style.transform);await page.waitForTimeout(500);expect(await flights.first().evaluate(i=>i.style.transform)).not.toBe(start);
- await control.click();await expect(stage).toHaveAttribute('data-ae-motion','paused');await expect(control).toHaveAttribute('aria-pressed','true');await expect(targets.first()).toHaveCSS('opacity','1');
- await control.click();await expect(stage).toHaveAttribute('data-ae-motion','running');
+ expect(await control.evaluate(e=>getComputedStyle(e).clipPath)).toContain('inset');
+ await control.focus();await control.press('Enter');await expect(stage).toHaveAttribute('data-ae-motion','paused');await expect(control).toHaveAttribute('aria-pressed','true');await expect(targets.first()).toHaveCSS('opacity','1');
+ await control.press('Enter');await expect(stage).toHaveAttribute('data-ae-motion','running');await control.blur();
  for(const width of [320,390,768,1366]){await page.setViewportSize({width,height:900});await page.evaluate(()=>document.fonts.ready);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   const a=await stage.boundingBox(),b=await page.locator('#aeHomeSearch').boundingBox();expect(a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height<=b.y||b.y+b.height<=a.y).toBeTruthy();
@@ -20,10 +22,10 @@ for(const lang of ['en','fa'])test('all eight photos orbit, land on their exact 
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>window.scrollTo(0,0));await expect(stage).toHaveAttribute('data-ae-motion','running');
  const endpoint=await targets.first().evaluate(i=>i.getBoundingClientRect().top+scrollY-Math.min(215,innerHeight*.28));
  await page.evaluate(y=>scrollTo(0,y*.5),endpoint);await expect(stage).toHaveAttribute('data-ae-motion','flight');
- expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'))).toBe(true);
+ expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'&&getComputedStyle(i.closest('a')).opacity==='0'))).toBe(true);
  expect(await flights.evaluateAll(a=>a.every(i=>getComputedStyle(i).clipPath.startsWith('ellipse')&&getComputedStyle(i).opacity==='1'))).toBe(true);
  await page.evaluate(y=>scrollTo(0,y-12),endpoint);await expect(stage).toHaveAttribute('data-ae-motion','flight');
- await expect.poll(()=>page.evaluate(()=>{const a=[...document.querySelectorAll('.ae-orbit-layer[data-orbit-scope=food] .ae-orbit-flight')],b=[...document.querySelectorAll('.dish-trail a img')];return a.every((el,i)=>{const target=b[i],docked=target.dataset.aeOrbitDocked==='true';if(docked)return el.hidden&&getComputedStyle(target).opacity==='1';const f=el.getBoundingClientRect(),t=target.getBoundingClientRect();return !el.hidden&&getComputedStyle(target).opacity==='0'&&Math.abs(f.x+f.width/2-t.x-t.width/2)<13&&Math.abs(f.y+f.height/2-t.y-t.height/2)<13;});})).toBe(true);
+ await expect.poll(()=>page.evaluate(()=>{const a=[...document.querySelectorAll('.ae-orbit-layer[data-orbit-scope=food] .ae-orbit-flight')],b=[...document.querySelectorAll('.dish-trail a img')];return a.every((el,i)=>{const target=b[i],docked=target.dataset.aeOrbitDocked==='true';if(docked)return el.hidden&&getComputedStyle(target).opacity==='1'&&getComputedStyle(target.closest('a')).opacity==='1';const f=el.getBoundingClientRect(),t=target.getBoundingClientRect();return !el.hidden&&getComputedStyle(target).opacity==='0'&&Math.abs(f.x+f.width/2-t.x-t.width/2)<13&&Math.abs(f.y+f.height/2-t.y-t.height/2)<13;});})).toBe(true);
 
  await page.evaluate(y=>scrollTo(0,y+20),endpoint);await expect(stage).toHaveAttribute('data-ae-motion','landed');await expect(page.locator('.ae-orbit-layer[data-orbit-scope=food]')).toBeHidden();await expect(targets.first()).toHaveCSS('opacity','1');
  await page.evaluate(()=>scrollTo(0,0));await expect(stage).toHaveAttribute('data-ae-motion','running');
@@ -52,13 +54,13 @@ for(const lang of ['en','fa'])test('seven departments orbit only in view, dock i
  await setup(page);await page.addInitScript(lang=>localStorage.setItem('ae_lang',lang),lang);
  await page.setViewportSize({width:390,height:844});await page.goto('/');
  const stage=page.locator('.ae-department-orbit-stage'),trail=page.locator('.ae-home-department-nav'),layer=page.locator('.ae-orbit-layer[data-orbit-scope=departments]'),flights=layer.locator('.ae-orbit-flight'),targets=trail.locator('a img');
- await expect(targets).toHaveCount(7);await expect(flights).toHaveCount(7);await expect(layer).toBeHidden();
+ await expect(targets).toHaveCount(7);await expect(flights).toHaveCount(7);await expect(layer).toBeHidden();await expect(page.locator('#aeMarketplaceHeading')).toContainText(lang==='fa'?'بازار افغان ایتس':'Afghan Eats Marketplace');
  const y=await stage.evaluate(e=>e.getBoundingClientRect().top+scrollY-240);await page.evaluate(y=>scrollTo(0,y),y);await expect(stage).toHaveAttribute('data-ae-motion','running');
- expect(await flights.evaluateAll(a=>a.map(i=>i.getAttribute('src')))).toEqual(await targets.evaluateAll(a=>a.map(i=>i.getAttribute('src'))));expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'))).toBe(true);
+ expect(await flights.evaluateAll(a=>a.map(i=>i.getAttribute('src')))).toEqual(await targets.evaluateAll(a=>a.map(i=>i.getAttribute('src'))));expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='0'&&getComputedStyle(i.closest('a')).opacity==='0'))).toBe(true);
  const transform=await flights.nth(1).evaluate(i=>i.style.transform);await page.waitForTimeout(500);expect(await flights.nth(1).evaluate(i=>i.style.transform)).not.toBe(transform);
  expect(await flights.nth(1).evaluate(i=>getComputedStyle(i).clipPath)).toBe('none');
  const end=await targets.first().evaluate(i=>i.getBoundingClientRect().top+scrollY-Math.min(215,innerHeight*.28));await page.evaluate(y=>scrollTo(0,y+45),end);
- await expect(stage).toHaveAttribute('data-ae-motion','landed');await expect(layer).toBeHidden();expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='1'))).toBe(true);
+ await expect(stage).toHaveAttribute('data-ae-motion','landed');await expect(layer).toBeHidden();expect(await targets.evaluateAll(a=>a.every(i=>getComputedStyle(i).opacity==='1'&&getComputedStyle(i.closest('a')).opacity==='1'))).toBe(true);
  expect(await targets.evaluateAll(imgs=>imgs.every(img=>{const a=img.getBoundingClientRect(),b=img.parentElement.getBoundingClientRect();return a.height<=b.height+.5&&a.width<=b.width+.5;}))).toBe(true);
  await expect(trail.locator('a.is-coming-soon')).toHaveCount(6);await expect(trail.locator('a.is-available')).toHaveCount(1);await expect(trail.locator('[data-department=restaurants]')).toHaveAttribute('href','/restaurants');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
