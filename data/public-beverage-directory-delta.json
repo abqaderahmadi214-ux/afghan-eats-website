@@ -1,0 +1,1647 @@
+{
+  "schema": "afghan-eats-public-beverage-directory-v1",
+  "menus": [
+    {
+      "restaurantId": "50-50-restaurant",
+      "expectedCount": 35,
+      "newCategory": {
+        "id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+        "restaurant_id": "50-50-restaurant",
+        "name": "Drinks",
+        "name_dari": "نوشیدنی‌ها",
+        "sort_order": 4
+      },
+      "items": [
+        {
+          "expected": null,
+          "next": {
+            "id": "3b81c89e-3ece-5885-b296-ffa128bd9496",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Golden Life (Small)",
+            "name_dari": "نوشابه گلدن لایف (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 25,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "5c36d881-b2d9-5663-99f1-3103e9b2acba",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Super Cola Yellow (Small)",
+            "name_dari": "نوشابه سوپر کولا زرد (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 23,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "790498b6-f7dd-5f38-8095-a5e881dfc539",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Super Cola Yellow (Large)",
+            "name_dari": "نوشابه سوپر کولا زرد (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 24,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "81a627a1-aa4f-5c69-878c-58684786a55e",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Small Mineral Water",
+            "name_dari": "آب معدنی کوچک",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 16,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "93d87996-b184-5a85-b6e7-1609930c0822",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Large Mineral Water",
+            "name_dari": "آب معدنی کلان",
+            "price": 20,
+            "is_available": false,
+            "sort_order": 17,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "b59980c9-28ab-5bcb-8276-51fdfc68cbd1",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "HiT Energy Drink",
+            "name_dari": "انرژی‌زای هیت",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 20,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "b87ba255-940c-5883-b506-19b474745a2a",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Super Cola Black (Small)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 21,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "be39a71f-97c5-53cc-bba8-9ad91cfcb5f0",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Super Cola Black (Large)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 22,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "cd770f5c-4e59-50dd-bf42-a2fa2ce85d22",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Golden Life (Large)",
+            "name_dari": "نوشابه گلدن لایف (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 26,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "ec4e6f2d-2e20-5c62-a531-cca6608e3bb5",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Big Bear Energy Drink",
+            "name_dari": "انرژی‌زای بیگ بیر",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 19,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "fd6704c5-0a47-5a5c-9a29-954441cd9793",
+            "restaurant_id": "50-50-restaurant",
+            "category_id": "ebfc7315-607e-5b16-ab3f-e7510d04bfea",
+            "name": "Alokozay Energy Drink",
+            "name_dari": "انرژی‌زای الکوزی",
+            "price": 40,
+            "is_available": false,
+            "sort_order": 18,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        }
+      ]
+    },
+    {
+      "restaurantId": "lala-omid-fast-food",
+      "expectedCount": 23,
+      "newCategory": {
+        "id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+        "restaurant_id": "lala-omid-fast-food",
+        "name": "Drinks",
+        "name_dari": "نوشیدنی‌ها",
+        "sort_order": 5
+      },
+      "items": [
+        {
+          "expected": null,
+          "next": {
+            "id": "04ab35e5-bdb4-5c4b-8977-d43c344305b6",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Super Cola Yellow (Small)",
+            "name_dari": "نوشابه سوپر کولا زرد (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 18,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "11978403-97e9-50f2-9922-40e5ee58cb60",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Golden Life (Large)",
+            "name_dari": "نوشابه گلدن لایف (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 21,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "53f3c429-a411-5ee2-954d-b874d9db3c5c",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Super Cola Black (Small)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 16,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "71d0e911-285e-58a5-b7f0-c94ce42de748",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Big Bear Energy Drink",
+            "name_dari": "انرژی‌زای بیگ بیر",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 14,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "725c0951-01e3-5c02-a116-b0b791b180e1",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "HiT Energy Drink",
+            "name_dari": "انرژی‌زای هیت",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 15,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "7e6a0464-e159-5b8d-8c82-56e867c34e48",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Alokozay Energy Drink",
+            "name_dari": "انرژی‌زای الکوزی",
+            "price": 40,
+            "is_available": false,
+            "sort_order": 13,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "7f9072f6-1e4e-5521-a2b4-fd9b8ac08e30",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Small Mineral Water",
+            "name_dari": "آب معدنی کوچک",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 11,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "88e57f3e-67bb-5101-ac36-6636e3644898",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Super Cola Yellow (Large)",
+            "name_dari": "نوشابه سوپر کولا زرد (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 19,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "910c05b0-f450-52c6-87d6-7715de973b7b",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Golden Life (Small)",
+            "name_dari": "نوشابه گلدن لایف (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 20,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "e5dd8f0b-69cb-5780-8327-073fb993dbe0",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Large Mineral Water",
+            "name_dari": "آب معدنی کلان",
+            "price": 20,
+            "is_available": false,
+            "sort_order": 12,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "ee129008-5636-5555-abfc-b47d77787c25",
+            "restaurant_id": "lala-omid-fast-food",
+            "category_id": "3af18168-0c3a-5551-9139-a4f8d4cd346e",
+            "name": "Super Cola Black (Large)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 17,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        }
+      ]
+    },
+    {
+      "restaurantId": "jumeirah-fast-food-herat",
+      "expectedCount": 56,
+      "newCategory": null,
+      "items": [
+        {
+          "expected": null,
+          "next": {
+            "id": "10b2e01c-887e-5ac8-83c7-6345aab06a79",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Small Mineral Water",
+            "name_dari": "آب معدنی کوچک",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 11,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "34a9f6f8-7982-5e50-967e-331024c5cb6a",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Large Mineral Water",
+            "name_dari": "آب معدنی کلان",
+            "price": 20,
+            "is_available": false,
+            "sort_order": 12,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "3f0c7fdf-b9b7-5817-8c67-6b21fba2733b",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Golden Life (Large)",
+            "name_dari": "نوشابه گلدن لایف (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 21,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "53452047-34fe-5357-aae1-69b4613e24f4",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "HiT Energy Drink",
+            "name_dari": "انرژی‌زای هیت",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 15,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "5e291b50-1dfc-5d1a-86d9-7750ab407a57",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Alokozay Energy Drink",
+            "name_dari": "انرژی‌زای الکوزی",
+            "price": 40,
+            "is_available": false,
+            "sort_order": 13,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "8408e702-f97f-5859-8954-61376b46212e",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Super Cola Yellow (Small)",
+            "name_dari": "نوشابه سوپر کولا زرد (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 18,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "9d8ccc83-39c1-5f98-96e1-f989e9341b7a",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Super Cola Black (Small)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 16,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "a6af3bd9-661e-5cf8-9a08-b09a0a0327f6",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Super Cola Yellow (Large)",
+            "name_dari": "نوشابه سوپر کولا زرد (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 19,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "c54eba4c-96a6-508d-9f9d-81bf86fdda35",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Golden Life (Small)",
+            "name_dari": "نوشابه گلدن لایف (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 20,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "c6b3ef81-5197-52a8-b044-fc27771b397d",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Super Cola Black (Large)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 17,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "fd3d27b9-be54-59ef-b831-ef93a85f7f50",
+            "restaurant_id": "jumeirah-fast-food-herat",
+            "category_id": "jumeirah-juices",
+            "name": "Big Bear Energy Drink",
+            "name_dari": "انرژی‌زای بیگ بیر",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 14,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        }
+      ]
+    },
+    {
+      "restaurantId": "dehkadeh-fast-food",
+      "expectedCount": 21,
+      "newCategory": null,
+      "items": [
+        {
+          "expected": null,
+          "next": {
+            "id": "00f9b343-12c5-547c-a2b8-7b7fd0652187",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "Big Bear Energy Drink",
+            "name_dari": "انرژی‌زای بیگ بیر",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 11,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "2955b5bf-6b56-5d3d-8e74-9534e494a73a",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "Large Mineral Water",
+            "name_dari": "آب معدنی کلان",
+            "price": 20,
+            "is_available": false,
+            "sort_order": 9,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "36e58117-b37b-5948-ba83-6b57af45487b",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "Super Cola Black (Large)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 14,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "4afb6177-58df-5376-941a-f81d8475ab1f",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "Super Cola Black (Small)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 13,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "7d5332c5-ef0b-55ff-b39f-4c070a31491f",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "Golden Life (Large)",
+            "name_dari": "نوشابه گلدن لایف (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 18,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "90713397-f80c-5639-a3d0-b91a3d5fc661",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "Golden Life (Small)",
+            "name_dari": "نوشابه گلدن لایف (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 17,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "b1c8209d-f3e4-5c39-950f-a5cf11a37155",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "HiT Energy Drink",
+            "name_dari": "انرژی‌زای هیت",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 12,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "d272d75a-5b31-5ae8-bf19-ba6196a52cc3",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "Super Cola Yellow (Small)",
+            "name_dari": "نوشابه سوپر کولا زرد (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 15,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": {
+            "id": "dk-alkozy-energy",
+            "name": "Alokozay Energy Drink",
+            "name_dari": "انرژی الکوزی",
+            "price": 60,
+            "category_id": "dehkadeh-drinks"
+          },
+          "next": {
+            "id": "dk-alkozy-energy",
+            "name": "Alokozay Energy Drink",
+            "name_dari": "انرژی‌زای الکوزی",
+            "price": 40,
+            "category_id": "dehkadeh-drinks"
+          }
+        },
+        {
+          "expected": {
+            "id": "dk-soft-drink",
+            "name": "Soft Drink",
+            "name_dari": "نوشابه",
+            "price": 10,
+            "category_id": "dehkadeh-drinks",
+            "price_sizes": [
+              10,
+              20,
+              50
+            ]
+          },
+          "next": {
+            "id": "dk-soft-drink",
+            "name": "Small Soft Drink",
+            "name_dari": "نوشابه کوچک",
+            "price": 10,
+            "category_id": "dehkadeh-drinks",
+            "price_sizes": [
+              10
+            ]
+          }
+        },
+        {
+          "expected": {
+            "id": "dk-water",
+            "name": "Mineral Water",
+            "name_dari": "آب معدنی",
+            "price": 10,
+            "category_id": "dehkadeh-drinks",
+            "price_sizes": [
+              10,
+              20
+            ]
+          },
+          "next": {
+            "id": "dk-water",
+            "name": "Small Mineral Water",
+            "name_dari": "آب معدنی کوچک",
+            "price": 10,
+            "category_id": "dehkadeh-drinks",
+            "price_sizes": [
+              10
+            ]
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "fda96540-a119-5b6d-8de0-30c55691b2c8",
+            "restaurant_id": "dehkadeh-fast-food",
+            "category_id": "dehkadeh-drinks",
+            "name": "Super Cola Yellow (Large)",
+            "name_dari": "نوشابه سوپر کولا زرد (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 16,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        }
+      ]
+    },
+    {
+      "restaurantId": "pizza-99-herat",
+      "expectedCount": 39,
+      "newCategory": {
+        "id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+        "restaurant_id": "pizza-99-herat",
+        "name": "Drinks",
+        "name_dari": "نوشیدنی‌ها",
+        "sort_order": 5
+      },
+      "items": [
+        {
+          "expected": null,
+          "next": {
+            "id": "110bd5be-3b2f-5450-9ae4-2a315e30dba5",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Alokozay Energy Drink",
+            "name_dari": "انرژی‌زای الکوزی",
+            "price": 40,
+            "is_available": false,
+            "sort_order": 16,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "185b5a3a-0b0c-578e-86f6-2df571e7c53c",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Small Mineral Water",
+            "name_dari": "آب معدنی کوچک",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 14,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "32fb47d6-3fb6-5acb-9539-8090c4374e02",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Super Cola Black (Large)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 20,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "3ba6eaac-d968-5f5c-b9c1-4ce70fc798d9",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Super Cola Yellow (Small)",
+            "name_dari": "نوشابه سوپر کولا زرد (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 21,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "5378768a-6875-5799-a2e7-73007574844d",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Golden Life (Large)",
+            "name_dari": "نوشابه گلدن لایف (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 24,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "874e6c5f-f31d-5a30-85a9-6059598b5172",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Big Bear Energy Drink",
+            "name_dari": "انرژی‌زای بیگ بیر",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 17,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "9027078b-7409-57c5-af66-99829f40fc5f",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Large Mineral Water",
+            "name_dari": "آب معدنی کلان",
+            "price": 20,
+            "is_available": false,
+            "sort_order": 15,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "a080fe0d-709c-5808-b603-49ad522a98ee",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "HiT Energy Drink",
+            "name_dari": "انرژی‌زای هیت",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 18,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "a0c25e1d-aa75-504a-99f5-21f5efb797e3",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Golden Life (Small)",
+            "name_dari": "نوشابه گلدن لایف (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 23,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "b8cb6a29-9d57-5336-9ec7-70b59c3990d4",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Super Cola Black (Small)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 19,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "e445acd3-5d39-5782-9db6-25fefd5da3c5",
+            "restaurant_id": "pizza-99-herat",
+            "category_id": "27ba4ba3-b36d-579f-ae1e-dea31c898f28",
+            "name": "Super Cola Yellow (Large)",
+            "name_dari": "نوشابه سوپر کولا زرد (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 22,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        }
+      ]
+    },
+    {
+      "restaurantId": "jaspin-burger-pizza",
+      "expectedCount": 8,
+      "newCategory": {
+        "id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+        "restaurant_id": "jaspin-burger-pizza",
+        "name": "Drinks",
+        "name_dari": "نوشیدنی‌ها",
+        "sort_order": 2
+      },
+      "items": [
+        {
+          "expected": null,
+          "next": {
+            "id": "000d3777-780c-5e2b-8710-4ac814e7117e",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Super Cola Yellow (Small)",
+            "name_dari": "نوشابه سوپر کولا زرد (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 16,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "169071cf-76ac-5660-974f-a71243460799",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Super Cola Black (Large)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 15,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "32795c8d-4884-552e-8211-b9b276cef2e8",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Super Cola Yellow (Large)",
+            "name_dari": "نوشابه سوپر کولا زرد (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 17,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "6af8c62c-20f9-5892-9a5f-4c92737b6079",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "HiT Energy Drink",
+            "name_dari": "انرژی‌زای هیت",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 13,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "a1e4de6d-fabc-59a6-add7-272522ab8d0f",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Big Bear Energy Drink",
+            "name_dari": "انرژی‌زای بیگ بیر",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 12,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "b497094e-337f-5094-86bd-aef43e9baa6d",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Small Mineral Water",
+            "name_dari": "آب معدنی کوچک",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 9,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "c4976a82-20c4-5e56-8bb6-b8b3bcd4fd51",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Large Mineral Water",
+            "name_dari": "آب معدنی کلان",
+            "price": 20,
+            "is_available": false,
+            "sort_order": 10,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "d1e4acc7-0f94-5b1a-a7f9-f5b8555e2ab9",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Super Cola Black (Small)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 14,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "e32a1592-99db-5627-8b9c-ee49623f2b3c",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Golden Life (Large)",
+            "name_dari": "نوشابه گلدن لایف (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 19,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "ea7e5eea-c55b-5f4e-b58f-0451a94469ce",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Alokozay Energy Drink",
+            "name_dari": "انرژی‌زای الکوزی",
+            "price": 40,
+            "is_available": false,
+            "sort_order": 11,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "eff4d315-bc8b-5a4d-b2bd-e24145079f3f",
+            "restaurant_id": "jaspin-burger-pizza",
+            "category_id": "7c0c444a-77af-5cc9-bac2-bbcaead9cd32",
+            "name": "Golden Life (Small)",
+            "name_dari": "نوشابه گلدن لایف (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 18,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        }
+      ]
+    },
+    {
+      "restaurantId": "burger-masoud-herat",
+      "expectedCount": 32,
+      "newCategory": {
+        "id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+        "restaurant_id": "burger-masoud-herat",
+        "name": "Drinks",
+        "name_dari": "نوشیدنی‌ها",
+        "sort_order": 5
+      },
+      "items": [
+        {
+          "expected": null,
+          "next": {
+            "id": "2e71c230-cb66-5380-a5ef-c6d09462319d",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Super Cola Yellow (Small)",
+            "name_dari": "نوشابه سوپر کولا زرد (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 20,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "32413199-e589-5108-830a-87397e35b14d",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "HiT Energy Drink",
+            "name_dari": "انرژی‌زای هیت",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 17,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "403b2731-b3d0-5262-a4c3-0a4201c01ba7",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Super Cola Black (Large)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 19,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "40a1d9bd-b221-5af0-8ef8-bc83516fc4f5",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Alokozay Energy Drink",
+            "name_dari": "انرژی‌زای الکوزی",
+            "price": 40,
+            "is_available": false,
+            "sort_order": 15,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "68590fcb-2cc3-5f9d-9410-cf8e885ca185",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Super Cola Black (Small)",
+            "name_dari": "نوشابه سوپر کولا سیاه (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 18,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "6bf37cbf-1b59-5d09-b0d6-0d4e5d8a9048",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Super Cola Yellow (Large)",
+            "name_dari": "نوشابه سوپر کولا زرد (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 21,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "9f03db57-6425-5436-8b00-1712564508eb",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Golden Life (Large)",
+            "name_dari": "نوشابه گلدن لایف (کلان)",
+            "price": 50,
+            "is_available": false,
+            "sort_order": 23,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "bd30cf49-bbed-59f8-911e-bc8f14008081",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Big Bear Energy Drink",
+            "name_dari": "انرژی‌زای بیگ بیر",
+            "price": 30,
+            "is_available": false,
+            "sort_order": 16,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "d458b595-3023-532f-b48a-ea5e25ea1360",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Small Mineral Water",
+            "name_dari": "آب معدنی کوچک",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 13,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "e604fa5d-0291-58c6-99b4-9f3b4fb4b859",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Golden Life (Small)",
+            "name_dari": "نوشابه گلدن لایف (کوچک)",
+            "price": 10,
+            "is_available": false,
+            "sort_order": 22,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        },
+        {
+          "expected": null,
+          "next": {
+            "id": "f450ccaf-0875-51c4-bad2-fa152d26f07f",
+            "restaurant_id": "burger-masoud-herat",
+            "category_id": "ad3fa6e6-bbf9-5b31-a593-b29bca83e96d",
+            "name": "Large Mineral Water",
+            "name_dari": "آب معدنی کلان",
+            "price": 20,
+            "is_available": false,
+            "sort_order": 14,
+            "description": null,
+            "description_dari": null,
+            "price_sizes": null,
+            "image_url": null,
+            "is_vegetarian": false,
+            "is_spicy": false,
+            "is_popular": false
+          }
+        }
+      ]
+    }
+  ]
+}

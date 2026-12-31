@@ -2,6 +2,7 @@
   'use strict';
 
   const MANIFEST_URL = '/data/menu-item-images.json?v=20261230-brand-v1';
+  const BEVERAGE_MANIFEST_URL = '/data/public-beverage-image-manifest.json?v=20261231-v1';
   const FETCH_TIMEOUT_MS = 3500;
   const showPhotoComingSoon = typeof document !== 'undefined'
     && document.currentScript?.hasAttribute?.('data-dish-photo-coming-soon') === true;
@@ -155,19 +156,61 @@
     return changed ? { ...menu, items } : menu;
   }
 
+  // Identical packaged beverages deliberately reuse one product photo. Keep their
+  // associations separate from ordinary dish-photo uniqueness audits. Fail closed
+  // if the ordinary photo/hold baseline changed, or the beverage mapping is invalid.
+  function mergeBeverageImageManifest(manifest, beverage) {
+    if (manifest?.version !== 1 || beverage?.schema !== 'afghan-eats-public-beverage-images-v1'
+      || !Array.isArray(beverage.entries) || beverage.entries.length > 1000) return manifest;
+    const restaurants = { ...manifest.restaurants };
+    // Reconcile only the exact previously approved generic-soda label. Do not
+    // rewrite or publish the complete ordinary photo manifest.
+    for (const row of Array.isArray(beverage.legacyLabels) ? beverage.legacyLabels.slice(0, 2) : []) {
+      const rid=String(row?.restaurantId||''), id=String(row?.itemId||''), base=restaurants[rid], prev=base?.items?.[id];
+      if (!prev || prev.item_name!==row.expectedName || typeof row.nextName!=='string' || !['Small Soft Drink','Large Soft Drink'].includes(row.nextName)) continue;
+      restaurants[rid]={...base,items:{...base.items,[id]:{...prev,item_name:row.nextName}}};
+    }
+    const seen = new Set();
+    for (const row of beverage.entries) {
+      const restaurantId = String(row?.restaurantId || '');
+      const itemId = String(row?.itemId || '');
+      const key = String(row?.key || '');
+      const mapping = row?.mapping;
+      const base = restaurants[restaurantId];
+      const scope = JSON.stringify([restaurantId, itemId]);
+      if (!base?.items || !restaurantId || !itemId || seen.has(scope)
+        || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key)
+        || mapping?.src !== ASSET_PREFIX + 'beverages/' + key + '.webp'
+        || mapping.kind !== 'illustration' || mapping.reviewed !== true
+        || mapping.brand_media !== 'cutout' || typeof mapping.item_name !== 'string'
+        || typeof mapping.expected_image_path !== 'string'
+        || typeof mapping.expected_image_fingerprint !== 'string'
+        || JSON.stringify(base.items[itemId] ?? null) !== JSON.stringify(row.expectedMapping ?? null)
+        || JSON.stringify(base.held_items?.[itemId] ?? null) !== JSON.stringify(row.expectedHeld ?? null)) continue;
+      const heldItems = { ...base.held_items };
+      delete heldItems[itemId];
+      restaurants[restaurantId] = { ...base, items: { ...base.items, [itemId]: mapping }, held_items: heldItems };
+      seen.add(scope);
+    }
+    return { ...manifest, restaurants };
+  }
+
   function loadMenuImageManifest() {
     if (manifestPromise) return manifestPromise;
     const request = (async () => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
       try {
+        const beverageRequest = fetch(BEVERAGE_MANIFEST_URL, {
+          signal: controller.signal, headers: { Accept: 'application/json' }
+        }).then(result => result.ok ? result.json() : null).catch(() => null);
         const response = await fetch(MANIFEST_URL, { signal: controller.signal, headers: { Accept: 'application/json' } });
         if (!response.ok) throw new Error(`Image manifest request failed (${response.status})`);
         const data = await response.json();
         if (data?.version !== 1 || !data.restaurants || typeof data.restaurants !== 'object') {
           throw new Error('Unsupported menu image manifest');
         }
-        return data;
+        return mergeBeverageImageManifest(data, await beverageRequest);
       } catch (error) {
         console.warn('[Afghan Eats] Menu image manifest unavailable; leaving unverified pictures blank.', error?.message || error);
         return null;
@@ -439,7 +482,7 @@
   globalThis.hideMenuImageBadgeOnError = hideMenuImageBadgeOnError;
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-      applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc, isDeadFirebaseImageUrl, suppressMenuReferenceImages,
+      mergeBeverageImageManifest, applyMenuItemImages, imageLabelMarkup, stripLegacyImageProvenance, validImageSrc, isDeadFirebaseImageUrl, suppressMenuReferenceImages,
       imagePath, imageFingerprint, classifyMenuIllustration, fillMissingMenuIllustrations, servingCardMarkup, isGenericDishImage, dishSearchImage, brandForRestaurant, brandFrameParts, dishSearchFrame, dishSearchSelection, snapshotDishSearchSelection,
     };
   }
