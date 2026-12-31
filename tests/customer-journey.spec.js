@@ -1527,6 +1527,14 @@ for(const snapshot of reviewedMenus){
    const menuPreviewRows=previews.has(snapshot.id)?[{id:snapshot.id,menu_item_count:snapshot.menu.items.length}]:[];
    await mockApi(page,{orderingEnabled:false,restaurants:[row],menuData:snapshot.menu,menuPreviewRows,browseMenuData:snapshot.menu});
    await page.route('**/data/menu-item-images.json?*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(photoManifest)}));
+   // This loop deliberately verifies the historical 1,204-item December
+   // snapshot. The later scoped beverage release is exercised separately
+   // below against the current registry and both real integration paths.
+   const historicalImageOverlay={schema:'afghan-eats-public-beverage-images-v1',entries:[],legacyLabels:[]};
+   const currentDirectoryOverlay=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/public-beverage-directory-delta.json'),'utf8'));
+   const historicalDirectoryOverlay={schema:currentDirectoryOverlay.schema,menus:currentDirectoryOverlay.menus.map(scope=>({restaurantId:scope.restaurantId,expectedCount:scope.expectedCount,newCategory:null,items:[]}))};
+   await page.route('**/data/public-beverage-image-manifest.json?*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(historicalImageOverlay)}));
+   await page.route('**/data/public-beverage-directory-delta.json?*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(historicalDirectoryOverlay)}));
    await page.goto('/restaurant.html?id='+encodeURIComponent(snapshot.id));
    const cards=page.locator('#menuContent .menu-item');
    await expect(cards).toHaveCount(snapshot.menu.items.length,{timeout:15000});
@@ -1628,6 +1636,115 @@ for(const snapshot of reviewedMenus){
    }
  });
 }
+
+
+// The current beverage overlay must work in both public directory and API
+// menus without altering the historical dish-photo identity/uniqueness policy.
+const approvedSodaCases=[
+  ['super-cola-black-small','Super Cola Black (Small)','نوشابه سوپر کولا سیاه (کوچک)',10],
+  ['super-cola-black-large','Super Cola Black (Large)','نوشابه سوپر کولا سیاه (کلان)',50],
+  ['super-cola-yellow-small','Super Cola Yellow (Small)','نوشابه سوپر کولا زرد (کوچک)',10],
+  ['super-cola-yellow-large','Super Cola Yellow (Large)','نوشابه سوپر کولا زرد (کلان)',50],
+  ['golden-life-small','Golden Life (Small)','نوشابه گلدن لایف (کوچک)',10],
+  ['golden-life-large','Golden Life (Large)','نوشابه گلدن لایف (کلان)',50],
+];
+for(const target of [
+  {id:'dehkadeh-fast-food',name:'Dehkadeh',staticDirectory:true,legacyId:'dk-soft-drink',oldLabel:'Soft Drink',label:'Small Soft Drink',labelDari:'نوشابه کوچک',price:10},
+  {id:'d273c5f8-d994-4f29-8f1b-fd36851d42d1',name:'Mawlana',staticDirectory:false,legacyId:'b08c2267-be36-4c95-b0b4-9c78c5420f30',oldLabel:'Family Soft Drink',label:'Large Soft Drink',labelDari:'نوشابه کلان',price:50},
+]){
+  test('current approved beverage overlay preserves menu and exact soda images: '+target.name,async({page})=>{
+    test.setTimeout(60_000);
+    const read=file=>JSON.parse(fs.readFileSync(path.join(__dirname,'../data',file),'utf8'));
+    const registry=read('public-beverage-registry.json').filter(row=>row.restaurantId===target.id);
+    const manifest=read('menu-item-images.json');
+    const before=target.staticDirectory
+      ?read('public-herat-directory.json').find(row=>row.restaurant.id===target.id)
+      :reviewedMenus.find(row=>row.id===target.id).menu;
+    const historicalLegacy=before.items.find(row=>row.id===target.legacyId);
+    expect(historicalLegacy.name).toBe(target.oldLabel);
+    const changed=new Set(target.staticDirectory?['dk-water','dk-alkozy-energy',target.legacyId]:[target.legacyId]);
+    const newRows=registry.filter(row=>row.action==='insert');
+    expect(registry).toHaveLength(11);
+    // Mock only API calls; the directory case consumes the real static
+    // baseline plus narrow released delta. For the API case reproduce the
+    // approved browse-only API additions from the public registry and the
+    // exact legacy correction; the historical source fixture remains immutable.
+    const apiMenu=target.staticDirectory?{categories:[],items:[]}:{
+      categories:before.categories.map(row=>({...row})),
+      items:before.items.map(row=>row.id===target.legacyId?{...row,name:target.label,name_dari:target.labelDari,price:target.price}:{...row})
+        .concat(newRows.map((row,i)=>({id:row.id,restaurant_id:target.id,category_id:row.category_id,name:row.name,name_dari:row.name_dari,price:row.price,is_available:false,is_provisional:true,image_url:null,sort_order:1000+i}))),
+    };
+    const apiRows=target.staticDirectory?[restaurant]:[{...restaurant,id:target.id,name:'Mawlana Restaurant',name_dari:'رستورانت مولانا',public_menu_item_count:apiMenu.items.length}];
+    await mockApi(page,{restaurants:apiRows,orderingEnabled:false,menuData:apiMenu});
+    const mutationRequests=[];
+    page.on('request',request=>{if(request.method()!=='GET'&&request.url().includes('/api/trpc/'))mutationRequests.push(request.url())});
+    await page.addInitScript(()=>{if(!localStorage.getItem('ae_lang'))localStorage.setItem('ae_lang','en')});
+    await page.goto('/restaurant.html?id='+encodeURIComponent(target.id));
+    const cards=page.locator('#menuContent .menu-item');
+    await expect(cards).toHaveCount(before.items.length+newRows.length,{timeout:15000});
+    await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
+    await expect(page.locator('.cart-panel')).toHaveClass(/hidden/);
+    // All unrelated rows, names, prices, sizes and original stock flags stay
+    // unchanged. The two generic soft drinks retain their original identity
+    // and photo; only the approved names/size prices are corrected.
+    const actual=await page.evaluate(()=>window.currentMenuItems.map(row=>({id:row.id,name:row.name,name_dari:row.name_dari??null,price:row.price,category_id:row.category_id,price_sizes:row.price_sizes??null,is_available:row.is_available??null,available:row.available??null})));
+    const byId=new Map(actual.map(row=>[row.id,row]));
+    expect(byId.size).toBe(actual.length);
+    for(const original of before.items.filter(row=>!changed.has(row.id))){
+      expect(byId.get(original.id)).toEqual({id:original.id,name:original.name,name_dari:original.name_dari??null,price:original.price,category_id:original.category_id,price_sizes:original.price_sizes??null,is_available:original.is_available??null,available:original.available??null});
+    }
+    for(const row of registry){
+      expect(byId.get(row.id)).toMatchObject({id:row.id,name:row.name,name_dari:row.name_dari,price:row.price,category_id:row.category_id});
+      if(row.action==='insert')expect(byId.get(row.id).is_available).toBe(false);
+    }
+    const legacy=byId.get(target.legacyId);
+    expect(legacy).toMatchObject({id:target.legacyId,name:target.label,name_dari:target.labelDari,price:target.price,category_id:historicalLegacy.category_id,is_available:historicalLegacy.is_available??null,available:historicalLegacy.available??null});
+    if(target.staticDirectory)expect(legacy.price_sizes).toEqual([10]);
+    const legacyCard=page.locator('#menuContent [data-dish-id="'+target.legacyId+'"]');
+    await expect(legacyCard.locator('h3')).toHaveText(target.label);
+    await expect(legacyCard.locator('.price')).toContainText('؋ '+target.price);
+    const legacyPic=legacyCard.locator('img');
+    await expect(legacyPic).toHaveCount(1);
+    expect(new URL(await legacyPic.getAttribute('src'),page.url()).pathname).toBe(manifest.restaurants[target.id].items[target.legacyId].src);
+    const imageSources=[];
+    for(const [key,name,nameDari,price] of approvedSodaCases){
+      const row=registry.find(i=>i.key===key);
+      expect(row).toMatchObject({name,name_dari:nameDari,price,action:'insert'});
+      const actualRow=byId.get(row.id);
+      expect(actualRow).toMatchObject({id:row.id,name,name_dari:nameDari,price,category_id:row.category_id,is_available:false});
+      const card=page.locator('#menuContent [data-dish-id="'+row.id+'"]');
+      await expect(card).toHaveCount(1);
+      await expect(card.locator('h3')).toHaveText(name);
+      await expect(card.locator('.price')).toContainText('؋ '+price);
+      await expect(card).toHaveClass(/menu-item-unavailable/);
+      await expect(card.locator('.browse-add-btn')).toHaveAttribute('aria-disabled','true');
+      const img=card.locator('img[data-menu-photo]');
+      await expect(img).toHaveCount(1);
+      const pathName=new URL(await img.getAttribute('src'),page.url()).pathname;
+      expect(pathName).toBe('/assets/menu-item-images/beverages/'+key+'.webp');
+      imageSources.push(pathName);
+      await img.evaluate(i=>{i.loading='eager'});
+      await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0),{timeout:20000}).toBe(true);
+    }
+    expect(new Set(imageSources).size).toBe(6);
+    // Dari names and prices use the same immutable IDs and order gate.
+    await page.locator('.ae-language-switch').getByRole('button',{name:'دری (افغانستان)',exact:true}).click();
+    await expect(page.locator('html')).toHaveAttribute('lang','fa');
+    for(const [key,_name,nameDari,price] of approvedSodaCases){
+      const row=registry.find(i=>i.key===key),card=page.locator('#menuContent [data-dish-id="'+row.id+'"]');
+      await expect(card.locator('h3')).toHaveText(nameDari);
+      await expect(card.locator('.price')).toContainText(price.toLocaleString('fa-AF')+' افغانی');
+      await expect(card.locator('.browse-add-btn')).toHaveAttribute('aria-disabled','true');
+    }
+    await expect(page.locator('[data-dish-id="'+target.legacyId+'"] h3')).toHaveText(target.labelDari);
+    await expect(page.locator('[data-dish-id="'+target.legacyId+'"] .price')).toContainText(target.price.toLocaleString('fa-AF')+' افغانی');
+    const cartBefore=await page.evaluate(()=>localStorage.getItem('ae_cart'));
+    await page.locator('[data-dish-id="'+registry.find(i=>i.key===approvedSodaCases[0][0]).id+'"] .browse-add-btn').evaluate(el=>el.click());
+    expect(await page.evaluate(()=>localStorage.getItem('ae_cart'))).toBe(cartBefore);
+    expect(mutationRequests).toHaveLength(0);
+  });
+}
+
 
 
 test('failed brand mask retains the menu item and a truthful unavailable photo state', async({page})=>{

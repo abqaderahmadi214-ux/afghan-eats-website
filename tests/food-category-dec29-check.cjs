@@ -30,7 +30,7 @@ const evaluate=(q,c='',active='')=>{
  assert.deepEqual(sort(js),sort(rendered),q||c||active);
  return sort(rendered);
 };
-for(const [key,en,fa,n] of [['kebab','Kebab','کباب',15],['qabuli','Qabuli','قابلی',15],['mantu','Mantu','منتو',3],['pizza','Pizza','پیتزا',18],['karahi','Karahi','کرایی',7],['burger','Burger','برگر',17],['doner','Döner','دونر',2],['iceCream','Ice cream','بستنی',1],['sweets','Sweets','شیرینی',3],['chicken','Chicken mains','غذاهای مرغ',17],['soup','Soup','سوپ',2],['sandwich','Sandwiches','ساندویچ',9],['shawarma','Shawarma','شاورما',5],['biryani','Biryani','بریانی',7],['rice','Rice dishes','پلو و برنج',15],['drinks','Drinks','نوشیدنی‌ها',7],['pasta','Pasta','پاستا',6],['fries','Fries','چپس',10],['salad','Salads','سالاد',5],['ashak','Ashak','آشک',1]]){
+for(const [key,en,fa,n] of [['kebab','Kebab','کباب',15],['qabuli','Qabuli','قابلی',15],['mantu','Mantu','منتو',3],['pizza','Pizza','پیتزا',18],['karahi','Karahi','کرایی',7],['burger','Burger','برگر',17],['doner','Döner','دونر',2],['iceCream','Ice cream','بستنی',1],['sweets','Sweets','شیرینی',3],['chicken','Chicken mains','غذاهای مرغ',17],['soup','Soup','سوپ',2],['sandwich','Sandwiches','ساندویچ',9],['shawarma','Shawarma','شاورما',5],['biryani','Biryani','بریانی',7],['rice','Rice dishes','پلو و برنج',15],['drinks','Drinks','نوشیدنی‌ها',23],['pasta','Pasta','پاستا',6],['fries','Fries','چپس',10],['salad','Salads','سالاد',5],['ashak','Ashak','آشک',1]]){
   assert.equal(idx.ids[key].length,n,key);
   assert.deepEqual(evaluate(en),sort(idx.ids[key]));
   assert.deepEqual(evaluate(fa),sort(idx.ids[key]));

@@ -41,7 +41,7 @@ function rendererContext({fetchImpl = async () => ({ok: true, json: async () => 
   const listeners = [];
   const context = {
     console: {warn() {}},
-    fetch: fetchImpl,
+    fetch: (url, ...args) => String(url).includes("public-beverage-image-manifest") ? Promise.resolve({ok: false}) : fetchImpl(url, ...args),
     AbortController,
     URL,
     setTimeout,

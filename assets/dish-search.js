@@ -23,18 +23,48 @@
   let catalogIdentity = '';
   let renderedDishCards = '';
 
+  // Verified additions are stored separately from the large historical index,
+  // preserving prior public source fields and requiring the exact base revision.
+  function mergeVerifiedBeverageSearchSnapshot(base, delta) {
+    if (!base?.restaurants || delta?.schema!=='afghan-eats-public-beverage-search-v1' || delta.baseVerifiedAt!==base.verifiedAt || !Number.isFinite(Date.parse(delta.verifiedAt)) || Date.parse(delta.verifiedAt)<Date.parse(base.verifiedAt) || !Array.isArray(delta.menus) || delta.menus.length!==16) return base;
+    const restaurants={...base.restaurants}, seen=new Set();
+    for (const scope of delta.menus) {
+      const id=String(scope.restaurantId||''), prev=restaurants[id];
+      if (!prev || seen.has(id) || prev.route!==scope.route || prev.listedCount!==scope.expectedListedCount || prev.restaurantUpdatedAt!==scope.expectedRestaurantUpdatedAt || !Array.isArray(prev.items) || !Array.isArray(scope.items)) return base;
+      seen.add(id);
+      const rows=new Map(prev.items.map(x=>[x.id,x]));
+      if (rows.size!==prev.items.length) return base;
+      const changed=new Set();
+      for (const edit of scope.items) {
+        const item=edit?.next, itemId=String(item?.id||'');
+        if (!itemId || changed.has(itemId) || typeof item.name!=='string' || typeof item.name_dari!=='string' || ![10,20,30,40,50].includes(item.price) || (item.photoBaseline?.path||'') || (item.photoBaseline?.fingerprint||'') || Object.keys(item).some(k=>!['id','name','name_dari','price','description','description_dari','updated_at','photoBaseline'].includes(k))) return base;
+        changed.add(itemId);
+        const old=rows.get(itemId);
+        if (edit.expected===null) {
+          if (old) return base; rows.set(itemId,item);
+        } else {
+          if (!old || ['id','name','name_dari','price','updated_at'].some(k=>(old[k]??null)!==(edit.expected[k]??null))) return base;
+          rows.set(itemId,{...old,name:item.name,name_dari:item.name_dari,price:item.price,updated_at:item.updated_at});
+        }
+      }
+      if (rows.size!==scope.itemCount || scope.listedCount-prev.listedCount!==rows.size-prev.items.length) return base;
+      restaurants[id]={...prev,listedCount:scope.listedCount,restaurantUpdatedAt:scope.restaurantUpdatedAt,items:[...rows.values()]};
+    }
+    return {...base,verifiedAt:delta.verifiedAt,restaurants};
+  }
+
   function loadPublicSearchSnapshot() {
     if (publicSnapshotPromise) return publicSnapshotPromise;
     const request = (async () => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 3500);
       try {
-        const response = await fetch('/data/public-dish-search-index.json?v=20261230-current-v1', {
-          signal: controller.signal, headers: { Accept: 'application/json' }
-        });
+        const options={signal:controller.signal,headers:{Accept:'application/json'}};
+        const deltaWork=fetch('/data/public-beverage-search-delta.json?v=20261231-v1',options).then(r=>r.ok?r.json():null).catch(()=>null);
+        const response = await fetch('/data/public-dish-search-index.json?v=20261230-current-v1', options);
         const data = response.ok ? await response.json() : null;
-        return data?.schema === 'afghan-eats-public-dish-search-v1' && data.restaurants
-          && typeof data.restaurants === 'object' && Number.isFinite(Date.parse(data.verifiedAt)) ? data : null;
+        const base=data?.schema === 'afghan-eats-public-dish-search-v1' && data.restaurants && typeof data.restaurants === 'object' && Number.isFinite(Date.parse(data.verifiedAt)) ? data : null;
+        return base?mergeVerifiedBeverageSearchSnapshot(base,await deltaWork):null;
       } catch { return null; }
       finally { clearTimeout(timer); }
     })();
@@ -430,6 +460,7 @@
   window.AfghanEatsDishSearch = {
     runSearch,
     scheduleSearch,
+    mergeVerifiedBeverageSearchSnapshot,
     categoryTerms: CATEGORY_TERMS
   };
 
