@@ -28,7 +28,8 @@ def color(value):
 def base(colors):
     im=Image.new('RGBA',(W,H),'white');d=ImageDraw.Draw(im)
     # Restrained restaurant-colored ribbon behind the cutout, never on the food.
-    d.polygon([(2,round(H*.64)),(W-3,round(H*.40)),(W-3,round(H*.46)),(2,round(H*.70))],fill=color(colors[2]))
+    wave=[(i/80,.53+.115*math.sin(2*math.pi*(1.5*i/80+.1))) for i in range(81)]
+    d.polygon([(round(2+(W-5)*t),round(H*y)) for t,y in wave]+[(round(2+(W-5)*t),round(H*(y+.06))) for t,y in reversed(wave)],fill=color(colors[2]))
     d.rounded_rectangle((1,1,W-2,H-2),radius=15,outline=color(colors[2]),width=2)
     return im
 

@@ -152,7 +152,7 @@ function createCatalog({directory,index,baseManifest,beverageManifest,beverageRe
         const selected=api?rules.snapshotDishSearchSelection(row,rid,merged):rules.dishSearchSelection(row,[rid],merged);
         assert.equal(selected.src,map.src,'Source photo baseline mismatch: '+rid+'/'+iid);
         if(['masked','foreground'].includes(map.brand_media)){assert(/^\/assets\/menu-photo-masks\/[a-f0-9]{16}\.svg$/.test(map.brand_mask));fileHash(map.brand_mask);}
-        const frameId=hash(JSON.stringify([rid,iid,map.src,fileHash(map.src),map.brand_mask?fileHash(map.brand_mask):null,brand.logo?fileHash(brand.logo):null,brand.colors,brand.name,brand.shape,'native-catalog-frame-white-ribbon-v4']));
+        const frameId=hash(JSON.stringify([rid,iid,map.src,fileHash(map.src),map.brand_mask?fileHash(map.brand_mask):null,brand.logo?fileHash(brand.logo):null,brand.colors,brand.name,brand.shape,'native-catalog-frame-white-wave-v5']));
         jobs.push({frameId,restaurantId:rid,itemId:iid,src:map.src,media:map.brand_media,mask:map.brand_mask??null,brand:{name:brand.name,logo:brand.logo??'',colors:brand.colors,shape:brand.shape??''}});
         photo={kind:map.kind,frame:'/assets/customer-native-frames/'+frameId+'.webp',source:map.src,sourceLabel:nullableText(map.source_label,400),baseline:{path:map.expected_image_path??'',fingerprint:map.expected_image_fingerprint??'',updatedAt:map.expected_updated_at??null},shared};
       }
