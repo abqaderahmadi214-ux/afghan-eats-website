@@ -14,8 +14,6 @@ body.premium-home .ae-editorial-stage>img{
  border-radius:49% 49% 48% 48%; border:3px solid #fff9ec; box-shadow:0 18px 34px #5c3a252b; transform:none; z-index:1;
  animation:aeEditorPlate 8s ease-in-out infinite;
 }
-.ae-editorial-rings{position:absolute;inset:5%;border:1px solid #b9935a65;border-radius:50%;transform:rotate(-12deg);pointer-events:none}
-.ae-editorial-rings::after{content:"";position:absolute;inset:5%;border:1px dashed #b9935a65;border-radius:50%}
 .ae-editorial-satellite{position:absolute;display:block;width:27%;aspect-ratio:1;border:3px solid #fff8e9;border-radius:50%;box-shadow:0 10px 24px #44341d2e;background-size:cover;background-position:center;z-index:2;pointer-events:none;animation:aeEditorFloat 7s ease-in-out infinite}
 .ae-editorial-satellite-one{left:2.4%;top:6%;background-image:url('/assets/discovery/category-photos/mantu.webp');animation-delay:-2.3s}
 .ae-editorial-satellite-two{right:2%;bottom:6%;background-image:url('/assets/discovery/category-photos/kebab.webp');animation-delay:-4.8s}
@@ -118,9 +116,6 @@ body.premium-home .ae-orbit-stage{
  background:radial-gradient(ellipse at 50% 46%,#fffdf4 0%,#f7edd6 58%,#e0ca9e 100%);
  border:1px solid #e6ca9260;box-shadow:0 20px 50px #002b2255
 }
-.ae-orbit-rings{position:absolute;inset:13% 13%;border:1px solid #b8955a80;border-radius:50%;pointer-events:none}
-.ae-orbit-rings::before,.ae-orbit-rings::after{content:"";position:absolute;inset:-6%;border:1px dashed #b8955a70;border-radius:50%}
-.ae-orbit-rings::after{inset:17%;border-style:solid;border-color:#bc9b6b32}
 .ae-orbit-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;z-index:3;white-space:nowrap;color:#114936}
 .ae-orbit-mark{display:block;color:#0d4a3a;width:clamp(64px,9vw,105px);height:auto;filter:drop-shadow(0 10px 19px #123e342c)}
 .ae-orbit-mark svg{width:100%;height:auto;display:block}
@@ -179,7 +174,6 @@ body.premium-home .ae-orbit-stage{
  background:radial-gradient(ellipse at 50% 46%,#fff 0%,#fbfdfb 50%,#e6f0e9 100%)!important;
  border:1px solid #d5e6db!important;box-shadow:0 12px 35px #052d231f;
 }
-.ae-orbit-rings,.ae-orbit-rings::before,.ae-orbit-rings::after{border-color:#9cbdab80}
 .ae-orbit-brand small{color:#486c5c}
 body.premium-home .ae-department-orbit-stage{position:relative;isolation:isolate;width:min(760px,100%);height:clamp(320px,36vw,460px);margin:0 auto 25px;overflow:hidden;border-radius:26px}
 .ae-department-orbit-stage .ae-orbit-static{background-size:contain;background-repeat:no-repeat;clip-path:none;max-width:118px}
@@ -272,3 +266,9 @@ body.premium-home .ae-home-area-control input{color:#174b3a!important}
  body.premium-home .ae-home-search{margin-top:0}
  body.premium-home .ae-orbit-brand small{color:#486c5c}
 }
+
+/* Decorative guide outlines are intentionally absent from both orbit stages. */
+body.premium-home :is(.ae-orbit-rings,.ae-editorial-rings),body.premium-home :is(.ae-orbit-rings,.ae-editorial-rings)::before,body.premium-home :is(.ae-orbit-rings,.ae-editorial-rings)::after{display:none!important;border:0!important;content:none!important}
+
+/* Keep the central marketplace brand legible between its photographic objects on phones. */
+@media(max-width:760px){body.premium-home .ae-department-orbit-stage .ae-orbit-brand small{display:none}}

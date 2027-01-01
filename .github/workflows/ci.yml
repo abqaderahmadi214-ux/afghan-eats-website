@@ -9,7 +9,7 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,6 +20,7 @@ jobs:
         run: npm ci
       - name: Check JavaScript syntax
         run: |
+          node --check assets/customer-apk-download.js
           node --check assets/app.js
           node --check assets/public-chrome.js
           node --check assets/menu-preview.js
@@ -271,7 +272,9 @@ jobs:
       - name: Install Chromium for the customer journey
         run: npx playwright install --with-deps chromium
       - name: Run standalone Node regression tests
-        run: node --test tests/*.test.mjs
+        run: |
+          node --test tests/*.test.mjs
+          node --test tests/native-catalog-sync.check.cjs
       - name: Run customer journey browser tests
         run: npm run test:e2e
       - name: Save synthetic storefront screenshots
@@ -311,3 +314,11 @@ jobs:
 
       - name: Verify restaurant owner workspace
         run: node tests/owner-workspace-browser.mjs
+
+      - name: Verify actual Render static build with native website catalog
+        env:
+          GOOGLE_MAPS_API_KEY: CI_PLACEHOLDER_WEBSITE_MAP_KEY
+          RENDER_GIT_COMMIT: ${{ github.sha }}
+        run: |
+          node scripts/build-render-static.cjs
+          node -e 'const d=require("./render-public/data/customer-android-release.json"), c=require("./render-public/data/customer-native-catalog.json");if(d.available!==true||d.versionCode!==41||c.menus.length!==23||c.menus.flatMap(m=>m.items).length!==1453)throw Error("Public build missing verified APK or catalog")'

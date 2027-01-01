@@ -196,8 +196,10 @@ jobs:
               echo 'Generic restaurant stock-photo fallbacks must not return to customer restaurant cards.' >&2
               exit 1
             fi
-            retry_contains "https://afghaneats.net/" "Mobile apps coming soon" /tmp/ae-footer-apps.html
-            retry_contains "https://afghaneats.net/" "Mobile apps coming soon" /tmp/ae-footer-apps-ios.html
+            retry_contains "https://afghaneats.net/" "Get the Android app" /tmp/ae-footer-apps.html
+            retry_contains "https://afghaneats.net/download.html" "Download for Android" /tmp/ae-v41-download.html
+            retry_contains "https://afghaneats.net/data/customer-android-release.json" "3dd091acdd72140ca55194ff1e700b322716846b095f8707b71891ff4860b12f" /tmp/ae-v41-download.json
+            retry_contains "https://afghaneats.net/" "iPhone / iOS" /tmp/ae-footer-apps-ios.html
             retry_contains "https://afghaneats.net/assets/app-downloads.js" "customerAndroidDownload" /tmp/ae-app-downloads.js
             if grep -Fq 'ie.flipdish.br11970' /tmp/ae-footer-apps.html; then
               echo 'Unrelated Flipdish Afghan Eats app link must never appear in the Herat footer.' >&2

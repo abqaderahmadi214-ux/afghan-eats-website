@@ -38,10 +38,9 @@
     },
     "customerNative": {
       "repository": "abqaderahmadi214-ux/afghaneats-backend",
-      "sourceBranch": "release/customer-play-1.2.9-build27",
       "package": "net.afghaneats.customer",
-      "sourceVersion": "1.2.9",
-      "sourceAndroidBuild": 27,
+      "sourceVersion": "1.2.22",
+      "sourceAndroidBuild": 41,
       "installedBuildVerified": false,
       "playInternalTesting": {
         "status": "active",
@@ -50,12 +49,14 @@
         "reviewStatus": "not_reviewed"
       },
       "androidCandidate": {
-        "version": "1.2.9",
-        "versionCode": 27,
-        "verificationStatus": "verified_private_build",
-        "playStatus": "inactive_closed_testing_draft",
-        "publicAvailability": "not_public"
-      }
+        "version": "1.2.22",
+        "versionCode": 41,
+        "verificationStatus": "verified_play_signed_website_apk",
+        "playStatus": "inactive_no_play_rollout",
+        "publicAvailability": "website_download_only",
+        "websiteUrl": "https://afghaneats.net/download.html"
+      },
+      "sourceDistribution": "official_website"
     },
     "riderNative": {
       "repository": "abqaderahmadi214-ux/afghan-eats-rider-app",
@@ -78,7 +79,7 @@
     "Use the API and admin health endpoints for actual deployed Git commit identifiers.",
     "The legacy admin.afghaneats.net hosting migration is pending; use the maintained admin URL.",
     "Rider pay supports fixed salary, per completed delivery and hybrid. Fixed salary is the initial draft model; no rate is assumed.",
-    "Customer Play internal testing is active on 1.2.6/build24; 1.2.9/build27 is a verified private candidate with an inactive closed-testing draft, not a public release. Rider 1.1.11/build15 is a signed private main-branch candidate; Play/public availability is unconfirmed. Candidate metadata is not proof of an installed app or public release.",
+    "Customer version 1.2.22/build41 is a verified Play-signed website download, not a Play Store public release. Installed-build verification remains separate. Rider 1.1.11/build15 is a signed private main-branch candidate; Play/public availability remains unconfirmed.",
     "Control Center MFA is optional per account, requires confirmed authenticator setup and protects password and Google sign-in. Availability does not mean staff enrollment is complete.",
     "Worker queue ownership and history track staff follow-up; only successful monitoring sweeps clear flags. Workers still depend on the API service being awake."
   ]
