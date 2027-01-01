@@ -27,6 +27,8 @@ def color(value):
     return tuple(int(value[x:x+2],16) for x in (1,3,5))
 def base(colors):
     im=Image.new('RGBA',(W,H),'white');d=ImageDraw.Draw(im)
+    # Restrained restaurant-colored ribbon behind the cutout, never on the food.
+    d.polygon([(2,round(H*.64)),(W-3,round(H*.40)),(W-3,round(H*.46)),(2,round(H*.70))],fill=color(colors[2]))
     d.rounded_rectangle((1,1,W-2,H-2),radius=15,outline=color(colors[2]),width=2)
     return im
 

@@ -1586,11 +1586,11 @@ for(const snapshot of reviewedMenus){
      }
      await expect(frame).toBeVisible();
      const geometry=await frame.evaluate(el=>{
-       const r=el.getBoundingClientRect();const css=getComputedStyle(el);const right=el.querySelector('.ae-dish-afghan-eats').getBoundingClientRect();
-       return {ratio:r.width/r.height,white:css.backgroundColor==='rgb(255, 255, 255)',rim:css.borderTopWidth==='1px',nonoverlap:right.left>=r.left&&right.right<=r.right,overflow:document.documentElement.scrollWidth>innerWidth+1};
+       const r=el.getBoundingClientRect();const css=getComputedStyle(el);const ribbon=getComputedStyle(el,'::before');const right=el.querySelector('.ae-dish-afghan-eats').getBoundingClientRect();
+       return {ratio:r.width/r.height,white:css.backgroundColor==='rgb(255, 255, 255)',rim:css.borderTopWidth==='1px',ribbon:ribbon.backgroundColor===css.borderTopColor&&ribbon.clipPath.startsWith('polygon('),nonoverlap:right.left>=r.left&&right.right<=r.right,overflow:document.documentElement.scrollWidth>innerWidth+1};
      });
      expect(Math.abs(geometry.ratio-4/3)).toBeLessThan(.04);
-     expect(geometry.white).toBe(true);expect(geometry.rim).toBe(true);expect(geometry.nonoverlap).toBe(true);expect(geometry.overflow).toBe(false);
+     expect(geometry.white).toBe(true);expect(geometry.rim).toBe(true);expect(geometry.ribbon).toBe(true);expect(geometry.nonoverlap).toBe(true);expect(geometry.overflow).toBe(false);
      if(process.env.AE_BRAND_PREVIEW_CAPTURE==='1'){
        const img=frame.locator('img[data-menu-photo]');await img.evaluate(i=>i.loading='eager');await expect.poll(()=>img.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
        const maskPath=await frame.getAttribute('data-brand-mask');if(maskPath)await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode()},maskPath);

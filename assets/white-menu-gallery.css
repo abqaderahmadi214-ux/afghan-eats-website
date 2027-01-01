@@ -47,3 +47,17 @@ body.restaurants-page :is(#restaurantGrid,.ae-featured-shelf-track) .restaurant-
     max-height:278px!important;
   }
 }
+
+/* Accent ribbon is a background layer, below every foreground food cutout. */
+.ae-restaurant-brand-frame::before {
+  content:"";
+  position:absolute;
+  inset:1px;
+  background:var(--ae-brand-edge,#dce4df);
+  clip-path:polygon(0 64%,100% 40%,100% 46%,0 70%);
+  pointer-events:none;
+  z-index:0;
+}
+.ae-restaurant-brand-frame > img[data-menu-photo]{z-index:1;}
+/* Disclosures and the Afghan Eats wordmark remain on top. */
+.ae-restaurant-brand-frame .ae-dish-afghan-eats{z-index:2;}
