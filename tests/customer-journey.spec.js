@@ -1199,7 +1199,7 @@ test('reviewed search photo recovers on a later search after one manifest connec
   await expect.poll(()=>dish.locator('img').evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
   expect(manifestRequests).toBe(2);
   await expect(dish.locator('.ae-restaurant-brand-frame .ae-dish-afghan-eats')).toHaveText('Afghan Eats');
-  await expect(dish.locator('.ae-dish-restaurant-logo')).toHaveCount(1);
+  await expect(dish.locator('.ae-dish-restaurant-logo')).toHaveCount(0);
 });
 
 test('dish search displays the same restaurant palette and mask as its reviewed menu image',async({page})=>{
@@ -1211,7 +1211,7 @@ test('dish search displays the same restaurant palette and mask as its reviewed 
   const frame=result.locator('.ae-restaurant-brand-frame[data-brand-photo="masked"]');
   await expect(frame).toHaveCount(1);
   await expect(frame.locator('.ae-dish-afghan-eats')).toHaveText('Afghan Eats');
-  await expect(frame.locator('.ae-dish-restaurant-name')).toHaveText('Lala Omid');
+  await expect(frame.locator('.ae-dish-restaurant-name')).toHaveCount(0);
   await expect(page.locator('#dishResults [data-representative-search-note]')).toHaveText('Some dish photos are representative; actual servings may differ.');
   expect(await frame.locator('img').evaluate(el=>getComputedStyle(el).maskImage)).toContain('/assets/menu-photo-masks/');
   await expect.poll(()=>frame.locator('img').evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
@@ -1545,10 +1545,8 @@ for(const snapshot of reviewedMenus){
    const overlayTexts=await newFrames.locator('.ae-dish-afghan-eats').allTextContents();
    expect(overlayTexts.every(x=>x==='Afghan Eats')).toBeTruthy();
    const brand=photoManifest.brands?.[snapshot.id];
-   if(brand?.logo){
-     await expect(newFrames.locator('.ae-dish-restaurant-logo')).toHaveCount(expectedFrames);
-     expect(await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth},brand.logo)).toBeGreaterThan(0);
-   } else await expect(newFrames.locator('.ae-dish-restaurant-name')).toHaveCount(expectedFrames);
+   await expect(newFrames.locator('.ae-dish-restaurant-logo,.ae-dish-restaurant-name')).toHaveCount(0);
+   if(brand?.logo) expect(await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth},brand.logo)).toBeGreaterThan(0);
    const expectedMasks=Object.values(scope.items).filter(i=>['masked','foreground'].includes(i.brand_media));
    const masked=newFrames.filter({has:page.locator('img[data-menu-photo]')}).and(page.locator(':is([data-brand-photo=masked],[data-brand-photo=foreground])'));
    await expect(masked).toHaveCount(expectedMasks.length);
@@ -1588,11 +1586,11 @@ for(const snapshot of reviewedMenus){
      }
      await expect(frame).toBeVisible();
      const geometry=await frame.evaluate(el=>{
-       const r=el.getBoundingClientRect();const left=el.querySelector('.ae-dish-restaurant-logo,.ae-dish-restaurant-name').getBoundingClientRect();const right=el.querySelector('.ae-dish-afghan-eats').getBoundingClientRect();
-       return {ratio:r.width/r.height,nonoverlap:left.right<=right.left,overflow:document.documentElement.scrollWidth>innerWidth+1};
+       const r=el.getBoundingClientRect();const css=getComputedStyle(el);const right=el.querySelector('.ae-dish-afghan-eats').getBoundingClientRect();
+       return {ratio:r.width/r.height,white:css.backgroundColor==='rgb(255, 255, 255)',rim:css.borderTopWidth==='1px',nonoverlap:right.left>=r.left&&right.right<=r.right,overflow:document.documentElement.scrollWidth>innerWidth+1};
      });
      expect(Math.abs(geometry.ratio-4/3)).toBeLessThan(.04);
-     expect(geometry.nonoverlap).toBe(true);expect(geometry.overflow).toBe(false);
+     expect(geometry.white).toBe(true);expect(geometry.rim).toBe(true);expect(geometry.nonoverlap).toBe(true);expect(geometry.overflow).toBe(false);
      if(process.env.AE_BRAND_PREVIEW_CAPTURE==='1'){
        const img=frame.locator('img[data-menu-photo]');await img.evaluate(i=>i.loading='eager');await expect.poll(()=>img.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
        const maskPath=await frame.getAttribute('data-brand-mask');if(maskPath)await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode()},maskPath);

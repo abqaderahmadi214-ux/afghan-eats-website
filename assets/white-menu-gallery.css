@@ -1,0 +1,49 @@
+/* White gallery: preserve exact reviewed image cutouts; one restaurant accent rim,
+   no restaurant identity overlay on dishes. Keep the single Afghan Eats wordmark. */
+.ae-food-frame,
+.ae-restaurant-brand-frame {
+  background: #fff !important;
+  border: 1px solid var(--ae-brand-edge,#dce4df) !important;
+  box-shadow: none !important;
+}
+body.restaurant-page .premium-menu-card.ae-dish-card .menu-item-media.ae-restaurant-brand-frame {
+  background:#fff !important;
+  border:1px solid var(--ae-brand-edge,#dce4df) !important;
+  box-shadow:none !important;
+}
+.ae-restaurant-brand-frame > img[data-menu-photo] {
+  inset: 10% 2% 2%; width:96% !important; height:88% !important;
+  object-fit: contain !important; background:transparent !important;
+}
+.ae-restaurant-brand-frame[data-brand-photo="masked"] > img[data-menu-photo] { transform:none !important; }
+.ae-food-frame :is(.ae-dish-restaurant-logo,.ae-dish-restaurant-name) { display:none !important; }
+.ae-dish-afghan-eats { top:3%;right:4%;font-size:clamp(.52rem,1vw,.76rem); }
+.restaurant-page .premium-menu-card .menu-item-media img[data-menu-image-src] {background:transparent!important;}
+/* Larger restaurant profile artwork, not artificial replacement photos. */
+body.premium-home #homeRestaurants .restaurant-image {
+  aspect-ratio:4/3!important;
+}
+body.premium-home #homeRestaurants .restaurant-image .ae-editorial-verified-logo>img{
+  max-width:81%!important; max-height:76%!important;
+}
+body.restaurants-page :is(#restaurantGrid,.ae-featured-shelf-track) .restaurant-image {
+  aspect-ratio:4/3!important;
+}
+.restaurant-page #storeHero .store-hero {
+  grid-template-columns:minmax(0,53%) minmax(0,1fr);
+}
+.restaurant-page #storeHero .store-hero > :is(img,.ae-restaurant-profile-cover--hero) {
+  height:clamp(240px,28vw,350px)!important;
+  max-height:350px!important;
+}
+@media(max-width:700px){
+  body.premium-home #homeRestaurants{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  body.premium-home #homeRestaurants .restaurant-image{aspect-ratio:1/1!important;}
+  body.restaurants-page #restaurantGrid .restaurant-card-link {grid-template-columns:minmax(132px,42%) minmax(0,1fr);}
+  body.restaurants-page #restaurantGrid .restaurant-image{height:100%!important;min-height:166px!important;}
+  .restaurant-page #storeHero .store-hero{grid-template-columns:minmax(0,1fr);}
+  .restaurant-page #storeHero .store-hero > :is(img,.ae-restaurant-profile-cover--hero){
+    height:clamp(200px,57vw,278px)!important;
+    max-height:278px!important;
+  }
+}

@@ -26,14 +26,10 @@ def color(value):
     assert re.fullmatch(r'#[0-9a-fA-F]{6}',value)
     return tuple(int(value[x:x+2],16) for x in (1,3,5))
 def base(colors):
-    center,mid,edge=map(lambda v:np.asarray(color(v),dtype=np.float32),colors)
-    yy,xx=np.mgrid[0:H,0:W];rad=np.sqrt(((xx-W*.5)/(W*.5))**2+((yy-H*.45)/(H*.55))**2);rad=np.clip(rad,0,1)
-    a=np.clip(rad/.65,0,1)[...,None];b=np.clip((rad-.65)/.35,0,1)[...,None]
-    pix=(center*(1-a)+mid*a)*(1-b)+edge*b
-    im=Image.fromarray(np.uint8(np.clip(pix,0,255)),'RGB').convert('RGBA');d=ImageDraw.Draw(im)
+    im=Image.new('RGBA',(W,H),'white');d=ImageDraw.Draw(im)
     d.rounded_rectangle((1,1,W-2,H-2),radius=15,outline=color(colors[2]),width=2)
-    d.rounded_rectangle((5,5,W-6,H-6),radius=13,outline=(*color(colors[0]),170),width=2)
     return im
+
 # Reject exact decoded ordinary photo duplicates, even if a WebP was
 # re-encoded to evade the byte hash. Shared packaged drinks are exempt.
 decoded=set()
@@ -60,20 +56,11 @@ def render(row):
     else:assert row['media']=='cutout'
     bounds=photo.getchannel('A').point(lambda a:255 if a>=12 else 0).getbbox();assert bounds
     l,t,r,b=bounds;photo=photo.crop((max(0,l-2),max(0,t-2),min(photo.width,r+2),min(photo.height,b+2)))
-    photo=ImageOps.contain(photo,(round(W*.97),round(H*.80)),Image.Resampling.LANCZOS)
-    x=round((W-photo.width)/2);y=round(H*.58-photo.height/2)
+    photo=ImageOps.contain(photo,(round(W*.97),round(H*.89)),Image.Resampling.LANCZOS)
+    x=round((W-photo.width)/2);y=round(H*.55-photo.height/2)
     assert x>=0 and y>=0 and x+photo.width<=W and y+photo.height<=H
     frame.alpha_composite(photo,(x,y));d=ImageDraw.Draw(frame)
-    if brand['logo']:
-        logo=open_rgba(file(brand['logo'],r'/assets/restaurant-logos/menu-brands/[a-z0-9-]+\.png'))
-        logo=ImageOps.contain(logo,(114,64) if brand['shape']=='wide' else (68,68),Image.Resampling.LANCZOS)
-        frame.alpha_composite(logo,(round(W*.04),round(H*.04)))
-    else:
-        name=brand['name'];f=font(17);limit=W*.47
-        while len(name)>1 and d.textlength(name,font=f)>limit:name=name[:-1]
-        if name!=brand['name']:name=name.rstrip()+'…'
-        d.text((round(W*.05),round(H*.06)),name,font=f,fill='#203d31')
-    f=font(18);mark='Afghan Eats';d.text((round(W*.95-d.textlength(mark,font=f)),round(H*.06)),mark,font=f,fill='#0d4a3a')
+    f=font(15);mark='Afghan Eats';d.text((round(W*.95-d.textlength(mark,font=f)),round(H*.035)),mark,font=f,fill='#0d4a3a')
     out=target/(fid+'.webp');temp=target/(fid+'.tmp')
     frame.convert('RGB').save(temp,'WEBP',quality=89,method=3)
     os.replace(temp,out)
