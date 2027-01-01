@@ -400,8 +400,10 @@ test('approved brand metadata keeps reviewed photo integrity and resolves all 23
       const frame=brandFrameParts(brand,mapping.brand_media,mapping.brand_mask);
       if(['masked','foreground'].includes(mapping.brand_media))assert.ok(existsSync('.'+mapping.brand_mask));
       if(mapping.brand_media==='legacy'){assert.equal(frame,null);continue;}
-      assert.match(frame.overlays,/Afghan Eats<\/span>$/);assert.doesNotMatch(frame.overlays,/afghaneats\.net/);
+      assert.match(frame.overlays,/Afghan Eats<\/span>$/);assert.doesNotMatch(frame.overlays,/afghaneats\.net|ae-dish-restaurant-logo|ae-dish-restaurant-name/);
       assert.match(frame.attributes,/data-brand-photo=/);
+      assert.ok(existsSync('./assets/menu-ribbons/satin-'+brand.colors[2].slice(1).toLowerCase()+'.webp'));
+      assert.ok(frame.attributes.includes('/assets/menu-ribbons/satin-'+brand.colors[2].slice(1).toLowerCase()+'.webp'));
       const raw={id:row.id,name:row.name,image_url:mapping.expected_image_path?'https://example.test'+mapping.expected_image_path:''};
       const testMapping={...mapping};if(raw.image_url)testMapping.expected_image_fingerprint=imageFingerprint(raw.image_url);
       const testManifest={...m,restaurants:{[r.id]:{items:{[row.id]:testMapping}}}};

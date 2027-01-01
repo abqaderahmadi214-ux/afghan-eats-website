@@ -105,12 +105,10 @@
     const usesMask = ['masked','foreground'].includes(mediaKind);
     if (usesMask && (typeof mask !== 'string' || !/^\/assets\/menu-photo-masks\/[a-f0-9]{16}\.svg$/.test(mask))) return null;
     const [center, mid, edge] = brand.colors;
-    const styles = `--ae-brand-center:${center};--ae-brand-mid:${mid};--ae-brand-edge:${edge};${usesMask ? `--ae-photo-mask:url('${mask}');` : ''}`;
-    const name = escapeHtml(brand.name);
-    const logo = brand.logo ? `<span class="ae-dish-restaurant-logo${brand.shape === 'wide' ? ' ae-dish-logo-wide' : ''}" role="img" aria-label="${name}" style="background-image:url('${brand.logo}')"></span>`
-      : `<span class="ae-dish-restaurant-name" dir="auto">${name}</span>`;
+    const styles = `--ae-brand-center:${center};--ae-brand-mid:${mid};--ae-brand-edge:${edge};--ae-brand-ribbon:url('/assets/menu-ribbons/satin-${edge.slice(1).toLowerCase()}.webp');${usesMask ? `--ae-photo-mask:url('${mask}');` : ''}`;
+    // New white gallery: the restaurant identity lives on its profile, not on a dish.
     return { attributes: `data-brand-photo="${mediaKind}" data-brand-status="${brand.status}"${usesMask ? ` data-brand-mask="${mask}"` : ''} style="${styles}"`,
-      overlays: `${logo}<span class="ae-dish-afghan-eats" lang="en" dir="ltr">Afghan Eats</span>` };
+      overlays: '<span class="ae-dish-afghan-eats" lang="en" dir="ltr">Afghan Eats</span>' };
   }
 
   function applyMenuItemImages(menu, restaurantId, manifest) {

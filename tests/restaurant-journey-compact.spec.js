@@ -43,7 +43,8 @@ for (const lang of ['en','fa']) for(const width of [320,390,768,1280]) {
   expect(dimensions.title.right).toBeLessThanOrEqual(dimensions.hero.right+1);
   expect(dimensions.content.width).toBeGreaterThanOrEqual(dimensions.layout.width-3);
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(width);
-  await expect(page.locator('.add-btn:not([disabled]):not([aria-disabled="true"])')).toHaveCount(0);
+  await expect(page.locator('.add-btn:not([data-preview-id]):not([disabled]):not([aria-disabled="true"])')).toHaveCount(0);
+  await expect(page.locator('[data-preview-id]').first()).toBeEnabled();
   await expect(page.locator('body')).toHaveAttribute('data-ordering-available','false');
   if(width===390||width===1280) {
    const dir=path.join(__dirname,'../test-results/afghan-eats-ux');fs.mkdirSync(dir,{recursive:true});
