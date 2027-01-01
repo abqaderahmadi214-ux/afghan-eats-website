@@ -105,7 +105,7 @@
     const usesMask = ['masked','foreground'].includes(mediaKind);
     if (usesMask && (typeof mask !== 'string' || !/^\/assets\/menu-photo-masks\/[a-f0-9]{16}\.svg$/.test(mask))) return null;
     const [center, mid, edge] = brand.colors;
-    const styles = `--ae-brand-center:${center};--ae-brand-mid:${mid};--ae-brand-edge:${edge};${usesMask ? `--ae-photo-mask:url('${mask}');` : ''}`;
+    const styles = `--ae-brand-center:${center};--ae-brand-mid:${mid};--ae-brand-edge:${edge};--ae-brand-ribbon:url('/assets/menu-ribbons/satin-${edge.slice(1).toLowerCase()}.webp');${usesMask ? `--ae-photo-mask:url('${mask}');` : ''}`;
     // New white gallery: the restaurant identity lives on its profile, not on a dish.
     return { attributes: `data-brand-photo="${mediaKind}" data-brand-status="${brand.status}"${usesMask ? ` data-brand-mask="${mask}"` : ''} style="${styles}"`,
       overlays: '<span class="ae-dish-afghan-eats" lang="en" dir="ltr">Afghan Eats</span>' };

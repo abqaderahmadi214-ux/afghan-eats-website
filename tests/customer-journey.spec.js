@@ -1587,12 +1587,13 @@ for(const snapshot of reviewedMenus){
      await expect(frame).toBeVisible();
      const geometry=await frame.evaluate(el=>{
        const r=el.getBoundingClientRect();const css=getComputedStyle(el);const ribbon=getComputedStyle(el,'::before');const right=el.querySelector('.ae-dish-afghan-eats').getBoundingClientRect();
-       return {ratio:r.width/r.height,white:css.backgroundColor==='rgb(255, 255, 255)',rim:css.borderTopWidth==='1px',ribbon:ribbon.backgroundColor===css.borderTopColor&&ribbon.clipPath.startsWith('polygon('),nonoverlap:right.left>=r.left&&right.right<=r.right,overflow:document.documentElement.scrollWidth>innerWidth+1};
+       return {ratio:r.width/r.height,white:css.backgroundColor==='rgb(255, 255, 255)',rim:css.borderTopWidth==='1px',ribbon:ribbon.backgroundColor===css.borderTopColor&&ribbon.clipPath.startsWith('polygon(')&&/menu-ribbons\/satin-[a-f0-9]{6}\.webp/.test(ribbon.backgroundImage),nonoverlap:right.left>=r.left&&right.right<=r.right,overflow:document.documentElement.scrollWidth>innerWidth+1};
      });
      expect(Math.abs(geometry.ratio-4/3)).toBeLessThan(.04);
      expect(geometry.white).toBe(true);expect(geometry.rim).toBe(true);expect(geometry.ribbon).toBe(true);expect(geometry.nonoverlap).toBe(true);expect(geometry.overflow).toBe(false);
      if(process.env.AE_BRAND_PREVIEW_CAPTURE==='1'){
        const img=frame.locator('img[data-menu-photo]');await img.evaluate(i=>i.loading='eager');await expect.poll(()=>img.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
+       const ribbonPath=await frame.evaluate(el=>getComputedStyle(el,'::before').backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1]);if(ribbonPath)await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode()},ribbonPath);
        const maskPath=await frame.getAttribute('data-brand-mask');if(maskPath)await page.evaluate(async p=>{const i=new Image();i.src=p;await i.decode()},maskPath);
        const capture=path.join('test-results','brand-cards');fs.mkdirSync(capture,{recursive:true});
        await frame.evaluate(el=>el.scrollIntoView({block:'center',inline:'center',behavior:'instant'}));

@@ -28,8 +28,21 @@ def color(value):
 def base(colors):
     im=Image.new('RGBA',(W,H),'white');d=ImageDraw.Draw(im)
     # Restrained restaurant-colored ribbon behind the cutout, never on the food.
-    wave=[(i/80,.53+.115*math.sin(2*math.pi*(1.5*i/80+.1))) for i in range(81)]
-    d.polygon([(round(2+(W-5)*t),round(H*y)) for t,y in wave]+[(round(2+(W-5)*t),round(H*(y+.06))) for t,y in reversed(wave)],fill=color(colors[2]))
+    # Satin wave: soft tone changes along length, a narrow specular highlight
+    # across the top and a deeper edge at the lower fold.
+    xx,yy=np.meshgrid(np.arange(W)/(W-1),np.arange(H)/(H-1))
+    top=.53+.115*np.sin(2*np.pi*(1.5*xx+.1))
+    rel=(yy-top)/.06
+    alpha=np.clip(np.minimum(rel,1-rel)*H*.06+.5,0,1)
+    # Tone palette is tied to brand edge; white and dark inflections are subtle.
+    length=np.interp(xx,[0,.22,.46,.72,1],[-.10,.16,-.05,.19,-.08])
+    cross=np.interp(np.clip(rel,0,1),[0,.10,.28,.52,.85,1],[.08,.23,.05,0,-.07,-.14])
+    tone=np.clip(length+cross,-.26,.36)
+    col=np.array(color(colors[2]),dtype=float)
+    shades=np.where(tone[...,None]>=0,col+(255-col)*tone[...,None],col*(1+tone[...,None]))
+    rgba=np.dstack([np.uint8(np.clip(shades,0,255)),np.uint8(alpha*255)])
+    im.alpha_composite(Image.fromarray(rgba,'RGBA'))
+    d=ImageDraw.Draw(im)
     d.rounded_rectangle((1,1,W-2,H-2),radius=15,outline=color(colors[2]),width=2)
     return im
 
