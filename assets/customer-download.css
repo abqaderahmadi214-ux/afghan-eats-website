@@ -1,0 +1,40 @@
+/* Match the approved Afghan Eats storefront: white, green, restrained gold. */
+#aePublicAppLink[hidden],.ae-apk-page [hidden]{display:none!important}
+.ae-apk-entry{display:flex;justify-content:center;margin:8px auto 16px;padding:0 16px}
+.ae-apk-entry a,.ae-apk-footer-link{display:inline-flex;gap:10px;align-items:center;color:#0d4a3a;text-decoration:none;font-weight:700}
+.ae-apk-entry a{border:1px solid #d9e5de;border-radius:999px;background:#fff;padding:10px 17px;min-height:44px}
+.ae-apk-entry svg{width:20px;height:20px}
+.ae-apk-footer-link{flex-direction:column;justify-content:center;width:100%;min-height:100px;border:1px solid #d9e5de;border-radius:16px;background:#fff}
+.ae-apk-footer-link small{font-weight:500;color:#65756b}
+.ae-apk-page{background:#fff;color:#142b22;min-height:100vh;font-family:Manrope,Arial,sans-serif;margin:0}
+.ae-apk-page[dir=rtl],html[dir=rtl] .ae-apk-page{font-family:Vazirmatn,Arial,sans-serif}
+.ae-apk-page .en-copy{display:inline}html[lang=fa] .ae-apk-page .en-copy{display:none}html:not([lang=fa]) .ae-apk-page .fa-copy{display:none}
+.ae-apk-nav{max-width:1050px;margin:auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ede9}
+.ae-apk-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#0d4a3a;font-weight:800;font-size:18px}
+.ae-apk-brand img{width:38px;height:38px;border-radius:12px}
+.ae-apk-language{display:flex;gap:8px}.ae-apk-language button{border:1px solid #d8e2dc;border-radius:12px;background:white;min-height:42px;padding:0 14px;font:inherit;color:#0d4a3a;cursor:pointer}
+.ae-apk-language button[aria-pressed=true]{background:#0d4a3a;color:white;border-color:#0d4a3a}
+.ae-apk-shell{max-width:1050px;margin:auto;padding:56px 24px 40px}
+.ae-apk-lead{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.ae-apk-eyebrow{color:#8c641d;font-size:12px;letter-spacing:.05em;font-weight:800;margin:0 0 13px}
+.ae-apk-title{font-size:clamp(32px,5.2vw,56px);line-height:1.15;margin:0 0 18px;letter-spacing:-.035em;font-weight:800}
+html[dir=rtl] .ae-apk-title{letter-spacing:0;line-height:1.5}
+.ae-apk-copy{color:#65756b;font-size:16px;line-height:1.8;max-width:46ch;margin:0 0 24px}
+.ae-apk-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;background:#0d4a3a;color:white;text-decoration:none;font-weight:800;box-sizing:border-box}
+.ae-apk-action svg{width:21px;height:21px}.ae-apk-waiting{display:inline-flex;min-height:50px;padding:0 18px;align-items:center;border:1px solid #d8e2dc;border-radius:13px;color:#65756b;font-weight:700;background:#f5f8f6}
+.ae-apk-visual{display:grid;place-items:center;min-height:260px;border-radius:28px;background:#f2f7f3;border:1px solid #e5eee7;position:relative;overflow:hidden}
+.ae-apk-visual img{width:118px;height:118px;border-radius:30px;box-shadow:0 20px 45px #0d4a3a21}
+.ae-apk-visual::after{content:"AFGHAN EATS";color:#0d4a3a;letter-spacing:.13em;font-size:11px;font-weight:800;position:absolute;bottom:32px}
+.ae-apk-safe{margin-top:36px;color:#0d4a3a;background:#f5f8f6;border-left:3px solid #c89534;padding:15px 18px;border-radius:12px;line-height:1.7}
+html[dir=rtl] .ae-apk-safe{border-left:0;border-right:3px solid #c89534}
+.ae-apk-install{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ae-apk-install h2{font-size:19px;margin:0 0 12px}.ae-apk-install p,.ae-apk-install li{font-size:14px;line-height:1.8;color:#65756b}
+.ae-apk-install ol{padding-inline-start:23px;margin:0}
+.ae-apk-meta{margin-top:18px;font-size:13px;color:#65756b}.ae-apk-meta summary{cursor:pointer;color:#0d4a3a;font-weight:700}
+.ae-apk-meta code{font-size:12px;overflow-wrap:anywhere;display:block;direction:ltr;text-align:left;margin-top:8px}
+.ae-apk-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}.ae-apk-links a{color:#0d4a3a;text-underline-offset:4px;font-weight:700;font-size:13px}
+.ae-apk-page a:focus-visible,.ae-apk-page button:focus-visible{outline:3px solid #c89534;outline-offset:3px}
+@media(max-width:760px){.ae-apk-nav{padding:14px 18px}.ae-apk-shell{padding:30px 18px}.ae-apk-lead{grid-template-columns:1fr;gap:24px}.ae-apk-visual{min-height:180px}.ae-apk-visual img{width:90px;height:90px;border-radius:24px}.ae-apk-visual::after{bottom:18px}.ae-apk-install{grid-template-columns:1fr;gap:18px}.ae-apk-action,.ae-apk-waiting{display:flex;width:100%}.ae-apk-title{font-size:36px}}
+
+/* The old empty Android placeholder is hidden on mobile; reveal only verified release. */
+body.premium-home #aeAndroidAppSlot.ae-apk-ready{display:flex;border:0;background:transparent;min-height:100px;align-items:stretch}

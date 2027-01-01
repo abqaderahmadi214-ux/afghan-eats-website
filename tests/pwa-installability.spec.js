@@ -97,15 +97,15 @@ test('an already-installed iPhone web app does not show the install guide', asyn
   }
 });
 
-test('the homepage places one accessible iPhone QR in the mobile-apps section and leaves Android empty', async ({ page, request }) => {
+test('the homepage places one accessible iPhone QR and an official Android download link', async ({ page, request }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
 
   const section = page.locator('#aeMobileApps');
   await section.locator('summary').click();
   await expect(section).toBeVisible();
-  await expect(section.locator('#aeMobileAppsTitle')).toContainText('Mobile apps coming soon.');
-  await expect(section.locator('#aeMobileAppsTitle .fa-copy')).toContainText('اپلیکیشن‌های موبایل به‌زودی عرضه می‌شوند.');
+  await expect(section.locator('#aeMobileAppsTitle')).toContainText('Get the Afghan Eats app');
+  await expect(section.locator('#aeMobileAppsTitle .fa-copy')).toContainText('دریافت اپ افغان ایتس');
 
   const qrCard = section.locator('#aeIosQr');
   await expect(qrCard).toBeVisible();
@@ -126,8 +126,9 @@ test('the homepage places one accessible iPhone QR in the mobile-apps section an
 
   const androidSlot = section.locator('#aeAndroidAppSlot');
   await expect(androidSlot).toBeVisible();
-  expect(await androidSlot.evaluate(element => element.textContent.trim())).toBe('');
-  expect(await androidSlot.evaluate(element => element.children.length)).toBe(0);
+  await expect(androidSlot.locator('a')).toHaveAttribute('href','/download.html');
+  await expect(page.locator('#aePublicAppLink a')).toHaveAttribute('href','/download.html');
+  await expect(page.locator('#aePublicAppLink')).toBeVisible();
 });
 
 for (const language of ['en', 'fa']) {
@@ -158,9 +159,8 @@ for (const language of ['en', 'fa']) {
           .slice(0, 6).map(el => el.tagName + '.' + el.className)
       }));
       expect(widthReport.width, JSON.stringify(widthReport.outside)).toBeLessThanOrEqual(width);
-      expect(await androidSlot.evaluate(element => element.children.length)).toBe(0);
-      if (width <= 760) await expect(androidSlot).toBeHidden();
-      else await expect(androidSlot).toBeVisible();
+      await expect(androidSlot.locator('a')).toHaveAttribute('href','/download.html');
+      await expect(androidSlot).toBeVisible();
 
       const copyClass = language === 'fa' ? '.fa-copy' : '.en-copy';
       for (const selector of ['#aeIosQr figcaption strong', '.ae-mobile-app-scan-label', '.ae-ios-app-guidance']) {
@@ -261,4 +261,17 @@ test('the service worker registers at the site root and caches no HTML or custom
   expect(cachedPaths).not.toContain('/account.html');
   expect(cachedPaths).not.toContain('/data/fallback-restaurants.json');
   expect(cachedPaths.every(path => path === '/manifest.json' || path.startsWith('/assets/'))).toBe(true);
+});
+
+
+test('verified Android download has exact metadata and fails closed for invalid manifests',async({page})=>{
+  await page.goto('/download.html');
+  const link=page.locator('#aeOfficialApk');
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href','https://github.com/abqaderahmadi214-ux/afghan-eats-website/releases/download/customer-v41/Afghan-Eats-Customer-1.2.22-build41-official.apk');
+  await expect(page.locator('#aeDownloadVersion')).toContainText('1.2.22');
+  await page.route('**/data/customer-android-release.json',route=>route.fulfill({json:{schemaVersion:1,available:true,package:'net.afghaneats.customer',url:'https://evil.example/app.apk'}}));
+  await page.reload();
+  await expect(link).toBeHidden();
+  await expect(page.locator('#aeDownloadWaiting')).toBeVisible();
 });

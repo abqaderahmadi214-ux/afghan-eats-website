@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "available": true,
+  "package": "net.afghaneats.customer",
+  "version": "1.2.22",
+  "versionCode": 41,
+  "bytes": 107915648,
+  "sha256": "3dd091acdd72140ca55194ff1e700b322716846b095f8707b71891ff4860b12f",
+  "signerSha256": "a82d6b3fe7e7f468edb1559c3e60beae8b7507109ea294cb012718964f1d9d93",
+  "url": "https://github.com/abqaderahmadi214-ux/afghan-eats-website/releases/download/customer-v41/Afghan-Eats-Customer-1.2.22-build41-official.apk"
+}

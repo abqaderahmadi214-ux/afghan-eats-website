@@ -10,27 +10,27 @@ vm.runInNewContext(configBootstrap, context);
 const config = context.window.AFGHAN_EATS_CONFIG;
 const manifest = JSON.parse(readFileSync(new URL('../data/platform-release.json', import.meta.url), 'utf8'));
 
-test('customer Android metadata identifies the verified private candidate, not a public release', () => {
+test('customer Android metadata identifies the verified website APK, not a Play Store release', () => {
   const customer = manifest.surfaces.customerNative;
-  assert.equal(config.customerAndroidVersion, '1.2.9');
-  assert.equal(config.customerAndroidVersionCode, 27);
-  assert.equal(config.customerAndroidAvailability, 'private_candidate');
-  assert.equal(config.customerAndroidPlayStatus, 'inactive_closed_testing_draft');
+  assert.equal(config.customerAndroidVersion, '1.2.22');
+  assert.equal(config.customerAndroidVersionCode, 41);
+  assert.equal(config.customerAndroidAvailability, 'website_download_only');
+  assert.equal(config.customerAndroidPlayStatus, 'inactive_no_play_rollout');
   assert.equal(config.customerAndroidInternalTestingVersion, '1.2.6');
   assert.equal(config.customerAndroidInternalTestingVersionCode, 24);
   assert.equal(config.customerAndroidInternalTestingStatus, 'active_not_reviewed');
-  assert.equal(customer.sourceBranch, 'release/customer-play-1.2.9-build27');
-  assert.equal(customer.sourceVersion, '1.2.9');
-  assert.equal(customer.sourceAndroidBuild, 27);
+  assert.equal(customer.sourceDistribution, 'official_website');
+  assert.equal(customer.sourceVersion, '1.2.22');
+  assert.equal(customer.sourceAndroidBuild, 41);
   assert.equal(customer.playInternalTesting.status, 'active');
   assert.equal(customer.playInternalTesting.version, '1.2.6');
   assert.equal(customer.playInternalTesting.versionCode, 24);
   assert.equal(customer.playInternalTesting.reviewStatus, 'not_reviewed');
-  assert.equal(customer.androidCandidate.version, '1.2.9');
-  assert.equal(customer.androidCandidate.versionCode, 27);
-  assert.equal(customer.androidCandidate.verificationStatus, 'verified_private_build');
-  assert.equal(customer.androidCandidate.playStatus, 'inactive_closed_testing_draft');
-  assert.equal(customer.androidCandidate.publicAvailability, 'not_public');
+  assert.equal(customer.androidCandidate.version, '1.2.22');
+  assert.equal(customer.androidCandidate.versionCode, 41);
+  assert.equal(customer.androidCandidate.verificationStatus, 'verified_play_signed_website_apk');
+  assert.equal(customer.androidCandidate.playStatus, 'inactive_no_play_rollout');
+  assert.equal(customer.androidCandidate.publicAvailability, 'website_download_only');
   assert.equal(customer.installedBuildVerified, false);
 });
 
@@ -52,6 +52,7 @@ test('rider Android metadata keeps Play/public availability explicitly unconfirm
 
 test('Android store URLs remain unset and the release manifest path is unchanged', () => {
   assert.equal(config.customerAndroidUrl, '');
+  assert.equal(config.customerAndroidWebsiteUrl, '/download.html');
   assert.equal(config.customerIosUrl, '');
   assert.equal(config.releaseManifestUrl, '/data/platform-release.json');
 });
