@@ -74,7 +74,7 @@ test('global ordering pause replaces only positive restaurant status copy and re
   await expect(page.locator('.store-badges .status-pill')).toHaveText(['Confirmed partner']);
   await expect(page.locator('.menu-item .add-btn')).toHaveCount(1);
   await expect(page.locator('.menu-item .add-btn')).toBeVisible();
-  await expect(page.locator('.menu-item .browse-add-btn')).toHaveAttribute('aria-disabled','true');
+  await expect(page.locator('.menu-item .browse-add-btn')).toHaveAttribute('data-preview-id',/.+/);
   await expectNoOrderPrompts(page);
   await expect(page.locator('.browse-only-notice')).toHaveCount(0);
   await expect(page.locator('.price-confirmation')).toHaveCount(0);
@@ -124,7 +124,7 @@ test('a failed status check can be retried without losing the saved basket or po
   await expect(page.locator('.menu-item')).toContainText('Kebab');
   await expectNoOrderPrompts(page);
   await expect(page.locator('.menu-item .add-btn')).toBeVisible();
-  await expect(page.locator('.menu-item .add-btn')).toBeDisabled();
+  await expect(page.locator('.menu-item .add-btn')).toHaveAttribute('data-preview-id','kebab');
   statusAvailable = true;
   await notice.getByRole('button', { name: 'Retry' }).click();
   await expect(notice).toHaveCount(0);

@@ -74,7 +74,7 @@ for (const [lang, width] of [['fa', 320], ['en', 320], ['fa', 390], ['en', 390],
     const menuText = await page.locator('#menuContent').innerText();
     expect(menuText).toMatch(lang === 'fa' ? /افغانی/ : /؋\s*150/);
     await expect(page.locator('.browse-add-btn').first()).toBeVisible();
-    await expect(page.locator('.browse-add-btn').first()).toHaveAttribute('aria-disabled','true');
+    await expect(page.locator('.browse-add-btn').first()).toHaveAttribute('data-preview-id',/.+/);
     expect(calls).not.toContain('orders.place');
   });
 }

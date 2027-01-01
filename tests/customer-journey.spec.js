@@ -512,7 +512,7 @@ test('public Herat directory listings retain sourced menus when no live catalog 
   await expect(page.locator('.directory-detail')).toContainText('Jumeirah Special Burger');
   await expect(page.locator('.directory-detail')).toContainText('؋ 200');
   await expect(page.locator('.directory-detail .browse-add-btn').first()).toBeVisible();
-  await expect(page.locator('.directory-detail .browse-add-btn').first()).toHaveAttribute('aria-disabled','true');
+  await expect(page.locator('.directory-detail .browse-add-btn').first()).toHaveAttribute('data-preview-id',/.+/);
   await expect(page.locator('.cart-panel')).toHaveClass(/hidden/);
 });
 
@@ -947,7 +947,8 @@ test('restaurant discovery shows only quoted delivery facts and keeps public men
   await card.locator('.restaurant-card-link').click();
   await expect(page.locator('#menuContent')).toContainText('Kebab');
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
-  await expect(page.locator('.add-btn:not([disabled]):not([aria-disabled="true"])')).toHaveCount(0);
+  await expect(page.locator('.add-btn:not([data-preview-id]):not([disabled]):not([aria-disabled="true"])')).toHaveCount(0);
+  await expect(page.locator('[data-preview-id]').first()).toBeEnabled();
 });
 
 test('desktop restaurant results use full width and filter disclosure in English and Dari', async ({page}) => {
@@ -1716,7 +1717,7 @@ for(const target of [
       await expect(card.locator('h3')).toHaveText(name);
       await expect(card.locator('.price')).toContainText('؋ '+price);
       await expect(card).toHaveClass(/menu-item-unavailable/);
-      await expect(card.locator('.browse-add-btn')).toHaveAttribute('aria-disabled','true');
+      await expect(card.locator('.browse-add-btn')).toHaveAttribute('data-preview-id',/.+/);
       const img=card.locator('img[data-menu-photo]');
       await expect(img).toHaveCount(1);
       const pathName=new URL(await img.getAttribute('src'),page.url()).pathname;
@@ -1733,7 +1734,7 @@ for(const target of [
       const row=registry.find(i=>i.key===key),card=page.locator('#menuContent [data-dish-id="'+row.id+'"]');
       await expect(card.locator('h3')).toHaveText(nameDari);
       await expect(card.locator('.price')).toContainText(price.toLocaleString('fa-AF')+' افغانی');
-      await expect(card.locator('.browse-add-btn')).toHaveAttribute('aria-disabled','true');
+      await expect(card.locator('.browse-add-btn')).toHaveAttribute('data-preview-id',/.+/);
     }
     await expect(page.locator('[data-dish-id="'+target.legacyId+'"] h3')).toHaveText(target.labelDari);
     await expect(page.locator('[data-dish-id="'+target.legacyId+'"] .price')).toContainText(target.price.toLocaleString('fa-AF')+' افغانی');

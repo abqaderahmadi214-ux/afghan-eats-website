@@ -177,7 +177,7 @@ test('area-matched restaurant menus remain browse-only while global ordering is 
   await expect(page.locator('#aeOrderingPauseContext')).toContainText(/new orders are temporarily paused/i);
   await expect(page.locator('#menuContent')).toContainText('Public menu item');
   await expect(page.locator('.browse-add-btn').first()).toBeVisible();
-  await expect(page.locator('.browse-add-btn').first()).toHaveAttribute('aria-disabled','true');
+  await expect(page.locator('.browse-add-btn').first()).toHaveAttribute('data-preview-id',/.+/);
   await expect(page.locator('.ae-cart')).toHaveAttribute('aria-disabled', 'true');
   expect(orderWrites).toHaveLength(0);
 });
